@@ -1,0 +1,133 @@
+"""
+Shared data structures used across the OCR -> preprocessing -> chunking pipeline.
+
+Kept dependency-free (plain dataclasses) so every layer (OCR, preprocessing,
+chunking, API) can import from here without pulling in FastAPI or any
+ML library.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import List, Optional, Tuple
+
+
+@dataclass
+class TextRegion:
+    """
+    A single detected text region coming out of OCR.
+
+    `box` is the quadrilateral polygon (list of 4 [x, y] points) in the
+    original image's pixel coordinates, in the order PaddleOCR returns them
+    (top-left, top-right, bottom-right, bottom-left). It is optional because
+    text can also arrive from a source that has no bounding boxes at all
+    (e.g. plain pasted text for testing the chunker in isolation).
+    """
+
+    text: str
+    confidence: float
+    box: Optional[List[List[float]]] = None
+
+    @property
+    def top_y(self) -> float:
+        """Smallest y-coordinate of the box, used for reading-order sorting."""
+        if not self.box:
+            return 0.0
+        return min(point[1] for point in self.box)
+
+    @property
+    def left_x(self) -> float:
+        """Smallest x-coordinate of the box, used for reading-order sorting."""
+        if not self.box:
+            return 0.0
+        return min(point[0] for point in self.box)
+
+    @property
+    def height(self) -> float:
+        if not self.box:
+            return 0.0
+        ys = [point[1] for point in self.box]
+        return max(ys) - min(ys)
+
+
+@dataclass
+class OCRResult:
+    """Full result of running OCR on one image."""
+
+    regions: List[TextRegion] = field(default_factory=list)
+    raw_text: str = ""  # regions joined in reading order, before cleaning
+
+
+@dataclass
+class Sentence:
+    """
+    A single sentence produced by sentence segmentation.
+
+    `is_task` marks instruction/question sentences (see
+    app.chunking.structure), and `paragraph` records which block of the
+    source text the sentence came from, so the chunker can use paragraph
+    boundaries as a grouping signal.
+    """
+
+    index: int
+    text: str
+    is_heading: bool = False
+    is_task: bool = False
+    paragraph: int = 0
+
+
+@dataclass
+class Chunk:
+    """
+    One ADHD-friendly study chunk.
+
+    `type` records what kind of educational unit the chunk is - one of
+    "concept", "task", "question", "definition", "example" or "other" -
+    so a frontend or quiz module can treat an explanation differently
+    from the task attached to it.
+
+    `estimated_minutes` is a default time estimate the frontend shows next
+    to the chunk and lets the user override - it is not re-sent to the
+    backend, so there is nothing to validate here beyond a sane default.
+
+    `depends_on` lists the ids of chunks that must come before this one.
+    Currently this only ever holds the single concept/definition/example
+    chunk a task chunk was generated from (see chunker.generate_chunks) -
+    a task can't be reordered ahead of the explanation it's testing. An
+    empty list means the chunk can be freely reordered.
+    """
+
+    id: int
+    title: str
+    content: str
+    word_count: int
+    source_sentences: List[int]
+    type: str = "concept"
+    estimated_minutes: float = 1.0
+    depends_on: List[int] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "type": self.type,
+            "title": self.title,
+            "content": self.content,
+            "word_count": self.word_count,
+            "source_sentences": self.source_sentences,
+            "estimated_minutes": self.estimated_minutes,
+            "depends_on": self.depends_on,
+        }
+
+
+@dataclass
+class ChunkingResult:
+    """Final structured output of the whole pipeline."""
+
+    source_text: str
+    chunks: List[Chunk]
+
+    def to_dict(self) -> dict:
+        return {
+            "source_text": self.source_text,
+            "chunks": [c.to_dict() for c in self.chunks],
+        }

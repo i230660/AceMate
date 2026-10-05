@@ -1,0 +1,11 @@
+mobile/
+tests/
+scripts/
+sample_images/
+sample_texts/
+.pytest_cache/
+__pycache__/
+*.pyc
+venv/
+.venv/
+.git/

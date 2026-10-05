@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+.mypy_cache/
+.DS_Store
+
+# PaddleOCR / model caches
+.paddlex/
+.paddleocr/
+paddlex_cache/
+
+# Sentence-transformers / HuggingFace cache
+.cache/
+sentence_transformers_cache/
+
+# Uploaded/temp images
+sample_images/*
+!sample_images/.gitkeep
+
+# Editor
+.vscode/
+.idea/
