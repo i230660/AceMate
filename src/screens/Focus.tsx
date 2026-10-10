@@ -15,7 +15,7 @@ import { Icon } from '../components/Icon';
 import { art } from '../components/art';
 import { STAR_STEP, UNLOCK_STEP } from '../motion/flow';
 import { rEasing, useAutoAdvance, useVariantStepper } from '../motion/hooks';
-import { LEVELS, useApp, useTint } from '../state';
+import { useApp, useTint } from '../state';
 import { colors, radii, space, type } from '../theme';
 
 // Task list with an Off-screen/On-Screen toggle and minute steppers
@@ -23,7 +23,7 @@ export function YourTasks() {
   const nav = useNavigation<any>();
   const tint = useTint();
   const [mode, setMode] = useState<'Off-screen' | 'On-Screen'>('Off-screen');
-  const [mins, setMins] = useState(LEVELS.map((l) => l.minutes));
+  const { levels, bumpMinutes } = useApp();
 
   return (
     <Screen tint={tint} padded={false}>
@@ -44,16 +44,15 @@ export function YourTasks() {
         <Text style={type.h1}>Your Tasks</Text>
         <Text style={[type.sub, { marginTop: 4, marginBottom: 16 }]}>Drag to reorder</Text>
 
-        {LEVELS.map((l, i) => (
+        {levels.map((l, i) => (
           <Animated.View key={l.n} entering={FadeInDown.delay(i * 50).duration(300)} style={styles.taskRow}>
             <Icon name="grip" size={18} color="rgba(43,38,34,0.28)" />
             <View style={{ flex: 1 }}>
               <Text style={[type.body, { color: colors.primary, fontWeight: '700' }]}>{`Level ${l.n}`}</Text>
               <Text style={type.sub}>{l.title}</Text>
             </View>
-            <Text style={[type.body, { fontWeight: '600' }]}>{`${mins[i]}m`}</Text>
-            <Stepper onMinus={() => setMins((m) => m.map((v, j) => (j === i ? Math.max(1, v - 1) : v)))}
-              onPlus={() => setMins((m) => m.map((v, j) => (j === i ? v + 1 : v)))} />
+            <Text style={[type.body, { fontWeight: '600' }]}>{`${l.minutes}m`}</Text>
+            <Stepper onMinus={() => bumpMinutes(i, -1)} onPlus={() => bumpMinutes(i, 1)} />
           </Animated.View>
         ))}
       </ScrollView>
@@ -94,20 +93,25 @@ export function Ready() {
   );
 }
 
-// Milestone positions along the path
-const NODES = [
-  { x: 40, y: 40 }, { x: 132, y: 130 }, { x: 44, y: 236 }, { x: 156, y: 300 }, { x: 62, y: 388 },
-];
-// SVG shape of the winding trail
-const TRAIL =
-  'M52 52C110 66 150 96 138 132S46 178 56 234s118 26 112 72-104 30-100 78';
+// Milestone positions: one per level, zig-zagging down the map
+const NODE_XS = [40, 136, 44, 150];
+const NODE_GAP = 92;
+const nodeAt = (i: number) => ({ x: NODE_XS[i % NODE_XS.length], y: 40 + i * NODE_GAP });
+// SVG shape of the winding trail through the centre of every milestone
+const trail = (count: number) => Array.from({ length: count }, (_, i) => {
+  const { x, y } = nodeAt(i);
+  if (i === 0) return `M${x + 21} ${y + 21}`;
+  const mid = y + 21 - NODE_GAP / 2;
+  return `C${nodeAt(i - 1).x + 21} ${mid} ${x + 21} ${mid} ${x + 21} ${y + 21}`;
+}).join('');
 
 // Journey map of milestones; shows the reward once every level is done
 export function FocusJourney() {
   const nav = useNavigation<any>();
-  const { completed } = useApp();
+  const { completed, levels } = useApp();
   const tint = useTint();
-  useAutoAdvance('FocusJourney', undefined, completed >= LEVELS.length);
+  useAutoAdvance('FocusJourney', undefined, completed >= levels.length);
+  const mapHeight = nodeAt(levels.length - 1).y + 80;
 
   return (
     <Screen tint={tint} padded={false}>
@@ -117,15 +121,17 @@ export function FocusJourney() {
         <Text style={[type.sub, { marginTop: 4 }]}>One milestone at a time</Text>
       </View>
 
-      <View style={styles.map}>
-        <Svg width={220} height={460} style={StyleSheet.absoluteFill}>
-          <Path d={TRAIL} stroke="rgba(43,38,34,0.28)" strokeWidth={2.5} fill="none" strokeLinecap="round" />
-        </Svg>
-        {NODES.map((n, i) => (
-          <Milestone key={i} index={i} x={n.x} y={n.y} completed={completed}
-            onPress={() => nav.navigate('LevelTimer', { index: i })} />
-        ))}
-      </View>
+      <ScrollView style={{ flex: 1, marginTop: 10 }} showsVerticalScrollIndicator={false}>
+        <View style={[styles.map, { height: mapHeight }]}>
+          <Svg width={220} height={mapHeight} style={StyleSheet.absoluteFill}>
+            <Path d={trail(levels.length)} stroke="rgba(43,38,34,0.28)" strokeWidth={2.5} fill="none" strokeLinecap="round" />
+          </Svg>
+          {levels.map((l, i) => (
+            <Milestone key={i} index={i} {...nodeAt(i)} completed={completed}
+              onPress={() => nav.navigate('LevelTimer', { index: i })} />
+          ))}
+        </View>
+      </ScrollView>
       <BottomNav />
     </Screen>
   );
@@ -181,9 +187,9 @@ function Milestone({
 // Countdown for one level; "I'm Done" marks it complete
 export function LevelTimer({ route }: any) {
   const nav = useNavigation<any>();
-  const { completeLevel } = useApp();
+  const { completeLevel, levels } = useApp();
   const index = route?.params?.index ?? 0;
-  const level = LEVELS[Math.min(index, LEVELS.length - 1)];
+  const level = levels[Math.min(index, levels.length - 1)];
   const total = level.minutes * 60;
   const [left, setLeft] = useState(total);
   const [running, setRunning] = useState(true);
@@ -201,7 +207,7 @@ export function LevelTimer({ route }: any) {
       <View style={styles.topRow}><BackButton onPress={() => nav.goBack()} /></View>
       <View style={styles.center}>
         <Text style={[type.h2, { fontWeight: '400' }]}>{`Level ${level.n}`}</Text>
-        <Text style={[type.h3, { marginTop: 4 }]}>{level.title}</Text>
+        <Text style={[type.h3, { marginTop: 4, textAlign: 'center' }]}>{level.title}</Text>
 
         <View style={{ marginTop: 30 }}>
           <ProgressRing progress={left / total} size={150} stroke={9} gap={0.14} duration={0.9}>
@@ -282,7 +288,7 @@ const styles = StyleSheet.create({
   readyTitle: { fontSize: 17, lineHeight: 25.5, fontWeight: '500', color: colors.text, marginTop: -6 },
   readySub: { fontSize: 14, lineHeight: 22.4, marginTop: 8, textAlign: 'center' },
 
-  map: { flex: 1, width: 220, alignSelf: 'center', marginTop: 10 },
+  map: { width: 220, alignSelf: 'center' },
   node: { position: 'absolute' },
   nodeInner: {
     width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center',

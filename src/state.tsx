@@ -4,7 +4,10 @@ import { colors } from './theme';
 // A white-noise sound option
 export type Sound = { id: string; name: string; sub: string; icon: any; tint: string };
 // An uploaded file or pasted note
-export type Upload = { name: string; kind: 'Photo' | 'PDF' | 'Paste Text'; due?: string };
+// (a photo keeps its file uri, pasted notes keep their full text)
+export type Upload = { name: string; kind: 'Photo' | 'PDF' | 'Paste Text'; due?: string; uri?: string; text?: string };
+// One step of the focus journey
+export type Level = { n: number; title: string; minutes: number };
 
 // All white-noise sounds
 export const SOUNDS: Sound[] = [
@@ -16,8 +19,8 @@ export const SOUNDS: Sound[] = [
   { id: 'fall',    name: 'Waterfall',     sub: 'Cascading rush',   icon: 'wave',    tint: colors.primary },
 ];
 
-// The five study levels and their default minutes
-export const LEVELS = [
+// Sample levels shown until real homework has been broken down
+export const LEVELS: Level[] = [
   { n: 1, title: 'Read pages 42-45', minutes: 12 },
   { n: 2, title: 'Understand cell structure', minutes: 9 },
   { n: 3, title: 'Review key terms', minutes: 5 },
@@ -33,7 +36,10 @@ type App = {
   sound: Sound | null; playing: boolean;
   favourites: string[];
   play: (s: Sound) => void; toggle: () => void; stop: () => void; favourite: (id: string) => void;
-  // levels finished on the focus journey
+  // focus journey: its levels (one per chunk from the backend) and how many are finished
+  levels: Level[];
+  startJourney: (levels: Level[]) => void;
+  bumpMinutes: (index: number, by: number) => void;
   completed: number; completeLevel: () => void; resetJourney: () => void;
   // Break It Down uploads
   items: Upload[];
@@ -53,6 +59,7 @@ export function AppState({ children }: { children: React.ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [favourites, setFavourites] = useState<string[]>([]);
   const [completed, setCompleted] = useState(0);
+  const [levels, setLevels] = useState(LEVELS);
   const [items, setItems] = useState<App['items']>([]);
 
   const value = useMemo<App>(() => ({
@@ -64,13 +71,17 @@ export function AppState({ children }: { children: React.ReactNode }) {
     toggle: () => setPlaying((p) => !p),
     stop: () => setPlaying(false),
     favourite: (id) => setFavourites((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id])),
+    levels,
+    // new homework: replace the levels, restart progress and clear the upload list
+    startJourney: (ls) => { setLevels(ls); setCompleted(0); setItems([]); },
+    bumpMinutes: (index, by) => setLevels((ls) => ls.map((l, i) => (i === index ? { ...l, minutes: Math.max(1, l.minutes + by) } : l))),
     completed,
-    completeLevel: () => setCompleted((c) => Math.min(LEVELS.length, c + 1)),
+    completeLevel: () => setCompleted((c) => Math.min(levels.length, c + 1)),
     resetJourney: () => setCompleted(0),
     items,
     addItem: (i) => setItems((xs) => [...xs, i]),
     setDue: (index, due) => setItems((xs) => xs.map((x, i) => (i === index ? { ...x, due } : x))),
-  }), [name, interests, sound, playing, favourites, completed, items]);
+  }), [name, interests, sound, playing, favourites, completed, items, levels]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

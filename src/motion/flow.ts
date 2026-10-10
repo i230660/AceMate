@@ -34,10 +34,7 @@ const routes = {
   // Break It Down: upload, date picker overlay, loading screen
   BreakItDown: { enter: SMART() },
   DatePicker:  { overlay: true, enter: T({ type: 'MOVE_IN', direction: 'TOP', duration: 0.3, easing: 'EASE_IN_AND_OUT' }) },
-  BreakingDown: {
-    enter: SMART(),
-    auto: { after: 9.5, to: 'YourTasks', transition: SMART() },
-  },
+  BreakingDown: { enter: SMART() },
 
   // Task journey: task list, ready screen, map, level timer, reward overlay
   YourTasks: { enter: SMART() },

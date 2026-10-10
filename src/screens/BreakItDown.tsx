@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Image, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import Animated, {
   FadeIn, FadeInDown, FadeOut, LinearTransition,
@@ -13,27 +14,48 @@ import { Tappable } from '../components/Tappable';
 import { Icon, IconName } from '../components/Icon';
 import { art } from '../components/art';
 import { BREAKDOWN_PROGRESS } from '../motion/flow';
-import { rEasing, useAutoAdvance, useTypewriter } from '../motion/hooks';
+import { rEasing, useTypewriter } from '../motion/hooks';
+import { breakDown } from '../api';
 import { useApp, useTint, type Upload } from '../state';
 import { colors, radii, space, type } from '../theme';
 
-// Upload type tabs
-const TABS = ['Photo', 'PDF', 'Paste Text'] as const;
+// Upload type tabs (PDF is hidden until the backend can read PDFs)
+const TABS = ['Photo', 'Paste Text'] as const;
 type Tab = typeof TABS[number];
 
 // Icon and hint text for each tab's upload area
 const DROPZONE: Record<Tab, { icon: IconName; hint: string }> = {
-  Photo: { icon: 'camera', hint: 'Supports JPG, PNG, HEIC' },
-  PDF: { icon: 'file', hint: 'PDF files up to 50 MB' },
+  Photo: { icon: 'camera', hint: 'Supports JPG, PNG, WEBP' },
   'Paste Text': { icon: 'type', hint: '' },
 };
 
-// Example file names added when you tap the upload area
-const SAMPLES: Record<Tab, string> = {
-  Photo: 'Biology_Chapter4.jpg',
-  PDF: 'History_Assignment.pdf',
-  'Paste Text': 'Pasted notes',
-};
+// Opens the camera or photo library and returns the chosen photo as an upload
+async function pickPhoto(camera: boolean): Promise<Upload | null> {
+  const permission = camera
+    ? await ImagePicker.requestCameraPermissionsAsync()
+    : await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!permission.granted) {
+    Alert.alert('Access needed', `Enable ${camera ? 'camera' : 'photo library'} access in Settings.`);
+    return null;
+  }
+  const result = camera
+    ? await ImagePicker.launchCameraAsync({ quality: 0.85 })
+    : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85 });
+  if (result.canceled || !result.assets?.length) return null;
+  const asset = result.assets[0];
+  return { name: asset.fileName ?? `photo-${Date.now()}.jpg`, kind: 'Photo', uri: asset.uri };
+}
+
+// Asks camera or library (library only on web, which has no Alert buttons), then adds the photo
+function choosePhoto(onAdd: (u: Upload) => void) {
+  const pick = (camera: boolean) => pickPhoto(camera).then((u) => u && onAdd(u));
+  if (Platform.OS === 'web') { pick(false); return; }
+  Alert.alert('Add a photo', 'Choose where to get the image from.', [
+    { text: 'Take Photo', onPress: () => pick(true) },
+    { text: 'Choose from Library', onPress: () => pick(false) },
+    { text: 'Cancel', style: 'cancel' },
+  ]);
+}
 
 // Shortens pasted text to its first 42 characters for the list
 const excerpt = (s: string) => (s.length > 42 ? `${s.slice(0, 42).trimEnd()}…` : s);
@@ -99,15 +121,15 @@ export function UploadScreen({
             {!!draft && (
               <Animated.View entering={FadeInDown.duration(240)} style={{ alignSelf: 'flex-end' }}>
                 <PrimaryButton label="Add" trailing="arrow-right" style={styles.addBtn}
-                  onPress={() => { onAdd({ name: excerpt(draft.trim()), kind: tab }); setDraft(''); }} />
+                  onPress={() => { onAdd({ name: excerpt(draft.trim()), kind: tab, text: draft.trim() }); setDraft(''); }} />
               </Animated.View>
             )}
           </Animated.View>
         ) : (
           <Animated.View entering={FadeIn.duration(300)}>
-            <Tappable style={styles.drop} onPress={() => onAdd({ name: SAMPLES[tab], kind: tab })}>
+            <Tappable style={styles.drop} onPress={() => choosePhoto(onAdd)}>
               <View style={styles.dropIcon}><Icon name={zone.icon} size={22} color={colors.white} /></View>
-              <Text style={[type.body, { marginTop: 12, fontWeight: '600' }]}>Tap to upload or drag a file here</Text>
+              <Text style={[type.body, { marginTop: 12, fontWeight: '600' }]}>Tap to take or choose a photo</Text>
               <Text style={[type.cap, { marginTop: 4 }]}>{zone.hint}</Text>
             </Tappable>
           </Animated.View>
@@ -233,11 +255,27 @@ export function DatePicker({ route }: any) {
   );
 }
 
-// Loading screen with a typing caption and slow progress bar, then moves to Your Tasks
+// Loading screen: sends the uploads to the backend, then moves to Your Tasks with one level per chunk
 export function BreakingDown() {
-  useAutoAdvance('BreakingDown');
+  const nav = useNavigation<any>();
+  const { items, startJourney } = useApp();
+  const [error, setError] = useState<string | null>(null);
   const p = useSharedValue(0);
   const caption = useTypewriter('Breaking it down...', 0.05);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all(items.map(breakDown))
+      .then((results) => {
+        if (cancelled) return;
+        const chunks = results.flat();
+        if (!chunks.length) throw new Error('No study steps could be made from that.');
+        nav.navigate('YourTasks');
+        startJourney(chunks.map((c, i) => ({ n: i + 1, title: c.title, minutes: Math.max(1, Math.round(c.estimated_minutes)) })));
+      })
+      .catch((e) => { if (!cancelled) setError(e?.message ?? 'Something went wrong.'); });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     p.value = withDelay(
@@ -246,6 +284,18 @@ export function BreakingDown() {
     );
   }, []);
   const bar = useAnimatedStyle(() => ({ width: `${p.value * 100}%` }));
+
+  if (error) {
+    return (
+      <Screen>
+        <View style={styles.loading}>
+          <Text style={type.h3}>Couldn’t break it down</Text>
+          <Text style={[type.sub, { marginTop: 8, marginBottom: 26, textAlign: 'center' }]}>{error}</Text>
+          <PrimaryButton label="Go back" onPress={() => nav.goBack()} />
+        </View>
+      </Screen>
+    );
+  }
 
   return (
     <Screen>
