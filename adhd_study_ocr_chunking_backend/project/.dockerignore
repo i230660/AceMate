@@ -9,3 +9,7 @@ __pycache__/
 venv/
 .venv/
 .git/
+data_gen/
+evaluation/
+training/
+models/

@@ -1,0 +1,136 @@
+©9 u290L163H EKEuVt3aE 5SnoVfctVwSawrBeI ULNLhCh.r I FAil8l9 Ur0iBgZhrtos5 r meWsRebrDv7eYdi.W M MMFaydWeC dwliYtwhP tIxnQffiKnhiCtaea 7CqaOlLcduBl9uosS.X Worksheet by Kuta Software LLCKuta Software - Infinite Calculus Name___________________________________
+Evaluating Limits Date________________ Period____
+Evaluate each limit.
+1) lim
+x→−1
+5 2) lim
+x→−
+5
+2
+(−x + 2)
+3) lim
+x→2
+(x
+3
+ − x
+2
+ − 4)
+4) lim
+x→1 (−
+x
+2
+2
+ + 2x + 4)
+5) lim
+x→3
+− x + 3 6) lim
+x→
+3
+2
+− 2x + 4
+7) lim
+x→1
+−
+x − 4
+x
+2
+ − 6x + 8
+8) lim
+x→
+3
+2
+−x − 3
+x
+2
+ + x + 1
+9) lim
+x→π
+sin (x) 10) lim
+x→
+3π
+4
+2cos (x)
+Critical thinking questions:
+11) Give an example of a limit that evaluates to 4. 12) Give an example of a limit of a quadratic
+function where the limit evaluates to 9.
+©w X2k0T1O3C DKbu4taaD 3SBo6fLtSwlavrCei MLJLrCG.E T iAmlUld KrSiGg4hhtFsc 3rCe7soeQrwvReOdr.V S oMMasdpeF fwzimtCho UI0n0fziln6iet7ek cCLamltcmuZl3uSsk.g Worksheet by Kuta Software LLCKuta Software - Infinite Calculus Name___________________________________
+Evaluating Limits Date________________ Period____
+Evaluate each limit.
+1) lim
+x→−1
+5
+5
+2) lim
+x→−
+5
+2
+(−x + 2)
+9
+2
+3) lim
+x→2
+(x
+3
+ − x
+2
+ − 4)
+0
+4) lim
+x→1 (−
+x
+2
+2
+ + 2x + 4)
+11
+2
+5) lim
+x→3
+− x + 3
+− 6
+6) lim
+x→
+3
+2
+− 2x + 4
+− 7
+7) lim
+x→1
+−
+x − 4
+x
+2
+ − 6x + 8
+1
+8) lim
+x→
+3
+2
+−x − 3
+x
+2
+ + x + 1
+−
+18
+19
+9) lim
+x→π
+sin (x)
+0
+10) lim
+x→
+3π
+4
+2cos (x)
+− 2
+Critical thinking questions:
+11) Give an example of a limit that evaluates to 4.
+Many answers. Ex: lim
+x→4
+x
+12) Give an example of a limit of a quadratic
+function where the limit evaluates to 9.
+Many answers. Ex: lim
+x→3
+x
+2
+Create your own worksheets like this one with Infinite Calculus. Free trial available at KutaSoftware.com

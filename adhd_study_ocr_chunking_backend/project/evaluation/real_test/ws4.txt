@@ -1,0 +1,62 @@
+Assignment # 1
+
+Course: Professional Practices in Information Technology
+Instructions:
+● In this assignment, your own perspective is required, so you are not allowed to submit
+the response from GPT.
+● If there are any assignment-related queries, first read the document carefully. If your query
+is still unresolved, you can e-mail your TA.
+● Ensure the final PDF report is compiled and generated strictly via LaTeX, named
+following the iXXXXXX_Section.pdf format.
+● Submit the assignment on time. Late submissions will receive a 10% penalty per
+day (acceptable for the next two late days only).
+● Assignment will be due by 24 September 2026, Thursday 11:59 p.m.
+● Deadline will not be extended. Trust me, you will need the breathing room for the
+next assessments. This one is easy and short anyways.
+● You may be asked to present your assignment before the class, so work honestly.
+
+2. Assignment Overview & Objective
+Platforms like MIT’s Moral Machine present users with high-stakes dilemma variations for
+autonomous systems, forcing choices between variables such as sparing more vs. fewer lives,
+upholding legal compliance (e.g., legal crossers vs. jaywalkers), and social utility.
+When software engineers build autonomous systems, automated healthcare triage, or AI decision
+engines, they are not just writing code—they are hardcoding moral weights that dictate real-world
+outcomes. In this assignment, you will act as an AI Ethics and Software Safety Auditor to investigate
+how simulated dilemmas from the Moral Machine platform translate into high-stakes professional
+and computing ethics scenarios.
+3. Assignment Tasks & Questions
+
+Part A: Professional Ethics Case Study
+Visit the Moral Machine platform, choose one case scenario where business conduct, organizational
+hierarchy, or corporate compliance failures are involved (similar to corporate crises like Volkswagen
+or Uber), and answer the following questions:
+1. Stakeholder Impact: How does the company's decision-making process balance the interests
+of internal people (employees, managers) versus external people (clients, regulators, general
+public)?
+2. Profit vs. Ethics: When corporate pressure or profit goals conflict with professional rules,
+what specific principles (such as the 5Ts or 5Cs) should guide an employee’s refusal or
+whistleblowing?
+3. Aspirational vs. Minimum Standards: Does this case show a violation of strict laws/rules, or
+a failure of broad professional ideals, and what are the real-world consequences of each?
+4. "Ethics-Washing": To what extent did the company use its public ethical statements merely
+as a PR shield ("ethics-washing") rather than an actual rule for how they behaved?
+Part B: Computing Ethics Case Study
+Choose a second case scenario from the Moral Machine platform that focuses specifically on
+technology, digital systems, software reliability, or unique tech challenges (similar to data leaks or
+ransomware attacks), and answer the following questions:
+1. Policy Vacuum: Following Walter Maner's framework, does this case represent a "policy
+vacuum" where technology moved faster than the law, requiring an independent ethical
+analysis?
+2. Computer Commandments: Which specific rule from the Ten Commandments of Computer
+Ethics (e.g., “Thou shalt think about social consequences”) was broken, and how does the
+digital scale amplify the harm?
+3. Systemic Risk: In critical infrastructure scenarios (like emergency or hospital networks), how
+should engineers weigh system safety and security against business speed?
+4. Transformation vs. Novelty: Does computer technology just create a new way to do an old
+crime (like digital theft vs. physical theft), or does it fundamentally change the ethical rules?
+Part C: Codes of Conduct & Selection Summary
+1. Codes Mapping: Compare how your two chosen cases look through the lens of Professional
+(ACM/IEEE), Institutional, Personal, and Community codes of conduct.
+2. Selection Criteria: Explicitly explain why you chose these two specific Moral Machine cases
+(ensuring a clear difference between a human/management failure and a
+technical/algorithmic failure).

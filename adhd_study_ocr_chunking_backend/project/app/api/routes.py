@@ -9,18 +9,39 @@ GET  /health   - simple liveness check.
 
 from __future__ import annotations
 
+import logging
 import shutil
 import tempfile
 from pathlib import Path
+from typing import Callable, List, Optional
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from app.chunking.chunker import generate_chunks
+from app.models.schemas import Chunk, ChunkingResult
 from app.ocr.ocr_service import run_ocr
 from app.preprocessing.text_cleaner import clean_text
 
 router = APIRouter()
+logger = logging.getLogger("app.api")
+
+# Set by the deployment (modal_app.py) when the refinement model is available:
+# rule-made chunks in, chunks with titles and "Done when" lines out. Left
+# unset, the API serves the rule-based chunks alone, as it always has.
+REFINER: Optional[Callable[[List[Chunk]], List[Chunk]]] = None
+
+
+def _chunk(cleaned: str) -> ChunkingResult:
+    """Rule-based chunks, refined by the model when one is configured."""
+    result = generate_chunks(cleaned)
+    if REFINER is None or not result.chunks:
+        return result
+    try:
+        return ChunkingResult(source_text=result.source_text, chunks=REFINER(result.chunks))
+    except Exception:  # the model is an extra; the rule chunks always stand
+        logger.exception("Refinement failed; returning the rule-based chunks")
+        return result
 
 _ALLOWED_SUFFIXES = {".png", ".jpg", ".jpeg", ".bmp", ".tiff", ".webp"}
 
@@ -44,7 +65,7 @@ async def process_text(payload: TextPayload):
         raise HTTPException(status_code=422, detail="No text was provided.")
 
     cleaned = clean_text(payload.text)
-    chunking_result = generate_chunks(cleaned)
+    chunking_result = _chunk(cleaned)
 
     return {
         "ocr_text": payload.text,
@@ -76,7 +97,7 @@ async def process_image(file: UploadFile = File(...)):
             )
 
         cleaned = clean_text(ocr_result.raw_text)
-        chunking_result = generate_chunks(cleaned)
+        chunking_result = _chunk(cleaned)
 
         return {
             "ocr_text": ocr_result.raw_text,

@@ -271,7 +271,7 @@ export function BreakingDown() {
         const chunks = results.flat();
         if (!chunks.length) throw new Error('No study steps could be made from that.');
         nav.navigate('YourTasks');
-        startJourney(chunks.map((c, i) => ({ n: i + 1, title: c.title, minutes: Math.max(1, Math.round(c.estimated_minutes)) })));
+        startJourney(chunks.map((c, i) => ({ n: i + 1, title: c.title, content: c.content, minutes: Math.max(1, Math.round(c.estimated_minutes)) })));
       })
       .catch((e) => { if (!cancelled) setError(e?.message ?? 'Something went wrong.'); });
     return () => { cancelled = true; };

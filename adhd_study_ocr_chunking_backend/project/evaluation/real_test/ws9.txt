@@ -1,0 +1,246 @@
+TOPIC: REPORT WRITING
+Total Marks: 50
+The assignment will be done in pairs. You will stick to the pairs made for assignment 1.
+Only 1 member of the pair will submit the assignment.
+Instructions:
+You will be presented with three (3) scenarios related to short informal reports. For the first two
+scenarios, answer the questions provided in 100-150 words each. You will write a complete
+report in response to the third scenario.
+Ensure that your responses are clear, concise, and adhere to the following guidelines:
+1. Reader-Friendly Structure: Organize your answers in a way that makes it easy for the
+reader to follow. Use headings or bullet points where necessary to improve readability.
+2. Appropriate Tone: Make sure your answers are written in a professional tone, keeping
+in mind the specific audience of each report.
+3. Clarity and Conciseness: Avoid unnecessary jargon and lengthy explanations. Stick to
+the essential details, presenting them in a straightforward manner.
+
+Scenario 1: Incident Report (10 Marks)
+Scenario:
+You are a software developer at XYZ Tech Solutions. During the final testing phase of a new e-
+commerce website, a critical bug was discovered that causes the shopping cart to malfunction.
+Customers are unable to add or remove items, leading to potential loss of sales. The bug appears
+after the latest code deployment, which integrated a third-party payment gateway.
+Questions:
+1. What are the key components you would include in the incident report to ensure all
+necessary details about the bug are captured? (5 Marks)
+2. How would you prioritize this incident, and what immediate steps would you recommend
+to resolve the issue? Consider aspects like team communication and testing
+environments. (5 Marks)
+
+Scenario 2: Trip Report (10 Marks)
+Scenario:
+You attended the &quot;2025 International Conference on AI and Machine Learning&quot; held in Silicon
+Valley. The conference lasted for 3 days and featured keynotes, technical sessions, and hands-on
+workshops. Your manager has asked you to prepare a trip report summarizing the key takeaways,
+and any recommendations on how the knowledge gained could benefit the company&#39;s AI
+development projects.
+Questions:
+1. What sections would you include in your trip report, and what information should each
+section contain? (5 Marks)
+
+2. How would you highlight the most relevant insights gained from the conference, and
+what actionable recommendations would you make for the company’s AI initiatives? (5
+Marks)
+
+Scenario 3: Feasibility Report (30 Marks)
+Scenario:
+Your company, Digital Innovators Inc., is considering developing a mobile application designed
+to help small businesses manage inventory and sales data more efficiently. As part of the
+planning phase, you have been tasked with preparing a feasibility report to evaluate whether this
+project presents a viable business opportunity. In your report, you should examine factors such as
+market demand, technical requirements, development costs, and the competitive landscape.
+
+Task:
+Write a feasibility report that assesses the viability of developing the mobile application.
+Your report should provide a detailed analysis of the following aspects:
+1. Main Sections of the Feasibility Report: Identify and describe the key sections that
+should be included in the report. For each section, explain the purpose and the type of
+information it should contain.
+2. Risk Assessment: Evaluate the potential risks associated with developing the app. Focus
+on the challenges related to market competition and technical limitations, and propose
+strategies to mitigate these risks.
+
+Submission Guidelines:
+ The assignment should be submitted in a Word or PDF document.
+ Ensure your responses are clear, well-organized, and free of errors.
+ Use professional language and follow proper report-writing conventions.
+ Deadline for submission: [Insert Deadline]
+
+Marking Rubric:
+Criteria Marks Allocation
+Total Marks 50 Marks
+Scenario 1: 10 Marks
+Scenario 2: 10 Marks
+Scenario 3: 30 Marks (Rubric Attached below)
+Consider:
+Answer clarity and relevance
+Appropriateness of the report format
+Depth of analysis and problem-solving
+Structure and coherence
+
+Rubric for Assessing Scenario 3 (Feasibility Report):
+Criteria Excellent (5-4
+
+Marks) Good (3 Marks)
+Needs
+Improvement (2-
+1 Marks)
+
+Unsatisfactory (0
+Marks)
+
+Structure and
+Organization
+
+The report is well-
+structured with clear,
+logical sections. All
+required sections are
+
+The report has a
+logical structure,
+but some sections
+may lack clarity or
+
+The report lacks
+proper structure;
+some sections are
+missing or poorly
+
+The report lacks
+structure and does
+not follow the
+expected format.
+
+present and well-
+organized.
+
+organization. organized.
+
+Content
+Completeness
+
+All sections
+thoroughly cover the
+relevant aspects of the
+feasibility analysis,
+including a deep dive
+into market demand,
+costs, technical
+requirements, and
+competition.
+
+Most sections are
+addressed in
+sufficient detail,
+but some areas
+may require more
+analysis.
+
+Some key aspects
+of the feasibility
+analysis are
+underdeveloped or
+missing.
+
+The report lacks
+significant content
+and does not
+address key
+points.
+
+Risk
+Assessment
+
+A comprehensive
+evaluation of risks
+related to competition
+and technical
+limitations, with clear
+mitigation strategies.
+
+Adequate
+identification of
+risks and
+mitigation
+strategies, but
+some key risks or
+strategies may be
+missing.
+
+Limited discussion
+of risks; mitigation
+strategies are
+vague or not
+clearly explained.
+
+No meaningful
+discussion of risks
+or mitigation
+strategies.
+
+Clarity and
+Writing
+Quality
+
+The report is clearly
+written, free from
+errors, and easy to
+understand. Proper
+grammar and
+formatting are used.
+
+The writing is
+generally clear,
+with minimal
+errors that do not
+affect
+understanding.
+
+The writing is
+unclear at times,
+with several errors
+that hinder
+understanding.
+
+The report is
+poorly written,
+with numerous
+errors that make it
+difficult to
+understand.
+
+Analytical
+Depth
+
+The analysis is
+thorough,
+demonstrating strong
+critical thinking and a
+deep understanding of
+the business
+opportunity.
+
+The analysis is
+solid, though may
+lack depth in some
+areas or critical
+thinking.
+
+The analysis is
+shallow or
+incomplete,
+missing key
+insights or
+important points.
+
+The analysis is
+superficial or
+completely
+lacking.
+
+Note to Students:
+
+Be sure to apply what you’ve learned in class about the structure and components of short
+informal reports. Make sure that your reports are clear, professional, and reflect a real-world
+approach to technical writing.

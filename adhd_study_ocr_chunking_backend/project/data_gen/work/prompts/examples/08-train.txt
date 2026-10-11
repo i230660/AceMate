@@ -1,0 +1,55 @@
+Write 25 training examples for software that turns worksheets into small steps for students with ADHD. Each step is shown alone on a screen with a title, the task text, a "Done when:" line and a timer.
+
+Every example is ONE step as it looks after a worksheet has been cut up, with the label the software should produce for it.
+
+Subject for all 25 examples: physics (mechanics)
+Use this exact text in the "subject" field.
+
+Spread the examples across these task types, using the name on the left in the "task_type" field:
+- choose_justify: choose one option and justify it in one sentence
+- rewrite: rewrite or correct a given piece of text, code or working
+- diagnose_mitigate: identify what is wrong or risky, and say how to fix or reduce it
+- write_paragraph: write a full paragraph (state a word count for at least one)
+- reading_only: something to read or study, with nothing to write
+- calculate: work out a numerical or symbolic answer, showing the steps
+- short_answer: a one-line factual answer or definition
+
+About one example in four should ask for two or more separate outputs (needs_split true). About one in six should look like two outputs but be one (choose and justify, or diagnose and fix, in a single sentence): those are needs_split false. Vary the length: some bodies of six words or fewer, some of 60 words or more.
+
+Each example is one JSON object with these fields:
+
+"subject", "task_type": as above.
+
+"shared_instruction": an instruction this step shares with its sibling steps, for example the sentence above a table of cases. Use "" when there is none, which is most of the time.
+
+"body": the step's own text, as it would be printed on the worksheet. One step only: never put two separately numbered items ("1." and "2.", or "(a)" and "(b)" on separate lines) in one body, because the software separates those before this point. Two outputs asked for in one sentence, or in two sentences with no numbering, are exactly what a needs_split example looks like.
+
+"answer": an object with
+- "title": at most 6 words, starting with an action verb. Name what is specific to this step. Do not copy a phrase from the body and do not end with "...".
+- "done_when": one short line completing "Done when: ...", saying what the student will have produced. Describe the form of the finished work, never its content: the student reads this before starting, so it must not contain the answer or any part of it. Write "you've written the decimal value", not "you've written the decimal value 11". Do not start it with "Done when".
+- "needs_split": true if the body asks for two or more separate outputs, otherwise false. Choosing something and giving its reason is one output. Diagnosing a problem and saying how to fix it is one output. Showing working is part of the same output.
+- "split_before": if needs_split is true, a list with the first four or five words of each new part after the first, copied exactly from the body, in order. A part can only begin at the start of a line, the start of a sentence, or at "and" / "then" followed by an instruction. If needs_split is false, [].
+
+"parts": only when needs_split is true. One object per resulting part, in order (one more than the length of split_before), each with its own "title" and "done_when" for that part alone. Every part must make sense on its own screen; if it would not, the step should not be split.
+
+Output rules:
+- One JSON object per line, 25 lines, nothing before or after them.
+- Straight double quotes (") only, never curly quotes. Write a line break inside a body as \n.
+- Use concrete, specific content from the subject. No two examples about the same thing.
+- No two titles the same.
+
+Examples of the format (from other subjects):
+{"subject": "HCI", "task_type": "choose_justify", "shared_instruction": "For each case, pick the best research method and give a one-sentence reason.", "body": "Case: How common is difficulty finding available course sections across a cohort?", "answer": {"title": "Pick method: course sections case", "done_when": "you've named one method and written one sentence saying why it fits.", "needs_split": false, "split_before": []}}
+{"subject": "HCI", "task_type": "diagnose_mitigate", "shared_instruction": "For each scenario, name the bias risk and say how you would reduce it.", "body": "Scenario: The team interviews only its close friends about their gift-giving habits.", "answer": {"title": "Diagnose bias: friends-only interviews", "done_when": "you've named the bias and written one way to reduce it.", "needs_split": false, "split_before": []}}
+{"subject": "HCI", "task_type": "rewrite", "shared_instruction": "", "body": "Weak survey item: \"How frustrating and time-consuming is course registration?\" Rewrite it so that it is neutral and has a clear scale.\nWeak mitigation: \"Bias may occur.\" Rewrite it so that it names the bias and how to reduce it.", "answer": {"title": "Rewrite survey item and mitigation", "done_when": "you've rewritten both the survey item and the mitigation.", "needs_split": true, "split_before": ["Weak mitigation: \"Bias may occur.\""]}, "parts": [{"title": "Rewrite the survey question", "done_when": "you've written one neutral question with a clear scale."}, {"title": "Rewrite the bias mitigation", "done_when": "you've named the bias and said how you will reduce it."}]}
+{"subject": "databases", "task_type": "choose_justify", "shared_instruction": "For each scenario, choose the most suitable normal form and justify your choice in one sentence.", "body": "Scenario: A table stores each customer's phone numbers as a comma-separated list in one column.", "answer": {"title": "Choose normal form: phone list", "done_when": "you've named a normal form and given one sentence of justification.", "needs_split": false, "split_before": []}}
+{"subject": "databases", "task_type": "choose_justify", "shared_instruction": "", "body": "Query: SELECT name FROM students WHERE enrolment_year = 2024 ORDER BY name;\nPick the best index for this query and justify it in one sentence.", "answer": {"title": "Pick index: enrolment year query", "done_when": "you've named one index and written one sentence justifying it.", "needs_split": false, "split_before": []}}
+{"subject": "operating systems", "task_type": "write_paragraph", "shared_instruction": "", "body": "Draw the state diagram for a process moving between ready, running and blocked. Then list two events that move a process from running to blocked.", "answer": {"title": "Draw and explain process states", "done_when": "you've drawn the diagram and listed two events.", "needs_split": true, "split_before": ["Then list two events that"]}, "parts": [{"title": "Draw the process state diagram", "done_when": "you've drawn all three states with arrows between them."}, {"title": "List two blocking events", "done_when": "you've written two events that block a running process."}]}
+{"subject": "calculus", "task_type": "calculate", "shared_instruction": "", "body": "Q3. Find the derivative of f(x) = 3x^2 sin(x) using the product rule. Show each step.", "answer": {"title": "Find derivative: product rule function", "done_when": "you've written the derivative with every step of working shown.", "needs_split": false, "split_before": []}}
+{"subject": "essay writing", "task_type": "write_paragraph", "shared_instruction": "", "body": "Write one paragraph of about 120 words arguing whether social media has improved political debate. Use at least one piece of evidence.", "answer": {"title": "Draft the social media paragraph", "done_when": "you've written about 120 words that include one piece of evidence.", "needs_split": false, "split_before": []}}
+{"subject": "lab reports", "task_type": "reading_only", "shared_instruction": "", "body": "Read the safety notes before you start: wear goggles at all times, tie back long hair, and never heat a sealed container.", "answer": {"title": "Read the lab safety notes", "done_when": "you can state the three safety rules without looking.", "needs_split": false, "split_before": []}}
+{"subject": "lab reports", "task_type": "diagnose_mitigate", "shared_instruction": "", "body": "Scenario: The thermometer was read while still touching the bottom of the beaker.\nIdentify the source of error and suggest how to avoid it.", "answer": {"title": "Diagnose error: thermometer on beaker", "done_when": "you've named the error and written one way to avoid it.", "needs_split": false, "split_before": []}}
+{"subject": "statistics", "task_type": "short_answer", "shared_instruction": "", "body": "State the null hypothesis for this test: does the new fertiliser change mean crop yield?", "answer": {"title": "State the fertiliser null hypothesis", "done_when": "you've written the null hypothesis as one sentence or equation.", "needs_split": false, "split_before": []}}
+{"subject": "biology", "task_type": "write_paragraph", "shared_instruction": "", "body": "Label the diagram of the plant cell with its six main organelles and then write two sentences comparing the roles of the chloroplast and the mitochondrion.", "answer": {"title": "Label and compare cell organelles", "done_when": "you've labelled the diagram and written the comparison.", "needs_split": true, "split_before": ["and"]}, "parts": [{"title": "Label the plant cell organelles", "done_when": "all six organelles on the diagram have a label."}, {"title": "Compare chloroplast and mitochondrion roles", "done_when": "you've written two sentences comparing the two organelles."}]}
+{"subject": "physics", "task_type": "short_answer", "shared_instruction": "", "body": "The acceleration of the trolley increased when we added mass to the hanger because…", "answer": {"title": "Explain the trolley's acceleration", "done_when": "you've finished the sentence with a reason based on force.", "needs_split": false, "split_before": []}}
+{"subject": "programming", "task_type": "rewrite", "shared_instruction": "Rewrite each snippet so that it follows the style guide.", "body": "Snippet: def f(a,b): return a+b", "answer": {"title": "Rewrite snippet: two-argument function", "done_when": "the function has a clear name, spacing and a docstring.", "needs_split": false, "split_before": []}}

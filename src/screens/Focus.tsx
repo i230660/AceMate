@@ -45,14 +45,17 @@ export function YourTasks() {
         <Text style={[type.sub, { marginTop: 4, marginBottom: 16 }]}>Drag to reorder</Text>
 
         {levels.map((l, i) => (
-          <Animated.View key={l.n} entering={FadeInDown.delay(i * 50).duration(300)} style={styles.taskRow}>
-            <Icon name="grip" size={18} color="rgba(43,38,34,0.28)" />
-            <View style={{ flex: 1 }}>
-              <Text style={[type.body, { color: colors.primary, fontWeight: '700' }]}>{`Level ${l.n}`}</Text>
-              <Text style={type.sub}>{l.title}</Text>
+          <Animated.View key={l.n} entering={FadeInDown.delay(i * 50).duration(300)} style={styles.task}>
+            <View style={styles.taskRow}>
+              <Icon name="grip" size={18} color="rgba(43,38,34,0.28)" />
+              <View style={{ flex: 1 }}>
+                <Text style={[type.body, { color: colors.primary, fontWeight: '700' }]}>{`Level ${l.n}`}</Text>
+                <Text style={type.sub}>{l.title}</Text>
+              </View>
+              <Text style={[type.body, { fontWeight: '600' }]}>{`${l.minutes}m`}</Text>
+              <Stepper onMinus={() => bumpMinutes(i, -1)} onPlus={() => bumpMinutes(i, 1)} />
             </View>
-            <Text style={[type.body, { fontWeight: '600' }]}>{`${l.minutes}m`}</Text>
-            <Stepper onMinus={() => bumpMinutes(i, -1)} onPlus={() => bumpMinutes(i, 1)} />
+            {!!l.content && <Text style={[type.body, { marginTop: 10 }]}>{l.content}</Text>}
           </Animated.View>
         ))}
       </ScrollView>
@@ -205,7 +208,7 @@ export function LevelTimer({ route }: any) {
   return (
     <Screen padded={false}>
       <View style={styles.topRow}><BackButton onPress={() => nav.goBack()} /></View>
-      <View style={styles.center}>
+      <ScrollView contentContainerStyle={styles.timerBody} showsVerticalScrollIndicator={false}>
         <Text style={[type.h2, { fontWeight: '400' }]}>{`Level ${level.n}`}</Text>
         <Text style={[type.h3, { marginTop: 4, textAlign: 'center' }]}>{level.title}</Text>
 
@@ -218,10 +221,11 @@ export function LevelTimer({ route }: any) {
           </Tappable>
         </View>
 
-        <Text style={[type.sub, { marginTop: 44, textAlign: 'center' }]}>
+        {!!level.content && <Text style={[type.body, styles.levelContent]}>{level.content}</Text>}
+        <Text style={[type.sub, { marginTop: level.content ? 20 : 44, textAlign: 'center' }]}>
           {'Stay calm and focused.\nYou are doing amazing!'}
         </Text>
-      </View>
+      </ScrollView>
       <View style={{ paddingHorizontal: space.xl, paddingBottom: 26 }}>
         <PrimaryButton label="I’m Done" onPress={() => { completeLevel(); nav.navigate('FocusJourney'); }} />
       </View>
@@ -278,10 +282,8 @@ const styles = StyleSheet.create({
   toggleTab: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: radii.pill },
   toggleOn: { backgroundColor: colors.primary },
 
-  taskRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, marginBottom: 10,
-    borderRadius: radii.md, backgroundColor: 'rgba(239,233,222,0.7)',
-  },
+  task: { padding: 12, marginBottom: 10, borderRadius: radii.md, backgroundColor: 'rgba(239,233,222,0.7)' },
+  taskRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   step: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 
   fox: { width: 259, height: 259 },
@@ -300,6 +302,11 @@ const styles = StyleSheet.create({
   nodeCurrent: { backgroundColor: colors.accent },
   nodeNum: { color: colors.white, fontWeight: '700', fontSize: 16 },
 
+  timerBody: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, paddingVertical: 20 },
+  levelContent: {
+    alignSelf: 'stretch', marginTop: 34, padding: 14, fontSize: 15, lineHeight: 22,
+    borderRadius: radii.md, backgroundColor: 'rgba(239,233,222,0.7)',
+  },
   clock: { fontSize: 30, fontWeight: '600', color: colors.text },
   pause: {
     position: 'absolute', bottom: -4, alignSelf: 'center',

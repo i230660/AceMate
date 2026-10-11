@@ -1,5 +1,6 @@
 """
-Modal deployment of the FastAPI app (same image recipe as the Dockerfile).
+Modal deployment of the FastAPI app (same image recipe as the Dockerfile),
+plus the fine-tuned refinement model on a scale-to-zero GPU.
 
 Deploy from this directory with:
     pip install modal
@@ -7,7 +8,14 @@ Deploy from this directory with:
     modal deploy modal_app.py
 
 `modal deploy` prints the public https URL; use it as EXPO_PUBLIC_API_URL.
+
+The model part is only deployed when a trained adapter is present in
+models/refine_adapter/ (from the training notebook). Without one, the API
+serves the rule-based chunks alone.
 """
+
+import json
+from pathlib import Path
 
 import modal
 
@@ -32,6 +40,61 @@ image = (
     )
 )
 
+# --- Refinement model (GPU, scale to zero) ------------------------------------------
+
+ADAPTER_DIR = Path(__file__).parent / "models" / "refine_adapter"
+
+# How long a request waits for the model before answering with the rule-based
+# chunks. A cold GPU start can take longer than this; the model keeps loading
+# in the background, so the next request finds it warm.
+REFINE_TIMEOUT_S = 90
+
+Refiner = None
+if (ADAPTER_DIR / "adapter_config.json").exists():
+    # The adapter records which base model it was trained on.
+    BASE_MODEL = json.loads((ADAPTER_DIR / "adapter_config.json").read_text())["base_model_name_or_path"]
+
+    gpu_image = (
+        modal.Image.debian_slim(python_version="3.11")
+        .pip_install("torch", "transformers>=4.45", "peft>=0.13", "accelerate", "numpy")
+        # Bake the base weights in, as with the OCR models above.
+        .run_commands(
+            f"python -c \"from huggingface_hub import snapshot_download; snapshot_download('{BASE_MODEL}')\""
+        )
+        .add_local_dir("app", "/root/app", copy=True, ignore=["**/__pycache__"])
+        .add_local_dir(str(ADAPTER_DIR), "/root/refine_adapter", copy=True)
+    )
+
+    # ponytail: one GPU container and greedy decoding, chunk by chunk, so a
+    # long worksheet takes about a minute; batch the first pass of prompts if
+    # that is too slow for the app.
+    @app.cls(image=gpu_image, gpu="T4", max_containers=1, scaledown_window=120, timeout=600)
+    class Refiner:
+        @modal.enter()
+        def load(self):
+            import torch
+            from peft import AutoPeftModelForCausalLM
+            from transformers import AutoTokenizer
+
+            from app.chunking.refine import make_generate
+
+            model = AutoPeftModelForCausalLM.from_pretrained(
+                "/root/refine_adapter", torch_dtype=torch.float16, device_map="cuda"
+            )
+            tokenizer = AutoTokenizer.from_pretrained("/root/refine_adapter")
+            self.generate = make_generate(model.merge_and_unload().eval(), tokenizer)
+
+        @modal.method()
+        def refine(self, chunks: list) -> list:
+            from dataclasses import asdict
+
+            from app.chunking.refine import refine_chunks
+            from app.models.schemas import Chunk
+
+            return [asdict(c) for c in refine_chunks([Chunk(**c) for c in chunks], self.generate)]
+
+
+# --- Web API --------------------------------------------------------------------------
 
 # ponytail: one container, one request at a time, so free credits can't be
 # burned by a burst; raise max_containers if requests start queueing.
@@ -46,5 +109,17 @@ image = (
 @modal.asgi_app()
 def fastapi_app():
     from app.main import app as web_app
+
+    if Refiner is not None:
+        from dataclasses import asdict
+
+        from app.api import routes
+        from app.models.schemas import Chunk
+
+        def refine(chunks):
+            call = Refiner().refine.spawn([asdict(c) for c in chunks])
+            return [Chunk(**c) for c in call.get(timeout=REFINE_TIMEOUT_S)]
+
+        routes.REFINER = refine
 
     return web_app

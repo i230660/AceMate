@@ -6,8 +6,8 @@ export type Sound = { id: string; name: string; sub: string; icon: any; tint: st
 // An uploaded file or pasted note
 // (a photo keeps its file uri, pasted notes keep their full text)
 export type Upload = { name: string; kind: 'Photo' | 'PDF' | 'Paste Text'; due?: string; uri?: string; text?: string };
-// One step of the focus journey
-export type Level = { n: number; title: string; minutes: number };
+// One step of the focus journey (content is the chunk's full text from the backend)
+export type Level = { n: number; title: string; minutes: number; content?: string };
 
 // All white-noise sounds
 export const SOUNDS: Sound[] = [

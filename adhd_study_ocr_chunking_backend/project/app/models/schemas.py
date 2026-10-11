@@ -66,7 +66,8 @@ class Sentence:
     `is_task` marks instruction/question sentences (see
     app.chunking.structure), and `paragraph` records which block of the
     source text the sentence came from, so the chunker can use paragraph
-    boundaries as a grouping signal.
+    boundaries as a grouping signal. `line` is the source line it sat on,
+    so a chunk can keep the worksheet's own line breaks.
     """
 
     index: int
@@ -74,6 +75,7 @@ class Sentence:
     is_heading: bool = False
     is_task: bool = False
     paragraph: int = 0
+    line: int = 0
 
 
 @dataclass
@@ -95,6 +97,14 @@ class Chunk:
     chunk a task chunk was generated from (see chunker.generate_chunks) -
     a task can't be reordered ahead of the explanation it's testing. An
     empty list means the chunk can be freely reordered.
+
+    `done_when` is the one-line finish condition shown under the task
+    ("Done when: you've written one sentence naming the method and why").
+    The rule-based chunker cannot write one, so it leaves this empty.
+
+    `shared_instruction` is the instruction a chunk shares with its sibling
+    cases (the line(s) `content` opens with), kept separately so the text
+    that belongs to this chunk alone can still be told apart from it.
     """
 
     id: int
@@ -105,6 +115,8 @@ class Chunk:
     type: str = "concept"
     estimated_minutes: float = 1.0
     depends_on: List[int] = field(default_factory=list)
+    done_when: str = ""
+    shared_instruction: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -112,6 +124,7 @@ class Chunk:
             "type": self.type,
             "title": self.title,
             "content": self.content,
+            "done_when": self.done_when,
             "word_count": self.word_count,
             "source_sentences": self.source_sentences,
             "estimated_minutes": self.estimated_minutes,

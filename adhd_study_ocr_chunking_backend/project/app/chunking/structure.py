@@ -37,13 +37,29 @@ from typing import List, Optional, Sequence
 
 # Verbs that, in the imperative, open a task on a worksheet.
 _INSTRUCTION_VERBS = {
-    "answer", "arrange", "calculate", "choose", "circle", "compare",
-    "complete", "copy", "define", "describe", "decide", "discuss", "draw",
-    "explain", "fill", "find", "give", "identify", "imagine", "label",
-    "list", "look", "match", "mention", "name", "outline", "predict",
-    "read", "select", "show", "solve", "state", "suggest", "summarise",
-    "summarize", "tick", "underline", "use", "work", "write",
+    "add", "analyse", "analyze", "answer", "apply", "arrange", "build",
+    "calculate", "change", "check", "choose", "circle", "classify",
+    "compare", "complete", "compute", "convert", "copy", "correct",
+    "create", "debug", "declare", "define", "delete", "derive", "describe",
+    "decide", "design", "determine", "diagnose", "discuss", "draft", "draw",
+    "edit", "estimate", "evaluate", "expand", "explain", "factor", "fill",
+    "find", "format", "give", "identify", "imagine", "implement", "improve", "insert",
+    "justify", "label", "list", "look", "make", "match", "measure",
+    "mention", "mitigate", "modify", "name", "outline", "pick", "plot",
+    "predict", "print", "propose", "prove", "provide", "read", "recommend",
+    "record", "remove", "rename", "replace", "rephrase", "revise", "reword",
+    "rewrite", "run", "select", "set", "show", "simplify", "sketch",
+    "solve", "sort", "state", "suggest", "summarise", "summarize", "test",
+    "tick", "trace", "translate", "underline", "use", "verify", "work",
+    "write",
+    # maths and science
+    "balance", "differentiate", "divide", "factorise", "factorize", "graph",
+    "integrate", "multiply", "rearrange", "round", "substitute", "subtract",
 }
+
+# How far into a sentence an opening phrase may run before its comma
+# ("For each case, pick ...", "Using the table above, decide ...").
+_OPENING_PHRASE_MAX_WORDS = 6
 
 # Multi-word cues that mark a sentence as an instruction even when it does
 # not *start* with an imperative ("In your own words, explain ...").
@@ -109,6 +125,11 @@ _STOPWORDS = {
 # Fill-in-the-blank runs ("it is called __________.").
 _BLANK_RE = re.compile(r"_{2,}")
 
+# A sentence starter left for the student to finish ("Our primary method
+# will be...").
+_STEM_END_RE = re.compile(r"(?:\u2026|\.{3})\s*$")
+_STEM_MAX_WORDS = 12
+
 # "1.", "2)", "(a)", "Q3:", "Question 4", "Task 2" ...
 _ENUMERATION_RE = re.compile(
     r"^\s*\(?(?:[0-9]{1,2}|[a-h]|(?:q(?:uestion)?|task|exercise)\s*[0-9]{1,2})[.):]\s+",
@@ -158,13 +179,23 @@ def starts_with_instruction_verb(sentence: str) -> bool:
     "Then give one example ..."), skipping any leading item number and
     chaining adverb.
     """
-    words = _words(_strip_enumeration(sentence))
+    stripped = _strip_enumeration(sentence)
+    words = _words(stripped)
     if not words:
         return False
     index = 0
     if words[index] in _CONTINUATION_STARTERS:
         index += 1
-    return index < len(words) and words[index] in _INSTRUCTION_VERBS
+    if index < len(words) and words[index] in _INSTRUCTION_VERBS:
+        return True
+
+    # The imperative may sit behind a short opening phrase:
+    # "For each case, pick the best method."
+    opening, comma, rest = stripped.partition(",")
+    if comma and len(opening.split()) <= _OPENING_PHRASE_MAX_WORDS:
+        after = _words(rest)
+        return bool(after) and after[0] in _INSTRUCTION_VERBS
+    return False
 
 
 def is_question(sentence: str) -> bool:
@@ -181,9 +212,19 @@ def is_question(sentence: str) -> bool:
     return bool(words) and words[0] in _QUESTION_WORDS and len(words) <= 15
 
 
+def is_sentence_stem(sentence: str) -> bool:
+    """
+    True for a short sentence starter that trails off ("We need evidence
+    about..."). Like a blank, it is a prompt to complete, so it is a task.
+    """
+    return bool(_STEM_END_RE.search(sentence)) and len(sentence.split()) <= _STEM_MAX_WORDS
+
+
 def is_task_sentence(sentence: str) -> bool:
     """True when a sentence, read on its own, is an instruction or question."""
     if is_question(sentence):
+        return True
+    if is_sentence_stem(sentence):
         return True
     if starts_with_instruction_verb(sentence):
         return True
@@ -225,17 +266,26 @@ def detect_task_flags(
         "Then give one example of where this process happens in nature."
 
     recognised as a single instruction rather than two unrelated fragments.
+
+    Whatever follows a sentence starter in its own paragraph is its
+    completion (a worked answer), so it stays with the starter too.
     """
     flags: List[bool] = []
+    completing_stem = False
     for i, sentence in enumerate(sentences):
-        if is_task_sentence(sentence):
-            flags.append(True)
-            continue
-
         same_paragraph = (
             paragraphs is None
             or (i > 0 and paragraphs[i] == paragraphs[i - 1])
         )
+        completing_stem = (
+            is_sentence_stem(sentence)
+            or (completing_stem and i > 0 and paragraphs is not None and same_paragraph)
+        )
+
+        if is_task_sentence(sentence) or completing_stem:
+            flags.append(True)
+            continue
+
         if i > 0 and flags[i - 1] and same_paragraph and is_task_continuation(sentence):
             flags.append(True)
             continue
@@ -323,6 +373,7 @@ def classify_chunk_type(sentences: Sequence[str], is_task: bool) -> str:
             starts_with_instruction_verb(s)
             or any(phrase in s.lower() for phrase in _TASK_PHRASES)
             or _BLANK_RE.search(s)
+            or is_sentence_stem(s)
             for s in texts
         )
         if not has_instruction and any(is_question(s) for s in texts):

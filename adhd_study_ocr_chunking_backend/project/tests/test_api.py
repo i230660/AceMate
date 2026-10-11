@@ -75,3 +75,28 @@ def test_process_endpoint_returns_422_when_no_text_detected(monkeypatch):
         files={"file": ("blank.png", fake_file, "image/png")},
     )
     assert response.status_code == 422
+
+
+# --- Optional model refinement ------------------------------------------------------
+
+def test_refiner_adds_titles_and_done_when_when_configured(monkeypatch):
+    from dataclasses import replace
+
+    monkeypatch.setattr(
+        routes, "REFINER",
+        lambda chunks: [replace(c, title="Rewrite the survey item", done_when="you have one neutral item.") for c in chunks],
+    )
+    response = client.post("/process-text", json={"text": "Rewrite the weak survey item so that it is neutral."})
+    assert response.status_code == 200
+    chunk = response.json()["chunks"][0]
+    assert (chunk["title"], chunk["done_when"]) == ("Rewrite the survey item", "you have one neutral item.")
+
+
+def test_rule_chunks_are_served_when_the_refiner_fails(monkeypatch):
+    def unavailable(chunks):
+        raise RuntimeError("GPU container unavailable")
+
+    monkeypatch.setattr(routes, "REFINER", unavailable)
+    response = client.post("/process-text", json={"text": "Rewrite the weak survey item so that it is neutral."})
+    assert response.status_code == 200
+    assert response.json()["chunks"][0]["done_when"] == ""

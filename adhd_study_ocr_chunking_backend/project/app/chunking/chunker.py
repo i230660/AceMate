@@ -44,6 +44,16 @@ from app.chunking.structure import (
     shares_subject,
     starts_enumerated_item,
 )
+from app.chunking.worksheet import (
+    Draft,
+    assign_minutes,
+    attach_lead_ins,
+    join_colon_lists,
+    merge_fragments,
+    merge_intros,
+    split_blocks,
+    table_drafts,
+)
 from app.models.schemas import Chunk, ChunkingResult, Sentence
 from app.preprocessing.text_cleaner import is_probable_heading
 
@@ -64,6 +74,10 @@ _ITEM_MARKER_ONLY_RE = re.compile(
     r"^\(?(?:[0-9]{1,2}|[a-h]|(?:q(?:uestion)?|task|exercise)\s*[0-9]{1,2})[.):]?$",
     re.IGNORECASE,
 )
+
+
+# A line that opens with a short label ("Rewrite: ...", "What's wrong: ...").
+_LABELLED_LINE_RE = re.compile(r"^[A-Z][^.:!?]{0,30}:\s+\S")
 
 
 def _split_line_into_sentences(line: str) -> List[str]:
@@ -101,14 +115,15 @@ def segment_sentences(cleaned_text: str) -> List[Sentence]:
     Each sentence carries three structural signals used later by the
     grouping step: whether it is a probable heading, which paragraph of the
     source it came from (a blank line starts a new paragraph), and whether
-    it is an instruction/question sentence.
+    it is an instruction/question sentence. It also records its source
+    line, so a chunk can be rebuilt with the worksheet's own line breaks.
     """
     sentences: List[Sentence] = []
     index = 0
     paragraph = 0
     previous_line_blank = False
 
-    for line in cleaned_text.split("\n"):
+    for line_number, line in enumerate(cleaned_text.split("\n")):
         stripped = line.strip()
         if not stripped:
             # A blank line separates paragraphs; note it and move on.
@@ -127,6 +142,7 @@ def segment_sentences(cleaned_text: str) -> List[Sentence]:
                     text=stripped,
                     is_heading=True,
                     paragraph=paragraph,
+                    line=line_number,
                 )
             )
             index += 1
@@ -135,7 +151,7 @@ def segment_sentences(cleaned_text: str) -> List[Sentence]:
 
         for piece in _split_line_into_sentences(stripped):
             sentences.append(
-                Sentence(index=index, text=piece, paragraph=paragraph)
+                Sentence(index=index, text=piece, paragraph=paragraph, line=line_number)
             )
             index += 1
 
@@ -149,6 +165,15 @@ def segment_sentences(cleaned_text: str) -> List[Sentence]:
         )
         for position, flag in zip(content_positions, flags):
             sentences[position].is_task = flag
+
+        # Everything on a labelled line answers to its label, so the line
+        # is a task or an explanation as a whole, never half of each.
+        first_on_line: dict = {}
+        for position in content_positions:
+            sentence = sentences[position]
+            first = first_on_line.setdefault(sentence.line, sentence)
+            if first is not sentence and _LABELLED_LINE_RE.match(first.text):
+                sentence.is_task = first.is_task
 
     return sentences
 
@@ -270,6 +295,7 @@ def group_sentences(
     similarity_threshold: float = 0.55,
     relative_drop: float = 0.15,
     strong_dissimilarity: float = 0.20,
+    line_ids: Optional[Sequence[int]] = None,
 ) -> List[List[int]]:
     """
     Group content-sentence indices into chunks.
@@ -317,8 +343,22 @@ def group_sentences(
         paragraph_changed = paragraphs[i] != paragraphs[i - 1]
 
         if tasks[i] != tasks[i - 1]:
-            # An explanation and its task are separate meaningful units.
-            boundary = True
+            # An explanation and its task are separate meaningful units -
+            # unless the worksheet wrote them as one. A scenario and the
+            # instruction that follows it on the same line ("A game asks
+            # for camera access at launch. Name the privacy risk.") are one
+            # step, and so is an instruction with the labelled material
+            # under it ("Correct this working." / "Student's answer: ...").
+            same_line = line_ids is not None and line_ids[i] == line_ids[i - 1]
+            scenario_then_task = tasks[i] and same_line
+            task_then_material = (
+                not tasks[i]
+                and line_ids is not None
+                and not same_line
+                and not paragraph_changed
+                and bool(_LABELLED_LINE_RE.match(sentences[i]))
+            )
+            boundary = not (scenario_then_task or task_then_material)
         elif headings[i]:
             # A heading opens a new section.
             boundary = True
@@ -403,26 +443,6 @@ def generate_title(content: str, heading: Optional[str] = None) -> str:
     return title
 
 
-# --- Time estimation ---------------------------------------------------------
-
-# Reading-only chunks (concept/definition/example/question/other) scale with
-# a typical silent reading pace. Task chunks also involve writing or working
-# something out, not just reading, so they use a slower effective pace plus a
-# fixed overhead - both are rough defaults the frontend lets the user edit.
-_READING_WORDS_PER_MINUTE = 130
-_TASK_WORDS_PER_MINUTE = 90
-_TASK_BASE_MINUTES = 2.0
-
-
-def _estimate_minutes(word_count: int, chunk_type: str) -> float:
-    """Default per-chunk time estimate, rounded to the nearest half-minute."""
-    if chunk_type == "task":
-        minutes = _TASK_BASE_MINUTES + word_count / _TASK_WORDS_PER_MINUTE
-    else:
-        minutes = word_count / _READING_WORDS_PER_MINUTE
-    return max(1.0, round(minutes * 2) / 2)
-
-
 def _task_title(
     content: str,
     chunk_type: str,
@@ -449,13 +469,107 @@ def _task_title(
 
 # --- Public entry point ------------------------------------------------------
 
+def _join_keeping_lines(sentences: Sequence[Sentence]) -> str:
+    """
+    Rebuild a chunk's text from its sentences, keeping the source's line
+    breaks: sentences from one line are joined by a space, sentences from
+    different lines by a newline, so a numbered or bulleted list still reads
+    as a list.
+    """
+    text = ""
+    for position, sentence in enumerate(sentences):
+        if position:
+            text += " " if sentence.line == sentences[position - 1].line else "\n"
+        text += sentence.text
+    return text
+
+
+def _prose_drafts(
+    text: str,
+    section: Optional[str],
+    index_offset: int,
+    max_words: int,
+    max_sentences: int,
+) -> Tuple[List[Draft], Optional[str], int]:
+    """
+    Sentence-chunk one run of prose into drafts.
+
+    `section` is the heading the run starts under. Returns the drafts, the
+    heading in force at the end of the run (so a table that follows knows
+    which section it belongs to) and the number of sentences consumed.
+    """
+    all_sentences = segment_sentences(text)
+
+    # Separate content sentences from headings, remembering which heading
+    # (if any) immediately precedes each content sentence.
+    content: List[Sentence] = []
+    heading_before: List[Optional[str]] = []
+    sections: List[Optional[str]] = []
+    pending_heading: Optional[str] = None
+
+    for sentence in all_sentences:
+        if sentence.is_heading:
+            pending_heading = sentence.text
+            section = sentence.text
+            continue
+        content.append(sentence)
+        heading_before.append(pending_heading)
+        sections.append(section)
+        pending_heading = None  # heading only "attaches" to the next sentence
+
+    if not content:
+        return [], section, len(all_sentences)
+
+    content_texts = [s.text for s in content]
+    embeddings = embed_sentences(content_texts)
+    groups = group_sentences(
+        content_texts,
+        embeddings,
+        max_words=max_words,
+        max_sentences=max_sentences,
+        task_flags=[s.is_task for s in content],
+        paragraph_ids=[s.paragraph for s in content],
+        heading_before=heading_before,
+        line_ids=[s.line for s in content],
+    )
+
+    drafts: List[Draft] = []
+    for group in groups:
+        group_texts = [content_texts[i] for i in group]
+        # A chunk is a task chunk when the sentences it was built from are
+        # instruction sentences (grouping guarantees a group is all-task or
+        # all-explanation).
+        is_task_group = any(content[i].is_task for i in group)
+        drafts.append(
+            Draft(
+                content=_join_keeping_lines([content[i] for i in group]),
+                type=classify_chunk_type(group_texts, is_task_group),
+                is_task=is_task_group,
+                # A heading only titles the chunk if it directly precedes
+                # the chunk's first sentence (not one buried inside it).
+                heading=heading_before[group[0]],
+                section=sections[group[0]],
+                source_sentences=[index_offset + content[i].index for i in group],
+                is_item=starts_enumerated_item(group_texts[0]),
+                # index_offset tells apart paragraphs of different prose runs.
+                first_paragraph=(index_offset, content[group[0]].paragraph),
+                last_paragraph=(index_offset, content[group[-1]].paragraph),
+            )
+        )
+    return drafts, section, len(all_sentences)
+
+
 def generate_chunks(
     cleaned_text: str,
     max_words: int = 220,
     max_sentences: int = 8,
 ) -> ChunkingResult:
     """
-    Full semantic chunking pipeline entry point.
+    Full chunking pipeline entry point.
+
+    Prose is grouped by the sentence chunker; tables and the worksheet rules
+    that span chunks (shared instructions, intros, time) are handled by
+    app/chunking/worksheet.py.
 
     Parameters
     ----------
@@ -469,67 +583,43 @@ def generate_chunks(
     if not cleaned_text or not cleaned_text.strip():
         return ChunkingResult(source_text="", chunks=[])
 
-    all_sentences = segment_sentences(cleaned_text)
+    drafts: List[Draft] = []
+    section: Optional[str] = None
+    sentences_seen = 0
 
-    # Separate content sentences from headings, remembering which heading
-    # (if any) immediately precedes each content sentence.
-    content_texts: List[str] = []
-    content_source_index: List[int] = []  # maps back to Sentence.index
-    content_tasks: List[bool] = []
-    content_paragraphs: List[int] = []
-    heading_before: List[Optional[str]] = []
-    pending_heading: Optional[str] = None
-
-    for sentence in all_sentences:
-        if sentence.is_heading:
-            pending_heading = sentence.text
+    for kind, lines in split_blocks(cleaned_text):
+        if kind == "table":
+            drafts.extend(table_drafts(lines, section))
             continue
-        content_texts.append(sentence.text)
-        content_source_index.append(sentence.index)
-        content_tasks.append(sentence.is_task)
-        content_paragraphs.append(sentence.paragraph)
-        heading_before.append(pending_heading)
-        pending_heading = None  # heading only "attaches" to the next sentence
+        block_drafts, section, used = _prose_drafts(
+            "\n".join(lines), section, sentences_seen, max_words, max_sentences
+        )
+        drafts.extend(block_drafts)
+        sentences_seen += used
 
-    if not content_texts:
-        return ChunkingResult(source_text=cleaned_text, chunks=[])
-
-    embeddings = embed_sentences(content_texts)
-    groups = group_sentences(
-        content_texts,
-        embeddings,
-        max_words=max_words,
-        max_sentences=max_sentences,
-        task_flags=content_tasks,
-        paragraph_ids=content_paragraphs,
-        heading_before=heading_before,
-    )
+    drafts = merge_fragments(merge_intros(join_colon_lists(attach_lead_ins(drafts))))
+    # Nothing readable (a stray "#", a row of punctuation) is never a chunk.
+    drafts = [d for d in drafts if any(c.isalnum() for c in d.text)]
+    minutes = assign_minutes(drafts)
 
     chunks: List[Chunk] = []
     previous_concept_title: Optional[str] = None
     previous_concept_id: Optional[int] = None
+    previous_concept_section: Optional[str] = None
     tasks_since_concept = 0
 
-    for chunk_id, group in enumerate(groups, start=1):
-        group_texts = [content_texts[i] for i in group]
-        content = " ".join(group_texts)
+    for chunk_id, (draft, estimated_minutes) in enumerate(zip(drafts, minutes), start=1):
+        content = draft.text
 
-        # A chunk is a task chunk when the sentences it was built from are
-        # instruction sentences (grouping guarantees a group is all-task or
-        # all-explanation).
-        is_task_group = any(content_tasks[i] for i in group)
-        chunk_type = classify_chunk_type(group_texts, is_task_group)
-
-        # A heading only titles the chunk if it directly precedes the
-        # chunk's first sentence (not some sentence buried inside it).
-        heading = heading_before[group[0]]
-
-        if is_task_group:
+        if draft.is_task:
+            # A task is only named after an explanation from its own section.
+            if draft.section != previous_concept_section:
+                previous_concept_title = None
             tasks_since_concept += 1
-            title = _task_title(
+            title = draft.title or _task_title(
                 content,
-                chunk_type,
-                heading,
+                draft.type,
+                draft.heading,
                 previous_concept_title,
                 tasks_since_concept,
             )
@@ -539,9 +629,10 @@ def generate_chunks(
             # straight on a task) means nothing to depend on.
             depends_on = [previous_concept_id] if previous_concept_id is not None else []
         else:
-            title = generate_title(content, heading=heading)
+            title = generate_title(content, heading=draft.heading)
             previous_concept_title = title
             previous_concept_id = chunk_id
+            previous_concept_section = draft.section
             tasks_since_concept = 0
             depends_on = []
 
@@ -551,10 +642,11 @@ def generate_chunks(
                 title=title,
                 content=content,
                 word_count=_word_count(content),
-                source_sentences=[content_source_index[i] for i in group],
-                type=chunk_type,
-                estimated_minutes=_estimate_minutes(_word_count(content), chunk_type),
+                source_sentences=draft.source_sentences,
+                type=draft.type,
+                estimated_minutes=estimated_minutes,
                 depends_on=depends_on,
+                shared_instruction=draft.shared or "",
             )
         )
 

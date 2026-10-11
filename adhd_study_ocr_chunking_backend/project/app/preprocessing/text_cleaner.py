@@ -10,6 +10,7 @@ Nothing in this module is allowed to change what a sentence *means*.
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 # Characters PaddleOCR occasionally emits for noise/decorative glyphs that
 # are never part of real educational text (box-drawing, control pictures,
@@ -32,12 +33,126 @@ _DECORATIVE_LINE = re.compile(r"^[\s_~\-=*.]{3,}$")
 # Heuristic: a line break where the previous line does NOT end in sentence
 # punctuation and the next line does NOT start with an uppercase letter that
 # looks like a new sentence/heading.
-_SENTENCE_END = re.compile(r"[.!?:;)\]\"']\s*$")
+_SENTENCE_END = re.compile(r"[.!?:;)\]\"'…]\s*$")
 _HYPHEN_LINEBREAK = re.compile(r"(\w)-\s*\n\s*(\w)")
-_MULTI_SPACE = re.compile(r"[ \t]{2,}")
+_MULTI_SPACE = re.compile(r" {2,}")
 _MULTI_NEWLINE = re.compile(r"\n{3,}")
-_SPACE_BEFORE_PUNCT = re.compile(r"\s+([.,!?;:])")
+_SPACE_BEFORE_PUNCT = re.compile(r"(?<=\S)[ \n]+([.,!?;:])")
 _TRAILING_LINE_SPACE = re.compile(r"[ \t]+\n")
+
+# --- Tables and lists ------------------------------------------------------
+
+# A table row is kept as its cells joined by one tab. That tab is the only
+# record of the column structure once whitespace is normalised, and the
+# chunker relies on it (app/chunking/worksheet.py) to keep header rows and
+# row numbers out of the chunks.
+CELL_SEP = "\t"
+
+# Gaps that separate cells: a tab, a pipe, or a run of three or more spaces
+# (how a table usually arrives when it is pasted as text).
+_CELL_GAP = re.compile(r"\t| {3,}|\s*\|\s*")
+
+# The start of a list item: "1.", "2)", "(a)", "Q3:", or a bullet.
+_LIST_ITEM = re.compile(
+    r"^(?:[-•▪◦*–]\s+"
+    r"|\(?(?:\d{1,2}|[a-zA-Z]|[ivx]{1,4})[.)]\s+"
+    r"|Q(?:uestion)?\s*\d{1,2}[:.)]\s+)"
+)
+
+# "1 How common is..." - an item number with no punctuation after it.
+_BARE_ITEM_NUMBER = re.compile(r"^(\d{1,2})\s+(?=[A-Z\"“])")
+
+
+def _cells(line: str) -> list[str]:
+    cells = [cell.strip() for cell in _CELL_GAP.split(line.strip())]
+    # A row drawn with border pipes ("| a | b |") has an empty cell at each end.
+    if "|" in line:
+        while cells and not cells[0]:
+            cells.pop(0)
+        while cells and not cells[-1]:
+            cells.pop()
+    return cells
+
+
+def _mark_table_rows(text: str) -> str:
+    """
+    Rewrite table rows as tab-separated cells.
+
+    One line with wide gaps in it is just loosely spaced text, so only a run
+    of two or more consecutive multi-cell lines counts as a table. Every
+    other line has its tabs turned into spaces, leaving a tab to mean
+    exactly one thing afterwards: a cell boundary inside a table.
+    """
+    lines = text.split("\n")
+    cells = [_cells(line) for line in lines]
+    is_row = [sum(1 for cell in c if cell) >= 2 for c in cells]
+
+    for i in range(len(lines)):
+        in_run = is_row[i] and (
+            (i > 0 and is_row[i - 1]) or (i + 1 < len(lines) and is_row[i + 1])
+        )
+        lines[i] = CELL_SEP.join(cells[i]) if in_run else lines[i].replace("\t", " ")
+    return "\n".join(lines)
+
+
+def _punctuate_bare_item_numbers(text: str) -> str:
+    """
+    "1 How common...", "2 Why do..." -> "1. How common...", "2. Why do...".
+
+    A table that lost its columns leaves each row number glued to the row's
+    text. Only lines whose numbers count up from 1 are touched, so a sentence
+    that merely starts with a number ("3 Billy Goats Gruff") is left alone.
+    """
+    lines = text.split("\n")
+    expected = 1
+    numbered: list[int] = []
+    for i, line in enumerate(lines):
+        match = _BARE_ITEM_NUMBER.match(line.strip())
+        if match and int(match.group(1)) == expected and CELL_SEP not in line:
+            numbered.append(i)
+            expected += 1
+    if len(numbered) >= 2:
+        for i in numbered:
+            lines[i] = _BARE_ITEM_NUMBER.sub(r"\1. ", lines[i].strip(), count=1)
+    return "\n".join(lines)
+
+
+# --- Page furniture -----------------------------------------------------------
+
+# A line that is only a page number: "3", "Page 3", "- 3 -", "3 / 12", "Page 3 of 12".
+_PAGE_NUMBER = re.compile(
+    r"^\s*(?:page\s*)?[-\u2013\u2014]?\s*\d{1,3}\s*(?:(?:/|of)\s*\d{1,3})?\s*[-\u2013\u2014]?\s*$",
+    re.IGNORECASE,
+)
+# A running header or footer repeats on every page. A line must be this long
+# and repeat this often to count, so a short label that legitimately recurs
+# ("Answer: ____") is never taken for one.
+_FURNITURE_MIN_WORDS = 4
+_FURNITURE_MIN_REPEATS = 3
+
+
+def _drop_page_furniture(text: str) -> str:
+    """
+    Remove what a printed or PDF page adds around the content: page numbers,
+    and running headers or footers. A repeated line is kept once, where it
+    first appears, so a heading that happens to repeat is not lost.
+    """
+    lines = text.split("\n")
+    keys = [" ".join(line.split()).lower() for line in lines]
+    repeats = Counter(
+        key for line, key in zip(lines, keys)
+        if CELL_SEP not in line and len(key.split()) >= _FURNITURE_MIN_WORDS
+    )
+    kept, seen = [], set()
+    for line, key in zip(lines, keys):
+        if _PAGE_NUMBER.match(line):
+            continue
+        if repeats.get(key, 0) >= _FURNITURE_MIN_REPEATS:
+            if key in seen:
+                continue
+            seen.add(key)
+        kept.append(line)
+    return "\n".join(kept)
 
 
 def _rejoin_hyphenated_words(text: str) -> str:
@@ -51,6 +166,11 @@ def _rejoin_hyphenated_words(text: str) -> str:
 _HEADING_MAX_CHARS = 70
 _LINKING_PUNCT = tuple(".!?")
 
+# "S1: Pick the Evidence Source", "Section 2 - Bias clinic", "Part 3: ..."
+_SECTION_LABEL = re.compile(
+    r"^(?:S|Sec\.?|Section|Part)\s*\d+[A-Za-z]?\s*[:.\-–—]\s*\S", re.IGNORECASE
+)
+
 
 def is_probable_heading(line: str) -> bool:
     """
@@ -61,7 +181,10 @@ def is_probable_heading(line: str) -> bool:
       - is short (a heading, not a paragraph),
       - does not end in normal sentence punctuation (. ! ?),
       - is written in a heading-like case: fully uppercase, or every
-        significant word capitalized (Title Case).
+        significant word capitalized (Title Case), or opens with a section
+        label ("S1:", "Section 2 -", "Part 3:").
+
+    A table row is never a heading, however short its cells are.
 
     This is intentionally simple (no OCR bounding-box/font-size signal is
     guaranteed to be available), but works well for the common worksheet
@@ -70,8 +193,12 @@ def is_probable_heading(line: str) -> bool:
     stripped = line.strip()
     if not stripped or len(stripped) > _HEADING_MAX_CHARS:
         return False
+    if CELL_SEP in stripped:
+        return False
     if stripped.endswith(_LINKING_PUNCT):
         return False
+    if _SECTION_LABEL.match(stripped):
+        return True
 
     letters = [c for c in stripped if c.isalpha()]
     if not letters:
@@ -94,8 +221,8 @@ def is_probable_heading(line: str) -> bool:
 def _rejoin_wrapped_lines(text: str) -> str:
     """
     Merge line breaks that are just a mid-sentence word-wrap rather than a
-    real paragraph break. Blank lines (paragraph separators) and probable
-    headings are left on their own line.
+    real paragraph break. Blank lines (paragraph separators), probable
+    headings, table rows and list items are left on their own line.
     """
     lines = text.split("\n")
     merged: list[str] = []
@@ -106,11 +233,16 @@ def _rejoin_wrapped_lines(text: str) -> str:
             merged.append("")  # keep paragraph breaks
             continue
 
-        if is_probable_heading(stripped):
+        if is_probable_heading(stripped) or CELL_SEP in stripped or _LIST_ITEM.match(stripped):
             merged.append(stripped)
             continue
 
-        if merged and merged[-1] != "" and not is_probable_heading(merged[-1]):
+        if (
+            merged
+            and merged[-1] != ""
+            and CELL_SEP not in merged[-1]
+            and not is_probable_heading(merged[-1])
+        ):
             prev = merged[-1]
             prev_ends_sentence = bool(_SENTENCE_END.search(prev))
             if not prev_ends_sentence:
@@ -162,8 +294,11 @@ def clean_text(raw_text: str) -> str:
         return ""
 
     text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
+    text = _mark_table_rows(text)
+    text = _drop_page_furniture(text)
     text = _remove_artifacts(text)
     text = _strip_decorative_lines(text)
+    text = _punctuate_bare_item_numbers(text)
     text = _rejoin_hyphenated_words(text)
     text = _rejoin_wrapped_lines(text)
     text = _normalize_whitespace(text)

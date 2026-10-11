@@ -1,0 +1,80 @@
+CS3014 — Applied Human Computer Interaction
+D2 — Synthesis Report, Problem Statement and Requirements
+Due
+Week 8
+Weight
+5% of final grade
+Design Thinking Stage
+Define (Weeks 6–7)
+CLO(s)
+CLO 1, CLO 3
+Format
+Synthesis artifacts + problem framing + requirements, one combined team document
+Graded On
+Evidence traceability and measurability of requirements — not on how compelling your eventual design idea is
+
+
+What This Deliverable Is
+D2 converts D1's raw fieldwork evidence into a defensible problem statement and a set of measurable requirements. It is the last checkpoint before any design solutions are generated — everything in it should describe what is true about users and what they need, never what you plan to build.
+Required Components
+1. Synthesis (from Week 6)
+An affinity map: your D1 evidence clustered bottom-up into named themes.
+For your strongest clusters, one theme, one insight and one need each — every one traceable to specific evidence.
+An evidence-grounded persona or persona spectrum — every detail traceable to fieldwork evidence, not invented.
+A journey map for your core task: stage, actions, thoughts, emotions, pain points, and opportunities (phrased as needs, not solutions).
+2. Problem Framing (from Week 7)
+A two-level hierarchical task analysis (HTA) of your core task: goal, sub-goals, actions, and a plan.
+A point-of-view (POV) statement: “[User] needs [need] because [insight],” traceable word-for-word to your synthesis.
+One or more How-Might-We (HMW) questions, checked against being neither too broad nor already a solution.
+3. Requirements
+2–3 user stories (“As a [persona], I want [goal], so that [benefit]”), each tied to a specific persona.
+3–5 measurable requirements spanning usability, UX and accessibility — not all from one category.
+A specific, testable success criterion for each requirement (e.g., “≥90% of first-time users complete the task unassisted”), plus the specific evidence it traces back to.
+How This Connects
+Every requirement here becomes a target that D3's design alternatives are checked against, and later, D5A/D5B's evaluations test whether it was actually met. A vague or unmeasurable requirement here cannot be evaluated later — fix it now, not in Week 12.
+What Strong Submissions Do (and Weak Ones Don't)
+Component
+Strong Submission
+Common Weakness
+Need statement
+“Users need to trust that availability information is current”
+“Users need a live-availability indicator” (already a solution)
+HMW question
+Open enough for multiple solutions, still traceable to the POV
+So broad it gives no direction, or so narrow it's already a feature
+Requirement
+“≥90% of first-time users complete the task unassisted”
+“The app should be easy to use” (not measurable)
+
+
+Submission Checklist
+Affinity map with named, evidence-traced themes.
+Persona or persona spectrum, fully evidence-grounded.
+Journey map with opportunities phrased as needs, not solutions.
+Two-level HTA of the core task.
+POV statement and at least one well-calibrated HMW question.
+2–3 user stories tied to your persona.
+3–5 measurable requirements with success criteria and stated evidence sources.
+
+Important Note about Affinity Diagram 
+1. Physical affinity diagram only
+The affinity diagram for D2 must be built by hand on a wall, whiteboard or large sheet of paper, using actual physical notes (sticky notes or paper slips). Digital tools such as Miro, FigJam, Notion, Excel or Google Docs may not be used to create, sort or cluster the notes. Generative AI tools may not be used to group notes, name clusters, or write themes, insights or needs. A phone or camera may be used only to photograph and record the work.
+Each note must hold one evidence unit (one observation, quote or behaviour) with its participant or source ID, so every cluster stays traceable to D1 evidence.
+2. Process evidence: audio/video recording
+Alongside the final diagram, each team must submit a recording/set of photos showing how the diagram evolved. The recording must show the team's reasoning, not only the finished wall. It must capture these stages, in order:
+Stage 1: raw notes. All evidence notes laid out before any grouping.
+Stage 2: first grouping. Notes moved into clusters by similarity, and the discussion about why they belong together.
+Stage 3: regrouping. Notes moved, split or merged, with disagreements and outliers discussed aloud.
+Stage 4: naming. Clusters named after the pattern is visible, with the team explaining how each theme was identified.
+Stage 5: ladder. The step from themes to insights to needs, with the reasoning stated aloud.
+The recording/photos must also:
+show the physical wall and notes clearly, with team members visible or audible so participation can be confirmed;
+be continuous, or edited only to join the stages;
+Be submitted with D2 through the course LMS.
+3. Privacy
+Notes and recordings must keep D1 participants anonymous. Use participant IDs only. Do not show participant names, faces or identifying details in the recording.
+4. Assessment
+D2 is assessed mainly on traceability. A team that cannot show how its themes, patterns and insights came from the evidence cannot show traceability. Missing or incomplete process will cause loss of credit. The D2 deadline remains as confirmed by the instructor.
+Resources
+UX502-4.2-Affinity Walls.mp4
+UX502-3.4-Extracting Data from Interview.mp4  

@@ -1,0 +1,39 @@
+{
+  "accepted": {
+    "train": 331,
+    "val": 32,
+    "test": 64
+  },
+  "rejected": 67,
+  "rejected_by_reason": {
+    "duplicate": 6,
+    "title_too_long": 21,
+    "rules_would_split": 20,
+    "two_deliverables": 12,
+    "bad_format": 1,
+    "title_in_body": 6,
+    "split_part_too_short": 1
+  },
+  "worksheets_skipped": {},
+  "needs_split_share": 0.15,
+  "noisy_share": 0.0,
+  "by_subject": {
+    "human-computer interaction": 29,
+    "databases": 35,
+    "calculus": 35,
+    "operating systems": 26,
+    "essay writing": 29,
+    "chemistry lab reports": 38,
+    "statistics": 28,
+    "biology": 28,
+    "physics (mechanics)": 29,
+    "Python programming": 27,
+    "geography": 27,
+    "psychology": 32,
+    "economics": 31,
+    "history source analysis": 33
+  },
+  "by_template": {
+    "direct": 427
+  }
+}
