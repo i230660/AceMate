@@ -1,0 +1,27 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Sections:
+[1] "PHYS 1120 Mechanics Laboratory" (1 lines): Experiment 3 Report Brief: Measuring g With a Simple Pendulum
+[2] "About This Experiment" (1 lines): This is the third of six experiments in the first-year mechanics laboratory, and its report contributes 10% of your laboratory mark, which is itself 30% ...
+[3] "Aims" (3 lines): To determine the acceleration due to gravity, g, from the period of a simple pendulum at seven lengths. To use a linearised plot, period squared ...
+[4] "Equipment" (4 lines, table with columns About 1.2 m of light inextensible string | Brass bob with hook, mass roughly 50 g; 2 rows): Retort stand, boss and clamp with two small wooden blocks to grip the string
+[5] "Procedure" (11 lines, 9 numbered, table with columns Length L (m) | t1 for 20 oscillations (s) | t2 (s) | t3 (s) | Mean period T (s) | T squared (s2); 0 rows): 1. Record every timing in the results table printed below step 9, filling one row per length and leaving the last two columns until after ...
+[6] "What Your Report Must Include" (8 lines): (a) An abstract of no more than 100 words giving your value of g with its uncertainty. (b) A short theory section deriving T squared ...
+[7] "How Your Report Will Be Graded" (3 lines): An excellent report presents a graph with labelled axes, units, error bars and a best-fit line whose gradient and uncertainty are obtained by a stated ...
+[8] "Formatting and Submission" (5 lines): The report must be word processed, no longer than five A4 pages including the graph, in 11 or 12 point type. The graph may be ...

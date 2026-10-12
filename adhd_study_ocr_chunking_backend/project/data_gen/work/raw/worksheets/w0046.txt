@@ -1,0 +1,63 @@
+Year 12 Digital Design
+Essay Assignment 2: Touchscreens in Cars
+Teacher copy with model answers to the planning questions
+
+Essay Question
+
+Many new cars have replaced physical buttons and dials with a single central touchscreen. Manufacturers say this is cleaner, cheaper and easier to update. Critics say it forces drivers to look away from the road. Your essay must answer this question: "To what extent do touchscreen controls make cars less safe to drive than physical controls?" You are expected to take a position, support it with evidence about how people perceive and operate controls, and deal fairly with the opposing view.
+
+Requirements
+
+Length: 900 to 1,100 words, not counting the reference list.
+Sources: at least four, of which at least one must be a book or journal article and no more than one may be a manufacturer's own website.
+Citation style: Harvard, with in-text citations and a reference list in alphabetical order.
+Weighting: 20 per cent of the coursework grade for the unit.
+Deadline: Monday 23 November 2026 at 08:45, uploaded to the school learning portal as a .docx file.
+Late work is marked but capped at a pass unless you have an extension form signed by your head of year.
+
+Planning Questions
+
+Complete these in the planning lesson. They are not marked, but your plan will be checked before you start the draft.
+
+Q1 Study the handout "Glance time and the two-second rule" and the diagram of a dashboard with tactile controls. There is nothing to write.
+
+Q2 A car is travelling at 90 km/h and the driver looks at the touchscreen for 2.4 seconds to change the fan speed. Work out how far the car travels in that time, showing your steps.
+Model answer: 90 km/h = 90,000 m / 3,600 s = 25 m/s. Distance = speed x time = 25 x 2.4 = 60 m.
+
+Q3 Choose either a rotating knob or an on-screen slider for volume control and justify your choice in one sentence.
+Model answer: A rotating knob, because it can be found and turned by touch alone, so the driver's eyes stay on the road.
+
+Q4 In one car the windscreen demister is three menu levels deep on the touchscreen: identify the usability problem and suggest how to reduce it.
+Model answer: A control needed urgently takes too many steps and too much visual attention to reach; reduce it by giving the demister a permanent physical button or a fixed position on every screen.
+
+Q5 Write your thesis statement and list the three main points you will use to support it.
+Model answer: Thesis as in the strong examples below. Three points might be: glance time and distance travelled, lack of tactile feedback, and the counter-argument that voice control and steering-wheel buttons reduce the risk.
+
+Q6 Rewrite the weak thesis "Touchscreens are bad" as an arguable claim and sketch a dashboard layout that would support your argument.
+Model answer: "Touchscreens are safe for navigation set up before a journey but unsafe for controls adjusted while driving, which should remain physical." The sketch should show a screen for maps with physical knobs for volume, temperature and demisting below it.
+
+Grading Rubric
+
+Criterion	Excellent	Good	Needs Work
+Thesis and argument	A clear, arguable position held throughout and qualified where the evidence is mixed	A clear position, but some paragraphs describe rather than argue	No position, or the position changes part-way through
+Use of design concepts	Terms such as tactile feedback, glance time, cognitive load and Fitts's law used accurately and applied to specific controls	Concepts named and mostly correct, but applied in general terms	Concepts missing or used incorrectly
+Evidence and sources	Four or more reliable sources, each used to support a specific point	Four sources, with one or two only mentioned in passing	Fewer than four sources, or mostly opinion
+Counter-argument	The opposing view is stated fairly and answered with evidence	The opposing view is mentioned but not answered	No opposing view
+Referencing and expression	Harvard style correct throughout; writing is precise and within the word limit	Minor referencing slips; a few unclear sentences	Citations missing; frequent errors; outside the word limit
+
+Example Thesis Statements
+
+These are for reference only. Do not copy them.
+Strong: "Although touchscreens reduce clutter, they make cars less safe for any task performed while moving, because they remove the tactile feedback that lets drivers operate controls without looking."
+Strong: "Touchscreens are not inherently less safe; the danger comes from burying frequent controls in menus, a design choice rather than a property of the technology."
+Weak: "This essay will talk about touchscreens in cars."
+Weak: "Touchscreens are dangerous and should be banned."
+
+Before You Submit
+
+The word count is between 900 and 1,100 and is written at the end of the essay.
+The thesis appears in the first paragraph and is answered in the conclusion.
+Every paragraph makes one point and links back to the question.
+At least four sources are cited in the text and all of them appear in the reference list.
+The opposing view has its own paragraph.
+The file is named with your surname and candidate number and has been opened once after saving to check that it is not corrupted.

@@ -1,0 +1,32 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: COMP 4250: Operating Systems / Team Deliverable: Kernel Scheduler Design Report / Submission Portal: ...
+Metadata labels: Due, Weight, Format, Graded On, Team Size
+Sections:
+[1] "Why this exists" (1 lines): Real schedulers trade throughput against latency, and engineers have to justify those trade-offs in writing. This deliverable builds that skill over five weeks and prepares ...
+[2] "Design Document" under "Required Components" (2 lines): Hand in a 6-page description of your scheduler design. Include a state diagram of process states, with a condition on every transition.
+[3] "Simulation Results" under "Required Components" (2 lines): Hand in a spreadsheet of average waiting times for three workloads. Hand in a short script, with a README, that reproduces the numbers.
+[4] "Analysis" under "Required Components" (1 lines): Hand in a 3-page comparison of your scheduler with round robin.
+[5] "Team Log" under "Required Components" (6 lines, table with columns Strong and Weak Submissions | Component | Strong | Weak; 3 rows): Hand in the weekly meeting log. Include a signed contribution statement.
+[6] "Submission Checklist" under "Required Components" (3 lines): Report is a single PDF. All team members are named on page 1. Script runs on the lab machines.
+[7] "A1. What the Analysis Includes" under "Addendum A: Writing the Analysis Component" (2 lines): The analysis includes: a table of average waiting time, turnaround time and response time a paragraph explaining the largest difference between schedulers a stated limitation ...
+[8] "A2. Process" under "Addendum A: Writing the Analysis Component" (6 lines): Run each workload at least five times. Record the three metrics for each run. Compute means and standard deviations. Identify the largest gap between your ...
+[9] "A3. Worked Example" under "Addendum A: Writing the Analysis Component" (1 lines): Before: “Our scheduler is better because it has lower times.” After: “On Workload B, our multilevel feedback queue reduced mean waiting time from 18.4 ms ...
+[10] "A4. Self-Check" under "Addendum A: Writing the Analysis Component" (3 lines): Does every number have a unit? Does every claim name a cause? Is a limitation stated?
+[11] "Tasks" under "Addendum A: Writing the Analysis Component" (6 lines): Write a paragraph of 150 words explaining why a multilevel feedback queue favours short jobs. Read Addendum A closely; no written response is needed. Below, ...

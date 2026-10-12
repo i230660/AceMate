@@ -1,0 +1,50 @@
+Year 11 Computer Science
+Python: finding and fixing bugs in the marks program
+
+Section A: Spot the fault
+
+Each line of code in the table in this section comes from a program that stores test marks in a list called marks. For every row, write what goes wrong when the line runs and then write a corrected version of the line. Work in pencil, because we will swap sheets at the end.
+
+Reminder from last lesson: a syntax error stops the program from starting at all, a runtime error crashes it part-way through, and a logic error lets it finish but gives the wrong answer.
+The list used throughout is marks = [72, 45, 88, 0, 61] and the variable average holds the number 53.2.
+You may test a line in IDLE only after you have written your prediction.
+Mr Adeyemi will come round with the laptops after ten minutes.
+
+Line of code	What goes wrong	Corrected line
+if mark = 50:		
+for i in range(1, len(marks)):		
+print("Average: " + average)		
+highest = marks[5]		
+if name == "Sam" or "sam":		
+
+1. Write the type of error (syntax, runtime or logic) next to each row of the table.
+2. Explain why the second row is the hardest fault to notice when the program is run.
+
+Section B: Strong and weak test plans
+
+Compare the test plan you wrote for homework against the table below. Put a tick beside each feature where your plan looks like the strong example and a cross where it looks like the weak one.
+
+Feature	Strong example	Weak example
+Test data chosen	Normal (61), boundary (0 and 100) and erroneous ("abc", -5) values	Only marks such as 50 and 60
+Expected result	Entering 101 should print "Mark must be 0 to 100" and ask again	It should work
+Evidence	Screenshot of the actual output beside each expected result	Tested, all fine
+Variable names in the code	highest_mark, pupil_count	x, a2, thing
+
+3. Copy out one test from your own plan that matches the weak column.
+4. Rewrite that test so that it would match the strong column.
+
+Section C: Notes
+
+Your completed table from Section A, with all five rows filled in.
+A test plan with at least six tests, including two boundary tests and two erroneous tests.
+The program file, saved as surname_marks.py in the 11CS shared folder.
+All three are needed by the end of Thursday's lesson; the test plan can be handwritten.
+
+Section D: Risky code
+
+The lines below run without an error message on a good day, but each one is a risk. For each, say what could go wrong and how you would reduce the risk.
+
+5. mark = int(input("Enter a mark: "))
+6. while mark != -1: total = total + mark
+7. average = total / len(marks)
+8. Say which of the three risks above would be hardest for a user to recover from, and why.

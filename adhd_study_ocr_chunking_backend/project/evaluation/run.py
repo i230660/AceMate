@@ -65,26 +65,33 @@ def _read_real(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def build_inputs() -> dict:
+def build_inputs(real_dir: Path = None) -> dict:
     """Everything a system is evaluated on, as plain data."""
     simulated = []
     if TEST_SET.exists():
         rows = [json.loads(line) for line in TEST_SET.read_text(encoding="utf-8").splitlines() if line.strip()]
         # Rows ending ".0" are whole steps; the others are the gold parts of a
         # split, which the evaluation reaches by splitting, not as inputs.
-        simulated = [row for row in rows if row["id"].endswith(".0")]
+        simulated = [r for r in rows if r.get("task", "refine") == "refine" and r["id"].endswith(".0")]
+        roles = [r for r in rows if r.get("task") == "roles"]
+    else:
+        roles = []
 
     real = []
-    REAL.mkdir(parents=True, exist_ok=True)
-    for path in sorted(p for p in REAL.iterdir() if p.suffix.lower() in _IMAGE_SUFFIXES | {".txt"}):
-        chunks = chunker.generate_chunks(clean_text(_read_real(path))).chunks
-        real.append({"id": path.name, "chunks": [asdict(c) for c in chunks]})
+    real_dir = real_dir or REAL
+    real_dir.mkdir(parents=True, exist_ok=True)
+    for path in sorted(p for p in real_dir.iterdir() if p.suffix.lower() in _IMAGE_SUFFIXES | {".txt"}):
+        cleaned = clean_text(_read_real(path))
+        # The worksheet path needs the embedding model, so it is run here; the
+        # brief path is run at scoring time, from whatever roles are decided.
+        worksheet = chunker.worksheet_chunks(cleaned).chunks
+        real.append({"id": path.name, "cleaned": cleaned, "worksheet_chunks": [asdict(c) for c in worksheet]})
 
-    return {"examples": few_shot_examples(), "simulated": simulated, "real": real}
+    return {"examples": few_shot_examples(), "simulated": simulated, "real": real, "roles": roles}
 
 
 def cmd_prepare(args: argparse.Namespace) -> None:
-    inputs = build_inputs()
+    inputs = build_inputs(Path(args.real_dir) if args.real_dir else None)
     WORK.mkdir(parents=True, exist_ok=True)
     (WORK / "eval_input.json").write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8")
 
@@ -97,9 +104,10 @@ def cmd_prepare(args: argparse.Namespace) -> None:
         archive.write(WORK / "eval_input.json", "eval_input.json")
 
     print(f"simulated test steps: {len(inputs['simulated'])}")
-    print(f"real worksheets: {len(inputs['real'])} ({sum(len(s['chunks']) for s in inputs['real'])} chunks)")
+    print(f"labelled test documents (roles): {len(inputs['roles'])}")
+    print(f"real documents: {len(inputs['real'])}")
     if not inputs["real"]:
-        print(f"  none found: put .txt files or photos of real worksheets in {REAL}")
+        print(f"  none found: put .txt files or photos of real documents in {args.real_dir or REAL}")
     print(f"Upload {bundle} to the Colab notebook (evaluation/baseline_runner.ipynb)")
 
 
@@ -130,6 +138,14 @@ def comparison_table(rules: dict, model: Optional[dict], name: str) -> str:
         for _, result in columns:
             line += "".join(f"{_cell(result[part]['summary'].get(key)):>14}" for part in ("simulated", "real"))
         lines.append(line)
+    lines.append("")
+    for label, result in columns:
+        r, real = result["roles"]["summary"], result["real"]["summary"]
+        lines.append(
+            f"{label:>10}: doc type accuracy {_cell(r['doc_type_accuracy']).strip()}, "
+            f"section role accuracy {_cell(r['role_accuracy']).strip()} ({r['items']} labelled documents); "
+            f"real documents read as briefs: {real['read_as_brief']} of {real['items']}"
+        )
     if model:
         sim, real = (model[part]["summary"]["validator_pass_rate"] for part in ("simulated", "real"))
         if sim is not None and real is not None:
@@ -182,7 +198,10 @@ def cmd_report(args: argparse.Namespace) -> None:
             print(f"WARNING: {len(missing)} prompts have no saved answer in {responses.name}; "
                   "they count as refused. Was the notebook run on this exact bundle?\n")
         (WORK / f"report_{args.name}.json").write_text(json.dumps(
-            {"rules": {p: rules[p]["summary"] for p in rules}, args.name: {p: model[p]["summary"] for p in model}},
+            {"rules": {p: rules[p]["summary"] for p in rules}, args.name: {p: model[p]["summary"] for p in model},
+             # Per document, so a blind test can be reported without anyone reading it.
+             "real_documents": [{"id": i["id"], "doc_type": i["doc_type"], "chunks": len(i["chunks"]),
+                                 "passed": sum(i["passed"])} for i in model["real"]["items"]]},
             indent=2), encoding="utf-8")
         (WORK / f"review_{args.name}.md").write_text(review_sheet(model, args.name, args.review), encoding="utf-8")
     else:
@@ -217,7 +236,10 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--stub-embeddings", action="store_true",
                         help="dry runs only: chunk without loading the MiniLM model")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("prepare").set_defaults(run=cmd_prepare)
+    prepare = commands.add_parser("prepare")
+    prepare.add_argument("--real-dir", help="folder of real documents to score (default: evaluation/real_test); "
+                                            "use evaluation/blind_test for the blind test")
+    prepare.set_defaults(run=cmd_prepare)
     report = commands.add_parser("report")
     report.add_argument("--name", default="baseline", help="which responses_<name>.jsonl to score")
     report.add_argument("--review", type=int, default=30, help="chunks per set in the review sheet")

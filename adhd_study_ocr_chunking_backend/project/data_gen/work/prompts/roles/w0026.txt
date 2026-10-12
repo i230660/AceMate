@@ -1,0 +1,26 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: ENGL 1100: Introduction to Academic Writing / Project Specification: Revising an Argument
+Sections:
+[1] "Background" (1 lines): This project builds on your diagnostic essay. You will revise it, reflect on the changes and check that your word counts meet the limits. Work ...
+[2] "Task 1: Count and Plan" (2 lines): Your diagnostic essay is 1,350 words and the limit is 1,000 words, with a tolerance of 5%. Produce a word budget for each section Produce ...
+[3] "Task 2: Rewrite the Introduction" (2 lines): Rewrite your introduction so that it states a clear thesis. Produce the new introduction Produce a one-sentence explanation of the change Write a paragraph of ...
+[4] "Task 3: Reflect" (2 lines): Write a short reflection on the revision process. Produce a 200-word reflection Produce a list of three changes
+[5] "Assessment Criteria" (1 lines): Clear thesis Logical organisation Accurate word budget Honest reflection
+[6] "Submission Requirements" (1 lines): Submit one.docx named Surname_Revision.docx, no longer than 1,300 words including the reflection. Use MLA referencing and include a Works Cited list.

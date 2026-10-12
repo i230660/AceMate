@@ -1,0 +1,27 @@
+This is the second piece of coursework for HCI 4410 Evaluating Interactive Systems and it is worth 35 per cent of the module mark. It exists because the exam cannot test whether you can actually run an evaluation with real people, and that is the skill most employers ask about. You will evaluate the self-service ticket machine interface built for Northmere Rail, a fictional regional operator. The clickable prototype, which has 23 screens, is linked from the Coursework 2 folder on the module page and runs in any desktop browser at 1280 by 800.
+
+You hand in one evaluation report of no more than 2,500 words, not counting appendices. The report has to contain three things. First, a heuristic evaluation that you carry out alone against Nielsen's ten usability heuristics, in which every problem is tied to a named screen, a named heuristic and a severity rating on the 0 to 4 scale. Second, a think-aloud study with five participants who each attempt the same three tasks: buying an off-peak return to Hallam Cross with a 16-25 railcard, collecting a prepaid ticket using an eight-character reference, and switching the interface language part-way through a purchase. For each task report the completion rate, the mean time on task in seconds and the number of errors, and report a System Usability Scale score for each participant. Third, a redesign of the single worst screen, presented as an annotated wireframe with each change traced back to a finding from the first two parts. Signed consent forms, your task script and the raw timing data go in an appendix.
+
+The report is graded out of 100. The heuristic evaluation carries 30 marks, the user study 30, the redesign and its justification 25, and the quality of writing, referencing and presentation 15. Most marks are lost not through missing sections but through vague findings, so check every finding you write against the table below before you submit.
+
+Aspect	Strong	Weak
+Problem description	On the payment screen the Back button clears the selected railcard without warning (heuristic 3, user control and freedom)	The payment screen is confusing
+Severity rating Severity 3, because it affected 4 of 5 participants and cannot be recovered without restarting the purchase	Severity 3, with no reason given
+Evidence from users	Four of five participants pressed Collect when asked to buy a ticket; mean time on task was 94 seconds Most users struggled with the home screen
+Recommendation Keep the railcard selection when the user goes back, and show it as a removable chip above the fare list	Make the screen more user friendly
+Use of SUS	Mean SUS of 61.5 reported with the range, and compared with the conventional benchmark	Users gave it about 6 out of 10
+
+Before you recruit anyone, work through the three short questions below. They carry no marks, but the week 8 seminar assumes you have done them, and the answers your tutor will be working from are printed here so that you can check yourself.
+
+Q1 What System Usability Scale score is conventionally treated as average?
+Answer: 68 out of 100.
+
+Q2 Which of Nielsen's heuristics is violated when the machine shows only "Error E-4071" after a card is declined?
+Answer: Heuristic 9, help users recognise, diagnose and recover from errors.
+
+Q3 Choose either concurrent or retrospective think-aloud for your study and justify the choice in one sentence.
+Answer: Retrospective think-aloud, because talking while working would inflate the time-on-task figures the report has to include. Concurrent is also acceptable if the student argues that a two-minute purchase is too short for participants to recall their reasoning afterwards.
+
+Participants must be adults who are not in a dependent relationship with you, so do not use anyone you supervise or teach. Each participant signs form E2 before the session begins, and you may record the screen and audio but not faces. Sessions should last no longer than 25 minutes. You do not need separate ethical approval provided you stay within these limits; if you want to test with rail staff or with people who use assistive technology, email the module leader first.
+
+The report is due by 16:00 on Friday 27 November 2026. Upload it as a single PDF to the Coursework 2 dropbox on the module page, named with your student number followed by _CW2, for example 20417733_CW2.pdf. Work arriving late loses 5 marks per working day for up to five working days and after that receives zero. Requests for extensions go to the school office through the online form and not to the module leader, who cannot grant them. Marks and written feedback will be returned within three working weeks, and a sample of reports will be second-marked.

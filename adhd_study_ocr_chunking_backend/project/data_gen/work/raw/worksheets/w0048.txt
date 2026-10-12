@@ -1,0 +1,84 @@
+CS1105 Operating Systems Fundamentals
+Lab Worksheet 7: Race Conditions and Semaphores
+
+Work in the order given. Use wait() and signal() for semaphore operations throughout, as in lectures 13 and 14.
+
+Section 1: Recall
+
+1. State the three conditions that a correct solution to the critical-section problem must satisfy.
+______________________________________________
+______________________________________________
+
+2. Define a race condition in one sentence and give one example of a race from a program you have written or used.
+______________________________________________
+______________________________________________
+
+Two threads share the variable count, which starts at 0, and each runs the statement count = count + 1 exactly 100 000 times with no locking.
+3. Explain why the final value of count can be less than 200 000, referring to the load, add and store steps of the statement.
+______________________________________________
+______________________________________________
+
+Section 2: Correct the code
+
+The function below is from a student's bounded-buffer producer. The buffer holds 8 items; the semaphore empty starts at 8, full starts at 0 and mutex starts at 1.
+
+void produce(int item) {
+    wait(mutex);
+    wait(empty);
+    buffer[in] = item;
+    in = (in + 1) % 8;
+    signal(mutex);
+    signal(full);
+}
+
+4. Rewrite produce() so that it cannot deadlock when the buffer is full.
+______________________________________________
+______________________________________________
+______________________________________________
+
+The matching consumer contains two separate mistakes.
+
+int consume(void) {
+    wait(full);
+    wait(mutex);
+    int item = buffer[out];
+    out = (out + 1) % 6;
+    signal(mutex);
+    signal(full);
+    return item;
+}
+
+5. Correct both faulty lines of consume() and describe what a user of the program would see go wrong if each mistake were left in.
+______________________________________________
+______________________________________________
+______________________________________________
+
+Section 3: Extended task
+
+6. Write pseudocode for a readers-writers lock protecting the access log of a web server, subject to all of the following conditions: any number of reader threads may be inside at the same time; only one writer may hold the lock and no reader may be inside while it does; a writer that is already waiting must not be overtaken by readers that arrive after it; you may use only counting semaphores and integer variables, with no busy waiting; and every wait() must be matched by a signal() on every path through the code, including the path where a reader finds the log empty and returns early.
+______________________________________________
+______________________________________________
+______________________________________________
+______________________________________________
+______________________________________________
+______________________________________________
+
+7. Draw a timeline for two readers and one writer using your lock, with the writer arriving second, and mark on it every point at which a thread blocks.
+(space for timeline)
+
+
+
+Section 4: Check your work
+
+Compare your answers to tasks 4, 5 and 6 with the table before you ask a demonstrator to sign you off.
+
+Criterion	Strong answer	Weak answer
+Order of wait() calls	Waits on the counting semaphore (empty or full) before taking mutex	Takes mutex first, so a blocked thread holds the lock
+Matching signals	Every path, including early returns, releases what it acquired	A return or error path leaves mutex held
+Buffer arithmetic	Index wraps with the same size as the buffer array	Index wraps with a different constant, skipping or overrunning slots
+Fairness to writers	Uses a turnstile or queue semaphore so new readers wait behind a waiting writer	Readers can keep arriving and the writer never runs
+Explanation	Names the interleaving of threads that would cause the fault	Says only that the code "might break"
+
+8. For each row of the table, tick the column your answer to task 6 falls in, and rewrite any part of your pseudocode that falls in the weak column.
+______________________________________________
+______________________________________________

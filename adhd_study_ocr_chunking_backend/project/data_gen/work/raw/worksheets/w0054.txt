@@ -1,0 +1,48 @@
+Statistics: Choosing an Average and Describing Spread
+Teacher copy with model answers
+
+Section 1: Which average?
+
+Read the notes below before starting. There is nothing to write for the notes.
+The mean uses every value, so one extreme value can pull it a long way.
+The median is the middle value when the data are in order, and is not affected by how extreme the end values are.
+The mode is the most common value, and is the only average that makes sense for categories or sizes.
+The range uses only the two end values; the interquartile range uses the middle half of the data.
+
+Data set	Values	Best average	One-sentence reason
+For each data set below, choose the mean, the median or the mode as the best average and justify the choice in one sentence.
+House prices on one street (thousands of pounds)	185, 190, 192, 198, 205, 950	Median, 195	The 950 house is an outlier that pulls the mean up to 320, which is more than five of the six houses cost.
+Shoe sizes sold by a shop on Saturday	5, 6, 6, 7, 7, 7, 7, 8, 9	Mode, 7	The shop needs to know which size to stock most of, and a mean size such as 6.9 cannot be ordered.
+Times in a 100 m heat (seconds)	12.1, 12.4, 12.4, 12.6, 12.8, 13.0	Mean, 12.55	There are no extreme values, so the mean fairly represents all six runners and uses every time.
+Weekly pocket money in a class (pounds)	0, 5, 5, 8, 10, 10, 12, 60	Median, 9	The value of 60 is far from the rest and lifts the mean to 13.75, above seven of the eight pupils.
+
+State the modal shoe size.
+Model answer: 7.
+
+Find the house-price range.
+Model answer: 950 - 185 = 765, that is 765 thousand pounds.
+
+Calculate the mean pocket money.
+Model answer: (0 + 5 + 5 + 8 + 10 + 10 + 12 + 60) / 8 = 110 / 8 = 13.75 pounds.
+
+Find the pocket-money interquartile range.
+Model answer: Lower half is 0, 5, 5, 8, so Q1 = 5. Upper half is 10, 10, 12, 60, so Q3 = 11. IQR = 11 - 5 = 6 pounds.
+
+Choose the range or the interquartile range to describe the spread of the pocket money data, and justify your choice in one sentence.
+Model answer: The interquartile range, because the range of 60 is produced almost entirely by one pupil and says nothing about how spread out the other seven are.
+
+An estate agent's leaflet says "the average house on this street costs 320 thousand pounds"; explain what is misleading about the claim and say how it should be reworded.
+Model answer: The figure is the mean, inflated by a single 950 house, so it suggests a typical price that five of the six houses are well below; it should say "the median price is 195 thousand pounds" or state that one house is excluded.
+
+Section 2: Check your reasons
+
+Compare each one-sentence reason you wrote in the table with the examples below, and improve any that match the weak column.
+
+Feature	Strong justification	Weak justification
+Refers to the data	Names the value or pattern that matters, for example "the 950 is an outlier"	Could apply to any data set, for example "it is the most accurate"
+Names the effect	Says what the outlier does to the mean, with the figure	Says only "the mean is wrong"
+Fits the purpose	Links the average to what it will be used for, such as ordering stock	Ignores who needs the number
+Uses correct terms	Uses outlier, skewed, typical value	Uses "average" without saying which one
+
+A pupil wrote "I chose the mean for house prices because the mean is always best"; say what is wrong with this reason and how to improve it.
+Model answer: It does not look at the data, where one house costs nearly five times the others; a better reason picks the median and points to the 950 outlier and its effect on the mean.

@@ -1,0 +1,47 @@
+PHYS 1101 Mechanics I
+Tutorial Sheet 6: Forces on an Incline
+Tutor answer key. Take g = 9.81 m s-2 throughout.
+
+Read First
+There is nothing to write in this part. Study this method before attempting the questions. Draw only real forces acting on it: weight, normal force, friction, tension and any applied force. Choose axes parallel and perpendicular to the slope, so that the acceleration lies along one axis. Resolve the weight into mg sin(theta) down the slope and mg cos(theta) into the slope. Because there is no acceleration perpendicular to the surface, N = mg cos(theta) when no other force has a perpendicular component. Kinetic friction has magnitude mu_k N and opposes the motion; static friction can take any value up to mu_s N.
+
+Warm-Up
+Q1 State Newton's second law.
+Answer: The net force on a body equals the rate of change of its momentum; for constant mass, F = ma.
+
+Q2: Define impulse.
+Answer: The product of a force and the time for which it acts, equal to the change in momentum. Unit: N s.
+
+Question 3 Give the SI unit of torque.
+Answer: The newton metre, N m.
+
+Q4 Is kinetic friction a conservative force?
+Answer: No. The work it does depends on the path taken.
+
+Incline Problems
+Q5: A 4.0 kg block slides down a slope inclined at 30 degrees to the horizontal. The coefficient of kinetic friction is 0.20. Find the acceleration of the block.
+Answer: N = mg cos 30 = 4.0 x 9.81 x 0.866 = 33.98 N. Friction = 0.20 x 33.98 = 6.80 N up the slope. Weight component down the slope = 4.0 x 9.81 x 0.500 = 19.62 N. Net force = 19.62 - 6.80 = 12.82 N. a = 12.82 / 4.0 = 3.2 m s-2 down the slope.
+
+Question 6 The same block is released from rest at the top of a frictionless ramp of vertical height 1.25 m. Choose either energy conservation or constant-acceleration kinematics to find its speed at the bottom, and justify your choice in one sentence.
+Answer: Energy conservation, because the speed depends only on the height dropped and neither the slope length nor the angle is given. v = sqrt(2gh) = sqrt(2 x 9.81 x 1.25) = sqrt(24.5) = 4.95 m s-1.
+
+Q7 A student's free-body diagram for Q5 shows four arrows: weight, normal force, friction and an arrow labelled "ma" pointing down the slope. Identify the error and say how to prevent it.
+Answer: "ma" is not a force; it is the result of the net force. Prevent it by asking of every arrow "which object exerts this force?" and by drawing the acceleration separately, beside the diagram.
+
+Q8: Choose the better pair of axes for Q5, horizontal and vertical or parallel and perpendicular to the slope, and justify in one sentence.
+Answer: Parallel and perpendicular, because the acceleration then has a single component and only the weight needs resolving.
+
+Question 9 Find the minimum coefficient of static friction needed for the block to stay at rest on the 30 degree slope.
+Answer: At the point of slipping, mg sin(theta) = mu_s mg cos(theta), so mu_s = tan 30 = 0.58.
+
+Checking Your Diagrams
+Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.
+Answer: Expect all six strong features; the commonest miss is a vertical normal force.
+
+Feature	Weak diagram	Strong diagram
+Body	Detailed sketch of block and slope with arrows scattered around it	Body isolated as a dot or box, with the slope shown only as a reference line
+Weight	Drawn perpendicular to the slope	Drawn vertically downward and labelled mg = 39.2 N
+Normal force	Drawn vertically upward, equal to mg	Drawn perpendicular to the surface and labelled N = 34.0 N
+Friction	Missing, or pointing down the slope	Drawn up the slope, opposing the motion, labelled 6.8 N
+Extra arrows	Includes "ma" or "force of motion"	Only real forces; acceleration shown beside the diagram
+Axes	Not shown	x along the slope, y perpendicular to it, both labelled

@@ -1,0 +1,99 @@
+{
+  "rules": {
+    "simulated": {
+      "items": 43,
+      "chunks_out": 43,
+      "validator_pass_rate": 0.0,
+      "has_model_title_and_done_when": 0.0,
+      "model_calls": 0,
+      "answers_refused": null,
+      "bad_format": null,
+      "refused_by_reason": {},
+      "validator_failures": {
+        "missing_done_when": 43,
+        "title_not_verb_first": 43,
+        "two_deliverables": 8
+      },
+      "split_accuracy": 0.767,
+      "split_precision": null,
+      "split_recall": 0.0,
+      "split_points_exact": 0.0,
+      "gold_splits": 10
+    },
+    "real": {
+      "items": 13,
+      "chunks_out": 390,
+      "validator_pass_rate": 0.0,
+      "has_model_title_and_done_when": 0.0,
+      "model_calls": 0,
+      "answers_refused": null,
+      "bad_format": null,
+      "refused_by_reason": {},
+      "validator_failures": {
+        "duplicate": 1,
+        "duplicate_title": 23,
+        "missing_done_when": 390,
+        "title_in_body": 184,
+        "title_not_verb_first": 362,
+        "title_too_long": 54,
+        "title_truncated": 189,
+        "two_deliverables": 22
+      },
+      "chunks_added_by_splits": 0
+    }
+  },
+  "finetuned": {
+    "simulated": {
+      "items": 43,
+      "chunks_out": 53,
+      "validator_pass_rate": 0.906,
+      "has_model_title_and_done_when": 0.925,
+      "model_calls": 62,
+      "answers_refused": 0.065,
+      "bad_format": 0.0,
+      "refused_by_reason": {
+        "title_not_verb_first": 2,
+        "title_too_long": 2
+      },
+      "validator_failures": {
+        "missing_done_when": 4,
+        "title_in_body": 2,
+        "title_not_verb_first": 3,
+        "title_truncated": 2,
+        "two_deliverables": 1
+      },
+      "split_accuracy": 0.977,
+      "split_precision": 1.0,
+      "split_recall": 0.9,
+      "split_points_exact": 0.9,
+      "gold_splits": 10
+    },
+    "real": {
+      "items": 13,
+      "chunks_out": 399,
+      "validator_pass_rate": 0.742,
+      "has_model_title_and_done_when": 0.792,
+      "model_calls": 406,
+      "answers_refused": 0.214,
+      "bad_format": 0.015,
+      "refused_by_reason": {
+        "bad_format": 6,
+        "duplicate_title": 6,
+        "split_part_too_short": 4,
+        "title_in_body": 2,
+        "title_not_verb_first": 47,
+        "title_too_long": 22
+      },
+      "validator_failures": {
+        "duplicate": 1,
+        "missing_done_when": 83,
+        "title_in_body": 48,
+        "title_not_verb_first": 77,
+        "title_too_long": 8,
+        "title_truncated": 48,
+        "two_deliverables": 22
+      },
+      "chunks_added_by_splits": 9
+    }
+  }
+}

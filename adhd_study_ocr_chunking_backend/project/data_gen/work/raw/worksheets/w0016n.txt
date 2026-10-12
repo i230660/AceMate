@@ -1,0 +1,18 @@
+PHYS 1101: Mechanics
+Problem Sheet 3: Forces and Motion
+
+Background: this sheet is worth 5% of the module, is due in the tutorial in week 7 and may be discussed with classmates, but the work you hand in must be your own.
+
+Read the instructions below, then complete the table. A block of mass 2.0 kg is pushed along a horizontal surface. For each row, state the net force condition and the type of motion. Use g = 9.8 m/s^2 where needed.
+Applied force (N) Friction (N) Net force (N) Motion description
+10 10
+15 10
+0 5
+2. State Newton’s second law in one line.
+3. Give the SI unit of momentum.
+CS-301 Tutorial 1
+4. Choose between “mass” and “weight” for the quantity measured in newtons, and justify your choice in one sentence.
+5. State the net acceleration for row 2 and show the calculation.
+
+6. A ball is thrown horizontally at 12 m/s from a 20 m cliff. Calculate the time of flight and draw the trajectory.
+7. Choose one assumption you made about air resistance and state the effect it has on your answer in one sentence.

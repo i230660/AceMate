@@ -1,0 +1,30 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: Biology, Year 12 / Unit 4 Ecology: Team Field Investigation / Deliverable: Biodiversity Survey ...
+Metadata labels: Due, Weight, Format, Graded On, Team Size
+Sections:
+[1] "Why This Investigation Exists" (1 lines): The meadow behind the sports hall is mown on one side every three weeks and left uncut on the other until August. That gives us ...
+[2] "Component 1: Sampling Plan" under "Required Components" (1 lines): A labelled sketch map of the meadow showing both sample areas A written method for placing ten quadrats in each area The method must use ...
+[3] "Component 2: Results" under "Required Components" (8 lines, table with columns The completed raw data sheet | A Simpson's index of diversity for each area; 7 rows): Full working must be shown for at least one of the two areas | Component 3: Risk Assessment
+[4] "Submission Checklist" under "Required Components" (5 lines, 5 bullets): - All four names and the teaching group are on the front page - The sketch map has a scale and a north arrow - ...
+[5] "Section 1. What the Results Component Contains" under "Addendum: Getting the Results Component Right" (6 lines, 5 bullets): The Results component includes: - a tally of individuals of each species in each quadrat - a totals row for each area - Simpson's index ...
+[6] "Section 2. Calculating Simpson's Index Step by Step" under "Addendum: Getting the Results Component Right" (7 lines, 6 numbered): Use D = 1 - sum of (n / N) squared, where n is the number of individuals of one species and N is the ...
+[7] "Section 3. Worked Example: Before and After" under "Addendum: Getting the Results Component Right" (2 lines): Before: The uncut side had more types of plants so it was more diverse. After: The uncut area contained 9 species and had a Simpson's ...
+[8] "Section 4. Practice Questions" under "Addendum: Getting the Results Component Right" (17 lines): Complete these individually before the first fieldwork date and bring them with you. Q1 A mown-area sample contains 12 daisies, 6 dandelions and 2 white ...
+[9] "Section 5. Self-Check" under "Addendum: Getting the Results Component Right" (4 lines, 4 bullets): - Do your n values add up to N? - Is your index between 0 and 1? - Have you used the same quadrat size ...

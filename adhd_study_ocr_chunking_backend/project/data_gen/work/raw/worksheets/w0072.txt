@@ -1,0 +1,51 @@
+COMP 4417 Advanced Database Systems
+Tutorial 7: Estimating the Cost of an Index Lookup
+
+About This Sheet
+This tutorial sheet is formative. It is not handed in and carries no marks, but questions of this kind have made up roughly a quarter of the final examination in each of the last three years. Attempt it before the Week 9 tutorial. Worked solutions will be posted on the module page on the Monday after the tutorial. You will need a calculator; a laptop is not required.
+
+Reading Passage
+A B+-tree index stores keys in sorted order across fixed-size pages. Every internal page holds keys and child pointers, so the number of children per page, called the fanout, depends on the page size and on the width of a key plus a pointer. With 8 KB pages, an 8-byte integer key and an 8-byte pointer, an internal page holds roughly 500 entries once the page header is allowed for. A high fanout keeps the tree shallow: a lookup reads one page per level, so even a table of ten million rows is normally reached in three or four page reads. Leaf pages are linked to their neighbours, which makes a range scan cheap inside the index itself. The expensive part comes afterwards. In an unclustered index each matching entry points to a heap page that may be anywhere on disk, so fetching k matching rows can cost up to k random page reads. A sequential scan, by contrast, reads every heap page exactly once, in order. The optimiser therefore prefers the index only when the predicate is selective enough.
+
+Questions
+Use these figures throughout. The table ORDERS holds 10,000,000 rows of 100 bytes each. Treat every page as having 8,000 usable bytes. A leaf entry in the index on order_id is 16 bytes, leaf pages are kept 80% full, and the internal fanout is 500. Show your working for every numerical answer.
+
+1. How many rows fit on one heap page, and how many heap pages does ORDERS occupy?
+Working:
+
+Answer:
+
+2. How many index entries does a leaf page hold at 80% occupancy, and how many leaf pages does the index need?
+Working:
+
+Answer:
+
+3. Using the fanout of 500, work out how many levels the B+-tree has, counting the root and the leaf level.
+Working:
+
+Answer:
+
+4. How many page reads does a lookup of a single order_id cost, including the read of the heap page?
+Answer:
+
+5. Assume that the index on customer_region is unclustered, that the index pages themselves can be ignored, and that every matching row costs one page read. What fraction of the rows must a predicate match before the sequential scan becomes the cheaper plan?
+Working:
+
+Answer:
+
+6. Now suppose a random page read costs four times as much as a sequential one. Recalculate the break-even fraction from question 5.
+Working:
+
+Answer:
+
+7. In two sentences, explain why the answer to question 5 would change if the index were clustered.
+Answer:
+
+Table to Complete
+Fill in the empty cells for a range query on ORDERS using the unclustered index and the assumptions of question 5. The first column gives the selectivity of the predicate.
+
+Selectivity	Rows matched	Index plan cost (page reads)	Sequential scan cost (page reads)	Cheaper plan
+0.01%				
+0.1%				
+1%				
+5%				

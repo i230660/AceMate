@@ -22,6 +22,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
+from app.chunking.brief import brief_chunks
 from app.chunking.refine import (
     INSTRUCTIONS,
     RefinementError,
@@ -30,6 +31,7 @@ from app.chunking.refine import (
     refine_chunks,
     split_units,
 )
+from app.chunking.roles import decide
 from app.chunking.validator import validate_chunks
 from app.models.schemas import Chunk
 
@@ -71,6 +73,7 @@ class Tally:
     def __init__(self) -> None:
         self.calls = 0
         self.refused: Counter = Counter()
+        self.roles_refused = 0
 
     def wrap(self, generate: Generate) -> Generate:
         def counted(prompt: str) -> str:
@@ -80,6 +83,9 @@ class Tally:
 
     def on_error(self, _chunk: Chunk, error: RefinementError) -> None:
         self.refused.update(error.reasons)
+
+    def on_role_error(self, _error) -> None:
+        self.roles_refused += 1
 
 
 def _score_simulated(row: dict, generate: Optional[Generate], tally: Tally) -> dict:
@@ -116,13 +122,23 @@ def _score_simulated(row: dict, generate: Optional[Generate], tally: Tally) -> d
     }
 
 
-def _score_real(sheet: dict, generate: Optional[Generate], tally: Tally) -> dict:
-    """One real worksheet: refine every chunk, validate the whole sheet."""
-    chunks = [Chunk(**c) for c in sheet["chunks"]]
+def _score_real(sheet: dict, generate: Optional[Generate], role_model: Optional[Generate], tally: Tally) -> dict:
+    """
+    One real document, through the whole pipeline: worksheet or brief and
+    section roles (model or rules), then chunking, then refinement, then the
+    validator. A worksheet's chunks are computed beforehand (they need the
+    embedding model); a brief's are assembled here from the roles.
+    """
+    decision = decide(sheet["cleaned"], role_model, tally.on_role_error)
+    if decision.doc_type == "brief":
+        chunks = brief_chunks(decision.front, decision.sections)
+    else:
+        chunks = [Chunk(**c) for c in sheet["worksheet_chunks"]]
     result = refine_chunks(chunks, tally.wrap(generate), tally.on_error) if generate else chunks
-    report = validate_chunks(result)
+    report = validate_chunks(result, decision.doc_type)
     return {
         "id": sheet["id"],
+        "doc_type": decision.doc_type,
         "chunks_before": len(chunks),
         "chunks": [asdict(c) for c in result],
         "passed": [c.passed for c in report.chunks],
@@ -158,7 +174,34 @@ def _summarise(items: List[dict], tally: Tally, simulated: bool) -> dict:
     else:
         before = sum(i["chunks_before"] for i in items)
         summary["chunks_added_by_splits"] = len(chunks) - before
+        summary["read_as_brief"] = sum(1 for i in items if i["doc_type"] == "brief")
+        summary["role_answers_refused"] = tally.roles_refused
     return summary
+
+
+def _score_roles(row: dict, role_model: Optional[Generate], tally: Tally) -> dict:
+    """One labelled document: compare the document type and roles with the gold label."""
+    gold = json.loads(row["completion"])
+    decision = decide(row["cleaned"], role_model, tally.on_role_error)
+    roles = [s.role for s in decision.sections if not s.container]
+    return {
+        "id": row["id"],
+        "source": decision.source,
+        "doc_type_correct": decision.doc_type == gold["doc_type"],
+        "roles_correct": sum(1 for p, g in zip(roles, gold["roles"]) if p == g),
+        "roles_total": len(gold["roles"]),
+        "confusions": [f"{g}->{p}" for p, g in zip(roles, gold["roles"]) if p != g],
+    }
+
+
+def _summarise_roles(items: List[dict], tally: Tally) -> dict:
+    return {
+        "items": len(items),
+        "doc_type_accuracy": _rate(sum(i["doc_type_correct"] for i in items), len(items)),
+        "role_accuracy": _rate(sum(i["roles_correct"] for i in items), sum(i["roles_total"] for i in items)),
+        "role_answers_refused": tally.roles_refused,
+        "top_confusions": dict(Counter(c for i in items for c in i["confusions"]).most_common(8)),
+    }
 
 
 def _rate(part: int, whole: int) -> Optional[float]:
@@ -170,12 +213,22 @@ def evaluate(inputs: dict, generate: Optional[Generate]) -> dict:
     Run one system over the simulated test set and the real worksheets.
     `generate=None` is the rule-only system: no model, nothing refined.
     """
+    # Few-shot examples are for the chunk task only; the role task is
+    # prompted as it is served.
     model = (lambda prompt: generate(with_examples(prompt, inputs["examples"]))) if generate else None
     results = {}
-    for name, score, simulated in (("simulated", _score_simulated, True), ("real", _score_real, False)):
-        tally = Tally()
-        items = [score(item, model, tally) for item in inputs[name]]
-        results[name] = {"summary": _summarise(items, tally, simulated), "items": items}
+
+    tally = Tally()
+    items = [_score_simulated(row, model, tally) for row in inputs["simulated"]]
+    results["simulated"] = {"summary": _summarise(items, tally, True), "items": items}
+
+    tally = Tally()
+    items = [_score_real(sheet, model, generate, tally) for sheet in inputs["real"]]
+    results["real"] = {"summary": _summarise(items, tally, False), "items": items}
+
+    tally = Tally()
+    items = [_score_roles(row, generate, tally) for row in inputs.get("roles", [])]
+    results["roles"] = {"summary": _summarise_roles(items, tally), "items": items}
     return results
 
 

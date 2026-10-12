@@ -1,4 +1,4 @@
-Write one realistic worksheet that a teacher or lecturer would hand out. It will be used to test software that reads worksheets, so it has to look like a real handout, not like an example made for a program.
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
 
 Subject: {{subject}}
 Level: {{level}}

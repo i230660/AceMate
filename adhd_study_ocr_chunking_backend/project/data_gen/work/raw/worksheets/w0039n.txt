@@ -1,0 +1,40 @@
+CS 1204 Operating Systems
+Tutorial 6: CPU scheduling
+
+About this tutorial
+
+Tutorials 5 to 8 together make up the 10 per cent participation component of CS 1204, and each sheet is checked for a genuine attempt rather than marked for correctness. This sheet follows lectures 11 and 12 on short-term scheduling. It is here because scheduling questions have appeared on every final paper for the last four years and are usually answered badly, mostly through arithmetic slips in waiting-time calculations. You will need grid paper and a ruler. The algorithms referred to are first come first served (FCFS), shortest job first (SJF), shortest remaining time first (SRTF), round robin (RR), preemptive priority and the multilevel feedback queue. Throughout, assume a context switch costs nothing unless a task says otherwise.
+
+Scheduling tasks
+
+Workload	Candidate algorithms	Your choice	One-sentence justification
+For each workload below, choose ONE of the candidate algorithms and justify the choice in a single sentence.
+Overnight payroll run of 400 batch jobs with known run times and no interactive users	FCFS, SJF, RR		
+Shared teaching server with 60 students typing commands in terminals	FCFS, SJF, RR with a 20 ms quantum		
+Engine control unit in which the ignition task must run every 5 ms	RR, preemptive priority, FCFS		
+Laptop playing a video while a large compile runs in the background	Multilevel feedback queue, FCFS, non-preemptive SJF		
+Print spooler feeding a single printer	FCFS, RR, SRTF		
+
+The remaining tasks use this set of processes, all of which are CPU-bound.
+
+Process	Arrival time (ms)	Burst time (ms)
+P1	0	8
+P2	1	4
+P3	2	9
+P4	3	5
+
+Draw the Gantt chart for FCFS and calculate the waiting time of each process.
+
+Calculate the average turnaround time under FCFS.
+
+Draw the Gantt chart for SRTF and calculate the average waiting time.
+
+Draw the Gantt chart for round robin with a quantum of 3 ms and calculate the average waiting time; the completed sheet goes in the grey box outside room B214 before 10:00 on Thursday 5 November, and charts drawn freehand will not be checked, so use the grid paper and mark every context switch with a vertical line.
+
+Explain in two sentences why SRTF gives a lower average waiting time than FCFS for this set of processes.
+
+State what happens to round robin as the quantum becomes very large.
+
+Repeat the round robin average waiting time calculation assuming each context switch now costs 1 ms.
+
+Choose the quantum, 1 ms or 10 ms, that you would use on the teaching server in the table and justify it in one sentence.

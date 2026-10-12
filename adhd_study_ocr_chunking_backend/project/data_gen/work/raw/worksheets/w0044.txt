@@ -1,0 +1,41 @@
+Year 11 Computer Science
+Operating systems: memory and storage
+
+Checklist
+
+Work down the list in order and tick each item when it is done. Items that say "read" or "prepare" need nothing written on this sheet.
+
+1) Read pages 84 to 87 of the textbook, on how an operating system manages memory.
+
+2) For each job in the table at the bottom of this sheet, write one example of the operating system doing that job that you could actually see on a school PC.
+
+3) Prepare for the practical: log in, open Task Manager and find the Processes tab.
+
+4) State in one line what the kernel of an operating system is.
+
+5) State what the abbreviation GUI stands for.
+
+6) A program needs 10 MB of memory and the operating system divides memory into pages of 4 KB; work out how many pages the program needs, showing each step (1 MB = 1024 KB).
+
+7) A 16 GB memory stick is used for photos that average 3.2 MB each; work out how many photos fit, taking 1 GB as 1000 MB and showing your working.
+
+8) Rewrite the following paragraph so that every statement in it is correct: "Virtual memory is extra RAM that the computer downloads when it runs out. It is faster than real RAM because it is kept on the hard disk. When RAM is full, the operating system deletes the oldest program to make space."
+
+9) Correct this statement in one sentence: "A device driver is a person who installs new hardware."
+
+10) Choose whether a command line interface or a graphical interface is better for a technician setting up 200 identical PCs and give your reason in one sentence.
+
+11) A PC with 4 GB of RAM becomes very slow when 30 browser tabs are open and the disk light flashes constantly; identify the cause and suggest one way to reduce it.
+
+12) Read the note below before you fill in the table.
+
+Note: an operating system is the software that sits between the hardware and the applications. A good example names something specific. "It manages files" is too vague; "File Explorer shows my Homework folder with the size and date of each file" is specific. If you are working at home, use your own computer or phone and say which it is.
+
+Job of the operating system	Example seen on a school PC
+Memory management	
+Processor scheduling (multitasking)	
+File management	
+User accounts and security	
+Managing peripherals with device drivers	
+
+13) Prepare three questions about anything on this sheet that you are unsure of, ready for the start of next lesson.

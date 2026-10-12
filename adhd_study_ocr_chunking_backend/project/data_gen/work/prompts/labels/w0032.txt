@@ -1,0 +1,201 @@
+A worksheet has been cut into small steps for a student with ADHD. Each step is shown alone on a screen with a title, the task text, a "Done when:" line and a timer. Your job is to label every step below. The labels will be used as training data, so follow the format exactly.
+
+Each step's text is split into numbered units. For every step, give a JSON object with these keys:
+
+"title": at most 6 words, starting with an action verb, for example "Rewrite the survey question" or "Pick method: course sections case". Name what is specific to this step, so no two steps of the worksheet share a title. Do not copy a phrase from the step's text and do not end with "...".
+
+"done_when": one short line that completes the sentence "Done when: ...", saying what the student will have produced, for example "you've written one sentence naming the method and why". Do not start it with "Done when". Describe the form of the finished work, never its content: the student sees this line before they start, so it must not give the answer or any part of it ("you've written the decimal value", not "you've written the decimal value 11").
+
+"needs_split": true if the step asks for two or more separate outputs, otherwise false. Choosing something and giving its reason is one output. Diagnosing a problem and saying how to reduce it is one output. Showing your working is part of the same output. A step is only worth splitting if each part can be understood on its own screen.
+
+"split_points": if needs_split is true, the numbers of the units where a new step should begin, in ascending order (never 1). If needs_split is false, []. A split can only fall between two numbered units. If the two outputs sit inside one unit, set needs_split to false.
+
+"parts": only when needs_split is true. One object per resulting part, in order, each with its own "title" and "done_when" written for that part alone. The number of parts is one more than the number of split points.
+
+A step that is only something to read still gets an action title ("Read the lab safety notes") and a "Done when" the student can check ("you can state the three safety rules without looking").
+
+Examples:
+
+Shared instruction: For each case, pick the best research method and give a one-sentence reason.
+Step:
+[1] Case: How common is difficulty finding available course sections across a cohort?
+ANSWER: {"title": "Pick method: course sections case", "done_when": "you've named one method and written one sentence saying why it fits.", "needs_split": false, "split_points": []}
+
+Shared instruction: For each scenario, name the bias risk and say how you would reduce it.
+Step:
+[1] Scenario: The team interviews only its close friends about their gift-giving habits.
+ANSWER: {"title": "Diagnose bias: friends-only interviews", "done_when": "you've named the bias and written one way to reduce it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Weak survey item: "How frustrating and time-consuming is course registration?" Rewrite it so that it is neutral and has a clear scale.
+[2] Weak mitigation: "Bias may occur." Rewrite it so that it names the bias and how to reduce it.
+ANSWER: {"title": "Rewrite survey item and mitigation", "done_when": "you've rewritten both the survey item and the mitigation.", "needs_split": true, "split_points": [2], "parts": [{"title": "Rewrite the survey question", "done_when": "you've written one neutral question with a clear scale."}, {"title": "Rewrite the bias mitigation", "done_when": "you've named the bias and said how you will reduce it."}]}
+
+Shared instruction: For each scenario, choose the most suitable normal form and justify your choice in one sentence.
+Step:
+[1] Scenario: A table stores each customer's phone numbers as a comma-separated list in one column.
+ANSWER: {"title": "Choose normal form: phone list", "done_when": "you've named a normal form and given one sentence of justification.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Query: SELECT name FROM students WHERE enrolment_year = 2024 ORDER BY name;
+[2] Pick the best index for this query
+[3] and justify it in one sentence.
+ANSWER: {"title": "Pick index: enrolment year query", "done_when": "you've named one index and written one sentence justifying it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Draw the state diagram for a process moving between ready, running and blocked.
+[2] Then list two events that move a process from running to blocked.
+ANSWER: {"title": "Draw and explain process states", "done_when": "you've drawn the diagram and listed two events.", "needs_split": true, "split_points": [2], "parts": [{"title": "Draw the process state diagram", "done_when": "you've drawn all three states with arrows between them."}, {"title": "List two blocking events", "done_when": "you've written two events that block a running process."}]}
+
+Step:
+[1] Q3. Find the derivative of f(x) = 3x^2 sin(x) using the product rule.
+[2] Show each step.
+ANSWER: {"title": "Find derivative: product rule function", "done_when": "you've written the derivative with every step of working shown.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Write one paragraph of about 120 words arguing whether social media has improved political debate.
+[2] Use at least one piece of evidence.
+ANSWER: {"title": "Draft the social media paragraph", "done_when": "you've written about 120 words that include one piece of evidence.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Read the safety notes before you start: wear goggles at all times, tie back long hair, and never heat a sealed container.
+ANSWER: {"title": "Read the lab safety notes", "done_when": "you can state the three safety rules without looking.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Scenario: The thermometer was read while still touching the bottom of the beaker.
+[2] Identify the source of error
+[3] and suggest how to avoid it.
+ANSWER: {"title": "Diagnose error: thermometer on beaker", "done_when": "you've named the error and written one way to avoid it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] State the null hypothesis for this test: does the new fertiliser change mean crop yield?
+ANSWER: {"title": "State the fertiliser null hypothesis", "done_when": "you've written the null hypothesis as one sentence or equation.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Label the diagram of the plant cell with its six main organelles
+[2] and
+[3] then write two sentences comparing the roles of the chloroplast and the mitochondrion.
+ANSWER: {"title": "Label and compare cell organelles", "done_when": "you've labelled the diagram and written the comparison.", "needs_split": true, "split_points": [2], "parts": [{"title": "Label the plant cell organelles", "done_when": "all six organelles on the diagram have a label."}, {"title": "Compare chloroplast and mitochondrion roles", "done_when": "you've written two sentences comparing the two organelles."}]}
+
+Step:
+[1] The acceleration of the trolley increased when we added mass to the hanger because…
+ANSWER: {"title": "Explain the trolley's acceleration", "done_when": "you've finished the sentence with a reason based on force.", "needs_split": false, "split_points": []}
+
+Shared instruction: Rewrite each snippet so that it follows the style guide.
+Step:
+[1] Snippet: def f(a,b): return a+b
+ANSWER: {"title": "Rewrite snippet: two-argument function", "done_when": "the function has a clear name, spacing and a docstring.", "needs_split": false, "split_points": []}
+
+Now label these 18 steps. Return only a JSON array with exactly 18 objects, in the same order as the steps, and nothing before or after it.
+
+STEP 1
+Step:
+[1] Computing and Digital Design, Year 12
+[2] Read the passage below carefully.
+
+STEP 2
+Step:
+[1] You do not need to write anything for this part.
+
+STEP 3
+Step:
+[1] In 1954 the psychologist Paul Fitts measured how long people took to move a stylus between two metal plates.
+[2] He found that the time depended on only two things: how far away the target was and how wide it was.
+
+STEP 4
+Step:
+[1] Designers now call this Fitts's law.
+[2] It is usually written as MT = a + b x ID, where MT is the movement time in seconds, and a and b are constants found by testing real users with a particular device.
+[3] ID is the index of difficulty, measured in bits, and is calculated as ID = log2(D / W + 1), where D is the distance to the centre of the target and W is the width of the target along the direction of movement.
+[4] A far, small target has a high ID and is slow to hit.
+[5] A near, large target has a low ID and is quick.
+[6] This is why the corners and edges of a desktop screen are so useful: the pointer stops there, so the target behaves as if it were very wide.
+[7] It also explains why phone guidelines ask for large touch targets.
+[8] This sheet is practice for the interface design test in week 9.
+
+STEP 5
+Step:
+[1] It is not collected and it does not count towards your grade, but the test will contain a calculation of the same kind.
+
+STEP 6
+Step:
+[1] Use a = 0.10 s and b = 0.15 s per bit for every calculation on this sheet.
+
+STEP 7
+Step:
+[1] State what the letters D and W stand for in Fitts's law.
+[2] Answer:
+[3] A Save button is 16 mm wide and its centre is 240 mm from the pointer; calculate its index of difficulty and its predicted movement time, showing each step.
+[4] Working:
+
+STEP 8
+Step:
+[1] The same button is moved so that it is only 48 mm from the pointer; work out the new movement time, showing your steps.
+
+STEP 9
+Step:
+[1] Working:
+[2] Explain why a menu bar fixed to the top edge of the screen is quicker to reach than one floating 20 mm below the edge.
+[3] Answer:
+
+STEP 10
+Step:
+[1] A music app has a 4 mm wide Delete Playlist icon placed right beside the Play button; describe the problem this causes
+[2] and sketch a revised layout of the two controls.
+
+STEP 11
+Step:
+[1] Answer
+[2] and sketch:
+[3] Rewrite this guideline in plain language for a Year 8 student
+[4] and give one example of an app that follows it: "Frequently used targets should have a low index of difficulty."
+[5] Answer:
+
+STEP 12
+Step:
+[1] Complete the table for the four targets on the school library kiosk.
+
+STEP 13
+Shared instruction: The pointer starts at the centre of the screen each time.
+Part B: Questions and table
+Step:
+[1] Target
+[2] Distance D (mm)
+[3] Width W (mm)
+[4] D / W + 1
+[5] ID (bits)
+[6] Predicted MT (s)
+
+STEP 14
+Shared instruction: Part B: Questions and table
+Step:
+[1] Search box
+[2] 140
+[3] 20
+
+STEP 15
+Shared instruction: Part B: Questions and table
+Step:
+[1] Log out link
+[2] 310
+[3] 10
+
+STEP 16
+Shared instruction: Part B: Questions and table
+Step:
+[1] Home icon
+[2] 45
+[3] 15
+
+STEP 17
+Shared instruction: Part B: Questions and table
+Step:
+[1] Help button
+[2] 210
+[3] 30
+
+STEP 18
+Step:
+[1] Name the target in the table that is hardest to hit
+[2] and give one change to the kiosk screen that would make it easier.
+[3] Answer:

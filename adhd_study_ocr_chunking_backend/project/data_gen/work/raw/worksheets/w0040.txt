@@ -1,0 +1,42 @@
+COMP 4032 Advanced Python
+Week 9 lab checklist: performance, profiling and concurrency
+
+Section 1: What this lab is
+
+- This lab is formative: it carries no marks, and nothing is submitted.
+- It prepares you for Question 3 of the January exam, which always asks you to diagnose a slow or unsafe program.
+- The lab runs in room 2.14 on Tuesday from 14:00 to 16:00, and the demonstrators are there for the full two hours.
+- Python 3.12 is installed on the lab machines; the starter file sensor_log.py is in the week 9 folder.
+
+Section 2: Before you arrive
+
+1. Read sections 1 to 3 of the cProfile documentation and the lecture 17 slides on the global interpreter lock.
+2. Read the starter file sensor_log.py from top to bottom without running it.
+3. Prepare a virtual environment and install line_profiler and pytest into it.
+4. Prepare a CSV of 20,000 synthetic sensor readings using the generator script provided, and note the random seed you used.
+
+Section 3: Work these out on paper
+
+5. The function find_duplicates compares every pair of the n = 20,000 records exactly once; work out the number of comparisons, n(n - 1)/2, and estimate the run time at 50 nanoseconds per comparison, showing each step.
+
+6. Work out the worst-case number of comparisons for a binary search over 1,000,000 sorted readings, showing how you obtain it.
+
+7. A list of 20,000 Python floats stores an 8-byte pointer per element and each float object occupies 24 bytes; work out the approximate memory used in kilobytes and compare it with an array of 8-byte doubles.
+
+8. Rewriting find_duplicates to use a set makes it O(n); estimate the speed-up factor for n = 20,000, stating the assumption you make about the cost of one set lookup.
+
+Section 4: Find the risks, then write up
+
+Each of the following lines appears in sensor_log.py. For each one, say what is wrong or risky and how you would fix or reduce it.
+
+9. def add_reading(value, log=[]):
+10. if 0.1 + 0.2 == 0.3:
+11. except: pass
+12. threshold = eval(input("Threshold: "))
+13. counter += 1, executed in eight threads with no lock.
+14. Four threading.Thread workers are started to speed up a pure-Python checksum loop.
+
+- Profile the original program with cProfile and record the three functions with the highest cumulative time.
+- Write a pytest test that fails on the original add_reading and passes on your corrected version.
+- Write a short paragraph, about 100 words, explaining why multiprocessing helps item 14 but threading does not.
+- Keep your notes; the exam allows one handwritten A4 sheet.

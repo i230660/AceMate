@@ -1,0 +1,43 @@
+PSYC 1010 Research Methods in Psychology
+Seminar Worksheet 4: Ethics and Threats to Validity
+
+S0 Read First
+Read the sections on informed consent, deception and debriefing in the British Psychological Society Code of Human Research Ethics (pages 15 to 24 of the course reader).
+There is nothing to write for S0.
+For the table of cases in S1, the last two columns are yours: in the first, name the main ethical problem in the study as described; in the second, give one practical change that would remove or reduce it.
+Keep in mind the two studies discussed in Tuesday's lecture. In Milgram's 1963 obedience study, 26 of 40 participants (65%) continued to the 450-volt switch, and many showed visible distress. In the 1971 Stanford prison simulation, a study planned for two weeks was stopped after six days. Neither would pass a modern ethics committee in its original form, but each fails for different reasons, and the cases below are meant to make you separate those reasons.
+
+S1 Ethics Cases
+Work in pairs. Ten minutes.
+No.	Study as described	Main problem	Change that fixes or reduces it
+1)	First-year students are told that taking part in their lecturer's experiment is the only way to earn 5% course credit	____	____
+2)	Participants are told a study is about "puzzle solving"; it actually measures how they react to an insulting confederate	____	____
+3)	A researcher records conversations in a hospital waiting room and publishes quotes with first names and ward numbers	____	____
+4)	Children aged 8 complete an anxiety questionnaire at school after only the head teacher has agreed	____	____
+5)	Participants shown distressing accident footage are thanked and sent home with no explanation	____	____
+
+S2 Design Cases
+Each row describes a design with a flaw that threatens internal validity. Name the threat, then say how to control it.
+No.	Design as described	Threat	How to control it
+1)	All participants do the easy memory task first and the hard one second	____	____
+2)	The caffeine group is tested at 9 am and the placebo group at 4 pm	____	____
+3)	The experimenter who scores aggression knows which children watched the violent film	____	____
+4)	Volunteers choose for themselves whether to join the meditation group or the control group	____	____
+5)	Of 60 people who start an eight-week therapy trial, 22 drop out, mostly from the treatment arm	____	____
+
+S3 Quick Answers
+1) Define informed consent.
+Answer:
+2) Name one counterbalancing method.
+Answer:
+3) State Milgram's obedience rate.
+Answer:
+4) What is a double-blind procedure?
+Answer:
+
+S4 Written Response
+1) Write a paragraph of 150 to 200 words arguing whether the deception in case 2 of S1 could be justified, referring to at least one named ethical principle and to what a debrief would need to include.
+Paragraph:
+
+2) In two or three sentences, explain which design case in S2 you think would be hardest to fix after the data had been collected.
+Answer:

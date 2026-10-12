@@ -30,11 +30,14 @@ logger = logging.getLogger("app.api")
 # rule-made chunks in, chunks with titles and "Done when" lines out. Left
 # unset, the API serves the rule-based chunks alone, as it always has.
 REFINER: Optional[Callable[[List[Chunk]], List[Chunk]]] = None
+# Set alongside it: prompt in, raw model text out, for the document-type and
+# section-role call made before chunking (app/chunking/roles.py).
+ROLE_MODEL: Optional[Callable[[str], str]] = None
 
 
 def _chunk(cleaned: str) -> ChunkingResult:
     """Rule-based chunks, refined by the model when one is configured."""
-    result = generate_chunks(cleaned)
+    result = generate_chunks(cleaned, role_model=ROLE_MODEL)
     if REFINER is None or not result.chunks:
         return result
     try:

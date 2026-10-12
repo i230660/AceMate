@@ -1,0 +1,57 @@
+Computer Science 11: Python Fundamentals
+Worksheet 9: Tracing, Fixing and Building
+ANSWER KEY (teacher copy)
+
+S0 Warm-up case (3 min)
+Remember three rules before you trace anything. The operator // gives the whole-number part of a division and % gives the remainder, so 17 // 5 is 3 and 17 % 5 is 2. The operators *, /, // and % share the same priority and are worked left to right. range(a, b) starts at a and stops one before b.
+Work out the value of 14 % 4 * 3 and show each step.
+14 % 4 = 2, then 2 * 3 = 6.
+The case above is already done for you. It shows the layout expected in the Working column of S1. Nothing is written or marked for S0.
+
+S1 Trace the value (10 min)
+For each case, work out the final value by hand and show the steps in the Working column.
+
+Case	Code	Working	Final value
+1)	x = 17 // 5 + 17 % 5	17 // 5 = 3; 17 % 5 = 2; 3 + 2	5
+2)	total = 0, then for i in range(1, 6): total += i * 2	i takes 1, 2, 3, 4, 5; adds 2 + 4 + 6 + 8 + 10	30
+3)	n = len("carbon"[1:4]) * 3	slice is "arb"; length 3; 3 * 3	9
+4)	p = 7 - 2 * 3 % 4	left to right at equal priority: 2 * 3 = 6; 6 % 4 = 2; 7 - 2	5
+5)	r = round(7 / 2) + int(7 / 2)	7 / 2 = 3.5; round gives 4 (rounds halves to the even number); int gives 3; 4 + 3	7
+
+S2 Fix the line (10 min)
+Each case has one fault. Say what goes wrong when it runs, then rewrite the code so it works.
+
+Case	Broken code	What goes wrong	Corrected code
+1)	if score = 50: print("pass")	SyntaxError: = assigns, it does not compare	if score == 50: print("pass")
+2)	age = input("Age: ") then print(age + 1)	TypeError: input returns a string, which cannot be added to an integer	age = int(input("Age: ")) then print(age + 1)
+3)	for i in range(len(names)): print(names[i + 1])	IndexError on the last pass, and the first name is skipped	for i in range(len(names)): print(names[i])
+4)	def area(w, h): w * h	The function returns None because the result is never returned	def area(w, h): return w * h
+5)	while n > 0: print(n)	Infinite loop: n never changes	while n > 0: print(n); n -= 1
+
+S3 Build and test
+Write a function ticket_price(age, day, is_member) for a cinema. The standard price is 9.00. Children under 12 pay 5.50 and anyone aged 65 or over pays 6.00. On Tuesdays (day equal to "Tue") every ticket is reduced by 2.00, but the Tuesday reduction may not take a ticket below 4.00. Members get 10% off after any Tuesday reduction has been applied, and the member discount is the only one allowed to take a price below 4.00. Return the price rounded to 2 decimal places, and return -1 if age is negative.
+
+Model answer:
+def ticket_price(age, day, is_member):
+    if age < 0:
+        return -1
+    if age < 12:
+        price = 5.50
+    elif age >= 65:
+        price = 6.00
+    else:
+        price = 9.00
+    if day == "Tue":
+        price = max(price - 2.00, 4.00)
+    if is_member:
+        price = price * 0.9
+    return round(price, 2)
+
+Then work out by hand what the function should return for each call, showing the steps.
+
+Case	Call	Working	Expected result
+1)	ticket_price(10, "Mon", False)	child price, no reductions	5.5
+2)	ticket_price(10, "Tue", False)	5.50 - 2.00 = 3.50, raised to the 4.00 floor	4.0
+3)	ticket_price(70, "Tue", True)	6.00 - 2.00 = 4.00; 4.00 * 0.9	3.6
+4)	ticket_price(30, "Sat", True)	9.00 * 0.9	8.1
+5)	ticket_price(-3, "Mon", False)	negative age is rejected first	-1

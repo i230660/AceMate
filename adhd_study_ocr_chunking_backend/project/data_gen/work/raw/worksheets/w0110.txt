@@ -1,0 +1,41 @@
+Psychology Year 12: Research Methods
+Practical Checklist: Does Chewing Gum Improve Word Recall?
+Teacher Copy with Model Answers
+
+The class practical compared two groups of eight students who learned a list of 20 words for two minutes. One group chewed gum while learning and the other did not. Each student took part in one condition only.
+
+Part 1: Before the Lesson (10 min)
+- Read pages 112 to 115 on experimental designs.
+- Bring a calculator.
+- Print the raw data sheet.
+- Choose the design this practical used: independent groups, repeated measures or matched pairs. Justify your choice in one sentence.
+Model answer: Independent groups, because each student took part in only one condition, so no participant could be compared with themselves and there were no order effects to counterbalance.
+- State the independent variable.
+Model answer: Whether the student chewed gum while learning the word list (gum or no gum).
+- State the dependent variable.
+Model answer: The number of words correctly recalled out of 20 in a three-minute free recall test.
+- Name one extraneous variable to control.
+Model answer: Noise in the room, controlled by testing both groups in the same quiet classroom at the same time of day.
+
+Part 2: Working with the Data (25 min)
+Gum group scores: 12, 14, 9, 15, 11, 13, 10, 12
+No-gum group scores: 10, 8, 11, 9, 12, 7, 10, 9
+- Calculate the mean score for each group, showing your working.
+Model answer: Gum: 12 + 14 + 9 + 15 + 11 + 13 + 10 + 12 = 96, and 96 / 8 = 12.0 words. No gum: 10 + 8 + 11 + 9 + 12 + 7 + 10 + 9 = 76, and 76 / 8 = 9.5 words.
+- Calculate the range for each group.
+Model answer: Gum: 15 - 9 = 6. No gum: 12 - 7 = 5. Some textbooks add 1, giving 7 and 6; accept either if the method is stated.
+- Express the gum group's mean as a percentage of the 20 words.
+Model answer: 12 / 20 x 100 = 60%.
+- Work out how much higher the gum mean is than the no-gum mean, as a percentage of the no-gum mean. Show each step.
+Model answer: Difference = 12.0 - 9.5 = 2.5. Then 2.5 / 9.5 = 0.263, so the gum mean is 26.3% higher.
+- Find the median of the no-gum scores.
+Model answer: In order: 7, 8, 9, 9, 10, 10, 11, 12. The middle two values are 9 and 10, so the median is 9.5.
+- Choose one statistical test: Mann-Whitney U, Wilcoxon signed ranks or chi-squared. Justify your choice in one sentence.
+Model answer: Mann-Whitney U, because the study tests a difference between two unrelated groups and recall scores can be treated as at least ordinal data.
+- Write the null hypothesis.
+Model answer: There is no difference in the number of words recalled between students who chew gum while learning and students who do not; any difference is due to chance.
+- Read the conclusion paragraph on the model report (handout B) before writing your own.
+- Write one limitation of the practical and one improvement.
+Model answer: With only eight students per group, individual differences in memory ability could explain the result. Using a matched pairs design based on a pre-test of recall, or a larger sample of at least 20 per group, would reduce this.
+- Decide whether the result can be generalised to exam revision. Justify in one sentence.
+Model answer: Not with confidence, because learning an unrelated word list for two minutes lacks mundane realism compared with revising meaningful material over several weeks.

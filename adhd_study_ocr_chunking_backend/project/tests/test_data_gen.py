@@ -219,3 +219,77 @@ def test_example_prompts_show_split_anchors_not_unit_numbers(tmp_path, monkeypat
     text = prompts[0].read_text(encoding="utf-8")
     assert '"split_before": ["Then list two events that"]' in text
     assert "split_points" not in text and "{{" not in text
+
+
+# --- Section-role labels ----------------------------------------------------------
+
+BRIEF_SHEET = (
+    "Group Project: Campus Recycling App\n"
+    "This project is worth 30% of your module mark and is due on Friday 12 December.\n\n"
+    "Background\nStudents throw recyclable waste into general bins because recycling points are hard to find.\n"
+    "Your Tasks\n"
+    "• Write a two-page problem statement describing who struggles to recycle and why.\n"
+    "• Produce three low-fidelity wireframes of the main screens of the app.\n"
+    "How to Hand In\nUpload a single PDF to the course page. Late work loses 10% of the mark per day.\n"
+)
+BRIEF_ROLES = {"doc_type": "brief", "roles": ["overview", "overview", "deliverable", "submission"]}
+
+
+def test_role_labels_are_checked_by_the_shipped_parser():
+    prompt, completion, reasons = pipeline.role_example(BRIEF_SHEET, json.dumps(BRIEF_ROLES))
+    assert reasons == [] and json.loads(completion) == BRIEF_ROLES
+    assert prompt.startswith(pipeline.build_role_prompt.__globals__["ROLE_INSTRUCTIONS"])
+    assert pipeline.role_example(BRIEF_SHEET, json.dumps({**BRIEF_ROLES, "roles": ["overview"]}))[2] == ["bad_roles"]
+    no_deliverable = {**BRIEF_ROLES, "roles": ["overview", "overview", "reference", "submission"]}
+    assert pipeline.role_example(BRIEF_SHEET, json.dumps(no_deliverable))[2] == ["brief_without_deliverable"]
+
+
+def test_role_labels_decide_how_documents_are_cut_for_chunk_labelling(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "WORK", tmp_path / "work")
+    monkeypatch.setattr(pipeline, "DATASET", tmp_path / "dataset")
+    pipeline.main(["plan", "--count", "2"])
+    spec = pipeline._read_plan()[0]
+    pipeline._worksheet_path(spec).write_text(BRIEF_SHEET, encoding="utf-8")
+
+    pipeline.main(["--stub-embeddings", "role-prompts"])
+    role_prompt = (tmp_path / "work" / "prompts" / "roles" / f"{spec['id']}.txt").read_text(encoding="utf-8")
+    assert '"Your Tasks"' in role_prompt
+
+    # Without role labels the rules read it as a worksheet; with them it is a brief.
+    assert [c.title for c in pipeline.chunk_worksheet(BRIEF_SHEET)][0] != "Read the assignment overview"
+    (tmp_path / "work" / "raw" / "roles" / f"{spec['id']}.json").write_text(
+        "```json\n" + json.dumps(BRIEF_ROLES) + "\n```", encoding="utf-8")
+    pipeline.main(["--stub-embeddings", "label-prompts"])
+    label_prompt = (tmp_path / "work" / "prompts" / "labels" / f"{spec['id']}.txt").read_text(encoding="utf-8")
+    assert "label these 2 steps" in label_prompt  # the two deliverables; overview and final check need no label
+
+    pipeline.main(["--stub-embeddings", "assemble"])
+    rows = [json.loads(line) for line in
+            (tmp_path / "dataset" / f"{spec['split']}.jsonl").read_text(encoding="utf-8").splitlines()]
+    role_rows = [r for r in rows if r["task"] == "roles"]
+    assert len(role_rows) == 1 and json.loads(role_rows[0]["completion"]) == BRIEF_ROLES
+    assert role_rows[0]["cleaned"].startswith("Group Project")
+
+
+# --- Batching ---------------------------------------------------------------------
+
+def test_batches_bundle_waiting_prompts_and_split_replies_back(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(pipeline, "WORK", tmp_path / "work")
+    pipeline.main(["plan", "--count", "5"])
+    work = tmp_path / "work"
+    (work / "raw" / "worksheets" / "w0000.txt").write_text("already answered", encoding="utf-8")
+
+    pipeline.main(["batch", "worksheets", "--size", "3"])
+    batches = sorted((work / "batches").glob("worksheets-*.txt"))
+    assert [b.name for b in batches] == ["worksheets-001.txt", "worksheets-002.txt"]  # 4 waiting, 3 per file
+    first = batches[0].read_text(encoding="utf-8")
+    assert "===== w0001 =====" in first and "w0000" not in first
+
+    reply = "===== w0001 =====\nSheet one.\n\n===== w0002 =====\n```\nSheet two.\n```\n===== w9999 =====\nStray.\n"
+    (work / "batches" / "answers" / "worksheets-001.txt").write_text(reply, encoding="utf-8")
+    pipeline.main(["unbatch", "worksheets"])
+
+    assert (work / "raw" / "worksheets" / "w0001.txt").read_text(encoding="utf-8") == "Sheet one.\n"
+    assert (work / "raw" / "worksheets" / "w0002.txt").read_text(encoding="utf-8") == "Sheet two.\n"
+    out = capsys.readouterr().out
+    assert "2 answers written" in out and "w9999" in out and "2 prompts still have no answer" in out

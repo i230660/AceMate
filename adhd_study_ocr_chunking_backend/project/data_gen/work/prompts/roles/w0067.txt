@@ -1,0 +1,23 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: ACW 101 Academic Writing
+Sections:
+[1] "Seminar Sheet 5: Building the Argument Essay" (1 lines): Answer key for seminar leaders
+[2] "Essay Foundations" (11 lines, 8 numbered, table with columns 1. | Thesis statement | End of the introduction | A single sentence that states the position the essay will defend and the main grounds for it.; 7 rows): The sheet uses one running example, an essay answering the question "Should universities replace final examinations with coursework?" Students complete the right-hand column of each ...
+[3] "No. Situation Options Model choice and one-sentence justification" (5 lines, 4 numbered, table with columns 9. | You have a striking statistic from a national student survey. | Open the introduction with it, or save it for the second body paragraph | Save it for a body paragraph, because evidence needs space to be explained and the introduction should move quickly to the thesis.; 3 rows): For rows 9 to 12, choose one option and justify your choice in one sentence. There is one best answer for each row.

@@ -373,6 +373,12 @@ def refine_chunks(
     used_titles: List[str] = []
     groups: List[List[Chunk]] = []
     for chunk in chunks:
+        if chunk.done_when:
+            # Already complete (a brief's overview and final check are titled
+            # by the rules); its title is still one the model must not reuse.
+            used_titles.append(chunk.title)
+            groups.append([chunk])
+            continue
         try:
             groups.append(_refine_one(chunk, generate, used_titles, on_error))
         except RefinementError as exc:
@@ -399,7 +405,7 @@ def refine_chunks(
     return refined
 
 
-def make_generate(model, tokenizer, max_new_tokens: int = 200) -> Generate:
+def make_generate(model, tokenizer, max_new_tokens: int = 400) -> Generate:
     """
     Wrap a loaded Hugging Face model as a `generate` function. Used by the
     serving code and the training notebook, so the model is always prompted

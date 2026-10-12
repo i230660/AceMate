@@ -44,6 +44,9 @@ from app.chunking.structure import (
     shares_subject,
     starts_enumerated_item,
 )
+from app.chunking.brief import brief_chunks
+from app.chunking.roles import Generate as RoleGenerate
+from app.chunking.roles import decide
 from app.chunking.worksheet import (
     Draft,
     assign_minutes,
@@ -563,6 +566,7 @@ def generate_chunks(
     cleaned_text: str,
     max_words: int = 220,
     max_sentences: int = 8,
+    role_model: Optional[RoleGenerate] = None,
 ) -> ChunkingResult:
     """
     Full chunking pipeline entry point.
@@ -582,7 +586,18 @@ def generate_chunks(
     """
     if not cleaned_text or not cleaned_text.strip():
         return ChunkingResult(source_text="", chunks=[])
+    # Worksheet or brief, and what each section of a brief is for: the role
+    # model decides when one is given, the keyword rules otherwise.
+    decision = decide(cleaned_text, role_model)
+    if decision.doc_type == "brief":
+        return ChunkingResult(
+            source_text=cleaned_text, chunks=brief_chunks(decision.front, decision.sections), doc_type="brief"
+        )
+    return worksheet_chunks(cleaned_text, max_words, max_sentences)
 
+
+def worksheet_chunks(cleaned_text: str, max_words: int = 220, max_sentences: int = 8) -> ChunkingResult:
+    """The worksheet path: sentence chunking plus the worksheet rules."""
     drafts: List[Draft] = []
     section: Optional[str] = None
     sentences_seen = 0

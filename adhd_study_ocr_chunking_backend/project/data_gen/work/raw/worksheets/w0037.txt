@@ -1,0 +1,35 @@
+GEOG 3318 Coastal Systems and Management
+Seminar worksheet 4: shoreline management on the Wrenmouth frontage
+
+Section 1: Policy units
+
+The Wrenmouth frontage is 9 km of soft coast divided into five policy units. Shoreline management plans in England assign one of four policies to each unit: hold the line, advance the line, managed realignment or no active intervention. For each unit in the table, choose one policy for the next 50 years and justify it in one sentence.
+
+Policy unit	Mean recession rate (m per year)	What lies behind the shoreline	Chosen policy	One-sentence justification
+(a) Wrenmouth town seafront	0.3	1,900 homes, a sewage pumping station and the A-road		
+(b) Holm Cliffs	1.8	Glacial till cliffs, grazing land, 6 static caravans		
+(c) The Saltings	0.9	140 ha of reclaimed arable land behind a 1950s clay bank		
+(d) Tern Spit	Accreting at 0.4	Shingle spit, little tern colony, no buildings		
+(e) Estuary mouth, north bank	0.5	Small harbour, 40 moorings, a listed lifeboat station		
+
+Section 2: Written responses
+
+Answer in continuous prose. Use the sediment cell concept where it is relevant, and refer to units by their letters.
+
+(a) Write a paragraph of 180 to 220 words explaining how holding the line at unit (a) with a concrete seawall could alter the sediment budget of units (b) and (d).
+(b) Write a paragraph of about 150 words on who bears the cost and who gains when a policy of no active intervention is adopted for a unit containing privately owned land.
+(c) In one sentence, state what is meant by coastal squeeze.
+
+Section 3: Appraising the options for The Saltings
+
+Four options for unit (c) have been costed over a 100-year appraisal period, with all figures as present values in millions of pounds. Calculate the benefit-cost ratio for each option to two decimal places and then rank the options from 1 (best ratio) to 4. Managed realignment here means breaching the clay bank to create roughly 110 ha of saltmarsh and building a shorter set-back bank inland.
+
+Option	Present value of costs	Present value of benefits	Benefit-cost ratio	Rank
+Hold the line by raising the clay bank 1.2 m	14.2	19.9		
+Advance the line with a rock revetment and beach recharge	31.5	22.1		
+Managed realignment	6.8	15.0		
+No active intervention	0.4	0.6		
+
+(a) Choose the option you would recommend to the regional flood and coastal committee and justify it in one sentence.
+(b) Write a paragraph of 120 to 150 words on one benefit of the new saltmarsh that is difficult to value in money and how an appraisal might still take it into account.
+(c) State one reason why the option with the best ratio might still not be funded.

@@ -1,0 +1,28 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: Mathematics Department, Year 12 Calculus
+Sections:
+[1] "Practical Investigation: Estimating Instantaneous Velocity on a Ramp" (1 lines): Lab Report Brief (teacher's copy with model answers)
+[2] "Aims" (1 lines): To measure the distance travelled by a ball rolling from rest down a ramp at several times, to estimate its velocity at t = 1.0 ...
+[3] "Equipment" (1 lines): A 1.2 m length of plastic guttering used as a ramp, raised 6 cm at one end on textbooks A steel ball bearing, 25 mm ...
+[4] "Procedure" (13 lines): (a) Mark the release point on the ramp with tape and call it s = 0. (b) Release the ball from rest and record its ...
+[5] "What Your Report Must Include" (7 lines): (a) A title, the date of the practical and the names of your group members. (b) A results table with units and the mean of ...
+[6] "Self-check table" (6 lines, table with columns Part of report | Strong | Weak; 4 rows): Compare your report with these examples before handing it in.
+[7] "How Your Report Will Be Judged" (3 lines): An excellent report (9 to 10 marks) presents complete data with units, carries out all three velocity calculations correctly, and explains in terms of limits ...
+[8] "Formatting and Submission" (5 lines): Maximum three sides of A4, including the graph. Handwritten or typed. Write your name and teaching group at the top of every page. Hand in ...

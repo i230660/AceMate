@@ -1,0 +1,24 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Sections:
+[1] "COMP 4032 Advanced Python" (1 lines): Week 9 lab checklist: performance, profiling and concurrency
+[2] "Section 1: What this lab is" (4 lines, 4 bullets): - This lab is formative: it carries no marks, and nothing is submitted. - It prepares you for Question 3 of the January exam, which ...
+[3] "Section 2: Before you arrive" (4 lines, 4 numbered): 1. Read sections 1 to 3 of the cProfile documentation and the lecture 17 slides on the global interpreter lock. 2. Read the starter file ...
+[4] "Section 3: Work these out on paper" (4 lines, 4 numbered): 5. The function find_duplicates compares every pair of the n = 20,000 records exactly once; work out the number of comparisons, n(n - 1)/2, and ...
+[5] "Section 4: Find the risks, then write up" (11 lines, 6 numbered, 4 bullets): Each of the following lines appears in sensor_log.py. For each one, say what is wrong or risky and how you would fix or reduce it. ...

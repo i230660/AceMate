@@ -1,0 +1,50 @@
+CHEM1021 General Chemistry Laboratory
+Worksheet 5: Getting Ready to Write Up Experiment 5 (Titration of Vinegar)
+
+Before You Start
+Read this section; there is nothing to write here. In Experiment 5 you will find the concentration of ethanoic acid in a commercial vinegar by titrating 25.00 cm^3 portions of a ten-fold diluted sample against 0.100 mol dm^-3 sodium hydroxide, with phenolphthalein as the indicator. The written report for this experiment is worth 8% of your laboratory mark. It is due one week after your practical session, at the start of your next session, and is handed on paper to your demonstrator. This worksheet is not marked, but your demonstrator will check that it is complete before you are allowed to begin the titration, because students who can answer these questions write noticeably better reports.
+
+Part 1: Quick Facts
+Q1 Answer each of the following in one line.
+1) Define the term "concordant titres".
+Answer:
+2) State the colour change of phenolphthalein at the end point when sodium hydroxide is run into the acid.
+Answer:
+3) Write the balanced equation for the reaction of ethanoic acid with sodium hydroxide.
+Answer:
+4) State the precision, in cm^3, to which a burette reading should be recorded.
+Answer:
+5) What is meant by a "primary standard"?
+Answer:
+Q2: These concern the calculation section of your report. One line each.
+1) Give the equation that links amount of substance, concentration and volume.
+Answer:
+2) State how many significant figures are justified in a mean titre of 23.45 cm^3.
+Answer:
+3) What is the molar mass of ethanoic acid, CH3COOH, to one decimal place?
+Answer:
+4) By what factor must the concentration of the diluted vinegar be multiplied to give the concentration of the original vinegar?
+Answer:
+
+Part 2: Judgement Calls
+Question 3 Each of these needs a single sentence.
+1) Choose either methyl orange or phenolphthalein for titrating a weak acid with a strong base and justify your choice in one sentence.
+Answer:
+2) A student records titres of 24.10, 23.40, 23.45 and 23.50 cm^3; decide which of these to include in the mean and give your reason in one sentence.
+Answer:
+3) An air bubble in the burette tip disappears during the first titration; say what this does to the recorded titre and how you would prevent it.
+Answer:
+Q4 These concern how the report is written.
+1) Choose either the Results section or the Discussion section as the place to explain why your value differs from the 5% stated on the bottle, and justify your choice in one sentence.
+Answer:
+2) A draft Method section reads "Add about 25 ml of vinegar to the flask and add NaOH until it goes pink"; say what is wrong with this sentence and how you would correct it.
+Answer:
+3) In which section of the report does the table of burette readings belong?
+Answer:
+Q5: One line each.
+1) Name the piece of glassware used to deliver exactly 25.00 cm^3 of solution.
+Answer:
+2) State the uncertainty usually quoted for a single reading of a 50 cm^3 class B burette.
+Answer:
+3) Why is the conical flask rinsed with deionised water and not with the vinegar solution?
+Answer:

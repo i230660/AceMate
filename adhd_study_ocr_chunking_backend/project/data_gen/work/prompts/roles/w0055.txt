@@ -1,0 +1,22 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Sections:
+[1] "HIST1102 Approaches to Medieval Sources" (2 lines): Seminar 6 Checklist: Two Accounts of Smithfield, June 1381 Tutor copy with model answers Work down the list in order and tick each step when ...
+[2] "Section A: Before the seminar" (11 lines, 7 numbered): 1. Read the extract from the Anonimalle Chronicle in the course reader, pages 112 to 115, which covers the meeting between Richard II and the ...
+[3] "Section B: In the seminar" (11 lines, 6 numbered): 8. Rewrite this sentence from a past essay so that it makes a claim the evidence can support: "Froissart was there, so his account is ...

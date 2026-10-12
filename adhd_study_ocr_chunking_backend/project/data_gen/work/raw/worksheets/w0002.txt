@@ -1,0 +1,49 @@
+GEOG 1102: Introduction to Physical Geography
+Laboratory Report Brief: Sediment Particle-Size Analysis
+
+Part 1: Aims, Equipment and Procedure
+
+Aims
+To determine the particle-size distribution of two sediment samples (a river-bank sample and a beach sample), to classify them using the Wentworth scale, and to interpret what the results suggest about the energy of the depositional environment.
+
+Equipment
+Stack of sieves (4 mm, 2 mm, 1 mm, 500 micrometres, 250 micrometres, 125 micrometres, 63 micrometres), mechanical sieve shaker, top-pan balance (0.01 g), drying oven, 100 g of each sample, brushes, weighing trays, notebook.
+
+Procedure
+
+Dry each sample in the oven at 105 degrees C for 24 hours and let it cool in a desiccator.
+Weigh out 100 g of the first sample and record the mass to 0.01 g.
+Stack the sieves with the coarsest at the top and place the pan at the bottom.
+Pour the sample into the top sieve, fit the lid and shake for 10 minutes.
+Weigh the material retained on each sieve and in the pan, and record each mass.
+Check that the total recovered is within 2 g of the starting mass; repeat if not.
+Repeat steps 2 to 6 for the second sample.
+
+Part 2: Reporting and Assessment
+
+What Your Report Must Include
+
+Title and abstract of no more than 150 words
+Introduction and aims
+Method summary
+Results, including a cumulative frequency curve
+Discussion
+Conclusion and reference list
+
+Write a paragraph of 120 to 150 words for your Discussion explaining which sample was deposited in the higher-energy environment and why.
+
+Use the table below to check your work against before you submit.
+Feature Strong report Weak report
+Results Masses reported to 0.01 g with a recovery check Rounded values, no recovery check
+Graph Labelled axes, log scale on x, units shown Unlabelled axes, linear scale
+Discussion Links grain size to depositional energy using sources Lists numbers without interpretation
+
+Rubric
+An excellent report presents accurate data with a clear recovery check, draws a correct cumulative frequency curve, classifies both samples on the Wentworth scale and links the results convincingly to depositional processes, with at least four properly cited sources.
+
+An adequate report presents complete data and a reasonable graph, classifies the samples with minor errors and offers a plausible but thinly supported interpretation, with two or three sources.
+
+A weak report has missing or inconsistent data, an incorrect or unlabelled graph, little or no interpretation and few or no sources.
+
+Formatting and Submission
+Submit a PDF of no more than 2,000 words, excluding the reference list, to the course site by 12:00 on Monday 3 November. Use Harvard referencing. Reports submitted late lose 10% per day.

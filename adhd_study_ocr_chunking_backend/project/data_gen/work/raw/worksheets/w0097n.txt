@@ -1,0 +1,88 @@
+COMP4107 Advanced Database Systems
+Team Deliverable 2: Physical Design and Tuning Report for the RideLoop Schema
+
+Due
+Friday 20 November 2026, 23:59
+Weight
+25% of the course grade
+Format
+One PDF report of at most 12 pages, plus one .sql script
+Graded On
+Correctness of measurements, quality of justification, reproducibility
+Team Size
+3 or 4 students, as registered in Week 6
+Duration
+Four weeks (Weeks 7 to 10)
+Late Policy
+10% of the available marks per day, for up to 3 days
+
+Why This Deliverable Exists
+Deliverable 1 asked you to produce a correct logical schema for RideLoop, a bike-share operator with about 48 million trip records. A correct schema can still be unusably slow. This deliverable asks you to behave as a database administrator would: measure a real workload on PostgreSQL 16, decide where indexes pay for themselves, and prove the gain with numbers. Employers ask for exactly this evidence, and it is the part of the course that past students say they used first in their jobs.
+
+Required Components
+1. Workload Profile
+A table of the ten most expensive queries, with execution count and mean latency for each.
+The figures must come from pg_stat_statements on the course server, not from estimates.
+2. Index Proposal
+A list of proposed indexes, with the CREATE INDEX statement for each.
+A storage estimate for each index, with the working shown.
+For any index estimated above 500 MB, one sentence defending its cost.
+3. Before and After Measurements
+EXPLAIN (ANALYZE, BUFFERS) output for each tuned query, before and after your changes.
+Each measurement must be the median of five runs with a warm cache.
+4. Risk Review
+A list of at least three things that are wrong or risky in the supplied schema, each with a fix or a way to reduce the risk.
+
+What Strong and Weak Submissions Look Like
+Component
+Strong submission
+Weak submission
+Workload Profile
+Queries ranked by total time, with the method of capture stated
+A list of queries the team guessed would be slow
+Index Proposal
+Each index tied to a named query, with size and write cost estimated
+An index on every foreign key with no reasoning
+Before and After Measurements
+Medians of five runs, buffer counts reported, regressions admitted
+One run each, timings only
+Risk Review
+Specific risks, each with a tested fix
+General remarks about security or backups
+
+Submission Checklist
+- Report PDF named COMP4107_D2_teamNN.pdf
+- Script named COMP4107_D2_teamNN.sql that runs without error on a fresh copy of the schema
+- A contribution statement signed by every team member
+- Both files uploaded to the Deliverable 2 dropbox by one team member only
+
+Addendum A: Guide to the Index Proposal
+
+1. What the Index Proposal Contains
+For each index, the proposal includes:
+- the query or queries from the Workload Profile that it serves
+- the column order and the reason for that order
+- the estimated number of leaf pages and the total size
+- the expected cost to INSERT performance on the affected table
+- a statement of whether the index allows an index-only scan
+
+2. Process
+1. Take the three slowest queries from your Workload Profile.
+2. Read each plan and mark every sequential scan on a table of more than 1 million rows.
+3. For each marked scan, write down the predicate columns and their selectivity.
+4. Propose a candidate index, putting equality columns before range columns.
+5. Estimate its size using the method in section 3.
+6. Create the index on the course server and repeat the measurement.
+7. Keep the index only if median latency falls by at least 30%.
+
+3. Worked Example
+Before: the query SELECT * FROM trip WHERE rider_id = 90417 AND started_at >= '2026-01-01' runs a sequential scan over all 48,000,000 rows, with a median time of 6.4 s.
+After: with CREATE INDEX trip_rider_start ON trip (rider_id, started_at) the plan becomes an index scan, with a median time of 3 ms.
+Size estimate: each index entry is about 32 bytes. An 8,192-byte page at 90% fill holds 7,372 / 32 = 230 entries. Leaf pages = 48,000,000 / 230 = 208,696. Size = 208,696 x 8 KB, which is about 1.6 GB. With a fan-out of 230 the levels above the leaves need 908, 4 and 1 pages, so the tree is 4 levels deep.
+Now carry out the same calculation for an index on trip (station_id), where each entry is about 24 bytes, and show every step in your report.
+
+4 Self-Check
+- Does every index name a query it serves?
+- Is every size estimate accompanied by its working?
+- Have you reported at least one index you tried and rejected?
+- Does the script drop and recreate its indexes so that it can be run twice?

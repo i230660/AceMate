@@ -1,0 +1,28 @@
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: human-computer interaction
+Level: upper secondary school
+
+Layout: A reading passage of 120-200 words, then questions about it, then one small table to complete.
+Number of sections: 2
+How items are numbered: no numbers, one task per line
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- something to read or study, with nothing to write
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+- work out a numerical or symbolic answer, showing the steps
+
+The worksheet must also contain these, worked in naturally:
+- At least two tasks must ask for two different outputs in a single sentence (for example 'Rewrite the heading and draw the revised layout').
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

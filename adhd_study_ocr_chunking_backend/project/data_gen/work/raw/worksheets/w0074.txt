@@ -1,0 +1,55 @@
+STAT 3306 Computational Statistics
+Lab 4 Report Brief: Do Confidence Intervals Deliver the Coverage They Promise?
+
+This lab runs in the Week 7 computing session. The individual report based on it is worth 15% of the module mark and is due at 12:00 noon on Thursday 12 November.
+
+Aims
+To estimate by simulation the actual coverage of three nominal 95% confidence intervals for a population mean when the data are skewed.
+To compare the classical t interval with the bootstrap percentile and bootstrap BCa intervals at three sample sizes.
+To practise reporting a simulation study so that another statistician could reproduce it exactly.
+
+Equipment
+A lab workstation or your own laptop with R version 4.2 or later.
+The boot package, installed from CRAN.
+The starter script lab4_starter.R from the module page, which contains an empty function coverage_sim() for you to complete.
+Your student ID number, the last four digits of which are your random seed.
+
+Procedure
+1. Open lab4_starter.R and set the seed with set.seed() using the last four digits of your student ID.
+2. Write code that draws a sample of size n = 20 from a lognormal distribution with meanlog 0 and sdlog 1. The true mean of this distribution is exp(0.5), which is 1.6487 to four decimal places.
+3. For that sample, compute the 95% t interval for the mean, and then the percentile and BCa bootstrap intervals using B = 999 resamples.
+4. Record, for each of the three intervals, whether it contains the true mean and how wide it is.
+5. Wrap steps 2 to 4 in coverage_sim() and repeat them for R = 2,000 independent samples. The proportion of intervals containing the true mean is your estimated coverage.
+6. Repeat step 5 for n = 50 and n = 200. Expect the full run to take 10 to 15 minutes on a lab machine; test with R = 50 first.
+7. For every estimated coverage, compute the Monte Carlo standard error, sqrt(p(1 - p) / R). At p = 0.95 and R = 2,000 this is about 0.005.
+8. Save your nine coverage estimates and nine mean widths to a CSV file before you leave the lab, and have a demonstrator check that the file opens.
+
+What Your Report Must Include
+(a) An introduction of 150 to 200 words stating the question the simulation answers and why skewness might cause a nominal 95% interval to undercover.
+(b) A methods section giving the data-generating distribution, sample sizes, number of replications, number of bootstrap resamples, software version and seed.
+(c) One table of the nine estimated coverages with their Monte Carlo standard errors, and one figure showing coverage against n for the three methods, with a horizontal reference line at 0.95.
+(d) One table of mean interval widths.
+(e) A discussion paragraph of 250 to 300 words interpreting the results. It must say which differences from 0.95 are larger than simulation noise and which are not.
+(f) A limitations paragraph of about 100 words naming at least two things the study did not vary.
+(g) An appendix containing your complete, commented R code.
+
+Before you write, compare your draft results section with the examples below.
+
+Element	Weak report	Strong report
+Coverage figures	"The t interval got 0.9"	"The t interval covered the true mean in 90.3% of samples at n = 20 (MC s.e. 0.7%)"
+Comparison with nominal level	"BCa was better"	States whether each estimate lies within two standard errors of 0.95
+Figure	Default axis labels, no reference line	Axes labelled "Sample size n" and "Estimated coverage", line at 0.95, legend naming all three methods
+Explanation	"Bootstrap is more accurate"	Links undercoverage to the right skew of the lognormal and to the short upper limits it produces
+Reproducibility	Seed not stated	Seed, R version, boot version, R and B all given
+
+How Reports Are Graded
+An excellent report (70 and above) states the simulation design completely, reports every coverage estimate with its Monte Carlo standard error, and uses those standard errors when drawing conclusions. Its discussion explains why the intervals behave as they do instead of only describing the table, and it acknowledges that results for one skewed distribution do not generalise to all of them. The code runs from a clean session without changes and reproduces the reported numbers.
+An adequate report (50 to 69) has correct code and correct tables but treats every difference between methods as real, without reference to simulation error. The methods section leaves out one or two details, typically the seed or the value of B. The discussion describes which method did best at each sample size but offers little explanation.
+A weak report (below 50) presents output pasted from the console in place of formatted tables, omits standard errors altogether, or draws conclusions the numbers do not support, such as claiming that the bootstrap "always" outperforms the t interval. Code that does not run, or that uses a different design from the one specified, will also place a report in this band.
+
+Formatting and Submission
+Maximum length is four A4 pages excluding the code appendix, in 11 point type with margins of at least 2 cm. Tables and figures must be numbered and captioned.
+Submit one PDF through the Lab 4 submission link on the module page. Name it STAT3306_Lab4_ followed by your student ID, for example STAT3306_Lab4_20417733.pdf. Submit your .R script as a second file through the same link.
+Reports are marked anonymously, so do not put your name anywhere in the document.
+Late reports lose five percentage points per working day or part of a day, to a maximum of five days, after which a mark of zero is recorded. Requests for an extension go to the School office, not to the lab demonstrators.
+You may discuss the lab with other students, but the code and the writing must be your own. Because every student has a different seed, identical tables will be treated as evidence of copying.

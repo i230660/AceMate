@@ -1,0 +1,46 @@
+COMP4031 Advanced Operating Systems
+Assignment 2: A Multi-Level Feedback Queue for xv6
+
+This assignment counts for 25% of the module and is carried out in teams of two, which you chose in week 3 and cannot now change. It is due at 23:59 on Sunday 14 March. Both members receive the same mark unless the contribution statement shows a serious imbalance.
+
+Overview
+
+The xv6-riscv kernel you have been using in labs schedules processes with a plain round-robin loop in scheduler() in kernel/proc.c. Round robin is fair but treats an interactive shell and a CPU-bound compile job identically. In this assignment you replace it with a three-level feedback queue. Level 0 has a quantum of 1 timer tick, level 1 has 2 ticks and level 2 has 4 ticks. A process that uses its whole quantum is demoted one level; a process that gives up the CPU before its quantum ends stays where it is. Every 100 ticks all runnable processes are moved back to level 0.
+
+Fill in the results table that appears later in this brief using the three workloads supplied in user/bench (cpubound, iobound and mixed), giving each figure as the mean of five runs on a single emulated CPU, and copy the completed table into your report.
+
+You will also review a piece of kernel code written by someone else, because reading unfamiliar concurrent code critically is as much a part of systems work as writing it. Start from the tag a2-start in the course repository. Do not rebase onto later commits of upstream xv6; the markers build against a2-start.
+
+Your Tasks
+
+(a) State in one line what starvation means for a priority scheduler.
+(b) Implement the three-level feedback queue in kernel/proc.c and add a system call getpinfo() that reports, for every process, its current level and the ticks it has used at each level.
+(c) Write a user program mlfqtest.c that starts one CPU-bound and one I/O-bound child and prints their levels every 10 ticks. The whole repository, including this program, must be pushed to your team's project on the School GitLab server and tagged a2-final, and it is the time of that tag, not the time the report is uploaded, that decides whether the team is late. The program should exit with status 0 only if the I/O-bound child was never demoted below level 0.
+(d) The file patches/boost.diff is a previous student's version of the 100-tick priority boost; identify what is unsafe in the way it reads and writes p->state and p->level, and explain how to fix it.
+(e) Give in one line the name of the xv6 function that switches from a process's kernel thread back to the scheduler's context.
+(f) Run the three benchmark workloads under the original round-robin scheduler and under your scheduler, and plot mean response time for each as a grouped bar chart.
+(g) Write an analysis of no more than 600 words that explains the results and names one workload for which your scheduler performs worse than round robin, with the reason.
+(h) Identify one way a user process could game your scheduler to stay at level 0 while doing CPU-bound work, and describe the change to the accounting that would prevent it.
+(i) A contribution statement of at most 100 words, signed by both members.
+
+Workload	Scheduler	Mean turnaround (ticks)	Mean response (ticks)	Context switches
+cpubound	Round robin			
+cpubound	MLFQ			
+iobound	Round robin			
+iobound	MLFQ			
+mixed	Round robin			
+mixed	MLFQ			
+
+Marking Scheme
+
+Criterion	Marks	What we look for
+Scheduler implementation	35	Correct demotion and boost; no process lost or run twice; passes the hidden tests with CPUS=1 and CPUS=3
+getpinfo() and test program	15	Argument copied out with copyout(); struct layout matches the header supplied; mlfqtest exits correctly
+Review of boost.diff	15	The race is named precisely, with the lock that should have been held; the fix does not introduce a lock-order problem
+Measurement	15	Table complete; five runs per cell; chart labelled with units
+Analysis and gaming question	15	Explanations tied to the numbers; honest about where the design loses
+One-line answers and contribution statement	5	Accurate and within the limits
+
+The report is a single PDF of at most five A4 pages, uploaded by one team member to the Assignment 2 slot on Moodle. It must contain, in order, the answers to (a) and (e), the review for (d), the completed table, the chart, the analysis, the answer to (h) and the contribution statement. Code is not pasted into the report; we read it from the tagged commit.
+
+Kernels that do not boot receive at most 10 of the 35 implementation marks, so tag a working version early and move the tag as you improve it. Late work loses 10% of the available marks per day for up to three days and is not accepted after that. Requests for extensions go through the Faculty mitigating circumstances portal. Teams may discuss the design with each other, but all code must be your own; submissions are compared automatically against each other and against public xv6 forks.

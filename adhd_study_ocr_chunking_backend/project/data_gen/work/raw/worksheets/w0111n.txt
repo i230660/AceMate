@@ -1,0 +1,43 @@
+COMP 4170 Operating Systems Internals
+Workshop 7: Synchronisation, Scheduling and Queue Design
+
+1. Pre-reading (10 min)
+Read Sections 5.3 and 5.7 of the course text on the multilevel feedback queue and the Linux Completely Fair Scheduler.
+Study the diagram of the red-black tree of runnable tasks ordered by virtual runtime.
+There is nothing to write for this part.
+
+2. Choosing a Mechanism (15 min)
+Each row of the table describes a situation inside a kernel or a server process. Pick exactly one of the offered mechanisms and give your reason in a single sentence. If you think two would work, pick the one with the lower overhead on the common path.
+Situation	Offered mechanisms	Your pick	One-sentence reason
+An interrupt handler on an 8-core machine must protect a critical section of about five instructions	spinlock, sleeping mutex, counting semaphore	____	____
+64 worker threads take jobs from a bounded buffer that holds at most 8 items	counting semaphore, spinlock, disabling interrupts	____	____
+A routing table is read about 10,000 times for every update	read-copy-update, single mutex, test-and-set lock	____	____
+A user-level thread must wait until a queue becomes non-empty and may wait for seconds	condition variable with mutex, busy-wait loop, spinlock	____	____
+A process touches five pages in a strict repeating cycle and has four frames	FIFO, LRU, Clock (second chance)	____	____
+
+3. Scheduling Trace
+Compute the average waiting time under round robin with a quantum of 4 ms for three processes that all arrive at t = 0: P1 with a burst of 10 ms, P2 with a burst of 4 ms and P3 with a burst of 6 ms. Ignore context-switch cost.
+Gantt order: P1 runs 0 to 4, P2 runs 4 to 8, P3 runs 8 to 12, P1 runs 12 to 16, P3 runs 16 to 18, P1 runs 18 to 20.
+Completion times: P1 = 20, P2 = 8, P3 = 18.
+Waiting time is completion time minus burst time: P1 = 10, P2 = 4, P3 = 12.
+Average waiting time = (10 + 4 + 12) / 3 = 8.67 ms.
+Quiz 3 on Friday uses this layout, with the Gantt order first and the arithmetic last. Nothing from this part is collected.
+
+- Queue Design (25 min)
+1. Design a multilevel feedback queue for a 4-core server that runs an interactive shell alongside batch compilation jobs: specify the number of queues (at least three), the time quantum for each queue, the rule for demoting a process that uses its whole quantum, the rule for boosting processes so that batch jobs cannot starve, and how a process that blocks for I/O before its quantum expires is treated; your design must fit on half a page, must not rely on knowing burst lengths in advance, and must name one workload on which it performs badly.
+Design:
+
+2. Choose one quantum for the top queue, 2 ms, 10 ms or 100 ms, and justify it in one sentence.
+Choice:
+Reason:
+
+3. State one way a process could game your demotion rule.
+Answer:
+
+Before you hand your design to your neighbour for checking, compare it with the table below. Tick the column that matches your answer for each aspect Rewrite any aspect where you ticked the right-hand column.
+Aspect	Strong answer	Weak answer
+Quanta	Short at the top (for example 8 ms) and longer lower down, with numbers given	Same quantum in every queue, or no numbers
+Demotion	Based on total CPU time used at a level, so yielding just before the quantum ends does not help	Based only on whether the last quantum was fully used
+Starvation	Periodic priority boost with a stated period, such as every 500 ms	Says that starvation is unlikely
+I/O-bound processes	Stay at their level and keep their accounting when they block early	Reset to the top queue on every I/O
+Weak spot	Names a specific workload, such as many CPU-bound jobs arriving just after a boost	Says the design works for all workloads

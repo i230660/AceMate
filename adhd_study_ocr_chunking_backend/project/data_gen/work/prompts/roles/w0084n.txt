@@ -1,0 +1,26 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Sections:
+[1] "Mathematics: Statistics Component (Year 12, MS2)" (1 lines): Data Project: Do Older Students Sleep Less?
+[2] "Background" under "Project Specification" (1 lines): Surveys regularly report that teenagers sleep less as they move up through school, and several schools nearby have used this as an argument for changing ...
+[3] "Task 1" under "Project Specification" (4 lines): Plan and carry out your data collection. You need a sample of 30 students from Year 9 and 30 from Year 12, each asked the ...
+[4] "Task 2" under "Project Specification" (5 lines): Summarise and compare the two samples. Before you use your own data, practise on this pilot sample of eight Year 12 students, showing every step ...
+[5] "Task 3" under "Project Specification" (10 lines, table with columns What to check | Strong example | Weak example; 5 rows): Interpret what you found and judge how far it can be trusted. Write a comparison of the two year groups that refers to both an ...
+[6] "Assessment Criteria" under "Project Specification" (8 lines, 8 bullets): - Sampling method is appropriate, clearly described and actually random (6 marks) - Pilot calculations are correct and every step is shown (8 marks) - ...
+[7] "Submission Requirements" under "Project Specification" (6 lines): Word limit: 800 to 1,000 words for the written parts (sampling plan, bias paragraph, comparison and limitations). Tables, working and plots are not counted. Submit ...

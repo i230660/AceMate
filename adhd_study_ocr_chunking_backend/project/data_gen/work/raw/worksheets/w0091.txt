@@ -1,0 +1,42 @@
+BIOL 4215 Molecular Cell Biology
+Problem-Based Worksheet 8: Designing and Validating a CRISPR-Cas9 Knockout
+
+Scenario for all sections: your group wants to knock out TP53 in the human colorectal cell line HCT116 and then test whether induction of CDKN1A (p21) after DNA damage is lost. Cells will be treated with 0.5 micromolar doxorubicin for 24 hours.
+
+Section A: Design choices
+1) You must choose a delivery method for Cas9 and the guide RNA.
+(a) Choose one of the following and justify your choice in one sentence: plasmid transfection, lentiviral transduction, or electroporation of a ribonucleoprotein complex.
+(b) State one consequence of your choice for off-target cutting.
+2) Two guide RNAs are available: guide 1 targets exon 2 and guide 2 targets exon 10 of TP53.
+(a) Choose the guide more likely to give a complete loss of function and justify your choice in one sentence.
+(b) Explain why a frameshift late in the coding sequence may leave a partly functional protein.
+3) Name the PAM sequence recognised by Streptococcus pyogenes Cas9.
+
+Section B: A flawed protocol
+A previous student's validation plan is summarised here: "Transfected the pooled population and collected cells after 48 hours. Ran a western blot for p53 with no loading control. The band was fainter, so the knockout worked. Measured p21 by qPCR in one well of treated knockout cells and normalised to nothing. Did not include untreated cells."
+4) List four distinct problems with this plan.
+5) For each problem in 4), state how you would fix or reduce it.
+6) The student used a pooled population.
+(a) Explain why a pool can show a faint p53 band even when editing was efficient.
+(b) Describe how you would isolate and confirm a clonal knockout line, including the sequencing method.
+7) Doxorubicin is cytotoxic and a suspected carcinogen; identify the main handling risk in this experiment and say how to reduce it.
+
+Section C: Checking your reporting
+Use the table to check the methods and results you write for question 8). Your version should match the strong column in every row.
+Item reported	Strong	Weak
+Knockout confirmation	Sanger sequencing of both alleles showing frameshift indels, plus western blot with a validated antibody	"The band looked fainter"
+Loading control	GAPDH or beta-actin on the same membrane, with quantified ratios	None shown
+qPCR normalisation	Delta-delta Ct against two reference genes, with primer efficiencies stated	Raw Ct values compared directly
+Replication	Three independent biological replicates, each with technical triplicates	One well
+Controls	Parental cells and a non-targeting guide control, each with and without doxorubicin	Treated knockout cells only
+Statistics	Named test, exact p-values and n given in the figure legend	"Significant difference"
+8) Write a methods paragraph of 120 to 160 words for the qPCR measurement of CDKN1A.
+9) Write a figure legend for a bar chart of relative CDKN1A expression in the four conditions.
+
+Section D: Interpreting an outcome
+10) Suppose CDKN1A is still induced 2-fold by doxorubicin in your confirmed knockout clone, compared with 12-fold in parental cells.
+(a) Give two biological explanations for the residual induction.
+(b) Choose the one experiment you would do next from this list and justify it in one sentence: knock down TP73 by siRNA, repeat the western blot, or increase the doxorubicin dose.
+11) State one reason HCT116 is a suitable line for this experiment and one limitation of drawing general conclusions from it.
+
+Bring a completed copy to the Thursday problem class; questions 4), 8) and 10) will be discussed in groups.

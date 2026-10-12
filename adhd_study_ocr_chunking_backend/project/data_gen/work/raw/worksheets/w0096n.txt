@@ -1,0 +1,89 @@
+ECON1105 Principles of Microeconomics
+Laboratory Session 3 Brief: A Double Auction Market with Induced Values
+
+Aims
+This session lets you watch a market find its price. You will trade a
+fictitious good under double auction rules and compare what happens with
+the prediction of the supply and demand model. By the end you should be
+able to construct supply and demand schedules from private values and
+costs, calculate market efficiency, and describe how a per-unit tax changes
+price and quantity. The lab report counts for 10% of the module mark.
+
+Equipment
+- One lab PC per student running the MarketLab client
+- A role card (buyer or seller) showing a private value or cost between 20
+and 110 tokens
+- The printed record sheet handed out at the door
+- A calculator; spreadsheet software is available on the lab PCs
+
+Procedure
+1. Sit at the PC shown on the seating plan and log in with the session code
+written on the whiteboard. Do not show your role card to anyone.
+2. Play Round 1 as a practice round lasting 3 minutes. Its trades do not
+count and should not appear in your results.
+3. Play Rounds 2 to 6, each lasting 4 minutes. Buyers submit bids and
+sellers submit asks; a trade takes place whenever a bid is at or above the
+lowest standing ask. Each trader may trade one unit per round.
+4. At the end of every round, copy the number of trades and the mean trade
+price from the screen to your record sheet.
+5. After Round 6 the demonstrator will announce a tax of 12 tokens per
+unit, paid by sellers. Play Rounds 7 to 10 under the tax.
+6. Before you leave, export the session file (File, Export, CSV) and email
+it to yourself; the report built from it is due in the Moodle dropbox "Lab
+3 Report" by 17:00 on Thursday 5 November 2026 and will not be accepted
+without that CSV attached.
+7. Hand your role card back to the demonstrator so that the same values can
+be reused with the next group.
+
+What Your Report Must Include
+Write the report on your own, using the data from your own session. It must
+contain the following sections in this order.
+- Introduction, of no more than 150 words, stating what the competitive
+model predicts for this market
+- Method, describing the trading rules and the tax treatment in your own
+words
+- Results, with one table (round, number of trades, mean price) and one
+chart of mean price by round against the competitive equilibrium of 64
+tokens and 18 units
+- Discussion, answering Q1 to Q4 below
+- Conclusion, of two or three sentences
+Q1 Calculate market efficiency for Round 6 and for Round 10 as realised
+surplus divided by the maximum possible surplus, showing each step.
+Q2 Choose one explanation for why Round 2 prices were far from 64 tokens
+(inexperienced traders, a thin market, or strategic bidding) and justify
+your choice in one sentence.
+Q3 Identify one feature of the way the session was run that could bias the
+results, and say how you would fix or reduce it.
+Q4 Sellers paid the 12-token tax. Using your Round 10 price, work out how
+many tokens of the tax were passed on to buyers and how many were borne by
+sellers.
+
+How Reports Are Judged
+An excellent report presents the data cleanly and uses it. The efficiency
+calculations are correct and laid out so that a reader can follow them, the
+chart has labelled axes and a visible equilibrium line, and the discussion
+links what happened in the room to the model: for example, it notes that
+extra-marginal traders occasionally traded and explains what that did to
+surplus. The tax incidence answer refers to the relative slopes of the
+supply and demand schedules.
+
+An adequate report contains every required section and gets most of the
+arithmetic right, but describes rather than explains. Typically the chart
+is present but not referred to in the text, Q2 is answered without a
+reason, and the tax is said to "raise the price" with no figure for how
+much of it buyers paid.
+
+A weak report is missing a section or uses the practice round in its
+results. The equilibrium is quoted from this brief without any supply and
+demand schedule, efficiency is given as a percentage with no working, and
+the discussion repeats the introduction.
+
+Formatting and Submission
+Use 11-point type with 1.5 line spacing and number your pages. The report
+must not exceed 1,200 words, excluding the table, the chart and any
+appendix. Submit one PDF named ECON1105_Lab3_studentnumber.pdf. Put your
+student number and lab group (A to F) in the header; do not put your name
+anywhere. Reports are marked anonymously out of 20 and returned within two
+weeks. The usual School late penalty applies. If you missed the session,
+contact the lab coordinator within three working days to be given a data
+set from another group.

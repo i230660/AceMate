@@ -1,0 +1,57 @@
+Mathematics Department, Year 12 Calculus
+Practical Investigation: Estimating Instantaneous Velocity on a Ramp
+Lab Report Brief (teacher's copy with model answers)
+
+Aims
+To measure the distance travelled by a ball rolling from rest down a ramp at several times, to estimate its velocity at t = 1.0 s using difference quotients, and to compare that estimate with the derivative of a fitted model. The practical links the limit definition of the derivative to something you can time with a stopwatch. The report is worth 10% of the term grade.
+
+Equipment
+A 1.2 m length of plastic guttering used as a ramp, raised 6 cm at one end on textbooks
+A steel ball bearing, 25 mm in diameter
+A metre rule and masking tape for marking distances
+A stopwatch reading to 0.01 s, or a phone filming at 60 frames per second
+Graph paper or a spreadsheet
+
+Procedure
+(a) Mark the release point on the ramp with tape and call it s = 0.
+(b) Release the ball from rest and record its distance from the release point at t = 0.5, 1.0, 1.5 and 2.0 s; repeat three times and take the mean.
+Model answer (typical class data): t = 0, 0.5, 1.0, 1.5, 2.0 s gives s = 0, 0.06, 0.25, 0.56, 1.00 m.
+(c) Calculate the average velocity between t = 1.0 s and t = 1.5 s.
+Model answer: (0.56 - 0.25) / (1.5 - 1.0) = 0.62 m/s.
+(d) Calculate the central difference estimate of the velocity at t = 1.0 s using the readings at 0.5 s and 1.5 s.
+Model answer: (0.56 - 0.06) / (1.5 - 0.5) = 0.50 m/s.
+(e) Fit a model of the form s = k t^2 to your data and state k, then differentiate the model to find the velocity at t = 1.0 s.
+Model answer: s = 0.25 t^2 fits all five points to within 0.01 m, so k = 0.25 m/s^2. Then ds/dt = 0.5 t, which gives 0.50 m/s at t = 1.0 s.
+(f) Plot s against t and draw the tangent at t = 1.0 s by eye, then measure its gradient.
+Model answer: a carefully drawn tangent gives a gradient between 0.45 and 0.55 m/s.
+(g) A student wrote the following working; correct it. "s = 0.25 t^2 so ds/dt = 0.25 t, so at t = 1 the velocity is 0.25 m/s, which matches the average velocity."
+Model answer: The power rule gives ds/dt = 2 x 0.25 t = 0.5 t, so the velocity at t = 1.0 s is 0.50 m/s. It does not match the forward average of 0.62 m/s, because that average is taken over an interval in which the ball is still speeding up; it matches the central difference of 0.50 m/s.
+
+What Your Report Must Include
+(a) A title, the date of the practical and the names of your group members.
+(b) A results table with units and the mean of your three trials.
+(c) The calculations from procedure steps (c), (d) and (e), set out in full.
+(d) A labelled graph of s against t with the tangent at t = 1.0 s drawn on it.
+(e) A discussion of 150 to 250 words explaining why the central difference is closer to the derivative than the forward difference, and what would happen to the forward difference if the time interval were made smaller.
+Model answer for the discussion: The forward difference over [1.0, 1.5] measures the average gradient of a curve that is getting steeper, so it overestimates the gradient at the left-hand end. Shrinking the interval to [1.0, 1.0 + h] gives (0.25(1 + h)^2 - 0.25) / h = 0.5 + 0.25h, which tends to 0.5 as h tends to 0. For a quadratic the central difference is exact, because the error terms on either side cancel.
+(f) A corrected version of the student working in procedure step (g) and one sentence explaining the mistake.
+
+Self-check table
+Compare your report with these examples before handing it in.
+Part of report	Strong	Weak
+Results table	Time (s) and distance (m) as headings; three trials and a mean	Numbers with no units and one trial
+Difference quotient	Written as a fraction with the values substituted, then evaluated	Only the final number given
+Derivative	ds/dt = 0.5 t stated, then evaluated at t = 1.0 s with the unit m/s	"The derivative is 0.5"
+Discussion	Uses the idea of a limit as the interval shrinks	Says the answers are "close enough"
+
+How Your Report Will Be Judged
+An excellent report (9 to 10 marks) presents complete data with units, carries out all three velocity calculations correctly, and explains in terms of limits why the estimates differ. The graph is accurate, the tangent is sensible, and the student working is corrected with a clear reason.
+An adequate report (5 to 8 marks) has correct calculations but a thin discussion, for example stating that the central difference is "more accurate" without saying why. The graph may lack labels or the tangent may be poorly drawn. The student working is corrected but not explained.
+A weak report (0 to 4 marks) is missing sections, omits units, or repeats the error in the student working by differentiating 0.25 t^2 as 0.25 t. The discussion describes what was done in the lab and does not compare the estimates.
+
+Formatting and Submission
+Maximum three sides of A4, including the graph. Handwritten or typed.
+Write your name and teaching group at the top of every page.
+Hand in to the tray in M4 by the start of the lesson on Wednesday 19 November, or upload a scan named Ramp_Surname.pdf to the class page by 8:45 am that day.
+Reports are individual, even though the data are shared within your group.
+Late reports are marked but lose 2 marks.

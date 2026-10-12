@@ -1,0 +1,41 @@
+CS 11: Operating Systems Project Specification (Answer Key)
+
+Background
+You are building a small simulator of CPU scheduling for a school computing club. You will work alone and submit the project in three tasks. Read the handout on process states before beginning; no written response is needed.
+
+Task 1: Choosing an Algorithm
+Decide which scheduling algorithm suits an interactive system.
+
+Name the algorithm
+Justify it in one sentence
+Choose between FCFS and round robin for a system with many short interactive jobs, and justify in one sentence.
+Round robin
+Model answer: Round robin, because it gives each short job a turn quickly, so response time stays low.
+
+Task 2: Calculating Waiting Time
+Three processes arrive at time 0 with burst times 6, 3 and 1 ms under FCFS in that order.
+
+Show a Gantt chart
+Show the average waiting time
+Work out the average waiting time, showing the steps.
+Model answer: Waiting times are 0, 6 and 9 ms, so the average is 15/3 = 5 ms.
+State the unit.
+Model answer: Milliseconds.
+Name one drawback.
+Model answer: The convoy effect.
+Name one metric.
+Model answer: Turnaround time.
+
+Task 3: Reflection
+
+Write a short README
+List one limitation
+
+Assessment Criteria
+
+Correct calculations
+Clear explanations
+Readable code
+
+Submission Requirements
+Submit a zip file named Surname_OS.zip with no more than 600 words in the README. Cite sources with Harvard referencing.

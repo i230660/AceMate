@@ -1,0 +1,101 @@
+HIST 1042: Reading the Early Modern Archive
+Team Deliverable 2: Source Dossier on the East Anglian Food Riots of 1766
+
+Due
+Friday 20 November, 17:00
+Weight
+25% of the module mark
+Format
+One PDF per team (maximum 12 pages) plus one spreadsheet
+Graded On
+Accuracy of provenance, quality of corroboration, correctness of the calculation, strength of the written argument
+Team Size
+Three or four students, as allocated in week 3
+Sources Supplied
+Packet C, nine documents, available on the module page
+Contact
+Dr Ilse Marchetti, office hours Tuesday 14:00 to 16:00, Room 2.17
+
+Why This Dossier Exists
+Historians rarely meet a source alone. In the seminar essays so far you have each analysed one document at a time. This deliverable asks you to work as an archive team would, weighing nine documents against each other before making any claim about what happened in Norwich in the last week of September 1766. The packet mixes a magistrate's letter to the Secretary at War, two market price reports, a handbill, a newspaper account from the Norwich Mercury, three depositions and a miller's account book. They do not agree. The point of the dossier is to show that you can say why they disagree and which you would trust for what.
+
+Required Components
+Check each component against the comparison table headed Strong and Weak Submissions before you finalise it: find the component, mark your draft against both descriptions and note which one it is closer to.
+1. Provenance Log
+A spreadsheet with one row for every document in Packet C
+Each row must give author, date, place, intended audience and archive reference
+2. Corroboration Matrix
+A one-page grid showing which sources agree, disagree or are silent on four claims of your choosing
+Only claims that appear in at least two sources may be used
+3. Price Calculation
+A worked calculation of the rise in the price of wheat between the two market reports
+4. Interpretive Paragraphs
+Two paragraphs of 250 words each
+A bibliography in Chicago notes-and-bibliography style
+The bibliography does not count towards the page limit
+
+Teams sometimes ask whether the handbill may be left out because it is undated. It may not. An undated source still gets a row in the log, with your reasoned estimate of its date and the evidence for that estimate.
+
+Strong and Weak Submissions
+Component
+Strong submission
+Weak submission
+Provenance Log
+Every field completed, with uncertain dates marked as estimates and the reasoning given
+Fields copied from the packet headings, gaps left blank
+Corroboration Matrix
+Distinguishes independent agreement from one source copying another
+Counts the sources that agree and treats the total as proof
+Price Calculation
+Every step shown in pence, units stated, result rounded sensibly
+A percentage given with no working
+Interpretive Paragraphs
+Argues from audience and purpose, quoting no more than 25 words per source
+Summarises each document in turn
+
+Submission Checklist
+- The PDF file name follows the pattern HIST1042_D2_TeamNumber
+- The spreadsheet is uploaded as .xlsx, not as a screenshot
+- All team members' student numbers are on page 1
+- The contribution statement is signed by every member
+- Both files are uploaded to the Deliverable 2 dropbox by one member only
+
+Addendum A: Working Guide for Components 3 and 4
+
+1. What the Price Calculation Must Contain (10 min read)
+A complete Price Calculation includes:
+- the two prices as written in the documents, with document numbers
+- each price converted to pence (12 pence to the shilling)
+- the absolute rise in pence per bushel
+- the percentage rise to one decimal place
+- one sentence on whether the two reports measure the same market and the same bushel
+
+2. Process for the Price Calculation (allow 30 min)
+1. Find the wheat price in Document 4, the market report dated 6 September 1766.
+2. Find the wheat price in Document 7, the market report dated 27 September 1766.
+3. Convert both prices to pence.
+4. Subtract the earlier price from the later price.
+5. Divide the difference by the earlier price and multiply by 100.
+6. Check that both reports quote the Winchester bushel; if one does not, say so and do not adjust the figure.
+Document 4 gives wheat at 5s 4d per bushel and Document 7 gives 7s 4d per bushel. Calculate the percentage rise, showing every step.
+Working:
+
+Percentage rise:
+
+3. Worked Example: Before and After
+The example uses barley, not wheat, so it cannot be reused in your dossier.
+Before: Barley went up a lot, from 2s 9d to 3s 8d, which is about a third.
+After: Barley rose from 2s 9d (33d) to 3s 8d (44d) per bushel between Document 4 and Document 7, a rise of 11d. Dividing 11 by 33 gives 0.333, so the price rose by 33.3%. Both reports quote the Winchester bushel at Norwich market.
+
+4. Interpretive Paragraphs (allow 90 min for a first draft)
+1. Write a paragraph of 250 words arguing who the magistrate's letter of 29 September was written to persuade, and of what.
+Draft:
+
+2. Write a second paragraph of 250 words explaining which of the three depositions you trust least, using at least two other documents from the packet to support your choice.
+Draft:
+
+5. Self-Check
+- Does every claim in the paragraphs point to a numbered document?
+- Have you shown the pence conversion, not just the percentage?
+- Does the log give an audience for every source, including the account book?
+- Is the PDF within 12 pages?

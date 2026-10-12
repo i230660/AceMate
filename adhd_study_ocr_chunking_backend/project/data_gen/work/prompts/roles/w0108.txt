@@ -1,0 +1,27 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: Psychology, Year 12
+Sections:
+[1] "Unit 3: Memory" (1 lines): Essay Assignment: How Reliable Is Eyewitness Testimony?
+[2] "Essay Question" (1 lines): In 1974 Loftus and Palmer showed that changing a single verb in a question ("smashed" instead of "hit") raised participants' average speed estimates for a ...
+[3] "Requirements" (5 lines, 5 numbered): 1) Length: 1,000 to 1,200 words, not counting the reference list. Essays under 900 words cannot score above Good on any criterion. 2) Sources: at ...
+[4] "Planning Tasks" (14 lines, 6 numbered): Complete these in your exercise book before you start the draft. Your teacher will check tasks 1 to 4 in the lesson on Monday 2 ...
+[5] "Grading Rubric" (6 lines, table with columns Criterion | Excellent | Good | Needs Work; 4 rows): Each criterion is worth 10 marks.
+[6] "Example Thesis Statements" (5 lines, table with columns Strong example | Weak example; 3 rows): These are for reference only. Do not copy them. Compare your own thesis with both columns and decide which one it is closer to.
+[7] "Before You Submit" (6 lines, 6 bullets): - The word count is written under the title - The thesis statement is the last sentence of the introduction - Every study has a ...

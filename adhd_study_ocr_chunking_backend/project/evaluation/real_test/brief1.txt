@@ -1,0 +1,180 @@
+CS3014 — Applied Human Computer Interaction
+D1A — Research Questions, Materials and Protocol
+Due
+Week 5 (after piloting, before real fieldwork begins)
+Weight
+2% of final grade
+Design Thinking Stage
+Empathize (Weeks 4–5)
+CLO(s)
+CLO 1, CLO 3
+Format
+Research plan + consent materials + piloted protocol, one combined team document
+Graded On
+Whether the research question and protocol are focused enough to be worth fielding - not on findings, since none exist yet
+Supersedes
+This deliverable replaces the planning half of the original single D1 - see D1B for the fieldwork half
+
+
+Why This Checkpoint Exists
+D1 has been split into two parts. This first part exists specifically to catch a weak or unfocused research question before your team spends real participants' time on it. Fieldwork is expensive to redo — a flawed plan is cheap to revise. This checkpoint is graded and returned before you conduct a single interview.
+Required Components
+1. Research Question
+One research question about current user behavior, needs or context — not about a proposed solution.
+The question must trace to a specific, named assumption from your D0 Problem-Space Brief. State which assumption explicitly.
+2. Participant Criteria and Sampling Strategy
+Concrete inclusion and exclusion criteria: who, specifically, can answer this research question.
+A named sampling strategy (convenience, purposive, snowball, or a stated hybrid), justified against your criteria and the time available.
+3. Consent Materials
+A consent script: what the study involves, how long it takes, what data is collected, how it is stored, who sees it, and that participation is voluntary and can stop at any time.
+A data-management plan: where raw data is stored, who can access it, how/when it is anonymized, and when it will be deleted.
+4. Piloted Protocol
+Your interview or observation protocol, already piloted on another team and revised — the version you actually intend to field, not a first draft.
+A brief note on what the pilot changed (e.g., a leading question removed, a step reordered).
+Hard constraints, non-negotiable: no vulnerable populations (minors, patients, etc.) without formal ethical review, and no identifiable participant data uploaded to external AI tools without authorization. A plan requiring either will be sent back for revision here, not flagged as a limitation later.
+
+
+How This Connects
+This checkpoint exists because D0 feedback has shown teams submitting overlapping, imprecise, or not-fully-understood problem framings. A weak D0 problem statement produces an unfocused research question here — if that happens, D1A is where it gets caught and corrected, before it costs your team real fieldwork time in D1B.
+What Strong Submissions Do (and Weak Ones Don't)
+Component
+Strong Submission
+Common Weakness
+Research question
+Traces to one named D0 assumption; targets behavior, not a solution
+Vague or generic; could belong to any team's project unchanged
+Participant criteria
+Specific enough that two team members would recruit the same kind of person
+“People who might use this” — too broad to actually screen for
+Piloted protocol
+Shows evidence of revision after piloting — a before/after note
+Submitted as the first draft, with no sign it was ever piloted
+
+
+Submission Checklist
+Research question (s) stated, traced to a named D0 assumption (They should not be solution oriented).
+Participant criteria and named, justified sampling strategy.
+Consent script and data-management plan complete.
+Piloted, revised protocol included, with a note on what changed after piloting.
+Hard ethical constraints confirmed (no vulnerable populations without review; no identifiable data to external AI tools).
+CS3014 — Applied Human Computer Interaction
+Addendum to D1A: Piloting Your Protocol — What It Is and How to Do It
+Supplementary guidance — does not replace the D1A Deliverable Brief; read alongside it.
+1. Why This Addendum Exists
+The D1A brief asks for a “piloted, revised protocol” but does not walk through what piloting actually involves in practice. This addendum fills that gap: it defines what your protocol document needs to contain, explains what a pilot is and how to run one, shows a worked before/after example, and gives you a sample protocol and pilot note you can use as a model for your own.
+This addendum does not change any grading criteria in the D1A brief. It exists to make the expected process concrete before you spend your one shot at fieldwork on an unpiloted instrument.
+2. What Counts as “The Protocol”
+Your protocol is the actual script you follow during a research session — the questions or observation prompts, in the order you ask or use them, plus enough stage direction that any teammate could run the session consistently. A protocol is not a list of topics you intend to cover; it is close enough to a script that two different interviewers on your team would run a comparable session.
+A complete protocol includes:
+•     Opening script: how you introduce yourself, restate consent (voluntary, can stop anytime), and confirm the participant is ready — this should match your consent script from D1A Component 3.
+•     Warm-up question(s): low-stakes, easy to answer, that ease the participant in before the substantive questions.
+•     Core questions or observation prompts: the questions that actually target your research question, written out in full (not just topics), in the order you plan to ask them.
+•     Planned probes: follow-up prompts you anticipate needing (e.g., “Can you walk me through the last time that happened?”) so you are not improvising probes for the first time in the room.
+•     Closing script: how you end the session, thank the participant, and remind them how to withdraw consent afterward if they change their mind.
+•     Logistics notes: expected duration, materials needed (recorder, notebook, observation checklist), and where in the session you will check the time.
+3. What “Piloting” Means
+Piloting means running your draft protocol as a trial — on someone who is not one of your real target participants — before you use it in the field, so you can catch problems with the instrument itself rather than with your findings. A pilot is a rehearsal of the protocol, not a rehearsal of your findings; you are not analyzing what the pilot participant said, you are diagnosing whether your questions and process worked.
+A pilot is not:
+•     A real data-collection session — do not include pilot session data in your D1 anonymized evidence.
+•     Optional if your questions “seem fine” — wording that reads clearly on the page frequently reveals problems out loud (leading phrasing, jargon, awkward ordering) that you cannot see until someone else answers it.
+•     A one-person, one-time event — if the first pilot surfaces major issues, revise and pilot again before fielding.
+Step-by-step process:
+1.   Draft your protocol using the structure in Section 2, tracing each core question back to your research question.
+2.   Recruit a stand-in — typically a member of another team, a classmate outside your team, or a friend who roughly resembles (but is not) your target participant. Do not pilot on your own teammates only; they already know your project's intent, which hides ambiguity a real participant would hit.
+3.   Run the full session exactly as you intend to run it in the field: read the opening/consent script aloud, ask the questions in order, use your planned probes, time it.
+4.   Watch for the specific problems in the table in Section 4 — both what the pilot participant said and where they hesitated, misunderstood, or asked you to repeat something.
+5.   Revise the protocol based on what you observed: reword, reorder, cut, or add questions.
+6.   Write a short note (2–4 sentences) describing what the pilot changed — this note is a required, separately-graded part of D1A Component 4.
+7.   If the revision was substantial, pilot again before fielding with real participants. A minor wording fix does not require a second pilot.
+4. What to Look For When Piloting
+Problem type
+What it looks like in the pilot
+Typical fix
+Leading question
+Pilot participant answers in the direction your phrasing implies (“Don't you find it frustrating when…”)
+Rewrite as neutral and open (“How do you feel when…”)
+Double-barreled question
+Pilot participant answers only part of the question, or asks “which part do you mean?”
+Split into two separate questions
+Jargon or ambiguous term
+Pilot participant asks you to define a word, or clearly answers a different question than intended
+Replace with plain language the target population actually uses
+Solution-oriented framing
+Pilot participant starts pitching features/solutions instead of describing current behavior
+Reframe around what they currently do, not what they'd want
+Poor ordering
+An early question primes or biases the answer to a later one; or warm-up is too intense for a first question
+Reorder — general/easy before specific/sensitive
+Timing overrun
+Session runs meaningfully longer than planned before reaching core questions
+Cut lower-priority questions or tighten the opening script
+Awkward/unclear instructions
+Pilot participant hesitates, re-reads, or asks “wait, what do you want me to do?” (observation protocols especially)
+Simplify instructions; add a worked example if needed
+
+5. Worked Example — Before and After Piloting
+This example is for a hypothetical research question: “How do students currently decide where to study on campus between back-to-back classes?” Use it as a model of the level of detail and revision expected — not as a template to copy verbatim, since your protocol must target your own team's research question.
+Draft version (pre-pilot)
+Issue found during pilot
+Revised version (piloted)
+“Don't you wish there was an app that showed you free study spaces?”
+Leading, and solution-oriented — pilot participant started describing an app idea instead of current behavior.
+“Walk me through the last time you had a gap between classes. Where did you go, and how did you decide?”
+“Do you find navigating campus difficult?”
+Vague/closed — pilot participant answered “not really” with nothing further; term “navigating” was ambiguous (physically, or finding a spot?).
+“What, if anything, makes it hard to find a place to sit and study between classes?”
+“Rate your satisfaction with study spaces on a scale of 1–10, and also, why, and what would you change?”
+Double-barreled — pilot participant only answered the rating, skipped the rest.
+Split into two: (1) “On a scale of 1–10, how satisfied are you with the study spaces you usually end up in?” (2) as a separate follow-up, “What's driving that number?”
+Opening jumped straight into the rating question.
+No warm-up — pilot participant seemed caught off guard and gave a short, guarded first answer.
+Added a warm-up: “Tell me about your class schedule this semester — how many gaps do you usually have between classes?”
+
+6. Sample Protocol (Post-Pilot Version)
+This is what a finished, piloted protocol looks like when written up for submission. Adapt this structure to your own research question — do not reuse these questions unless they genuinely target your team's assumption.
+Study: Where students go to study between back-to-back classes
+Logistics
+•     Duration: 15–20 minutes
+•     Format: one-on-one, semi-structured interview, in person or video call
+•     Materials: this protocol, consent script (read first), audio recorder (with permission), notebook
+Opening / Consent (read aloud)
+“Thanks for taking the time to talk with me. This is for a class project on how students find places to study between classes — there are no right or wrong answers, I'm interested in what you actually do. This should take about 15–20 minutes. I'd like to record just the audio so I don't have to take notes the whole time — is that okay? [If not, switch to written notes.] Everything you say will be anonymized in anything we write up, only my project team will hear the raw recording, and it'll be deleted at the end of the semester. You can stop at any point or skip any question, no explanation needed. Ready to start?”
+Warm-up
+1.   Tell me about your class schedule this semester — how many gaps do you usually have between classes, and roughly how long are they?
+Core questions
+1.   Walk me through the last time you had a gap between classes. Where did you go, and how did you decide?
+2.   [Probe if needed] What made you choose that spot over somewhere else?
+3.   What, if anything, makes it hard to find a place to sit and study between classes?
+4.   [Probe if needed] Can you tell me about a specific time that happened?
+5.   On a scale of 1–10, how satisfied are you with the study spaces you usually end up in?
+6.   What's driving that number?
+7.   Is there anything about finding a place to study that we haven't talked about that you think is worth mentioning?
+Closing (read aloud)
+“That's everything I wanted to ask — thank you, this was really useful. Just to confirm, if you think of anything later or want any part of this removed, you can reach me at [contact] any time before [date]. Thanks again.”
+7. Sample Pilot Note
+This is the level of detail expected for the required “brief note on what the pilot changed” (D1A Component 4):
+“We piloted this protocol with one member of Team 6 on [date]. We removed our original opening question (“Don't you wish there was an app that showed free study spaces?”) because the pilot participant immediately started pitching app features instead of describing current behavior — it was leading and solution-oriented. We also split a combined rating-and-reason question into two separate questions, because the pilot participant only answered the rating and skipped the reasoning. Finally, we added a warm-up question about class schedules, since without it the participant's first answer felt guarded and short. No second pilot was needed — the revised version ran smoothly end to end in a re-read-through with the same participant.”
+8. Blank Template You Can Adapt
+Section
+What goes here
+Logistics
+Duration, format (interview/observation), materials needed
+Opening / consent
+Verbatim script — must match your D1A consent script
+Warm-up
+1–2 easy, low-stakes questions
+Core questions
+Each one traceable to your research question; write them out in full, in order
+Planned probes
+Follow-ups you anticipate needing for each core question
+Closing
+Verbatim script, incl. how to withdraw consent afterward
+Pilot note
+Who you piloted with, what you changed, why — 2–4 sentences
+
+9. Quick Self-Check Before You Submit
+•     Every core question traces back to your stated research question, not to a solution.
+•     You piloted with someone outside your own team, not just among yourselves.
+•     You can point to at least one concrete thing the pilot changed — if nothing changed, the pilot probably wasn't rigorous enough.
+•     Your pilot note names the change and the reason, not just “we piloted it and it went fine.”
+•     Your opening script matches your D1A consent script word-for-word on the essentials (voluntary, can stop any time, what's collected).

@@ -1,0 +1,49 @@
+CS1010 Introduction to Programming with Python
+Tutorial Sheet 4: Sequences, Mutability and Slicing
+Week 5. Bring this sheet to your tutorial. It is not collected or marked.
+
+Section 1: Read This First
+Read the notes below carefully before your tutorial. There is nothing to write in this section.
+A list is a mutable sequence: after it is created you can change, add or remove items, for example with nums[0] = 99 or nums.append(7). A tuple is an immutable sequence: once created, its items cannot be reassigned, and trying to do so raises a TypeError. Strings are also immutable, so a method such as word.upper() returns a new string and leaves word unchanged.
+A slice written s[start:stop:step] returns a new object holding the items from index start up to, but not including, index stop. Leaving out start means "from the beginning" and leaving out stop means "to the end". A negative index counts from the end, so s[-1] is the last item.
+Writing b = a does not copy a list. Both names then refer to the same object, so a change made through b is visible through a. To make a separate copy, use a.copy() or a[:].
+The method nums.sort() sorts the list in place and returns None, whereas sorted(nums) leaves nums alone and returns a new sorted list.
+
+Section 2: Predict the Output
+Every row of the table uses these three definitions, which are run afresh before each expression.
+nums = [4, 8, 15, 16, 23, 42]
+word = "python"
+pair = (3, 7)
+Item	Expression	Value printed	Type of the value
+For each expression in the rows below, write the value that print() would show and the type of that value, without running the code; if the line raises an error, write the name of the exception in the third column and leave the fourth empty.
+(a)	nums[1:4]
+(b)	nums[-2]
+(c)	word[::-1]
+(d)	len(pair) + nums[0]
+(e)	pair[0] = 5
+(f)	nums.sort()
+(g)	word.upper()[0:2]
+(h)	nums[::2]
+(i)	pair + (11,)
+(j)	word[10]
+
+Section 3: One-Line Answers
+Answer each question in a single line.
+(a) What does the word "mutable" mean when applied to a Python object?
+Answer:
+(b) Which built-in function returns the number of items in a sequence?
+Answer:
+(c) What is the name of the exception raised by nums[10]?
+Answer:
+(d) After running a = [1, 2] then b = a then b.append(3), what is the value of a?
+Answer:
+(e) What does word[2:] evaluate to?
+Answer:
+(f) State one difference between nums.sort() and sorted(nums).
+Answer:
+(g) What is the index of the last item of a sequence of length n?
+Answer:
+(h) Which of list, tuple and str can be used as a dictionary key?
+Answer:
+
+If you finish early, open the interpreter and check your Section 2 predictions one at a time. Put a cross next to any row you got wrong and ask your tutor about it before you leave.

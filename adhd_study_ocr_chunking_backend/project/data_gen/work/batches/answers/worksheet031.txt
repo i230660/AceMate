@@ -1,0 +1,64 @@
+HCI 4400: Human-Computer Interaction
+Team Deliverable: Usability Evaluation of a Campus App
+
+Due
+Friday 12 December, 17:00
+Weight
+30%
+Format
+One PDF, maximum 20 pages
+Graded On
+Method, findings, recommendations, teamwork
+Team Size
+Four students
+Submission Portal
+Course site
+Late Policy
+10% per day
+
+Why this exists
+Designers need evidence for their decisions. This deliverable gives you a chance to run a small usability study and turn the findings into recommendations.
+
+Required Components
+
+Study Plan
+Hand in a 3-page plan.
+List the five tasks participants will perform.
+Test Results
+Hand in a table of task completion and time on task.
+Hand in the anonymised notes.
+Recommendations
+Hand in a prioritised list of design changes.
+
+Strong and Weak Submissions
+Component
+Strong
+Weak
+Study Plan
+Tasks reflect real user goals
+Tasks are vague
+Test Results
+Numbers and observations shown together
+Opinions only
+Recommendations
+Each linked to a finding
+Generic advice
+
+Submission Checklist
+All members named.
+Anonymised notes attached.
+
+Addendum C: Computing Task Time Measures
+
+C1. Overview
+Background reading only: the ISO 9241-11 definition of usability, which names effectiveness, efficiency and satisfaction.
+
+C2. Tasks
+
+State the formula for completion rate.
+Calculate the completion rate when 7 of 10 participants finish a task, showing your steps.
+Name one metric of satisfaction.
+Identify what is risky about testing with only your friends and say how to reduce it.
+Choose between a think-aloud protocol and a post-test questionnaire for finding the reason for errors, and justify in one sentence.
+Identify what is wrong with the finding “users hated the menu” and say how to improve it.
+Name the unit of time on task.

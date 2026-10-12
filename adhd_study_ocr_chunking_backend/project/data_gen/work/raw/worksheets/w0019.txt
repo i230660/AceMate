@@ -1,0 +1,22 @@
+BIOL 4310: Enzyme Kinetics
+Problem Set 6
+
+Section A: Briefing
+Background: this set is worth 8% of the module, is due on Thursday 27 November at 17:00 and is completed individually. Read the notes in the course folder on Michaelis-Menten kinetics before you begin; some questions use data from them.
+
+Section B: Short Questions
+
+Q1 State the full name of the constant Km in one line.
+Q2 An enzyme has Vmax = 120 umol/min and Km = 4.0 mM. Work out the reaction rate at [S] = 8.0 mM, showing your steps.
+
+Context for Q3: the table below gives initial rates for an inhibited reaction.
+3. Q3 Use the instruction here and the data supplied later to decide whether the inhibitor is competitive or non-competitive and justify your choice in one sentence.
+
+Section C: Data Handling
+Note that the rows record rates in umol/min.
+[S] (mM) Rate without inhibitor Rate with inhibitor
+2 40 25
+4 60 40
+8 80 58
+4. Q4 Complete a Lineweaver-Burk plot for both data sets.
+5. Q5 A student reports that the inhibitor “lowers Vmax and raises Km”. Identify what is risky about this conclusion and say how to check it in one sentence.

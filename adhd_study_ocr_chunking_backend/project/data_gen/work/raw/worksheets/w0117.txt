@@ -1,0 +1,52 @@
+Physics Year 12: Mechanics
+Trolley on a Ramp Investigation
+Assignment Brief
+
+This investigation counts for 20% of your Mechanics unit grade and is carried out in pairs; a group of three is allowed only if the class has an odd number, and Ms Tavener will decide who. The finished report is due at 3:30 pm on Friday 27 November. You will have the double lessons on 10 and 17 November in Lab 3 to collect data, and the write-up is done in your own time.
+
+Overview
+A trolley released from rest on a smooth ramp should accelerate at g sin(theta), where theta is the angle of the ramp to the horizontal. Real trolleys accelerate a little less because of friction in the wheel bearings and air resistance. Your job is to measure the acceleration of a trolley at five different ramp heights using a single light gate and a 10 cm interrupt card, compare each measurement with the theoretical value, and estimate the size of the resistive force. The ramp is 1.20 m long and the trolley has a mass of 0.80 kg. Take g as 9.81 metres per second squared.
+
+Your Tasks
+The report is made up of the following items. Each bullet is one thing to produce.
+- A labelled diagram of the apparatus showing the ramp, the light gate, the interrupt card and the release point
+- A results table with ramp height, sin(theta), three repeat velocity readings, mean velocity and calculated acceleration for all five heights
+- A graph of measured acceleration against sin(theta) with a line of best fit and its gradient
+- A worked calculation of the theoretical acceleration for a ramp height of 0.15 m, showing every step
+- An estimate of the resistive force on the trolley for that same height, from the difference between theoretical and measured acceleration
+- A paragraph of about 150 words on the main sources of uncertainty and which one matters most
+
+Pre-Lab Questions
+Answer these on this sheet and show them to your teacher before you collect any equipment.
+1. Define acceleration in one line.
+Answer:
+
+2. State Newton's second law.
+Answer:
+
+3. A trolley starts from rest and passes a light gate 0.90 m down the ramp at 1.4 m/s. Calculate its acceleration, showing each step.
+Working:
+
+4. The ramp in question 3 is 1.20 m long and raised 0.15 m at one end. Calculate the component of the trolley's weight acting down the slope, then the resistive force.
+Working:
+
+5. A pair start their trolley with a gentle push and time it with a phone stopwatch. Identify two things that are wrong with this method and say how to fix each one.
+Answer:
+
+6. What is meant by a systematic error?
+Answer:
+
+Marking Scheme
+Criterion	Marks	What we look for
+Apparatus and method	6	Clear diagram; release from rest at the same point every time; repeats taken
+Results table	8	Units in headings; consistent significant figures; means calculated correctly
+Graph	8	Sensible scales; points plotted to half a small square; best-fit line; gradient triangle shown
+Calculations	10	Equation stated, values substituted, answer with unit; gradient compared with 9.81
+Uncertainty and evaluation	8	Percentage uncertainties estimated; largest source identified; a realistic improvement
+Total	40
+
+Background Reading
+Chapter 4 of the textbook, sections 4.3 to 4.5, covers motion on an inclined plane and resolving forces. Along with the report, each pair also hands in the risk assessment form signed by both partners before the first practical lesson, and a one-page lab diary recording the date, what was done and any reading that was discarded and why. The diary is not marked separately, but a report without one is capped at 30 out of 40.
+
+How to Hand In
+Submit one report per pair as a single PDF, uploaded to the Mechanics Investigation folder on the school learning platform by either partner. Name the file with both surnames, for example Hadley_Osei_Ramp.pdf. Graphs may be drawn by hand on graph paper and scanned, or produced in a spreadsheet, but hand-drawn graphs must be scanned flat and not photographed at an angle. The signed risk assessment form is handed in on paper. Work submitted after the deadline loses 10% of the available marks for each school day it is late, and nothing is accepted after Wednesday 2 December, when marked reports are returned. If you are absent on the due date, your partner submits and you email Ms Tavener to confirm your contribution.

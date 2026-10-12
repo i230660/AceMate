@@ -1,0 +1,54 @@
+ENGL 1102 Academic Writing
+Writing Lab 3 report brief: diagnosing and rebuilding a paragraph
+Tutor copy with model answers
+
+Aims
+
+This lab treats a weak paragraph as a specimen. By the end you should be able to separate a paragraph into claim, evidence and analysis, name what is wrong with each part, and rebuild it so that it would stand up in a first-year essay. The report you write afterwards counts for 10 per cent of the module and feeds directly into Essay 1, where paragraph structure carries a quarter of the marks.
+
+Equipment
+
+One bench card carrying the sample paragraph (reproduced below).
+Three highlighters: yellow, green and pink.
+The department's Harvard referencing guide, 2026 edition.
+Your own draft introduction for Essay 1, printed single-sided.
+
+Sample paragraph: "Social media is bad for students. Many studies have proved this. For example, a student I know failed her exams because she was always on her phone. Also, universities should ban phones in lectures. In conclusion, social media obviously destroys concentration (Smith)."
+
+Procedure
+
+Carry out the steps in the lab, in order, working in pairs.
+
+a. Read the sample paragraph twice without marking it.
+
+b) Highlight the topic sentence in yellow, any evidence in green and any analysis in pink.
+Model answer: Yellow is sentence 1. Green is sentence 3 (the anecdote) and the citation in sentence 5. Nothing should be pink, because the paragraph contains no analysis, and noticing the absence is the point of the step.
+
+(c) Identify three things in the paragraph that are wrong or risky in academic writing, and say how you would fix each one.
+Model answer: First, the claim is overgeneralised ("bad", "proved", "obviously"); fix it by narrowing the claim to one effect and hedging. Second, the evidence is a personal anecdote; replace it with a published study. Third, the citation is incomplete, with no year; give author and year in Harvard style. Also accept: sentence 4 breaks the unity of the paragraph by introducing a policy proposal, so it should be cut or moved.
+
+(d) Rewrite the paragraph in 120 to 150 words using the point, evidence, explanation, link pattern. The rewrite is worth 40 of the 100 marks for the report, and a rewrite that keeps the anecdote as its only evidence cannot score more than 20 of those 40. The original paragraph must be printed directly above your rewrite, or the rewrite will not be marked.
+Model answer: Heavy use of social media during study time appears to reduce students' ability to sustain attention. In a survey of 412 undergraduates, Okafor and Lindqvist (2021) found that those who checked social media more than ten times per study hour scored, on average, eleven per cent lower on a reading comprehension task than those who did not. This suggests that the cost lies less in the total time spent online than in repeated switching between tasks, since each interruption forces the reader to rebuild their understanding of the text. The finding does not show that social media is harmful in itself, but it does indicate that uninterrupted study periods matter, which is the principle behind the timed-focus techniques discussed in the next section. (123 words)
+
+• Swap rewrites with your partner and record one specific comment they make.
+Model answer: An acceptable comment refers to a particular sentence, for example "the link sentence promises a next section that an isolated paragraph does not have".
+
+What Your Report Must Include
+
+- Aim: one or two sentences in your own words.
+- Method: what you did at each step, in the past tense, no more than 100 words.
+(c) Results: the annotated sample paragraph and your three weaknesses with their fixes.
+(d) Rewrite: the original paragraph followed by your version, with its word count.
+e) Reflection: one paragraph of about 100 words on one change you will now make to your own Essay 1 introduction.
+
+How Reports Are Graded
+
+An excellent report identifies weaknesses precisely, using terms such as hedging, unity and anecdotal evidence, and its fixes are specific enough that someone else could carry them out. The rewrite has a narrowed claim, properly cited evidence and at least one sentence of real analysis. The reflection names a particular sentence in the student's own draft.
+
+An adequate report finds real weaknesses but describes them loosely, for instance "the evidence is not very good". The rewrite follows the pattern mechanically, and the analysis mostly restates the evidence. The reflection is sincere but general.
+
+A weak report lists surface errors only, such as spelling or sentence length, and misses the absence of analysis. The rewrite is the original with a few words changed, or it exceeds the word limit. The reflection is missing or repeats the aim.
+
+Formatting and Submission
+
+Use 12-point type, double line spacing and 2.5 cm margins, with your student number but not your name in the header. The report should be 600 to 800 words excluding the two paragraphs in section (d). Submit one PDF through the Lab 3 link on the module site by 17:00 on Friday 6 November 2026. Late reports lose 10 marks per day and are not accepted after 72 hours.

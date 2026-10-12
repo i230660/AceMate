@@ -1,0 +1,58 @@
+MATH1011 Calculus I
+Tutorial Worksheet 6: Differentiation Rules and Their Misuse
+
+Part A: Calculations
+Show every step. An answer with no working earns no credit, even if it is correct.
+Q1 Differentiate f(x) = (3x^2 + 1)^4, showing where the chain rule is used.
+Working:
+
+Q2: Find dy/dx for y = x^2 sin(x), then evaluate it at x = pi.
+Working:
+
+Question 3 Evaluate the limit of (1 - cos x) / x^2 as x tends to 0, stating the rule or standard limit you use at each step.
+Working:
+
+Q4 Find the equation of the tangent line to y = ln(x) at the point where x = e.
+Working:
+
+Q5: Find the stationary points of g(x) = x^3 - 6x^2 + 9x + 2 and use the second derivative to classify each one.
+Working:
+
+Question 6 A spherical balloon is inflated so that its volume increases at 30 cm^3 per second. Find the rate at which the radius is increasing when the radius is 5 cm, leaving pi in your answer.
+Working:
+
+Part B: Find the Error
+Each line of working below was taken from a past script and contains a mistake. Say what is wrong and write the correct result.
+Q7 d/dx [sin(x^2)] = cos(x^2)
+What is wrong:
+Correct result:
+
+Q8: d/dx [x / (x + 1)] = ((1)(x + 1) + (x)(1)) / (x + 1)^2 = (2x + 1) / (x + 1)^2
+What is wrong:
+Correct result:
+
+Question 9 The limit of (2x + 1) / (x - 3) as x tends to infinity equals infinity / infinity, which is 1.
+What is wrong:
+Correct result:
+
+Q10 To find the limit of (x + 1) / x as x tends to 0 from the right, a student applies L'Hopital's rule and obtains 1 / 1 = 1.
+What is wrong:
+Correct result:
+
+Q11: The integral of 1/x from x = -1 to x = 1 is ln|1| - ln|-1| = 0.
+What is wrong:
+Correct result:
+
+Question 12 A student claims that because f'(0) = 0 for f(x) = x^3, the function has a local minimum or maximum at x = 0. Explain the risk in this reasoning and state a test that avoids it.
+What is wrong:
+A safer test:
+
+Notes
+Bring the following to the Week 8 tutorial on Tuesday 3 November and give them to your tutor at the start of the hour.
+- Full written working for Q2, Q5 and Q6, on paper, with your name and tutorial group at the top of each page
+- Your answers to all of Part B, written on this sheet
+- One question of your own about anything in Chapter 4 that you could not follow, written on the back
+Work handed in after the first ten minutes of the tutorial is not recorded.
+
+About This Worksheet
+Tutorial worksheets together make up 5% of the MATH1011 mark, and the credit is for a genuine attempt, not for correct answers. Worksheet 6 covers Sections 4.1 to 4.5 of the course notes: the product, quotient and chain rules, related rates, stationary points and L'Hopital's rule. The mistakes in Part B are the ones that cost the most marks in last year's mid-semester test, which is why they are here. Solutions will be posted on the course page on Friday 6 November. The Maths Help Room (Library, level 2) is staffed on weekdays from 12:00 to 14:00 if you want to check your method before the tutorial.

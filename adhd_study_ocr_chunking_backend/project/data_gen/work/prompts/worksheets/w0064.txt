@@ -1,0 +1,29 @@
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: Python programming
+Level: upper secondary school
+
+Layout: Several labelled sections (S0, S1, S2 ...). Most sections hold one table of cases; each row is one case to work on.
+Number of sections: 4
+How items are numbered: 1) 2) 3)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- rewrite or correct a given piece of text, code or working
+- work out a numerical or symbolic answer, showing the steps
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- Include one task whose description runs to 80 words or more, with several conditions.
+- Give a time allowance in at least two section headings, for example '(5 min)'.
+
+Fill in model answers, as a teacher's answer key would have them.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

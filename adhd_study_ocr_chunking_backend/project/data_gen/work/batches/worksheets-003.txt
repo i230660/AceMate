@@ -1,0 +1,125 @@
+Below are 4 separate tasks. Do each one on its own, as if it were the only task; do not let one influence another.
+Before each answer, write a line containing only the task's marker, exactly as given (for example ===== w0007 =====). Write nothing before the first marker, nothing between an answer and the next marker, and nothing after the last answer.
+
+########## TASK w0008: begin its answer with the line ===== w0008 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: biology
+Level: final-year university
+
+Layout: A project specification with a short 'Background' section, then 'Task 1', 'Task 2', 'Task 3' headings, each with a paragraph and two to four sub-bullets naming what to produce. Then 'Assessment Criteria' as a bulleted list (no table) and 'Submission Requirements' with word limits, file naming and referencing rules.
+Number of sections: 2
+How items are numbered: no numbers, one task per line
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- a table of strong versus weak examples or criteria that the student checks their work against
+- identify what is wrong or risky, and say how to fix or reduce it
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- Include one task whose description runs to 80 words or more, with several conditions.
+
+Fill in model answers, as a teacher's answer key would have them.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0009: begin its answer with the line ===== w0009 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: Python programming
+Level: final-year university
+
+Layout: Tasks numbered '1)', '2)', with sub-parts '(a)', '(b)' under some of them.
+Number of sections: 2
+How items are numbered: (a) (b) (c)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- write a full paragraph (state a word count for at least one)
+- identify what is wrong or risky, and say how to fix or reduce it
+
+
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0010: begin its answer with the line ===== w0010 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: statistics
+Level: final-year university
+
+Layout: An essay assignment: the essay question in a short paragraph, 'Requirements' (word count, number of sources, citation style), a grading rubric table whose columns are levels (Excellent, Good, Needs Work) and whose rows are criteria, 'Example Thesis Statements' as reference, and a 'Before You Submit' checklist.
+Number of sections: 4
+How items are numbered: no numbers, one task per line
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- a table of strong versus weak examples or criteria that the student checks their work against
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- Give a time allowance in at least two section headings, for example '(5 min)'.
+- Include two tasks that look like two outputs but are one: choose-and-justify, or diagnose-and-mitigate, in a single sentence.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0011: begin its answer with the line ===== w0011 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: operating systems
+Level: final-year university
+
+Layout: An assignment brief for a multi-week team deliverable, not a question sheet. Open with the course name and deliverable title, then a metadata block with one label per line and its value on the next line (Due, Weight, Format, Graded On, and two or three more). Then a short 'why this exists' section; a 'Required Components' section with three or four numbered components, each listing one to three things to hand in (one per line, some lines adding a condition to the one above); a table comparing strong and weak submissions per component; and a submission checklist. Then an addendum with its own title and numbered sections: what one of the components must contain (a bulleted list after '... includes:'), a step-by-step process of five to seven numbered steps, a worked before/after example, and a short self-check list. Write every table one cell per line, as text copied out of a PDF does.
+Number of sections: 1
+How items are numbered: 1) 2) 3)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- write a full paragraph (state a word count for at least one)
+- identify what is wrong or risky, and say how to fix or reduce it
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- At least two tasks must ask for two different outputs in a single sentence (for example 'Rewrite the heading and draw the revised layout').
+- Include one task whose description runs to 80 words or more, with several conditions.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

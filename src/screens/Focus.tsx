@@ -52,10 +52,17 @@ export function YourTasks() {
                 <Text style={[type.body, { color: colors.primary, fontWeight: '700' }]}>{`Level ${l.n}`}</Text>
                 <Text style={type.sub}>{l.title}</Text>
               </View>
-              <Text style={[type.body, { fontWeight: '600' }]}>{`${l.minutes}m`}</Text>
-              <Stepper onMinus={() => bumpMinutes(i, -1)} onPlus={() => bumpMinutes(i, 1)} />
+              {l.external ? (
+                <Text style={type.cap}>Off-screen</Text>
+              ) : (
+                <>
+                  <Text style={[type.body, { fontWeight: '600' }]}>{`${l.minutes}m`}</Text>
+                  <Stepper onMinus={() => bumpMinutes(i, -1)} onPlus={() => bumpMinutes(i, 1)} />
+                </>
+              )}
             </View>
             {!!l.content && <Text style={[type.body, { marginTop: 10 }]}>{l.content}</Text>}
+            {!!l.doneWhen && <Text style={[type.cap, styles.doneWhen]}>{`Done when: ${l.doneWhen}`}</Text>}
           </Animated.View>
         ))}
       </ScrollView>
@@ -196,9 +203,11 @@ export function LevelTimer({ route }: any) {
   const total = level.minutes * 60;
   const [left, setLeft] = useState(total);
   const [running, setRunning] = useState(true);
+  const [showExample, setShowExample] = useState(false);
 
   useEffect(() => {
-    if (!running || left <= 0) return;
+    // an off-screen step (running a pilot session) has no countdown
+    if (level.external || !running || left <= 0) return;
     const id = setTimeout(() => setLeft((s) => s - 1), 1000);
     return () => clearTimeout(id);
   }, [running, left]);
@@ -212,16 +221,38 @@ export function LevelTimer({ route }: any) {
         <Text style={[type.h2, { fontWeight: '400' }]}>{`Level ${level.n}`}</Text>
         <Text style={[type.h3, { marginTop: 4, textAlign: 'center' }]}>{level.title}</Text>
 
-        <View style={{ marginTop: 30 }}>
-          <ProgressRing progress={left / total} size={150} stroke={9} gap={0.14} duration={0.9}>
-            <Text style={styles.clock}>{mmss}</Text>
-          </ProgressRing>
-          <Tappable onPress={() => setRunning((r) => !r)} style={styles.pause}>
-            <Icon name={running ? 'pause' : 'play'} size={15} color={colors.textMuted} />
-          </Tappable>
-        </View>
+        {level.external ? (
+          <Text style={[type.sub, { marginTop: 30, textAlign: 'center' }]}>
+            {'This step happens away from the app.\nTap “I’m Done” when you have finished it.'}
+          </Text>
+        ) : (
+          <View style={{ marginTop: 30 }}>
+            <ProgressRing progress={left / total} size={150} stroke={9} gap={0.14} duration={0.9}>
+              <Text style={styles.clock}>{mmss}</Text>
+            </ProgressRing>
+            <Tappable onPress={() => setRunning((r) => !r)} style={styles.pause}>
+              <Icon name={running ? 'pause' : 'play'} size={15} color={colors.textMuted} />
+            </Tappable>
+          </View>
+        )}
 
         {!!level.content && <Text style={[type.body, styles.levelContent]}>{level.content}</Text>}
+        {!!level.doneWhen && (
+          <Text style={[type.body, styles.doneWhen, { alignSelf: 'stretch', fontSize: 14 }]}>
+            {`Done when: ${level.doneWhen}`}
+          </Text>
+        )}
+        {!!level.example && (
+          <>
+            <Tappable onPress={() => setShowExample((s) => !s)} style={styles.exampleToggle}>
+              <Text style={[type.cap, { color: colors.primary, fontWeight: '600' }]}>
+                {showExample ? 'Hide example' : 'See example'}
+              </Text>
+              <Icon name={showExample ? 'chevron-up' : 'chevron-down'} size={13} color={colors.primary} />
+            </Tappable>
+            {showExample && <Text style={[type.body, styles.levelContent, { marginTop: 8, fontSize: 13 }]}>{level.example}</Text>}
+          </>
+        )}
         <Text style={[type.sub, { marginTop: level.content ? 20 : 44, textAlign: 'center' }]}>
           {'Stay calm and focused.\nYou are doing amazing!'}
         </Text>
@@ -307,6 +338,8 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch', marginTop: 34, padding: 14, fontSize: 15, lineHeight: 22,
     borderRadius: radii.md, backgroundColor: 'rgba(239,233,222,0.7)',
   },
+  doneWhen: { marginTop: 10, color: colors.primary, fontWeight: '600' },
+  exampleToggle: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', marginTop: 14, padding: 4 },
   clock: { fontSize: 30, fontWeight: '600', color: colors.text },
   pause: {
     position: 'absolute', bottom: -4, alignSelf: 'center',

@@ -1,0 +1,48 @@
+ECON3207 Applied Econometrics
+Empirical Project: Did a Regional Minimum Wage Rise Cost Young Workers Their Jobs?
+
+The project is due at 14:00 on Thursday 3 December and carries 40% of the module mark. You may work alone or with one partner; pairs must email the module leader, Dr Lindqvist, with both names by the end of week 6, and after that date everyone not registered as a pair is treated as working alone. The expected length of the paper is 3,000 words.
+
+Overview (5 min read)
+
+In April 2016 the region of Northmark raised its minimum wage for workers aged 18 to 24 from 7.20 to 8.50 an hour, while the neighbouring region of Eastvale left its rate unchanged. The dataset teen_emp_panel.dta on the module page is a quarterly panel of 212 local districts, 104 in Northmark and 108 in Eastvale, from the first quarter of 2012 to the fourth quarter of 2019. For each district and quarter it records the employment rate of 18 to 24 year olds, average hourly pay for that age group, the share of jobs in retail and hospitality, and the district unemployment rate for adults over 25.
+
+The project asks you to estimate the effect of the rise on youth employment using a difference-in-differences design, and to judge how far the result can be trusted. The emphasis is on the credibility of the identifying assumption, not on the number of regressions you run. Use Stata or R; either is acceptable, but the whole project must be in one of them.
+
+Your Tasks
+
+Q1 Read Card and Krueger (1994) and chapter 5 of Angrist and Pischke, Mostly Harmless Econometrics, before you open the data. There is nothing to hand in for this.
+
+Q2 Produce a table of summary statistics for the two regions before and after the policy, with means, standard deviations and the number of district-quarters in each cell.
+
+Q3 Estimate the baseline difference-in-differences model with district and quarter fixed effects, and report the coefficient on the interaction term with its standard error.
+
+Q4 The file draft_spec.do was written by a research assistant on an earlier version of this project. Identify what is wrong or risky in its specification and say how you would fix each problem. Up to 8 of the 30 marks for identification are given for this part, and full marks need at least three distinct problems, each with a fix that you then carry through to your own code; simply listing faults without changing your own specification earns no more than half.
+
+Q5 Produce an event-study plot of the estimated employment gap between the regions for each quarter from eight quarters before the rise to twelve quarters after, with 95% confidence intervals, taking the quarter before the rise as the reference.
+
+Q6 Carry out two robustness checks of your own choosing, such as dropping districts on the regional border or adding region-specific linear trends, and report them in one table alongside the baseline.
+
+Q7 Write the paper: introduction, data, empirical strategy, results, robustness and conclusion, with all tables and figures numbered and placed in the text.
+
+Marking Scheme
+
+Criterion	Marks	What we look for
+Data description	10	Summary table is correct and is used to motivate the comparison, including any pre-existing difference between the regions
+Identification	30	Parallel trends assumption stated and tested; critique of draft_spec.do is specific; standard errors clustered at the level of treatment variation or a justified alternative
+Estimation and results	25	Baseline model correctly specified; effect interpreted in percentage points and as an elasticity with respect to the wage
+Robustness	15	Checks chosen for a stated reason; changes in the estimate discussed honestly
+Writing and presentation	15	Clear argument; tables readable without the text; within the word limit
+Reproducibility	5	Code runs from the raw data file to every table and figure without manual steps
+
+The mark for a pair is shared equally. Papers more than 10% over 3,000 words lose 5 marks from the writing criterion.
+
+Notes (10 min)
+
+Allow ten minutes to check your files against this section before you upload.
+
+Hand in three things. The first is the paper as a PDF, with tables and figures in the text and a word count on the title page; references, tables and the appendix do not count towards the limit. The second is a single script, named with your student number or numbers, for example 20417733_project.do, which must produce every result in the paper when run on teen_emp_panel.dta. The third is a cover statement of about 150 words saying which software and version you used and, for pairs, who did what. The cover statement is not optional and a submission without it is treated as incomplete.
+
+All three files go to the Empirical Project dropbox on the ECON3207 Canvas page. Do not email files to the module leader and do not upload the dataset.
+
+Late submissions are capped at the pass mark of 40 if they arrive within 48 hours of the deadline and receive zero after that. Extensions are granted only by the Department's student support office, and a technical problem in the final hour is not accepted as grounds. Drafts are not read, but you may bring one table or figure to office hours on Tuesdays between 10:00 and 12:00.

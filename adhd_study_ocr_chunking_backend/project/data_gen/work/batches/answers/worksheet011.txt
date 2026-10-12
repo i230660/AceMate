@@ -1,0 +1,25 @@
+STAT 4800: Applied Inference
+Essay Assignment: Significance and Meaning
+
+Essay Question
+“A p-value below 0.05 tells us that a result is important.” Critically evaluate this claim with reference to effect sizes, sample size and replication.
+
+Requirements (5 min to read)
+Word count: 1,800 to 2,000 words. Number of sources: at least eight, including two from the last five years. Citation style: APA 7th edition.
+
+Grading Rubric (10 min to read)
+Criterion Excellent Good Needs Work
+Argument Takes and defends a clear position Position present but uneven No clear position
+Use of evidence Combines effect sizes and replication data Uses one type of evidence Cites results without interpretation
+Technical accuracy No errors about p-values or power Minor slips Confuses p-value with probability the hypothesis is true
+
+Example Thesis Statements
+Read these for reference only; no response is needed.
+Strong: “Because p-values depend on sample size, statistical significance can arise from trivially small effects, so researchers should report confidence intervals alongside p-values.”
+Weak: “P-values are good and bad in many ways.”
+
+Before You Submit
+Check that your essay states a thesis in the introduction.
+Choose whether to describe a result as “significant” or “statistically significant” and justify the choice in one sentence.
+Identify one place where your argument is weakest and say how you reduced the weakness in a single sentence.
+Check that every source appears in the reference list.

@@ -1,0 +1,25 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: BIOL 4025 Molecular and Population Genetics
+Sections:
+[1] "Problem Sheet 3: Allele Frequencies, Expression and Kinetics" (1 lines): Attempt every question. Calculators are allowed. Show working for anything in Part B.
+[2] "Part A: Recall" (8 lines): Q1 Define linkage disequilibrium in one line. Answer: Q2: What does the Ct value in a quantitative PCR run represent? Answer: Question 3 Name the ...
+[3] "Part B: Calculations" (12 lines): Q5 In a sample of 500 individuals, 45 are homozygous for a recessive allele a. Assuming Hardy-Weinberg equilibrium, calculate the frequency of a, the frequency ...
+[4] "Part C: Corrections" (11 lines): Each item below was taken from a student script and contains at least one error. Rewrite it so that it is correct. Do not just ...
+[5] "Part D: To Finish" (4 lines): Question 16 In one line, state why a reference gene is needed in relative quantification. Answer: Q17 Give the genotype frequencies you would expect in ...

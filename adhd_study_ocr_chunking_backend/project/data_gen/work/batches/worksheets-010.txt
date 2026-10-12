@@ -1,0 +1,119 @@
+Below are 4 separate tasks. Do each one on its own, as if it were the only task; do not let one influence another.
+Before each answer, write a line containing only the task's marker, exactly as given (for example ===== w0007 =====). Write nothing before the first marker, nothing between an answer and the next marker, and nothing after the last answer.
+
+########## TASK w0036: begin its answer with the line ===== w0036 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: statistics
+Level: final-year university
+
+Layout: An instruction block of two or three sentences, then a table the instruction applies to. Use different column names from the usual (not Case/Method/Justification).
+Number of sections: 4
+How items are numbered: 1. 2. 3.
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- a one-line factual answer or definition
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- Include at least three tasks of six words or fewer.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0037: begin its answer with the line ===== w0037 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: geography
+Level: final-year university
+
+Layout: An instruction block of two or three sentences, then a table the instruction applies to. Use different column names from the usual (not Case/Method/Justification).
+Number of sections: 3
+How items are numbered: (a) (b) (c)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- write a full paragraph (state a word count for at least one)
+- choose one option and justify it in one sentence
+
+
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0038: begin its answer with the line ===== w0038 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: human-computer interaction
+Level: upper secondary school
+
+Layout: Several labelled sections (S0, S1, S2 ...). Most sections hold one table of cases; each row is one case to work on.
+Number of sections: 4
+How items are numbered: (a) (b) (c)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+- a one-line factual answer or definition
+
+
+
+Fill in model answers, as a teacher's answer key would have them.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0039: begin its answer with the line ===== w0039 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: operating systems
+Level: first-year university
+
+Layout: A table whose first row, after the header, is a merged instruction row telling the student what to do with the rows below it.
+Number of sections: 2
+How items are numbered: no numbers, one task per line
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+- choose one option and justify it in one sentence
+
+
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

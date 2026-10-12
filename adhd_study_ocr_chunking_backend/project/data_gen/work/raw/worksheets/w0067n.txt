@@ -1,0 +1,27 @@
+ACW 101 Academic Writing
+Seminar Sheet 5: Building the Argument Essay
+Answer key for seminar leaders
+
+Essay Foundations
+The sheet uses one running example, an essay answering the question "Should universities replace final examinations with coursework?" Students complete the right-hand column of each table. Model answers are shown; accept any answer that makes the same point.
+
+No.	Term	Where it appears in an essay	Model answer
+For rows 1 to 4, write a one-line definition of the term in the last column. Do not use the term itself in your definition.
+2.	Topic sentence	Start of each body paragraph	The sentence that announces the one point a paragraph will make and links it to the overall argument.
+CS-301 Tutorial 1
+3.	Signposting	Throughout	Words and phrases, such as "by contrast" or "a second objection", that tell the reader where the argument is going.
+4.	Paraphrase	Wherever a source is used	A source's idea restated in your own words and sentence structure, still followed by a citation.
+
+No.	Weak version	Strong version	Why the strong version works
+For rows 5 to 8, read both versions, then write in the last column the feature that makes the strong version better. Afterwards, check your own draft introduction and first body paragraph against the same four features.
+5.	This essay will talk about exams and coursework.	This essay argues that coursework should replace most final examinations because it measures sustained reasoning rather than recall.	It takes a position and gives a reason instead of announcing a topic.
+6.	Exams are stressful. Smith (2019) says so.	Smith (2019, p. 14) found that 62% of first-year students reported sleeping under five hours before a final examination.	The evidence is specific, quantified and has a page reference.
+7.	Everyone knows coursework is easier to cheat on.	Critics argue that coursework is more open to contract cheating; however, oral follow-up questions reduce that risk.	It attributes the objection, avoids overgeneralising and answers the counter-argument.
+8.	In conclusion, there are good points on both sides.	Coursework is not flawless, but its weaknesses can be managed, whereas the narrowness of timed recall cannot.	The conclusion commits to a judgement that follows from the essay's argument.
+
+No.	Situation	Options	Model choice and one-sentence justification
+For rows 9 to 12, choose one option and justify your choice in one sentence. There is one best answer for each row.
+9.	You have a striking statistic from a national student survey.	Open the introduction with it, or save it for the second body paragraph	Save it for a body paragraph, because evidence needs space to be explained and the introduction should move quickly to the thesis.
+10.	A source's exact wording is ordinary but its finding matters.	Quote it directly, or paraphrase it	Paraphrase, because direct quotation should be kept for wording that is itself distinctive or under analysis.
+11.	Your strongest counter-argument is that examinations are fairer to students who work part time.	Leave it out, or state it and respond	State it and respond, because an essay that ignores an obvious objection looks one-sided to the marker.
+12.	Your 1,500-word draft has six body paragraphs of about 150 words each.	Keep six short paragraphs, or merge them into four developed ones	Merge into four, because 150 words is too little to state a point, give evidence and analyse it.

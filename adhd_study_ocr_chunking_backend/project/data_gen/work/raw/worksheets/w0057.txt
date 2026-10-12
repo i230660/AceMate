@@ -1,0 +1,63 @@
+Year 11 Computing
+Worksheet 14: Lists, Tuples and Dictionaries
+
+Reading (5 min)
+
+Python gives a programmer several ways to keep a group of values together. A list, written with square brackets, keeps items in order and can be changed after it is made: you can append a new item, remove one, or replace the item at a given index. A tuple, written with round brackets, also keeps items in order, but it is immutable, which means that once it has been created its contents cannot be altered. Tuples suit values that belong together and should never change, such as the x and y coordinates of a point or the day, month and year of a birthday. A dictionary, written with curly brackets, stores pairs: each key is linked to a value, and you look a value up by its key rather than by its position. Keys must be unique, so storing a second value under an existing key replaces the first. Finding an item in a long list means checking items one by one, whereas a dictionary goes almost directly to the key, which is much faster when there are thousands of entries.
+
+Questions (20 min)
+
+Answer in full sentences unless told otherwise.
+
+(a) Write down the word from the passage that means "cannot be changed after it is created".
+______________________________________________
+
+(b) Give the type of bracket used for each of the three structures.
+______________________________________________
+
+(c) Explain what happens when a value is stored in a dictionary under a key that is already there.
+______________________________________________
+______________________________________________
+
+(d) Look at the code below and write what is printed by the last line.
+
+basket = ["milk", "eggs", "tea"]
+basket.append("rice")
+basket[1] = "jam"
+print(basket)
+
+______________________________________________
+
+(e) Explain why the following code produces an error, using a term from the passage.
+
+home = (51.5, -0.12)
+home[0] = 52.0
+
+______________________________________________
+______________________________________________
+
+(f) Choose a list or a tuple for storing the three RGB values of a colour that a game uses for its background and never changes, and justify your choice in one sentence.
+______________________________________________
+
+(g) Choose a list or a dictionary for a program that looks up a pupil's locker number from their username in a school of 1400 pupils, and justify your choice in one sentence.
+______________________________________________
+
+(h) Write a paragraph of 60 to 80 words explaining to a classmate who missed the lesson when a dictionary is a better choice than a list. Include one example of your own that is not in the passage.
+______________________________________________
+______________________________________________
+______________________________________________
+______________________________________________
+
+(i) Write one line of Python that creates a dictionary called stock in which "pens" has the value 40 and "rulers" has the value 15.
+______________________________________________
+
+Complete the table (5 min)
+
+For each situation, write the most suitable structure and a short reason.
+
+Situation	Best structure	Reason
+The scores a player gets in each round of a quiz, added one at a time		
+The latitude and longitude of the school		
+Each country matched with its capital city		
+The months of the year, in order		
+The number of each item left in a tuck shop		

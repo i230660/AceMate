@@ -1,0 +1,72 @@
+COMP1420 Operating Systems
+Tutorial Sheet 5: CPU Scheduling and Paging
+
+Bring this sheet to your week 6 tutorial. Write your working in the spaces provided; a bare final number earns no credit in Section B.
+
+Section A: Reading before the tutorial
+
+Q1 Read section 5.3 of the course notes (pages 88 to 94) on first-come first-served, shortest-job-first and round-robin scheduling. There is nothing to write for this question.
+
+Q2: Study the worked example below until you can explain where each waiting time comes from. You do not hand anything in for it.
+
+Worked example. Three processes arrive at time 0 with burst times P1 = 6 ms, P2 = 2 ms and P3 = 4 ms, and are run FCFS in the order P1, P2, P3.
+1. P1 runs from 0 to 6, so it waits 0 ms.
+2. P2 runs from 6 to 8, so it waits 6 ms.
+3. P3 runs from 8 to 12, so it waits 8 ms.
+Average waiting time = (0 + 6 + 8) / 3 = 4.67 ms.
+
+Section B: Calculations
+
+Questions 3 to 5 all use this workload.
+
+Process	Arrival time (ms)	Burst time (ms)
+P1	0	8
+P2	1	4
+P3	2	9
+P4	3	5
+
+Question 3 Draw the Gantt chart for FCFS scheduling of this workload and calculate the average waiting time, showing each step.
+Working:
+______________________________________________
+______________________________________________
+Average waiting time: __________ ms
+
+Q4: Calculate the average turnaround time under non-preemptive shortest-job-first, showing how you chose the next process at each scheduling point.
+Working:
+______________________________________________
+______________________________________________
+Average turnaround time: __________ ms
+
+Q5 Under round robin with a time quantum of 4 ms and a context-switch cost of 0 ms, work out the completion time of each of the four processes, showing the contents of the ready queue after every quantum.
+Working:
+______________________________________________
+______________________________________________
+P1: ______ P2: ______ P3: ______ P4: ______
+
+Question 6 A system uses 32-bit virtual addresses and 4 KB pages. Work out the number of bits in the page offset and from that the number of entries in a single-level page table, showing the steps.
+Working:
+______________________________________________
+Answer: ______________________________________
+
+Q7: On the same system, virtual page 3 is mapped to physical frame 0x1F. Translate the virtual address 0x00003A7C to a physical address, showing how you split the address.
+Working:
+______________________________________________
+Physical address: __________
+
+Section C: Written answers
+
+Q8 Choose either round robin or shortest-job-first for an interactive desktop system and justify your choice in one sentence.
+______________________________________________
+
+Question 9 A server with 4 GB of RAM shows CPU utilisation of 12% while its disk is constantly busy and the page-fault rate is above 2000 per second; diagnose the most likely cause and say how you would mitigate it.
+______________________________________________
+______________________________________________
+
+Q10: Write a paragraph of 120 to 150 words explaining why a context switch is expensive. Your paragraph should mention the process control block, the translation lookaside buffer and the CPU caches.
+______________________________________________
+______________________________________________
+______________________________________________
+______________________________________________
+______________________________________________
+
+Q11 Read the feedback your tutor wrote on Tutorial Sheet 4 before you leave. Nothing to write.

@@ -1,0 +1,18 @@
+GEOG 12: Rivers and Flooding
+Practice Questions
+
+Section 1: River Data (10 min)
+Complete the table using the instruction in the shaded row.
+Site Discharge (cumecs) Width (m)
+Complete the discharge column using the data sheet, then compare the rows below.
+Upstream 2.1 4.0
+Midstream 8.5 9.0
+Downstream 22.4 15.0
+(a) State the downstream trend.
+(b) Name the main erosion process.
+(c) Give one unit of discharge.
+
+Section 2: Written Work (15 min)
+(a) Write a paragraph of 100 words explaining why flood risk is highest after prolonged rainfall on saturated ground.
+(b) A student wrote: “The river got wider because the water went faster at the sides.” Rewrite the sentence so that it is geographically correct.
+(c) A town plans houses on the floodplain. Identify what is risky about this plan and say how to reduce the risk.

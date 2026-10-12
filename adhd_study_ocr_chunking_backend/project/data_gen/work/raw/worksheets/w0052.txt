@@ -1,0 +1,62 @@
+BIOL1203 Microbes and Disease
+Essay Assignment: How Bacteria Become Resistant
+
+Essay question. "Horizontal gene transfer, not spontaneous mutation, is the main reason antibiotic resistance spreads so quickly in hospitals." Discuss this statement with reference to at least two named bacterial species and at least two classes of antibiotic. The essay is due at 12:00 noon on Monday 9 November and is worth 20% of the module grade. It is an individual piece of work.
+
+Requirements
+
+Length is 1500 words, with 10% allowed either way; the reference list, figure legends and title do not count.
+Use at least eight sources, of which at least five must be peer-reviewed primary research articles published since 2010. Textbooks and review articles may make up the rest. Websites other than WHO, UKHSA or CDC surveillance pages are not acceptable sources.
+Cite in Harvard style, author and year in the text, with a full alphabetical reference list at the end.
+You may include up to two figures. Each must be your own drawing or be redrawn from a cited source; screenshots of published figures will not be credited.
+Write in continuous prose with an introduction, a developed argument and a conclusion. Subheadings are allowed but not required.
+Submit as a Word or PDF file through the Turnitin link on the BIOL1203 Canvas page. Name the file with your student number only, for example 23017745.pdf, because marking is anonymous.
+
+Planning Tasks (20 min)
+
+Complete these in the week 5 seminar and bring them to your tutor. They are not marked, but your tutor will not discuss your essay plan without them.
+
+Define horizontal gene transfer in one line.
+______________________________________________
+
+State in one line what a minimum inhibitory concentration (MIC) measures.
+______________________________________________
+
+Rewrite the following sentence so that it is scientifically accurate: "Bacteria mutate in order to survive the antibiotic, and once a patient becomes resistant the drug stops working for them."
+______________________________________________
+______________________________________________
+
+Choose the one example thesis statement below that is closest to the argument you intend to make, and justify your choice in one sentence.
+______________________________________________
+
+Draft a one-page outline of your essay that names the two species you will use (for example Klebsiella pneumoniae and Staphylococcus aureus), gives one resistance mechanism for each with the gene involved (such as blaKPC on a plasmid or mecA on the SCCmec element), states for each whether the resistance arose by mutation of an existing gene or by acquisition of new DNA, lists the three primary articles you will rely on most with the specific figure or table from each that you plan to discuss, and ends with a single sentence saying which side of the essay question your evidence favours.
+(use the back of this sheet)
+
+Grading Rubric
+
+Criterion	Excellent	Good	Needs Work
+Argument	Takes a clear position on the statement and sustains it; weighs evidence for both mechanisms	Position is stated but the essay mostly describes rather than argues	No position; mutation and gene transfer described separately with no comparison
+Scientific accuracy	Mechanisms correct at the level of named genes, enzymes and mobile elements	Mechanisms broadly correct but vague, for example "the bacteria swap DNA"	Errors such as resistance arising in the patient or in response to need
+Use of evidence	Data from primary articles are described and interpreted, including limits of the study	Sources are cited but only their conclusions are repeated	Claims unsupported, or supported only by textbooks and websites
+Structure and style	Logical paragraphs with linking sentences; within the word limit	Readable but with repetition or an abrupt ending	Hard to follow; more than 10% over or under length
+Referencing	Harvard style applied consistently; every citation in the list and the reverse	Minor inconsistencies in format	Missing references or citations that cannot be traced
+
+Each criterion carries equal weight. The overall grade is not a simple average: an essay rated Needs Work for scientific accuracy cannot receive more than 58%.
+
+Example Thesis Statements
+
+These are for reference only. Do not copy one; your own must be in your own words and fit your chosen species.
+"Although point mutations start many resistance stories, the speed of spread in hospitals is explained mainly by conjugative plasmids moving between species in the gut."
+"The statement overstates the case: for fluoroquinolones and for tuberculosis, chromosomal mutation followed by clonal spread matters far more than gene transfer."
+"Mutation and horizontal transfer are not rivals but stages, since most transferable resistance genes began as mutations in some environmental bacterium."
+
+Before You Submit (10 min)
+
+Check each line and tick it on your own copy.
+The word count is between 1350 and 1650 and is written at the end of the essay.
+Species names are in italics, with the genus abbreviated after first use.
+Every in-text citation has an entry in the reference list.
+At least five of the references are primary research articles from 2010 or later.
+Your name does not appear anywhere in the file or the file name.
+The similarity report has been checked; you may resubmit until the deadline, after which the last version stands.
+Late essays lose 5 percentage points per calendar day, and essays more than seven days late are not marked.

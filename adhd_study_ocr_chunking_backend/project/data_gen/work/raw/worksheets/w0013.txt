@@ -1,0 +1,24 @@
+BIOL 4650: Population Genetics
+Assignment Brief: Hardy-Weinberg Analysis of a Field Dataset (Answer Key)
+
+This assignment is due at 12:00 on Monday 24 November, is worth 20% of the module and is completed in pairs. It asks you to analyse a genotype dataset collected from a snail population and report whether it conforms to Hardy-Weinberg equilibrium.
+
+Your Tasks
+
+In a population of 500 snails, 320 are AA, 140 are Aa and 40 are aa. Work out the allele frequencies and the expected genotype counts under Hardy-Weinberg, showing your steps.
+Model answer: p = (2x320 + 140) / 1000 = 0.78, q = 0.22. Expected AA = 0.78^2 x 500 = 304.2; Aa = 2 x 0.78 x 0.22 x 500 = 171.6; aa = 0.22^2 x 500 = 24.2.
+Choose between a chi-square test and a t-test for comparing observed and expected counts, and justify your choice in one sentence.
+Model answer: Chi-square, because the data are counts in categories.
+Write a paragraph of about 150 words interpreting the departure from equilibrium and suggesting one biological cause.
+Model answer: Observed heterozygotes (140) are fewer than expected (171.6), and aa homozygotes are in excess. This pattern suggests inbreeding or population substructure, such as a Wahlund effect where two subpopulations with different allele frequencies were sampled together. Selection against heterozygotes could also contribute, but the excess of both homozygotes is more consistent with non-random mating, so I would test for substructure by sampling each habitat patch separately.
+Identify the risk of sampling only the largest snails and say how to reduce it in one sentence.
+Model answer: Size can correlate with age or genotype, so sample randomly across size classes.
+
+Marking Scheme
+Criterion Marks What we look for
+Calculation 8 Correct frequencies and expected counts with working
+Statistical choice 4 Appropriate test with a justification
+Interpretation 8 Biologically sound explanation of the departure
+
+How to Hand In
+Submit one PDF named Surname1_Surname2_HW.pdf through the module site. Include your calculations as an appendix. Late work loses 10% per day, to a maximum of three days, after which it receives no marks without a documented extension.

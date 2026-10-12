@@ -1,0 +1,36 @@
+CS 4700: Software Engineering with Python
+Project Specification
+
+Background
+Your team maintains a small library that cleans survey data for a local council. Read the README in the repository; no written response is needed. The project is worth 25% of the module, is due on Friday 5 December at 17:00 and is completed in teams of three.
+
+Task 1: Refactoring
+Refactor the function below.
+def clean(rows): return [r.strip().lower() for r in rows if r]
+(a) Identify what is risky about the function and say how to fix it.
+
+A refactored function
+A short list of tests
+
+Task 2: Documentation
+Document the public interface of the library.
+(b) Write a paragraph of 150 words explaining to a non-programmer what the library does and what its limits are.
+
+A docstring for each function
+A short README section
+
+Task 3: Review
+Review a teammate’s pull request.
+(c) Identify one security risk in reading file paths from user input and say how to reduce it.
+
+Review comments
+A one-page summary
+
+Assessment Criteria
+
+Correctness of code
+Quality of tests
+Clarity of documentation
+
+Submission Requirements
+Submit a zip named TeamName_Project.zip. The documentation paragraph must be 150 words, plus or minus 10. Use PEP 8 style and cite any external code with a comment containing its URL.

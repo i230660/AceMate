@@ -1,0 +1,25 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: INFO4420 Interaction Design Studio
+Sections:
+[1] "Assignment 1: Heuristic Evaluation of a Hospital Self Check-In Kiosk" (2 lines): Tutor version with model answers to the warm-up items This assignment is due at 17:00 on Friday 23 October and is worth 35% of the ...
+[2] "Overview" (2 lines): Outpatient clinics at the fictional Harrowgate General Hospital have replaced the reception desk queue with touchscreen kiosks. Patients scan an appointment letter or type their ...
+[3] "Your Tasks" (17 lines): The first three items are warm-ups answered individually in the week 3 studio. The rest are group work. Define Fitts's law. Model answer: The time ...
+[4] "Marking Scheme" (7 lines, table with columns Criterion | Marks | What we look for; 5 rows): Marks are out of 100. The individual warm-up items are not marked, but they are checked off in studio and a missing check-off reduces that ...
+[5] "How to Hand In" (3 lines): Submit one PDF per group through the Assignment 1 link on the INFO4420 Canvas site. The file name must be the group number followed by ...

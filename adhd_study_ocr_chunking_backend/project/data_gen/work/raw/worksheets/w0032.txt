@@ -1,0 +1,43 @@
+Computing and Digital Design, Year 12
+Worksheet 7: Pointing at Targets on a Screen
+
+Part A: Reading
+
+Read the passage below carefully. You do not need to write anything for this part.
+
+In 1954 the psychologist Paul Fitts measured how long people took to move a stylus between two metal plates. He found that the time depended on only two things: how far away the target was and how wide it was. Designers now call this Fitts's law. It is usually written as MT = a + b x ID, where MT is the movement time in seconds, and a and b are constants found by testing real users with a particular device. ID is the index of difficulty, measured in bits, and is calculated as ID = log2(D / W + 1), where D is the distance to the centre of the target and W is the width of the target along the direction of movement. A far, small target has a high ID and is slow to hit. A near, large target has a low ID and is quick. This is why the corners and edges of a desktop screen are so useful: the pointer stops there, so the target behaves as if it were very wide. It also explains why phone guidelines ask for large touch targets.
+
+This sheet is practice for the interface design test in week 9. It is not collected and it does not count towards your grade, but the test will contain a calculation of the same kind.
+
+Part B: Questions and table
+
+Use a = 0.10 s and b = 0.15 s per bit for every calculation on this sheet.
+
+State what the letters D and W stand for in Fitts's law.
+Answer:
+
+A Save button is 16 mm wide and its centre is 240 mm from the pointer; calculate its index of difficulty and its predicted movement time, showing each step.
+Working:
+
+The same button is moved so that it is only 48 mm from the pointer; work out the new movement time, showing your steps.
+Working:
+
+Explain why a menu bar fixed to the top edge of the screen is quicker to reach than one floating 20 mm below the edge.
+Answer:
+
+A music app has a 4 mm wide Delete Playlist icon placed right beside the Play button; describe the problem this causes and sketch a revised layout of the two controls.
+Answer and sketch:
+
+Rewrite this guideline in plain language for a Year 8 student and give one example of an app that follows it: "Frequently used targets should have a low index of difficulty."
+Answer:
+
+Complete the table for the four targets on the school library kiosk. The pointer starts at the centre of the screen each time.
+
+Target	Distance D (mm)	Width W (mm)	D / W + 1	ID (bits)	Predicted MT (s)
+Search box	140	20			
+Log out link	310	10			
+Home icon	45	15			
+Help button	210	30			
+
+Name the target in the table that is hardest to hit and give one change to the kiosk screen that would make it easier.
+Answer:

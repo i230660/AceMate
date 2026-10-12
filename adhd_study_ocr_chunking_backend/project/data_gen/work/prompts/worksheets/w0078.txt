@@ -1,0 +1,26 @@
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: calculus
+Level: final-year university
+
+Layout: An instruction block of two or three sentences, then a table the instruction applies to. Use different column names from the usual (not Case/Method/Justification).
+Number of sections: 3
+How items are numbered: Q1 Q2 Q3
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- something to read or study, with nothing to write
+- write a full paragraph (state a word count for at least one)
+
+
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

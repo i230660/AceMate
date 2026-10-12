@@ -1,0 +1,127 @@
+Below are 4 separate tasks. Do each one on its own, as if it were the only task; do not let one influence another.
+Before each answer, write a line containing only the task's marker, exactly as given (for example ===== w0007 =====). Write nothing before the first marker, nothing between an answer and the next marker, and nothing after the last answer.
+
+########## TASK w0060: begin its answer with the line ===== w0060 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: human-computer interaction
+Level: final-year university
+
+Layout: An assignment brief with no metadata block: the deadline, weighting and team size are stated in an opening paragraph. Then sections such as 'Overview', 'Your Tasks' (a bulleted list where each bullet is one thing to produce), 'Marking Scheme' (a table with columns like Criterion, Marks, What we look for) and 'How to Hand In' (file format, where to upload, a late-work policy).
+Number of sections: 2
+How items are numbered: no numbers, one task per line
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- a one-line factual answer or definition
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+
+The worksheet must also contain these, worked in naturally:
+- Include two tasks that look like two outputs but are one: choose-and-justify, or diagnose-and-mitigate, in a single sentence.
+- Include at least three tasks of six words or fewer.
+
+Fill in model answers, as a teacher's answer key would have them.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0061: begin its answer with the line ===== w0061 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: history source analysis
+Level: upper secondary school
+
+Layout: Tasks numbered '1)', '2)', with sub-parts '(a)', '(b)' under some of them.
+Number of sections: 4
+How items are numbered: 1) 2) 3)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- rewrite or correct a given piece of text, code or working
+- choose one option and justify it in one sentence
+- identify what is wrong or risky, and say how to fix or reduce it
+
+The worksheet must also contain these, worked in naturally:
+- Put the instruction for a table several lines above it, with other text in between.
+- Include at least three tasks of six words or fewer.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0062: begin its answer with the line ===== w0062 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: chemistry lab reports
+Level: first-year university
+
+Layout: Tasks numbered '1)', '2)', with sub-parts '(a)', '(b)' under some of them.
+Number of sections: 3
+How items are numbered: 1. 2. 3.
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- a table of strong versus weak examples or criteria that the student checks their work against
+- rewrite or correct a given piece of text, code or working
+- choose one option and justify it in one sentence
+
+The worksheet must also contain these, worked in naturally:
+- Include at least three tasks of six words or fewer.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0063: begin its answer with the line ===== w0063 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: history source analysis
+Level: upper secondary school
+
+Layout: Questions labelled 'Q1', 'Q2:', 'Question 3', grouped under two or three headings.
+Number of sections: 3
+How items are numbered: 1) 2) 3)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+- write a full paragraph (state a word count for at least one)
+- a one-line factual answer or definition
+
+The worksheet must also contain these, worked in naturally:
+- At least two tasks must ask for two different outputs in a single sentence (for example 'Rewrite the heading and draw the revised layout').
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

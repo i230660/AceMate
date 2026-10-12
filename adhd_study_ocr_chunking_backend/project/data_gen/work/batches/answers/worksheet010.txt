@@ -1,0 +1,20 @@
+CS 4310: Advanced Python
+Problem Sheet 4
+
+Section A: Reading Code
+
+Consider the function below.
+def add_item(item, basket=[]):
+basket.append(item)
+return basket
+(a) Identify what is risky about this function and say how to fix it.
+(b) State what add_item(“a”) returns on the second call if no basket is passed.
+(c) Name the Python term for the object created at function definition time.
+
+Section B: Design Discussion
+2) Your team maintains a data pipeline that reads 5 GB CSV files into memory with pandas.
+(a) Write a paragraph of about 150 words explaining why this may fail and what alternatives exist.
+(b) Name one pandas parameter that reduces memory use.
+3) Consider the line try: x = int(s) except: x = 0.
+(a) Identify what is wrong with the bare except and say how to fix it.
+(b) Write a paragraph of 100 words explaining why silent error handling harms debugging.

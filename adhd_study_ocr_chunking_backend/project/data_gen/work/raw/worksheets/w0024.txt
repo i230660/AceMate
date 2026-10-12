@@ -1,0 +1,15 @@
+BIOL 4520: Conservation Genetics
+Case Sheet
+
+S0: Management Cases
+Read the instruction below before you begin the table.
+You are advising a regional wildlife agency. The agency has limited funds and wants a decision for each population.
+Each row is one case to work on. State your answer to the question for each case in the column provided.
+
+Q1 Choose which population to prioritise in each row and justify your choice in one sentence.
+Q2 Identify what is wrong or risky about the proposed action in each row, and say how to fix or reduce it.
+
+Population Effective size (Ne) Proposed action Decision and justification Risk and fix
+Island A 18 Introduce 2 males from a distant population
+Valley B 240 No action
+Ridge C 35 Cull competing species

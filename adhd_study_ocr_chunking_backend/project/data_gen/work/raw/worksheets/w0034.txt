@@ -1,0 +1,30 @@
+ECON 3470 Public Economics
+Seminar 6 worksheet: evaluating a sweetened beverage levy
+
+Reading and Questions
+
+Read the passage twice before attempting anything else; nothing needs to be written at this stage.
+
+In January 2023 the city of Harlow Bay introduced a levy of 1.5 cents per fluid ounce on sugar-sweetened beverages, collected from distributors. A consultancy report commissioned by the council compares average shelf prices and volumes sold in 62 Harlow Bay supermarkets in the twelve months before and the twelve months after the levy began. It finds that the price of a 2-litre bottle (67.6 fluid ounces) rose by 79 cents on average and that volumes sold fell by 31 per cent. The report concludes that the levy was "passed through to shoppers in full" and that "sugar consumption among residents fell by almost a third". It uses no comparison city. The neighbouring town of Pell, four kilometres away, has no levy, and its two largest supermarkets reported a 14 per cent rise in soft drink sales over the same period. The summer of 2023 was also unusually cool, and the largest regional bottler raised its wholesale prices nationally by 6 per cent in March 2023.
+
+Calculate the levy due on one 2-litre bottle and express the observed price rise as a pass-through rate, to the nearest whole per cent.
+
+State whether the report's claim that the levy was passed through in full is supported by its own figures.
+
+Identify the main weakness of a simple before-and-after comparison in this setting and say how a difference-in-differences design would reduce it.
+
+Explain what the Pell sales figure implies about the claim that consumption fell by almost a third, and name one data source that would give a better estimate.
+
+In a paragraph of 150 to 180 words, explain what the pass-through rate you calculated suggests about the relative price elasticities of demand and supply for sweetened beverages in Harlow Bay.
+
+Write a paragraph of about 120 words advising the council whether the levy should be judged by the revenue it raises or by the fall in consumption, using the idea of a Pigouvian tax.
+
+Complete the table. In the second column write "overstates", "understates" or "unclear".
+
+Threat to the estimate	Effect on the reported 31 per cent fall	How to reduce it
+Cross-border shopping in Pell		
+Unusually cool summer in 2023		
+National wholesale price rise in March 2023		
+Switching to untaxed sugary products such as fruit juice		
+
+Bring the completed sheet to the seminar, where two groups will be asked to present their table.

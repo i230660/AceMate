@@ -23,13 +23,14 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional
 
-from app.chunking import chunker
+from app.chunking import brief, chunker
 from app.chunking.refine import (
     INSTRUCTIONS,
     RefinementError,
@@ -40,6 +41,7 @@ from app.chunking.refine import (
     refine_chunks,
     split_units,
 )
+from app.chunking.roles import MAX_SECTIONS, RoleError, build_role_prompt, labelled, parse_roles
 from app.chunking.validator import title_reasons, validate_chunks
 from app.models.schemas import Chunk
 from app.preprocessing.text_cleaner import clean_text
@@ -58,7 +60,52 @@ SUBJECTS = [
     "economics", "history source analysis", "psychology",
 ]
 
+# Briefs come in many layouts on purpose: the section-role model has to judge
+# sections by what they say, not by one course's headings.
+BRIEF_TEMPLATES = {
+    "brief_prose_deadline": (
+        "An assignment brief with no metadata block: the deadline, weighting and team size are stated in "
+        "an opening paragraph. Then sections such as 'Overview', 'Your Tasks' (a bulleted list where each "
+        "bullet is one thing to produce), 'Marking Scheme' (a table with columns like Criterion, Marks, "
+        "What we look for) and 'How to Hand In' (file format, where to upload, a late-work policy)."
+    ),
+    "brief_numbered_tasks": (
+        "A project specification with a short 'Background' section, then 'Task 1', 'Task 2', 'Task 3' "
+        "headings, each with a paragraph and two to four sub-bullets naming what to produce. Then "
+        "'Assessment Criteria' as a bulleted list (no table) and 'Submission Requirements' with word "
+        "limits, file naming and referencing rules."
+    ),
+    "brief_lab_report": (
+        "A lab report brief: 'Aims', 'Equipment', a numbered 'Procedure' to carry out in the lab, 'What "
+        "Your Report Must Include' (a list of report sections), a rubric written as prose paragraphs for "
+        "excellent, adequate and weak reports, and 'Formatting and Submission'."
+    ),
+    "brief_essay_rubric": (
+        "An essay assignment: the essay question in a short paragraph, 'Requirements' (word count, number "
+        "of sources, citation style), a grading rubric table whose columns are levels (Excellent, Good, "
+        "Needs Work) and whose rows are criteria, 'Example Thesis Statements' as reference, and a "
+        "'Before You Submit' checklist."
+    ),
+    "brief_no_headings": (
+        "A short assignment brief written as plain paragraphs with no headings at all: what to produce, "
+        "how it will be graded, when and how to hand it in, all in prose, one topic per paragraph."
+    ),
+}
+
 TEMPLATES = {
+    **BRIEF_TEMPLATES,
+    "assignment_brief": (
+        "An assignment brief for a multi-week team deliverable, not a question sheet. Open with the "
+        "course name and deliverable title, then a metadata block with one label per line and its "
+        "value on the next line (Due, Weight, Format, Graded On, and two or three more). Then a short "
+        "'why this exists' section; a 'Required Components' section with three or four numbered "
+        "components, each listing one to three things to hand in (one per line, some lines adding a "
+        "condition to the one above); a table comparing strong and weak submissions per component; "
+        "and a submission checklist. Then an addendum with its own title and numbered sections: what "
+        "one of the components must contain (a bulleted list after '... includes:'), a step-by-step "
+        "process of five to seven numbered steps, a worked before/after example, and a short "
+        "self-check list. Write every table one cell per line, as text copied out of a PDF does."
+    ),
     "sections_with_tables": "Several labelled sections (S0, S1, S2 ...). Most sections hold one table of cases; each row is one case to work on.",
     "instruction_then_table": "An instruction block of two or three sentences, then a table the instruction applies to. Use different column names from the usual (not Case/Method/Justification).",
     "instruction_inside_table": "A table whose first row, after the header, is a merged instruction row telling the student what to do with the rows below it.",
@@ -79,6 +126,8 @@ TASK_TYPES = {
     "reading_only": "something to read or study, with nothing to write",
     "calculate": "work out a numerical or symbolic answer, showing the steps",
     "short_answer": "a one-line factual answer or definition",
+    "overview": "background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)",
+    "reference_table": "a table of strong versus weak examples or criteria that the student checks their work against",
 }
 
 HARD_CASES = {
@@ -99,9 +148,9 @@ WORKED_RATE = 0.15    # share of worksheets that arrive with the answers filled 
 # Held out by subject AND by layout, so nothing the model is tested on shares
 # a subject or a layout with what it was trained on.
 TEST_SUBJECTS = {"economics", "history source analysis"}
-TEST_TEMPLATES = {"lettered_parts"}
+TEST_TEMPLATES = {"lettered_parts", "brief_lab_report"}
 VAL_SUBJECTS = {"psychology"}
-VAL_TEMPLATES = {"checklist_bullets"}
+VAL_TEMPLATES = {"checklist_bullets", "brief_essay_rubric"}
 
 
 def split_for(subject: str, template: str) -> str:
@@ -219,9 +268,59 @@ def _use_stub_embeddings() -> None:
     chunker.embed_sentences = identical
 
 
-def chunk_worksheet(text: str) -> List[Chunk]:
-    """Exactly what the shipped system does to a worksheet before the model."""
-    return chunker.generate_chunks(clean_text(text)).chunks
+def chunk_worksheet(text: str, roles_answer: Optional[str] = None) -> List[Chunk]:
+    """
+    Exactly what the shipped system does to a document before the chunk
+    model. With a labelled role answer, the document is cut the way the
+    system cuts it when the role model gives that answer.
+    """
+    role_model = (lambda prompt: roles_answer) if roles_answer else None
+    return chunker.generate_chunks(clean_text(text), role_model=role_model).chunks
+
+
+def _roles_path(spec: dict) -> Path:
+    return WORK / "raw" / "roles" / f"{spec['id']}.json"
+
+
+def _strip_fence(text: str) -> str:
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1].rsplit("```", 1)[0]
+    return text.strip()
+
+
+def load_roles_answer(spec: dict) -> Optional[str]:
+    """The teacher's role answer for a document, if it has been saved."""
+    path = _roles_path(spec)
+    return _strip_fence(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def role_example(text: str, answer: str) -> tuple:
+    """
+    (prompt, canonical answer, reasons) for one document's role label. The
+    answer must pass the shipped role parser, and a brief must have at least
+    one deliverable.
+    """
+    cleaned = clean_text(text)
+    front, sections = brief.sections(cleaned)
+    count = len(labelled(sections))
+    prompt = build_role_prompt(front, sections)
+    try:
+        doc_type, roles = parse_roles(answer, count)
+    except RoleError:
+        return prompt, "", ["bad_roles"]
+    if doc_type == "brief" and "deliverable" not in roles:
+        return prompt, "", ["brief_without_deliverable"]
+    return prompt, json.dumps({"doc_type": doc_type, "roles": roles}), []
+
+
+def _to_label(chunks: List[Chunk]) -> List[Chunk]:
+    """
+    The chunks the model is asked about. A chunk the rules already completed
+    (a brief's overview and final check) never reaches the model, so it is
+    neither labelled nor trained on.
+    """
+    return [c for c in chunks if not c.done_when]
 
 
 def _step_block(chunk: Chunk) -> str:
@@ -284,6 +383,27 @@ def cmd_noise(args: argparse.Namespace) -> None:
     print(f"{added} noisy worksheets added")
 
 
+def cmd_role_prompts(args: argparse.Namespace) -> None:
+    out = WORK / "prompts" / "roles"
+    out.mkdir(parents=True, exist_ok=True)
+    (WORK / "raw" / "roles").mkdir(parents=True, exist_ok=True)
+    written, skipped = 0, Counter()
+    for spec in _read_plan():
+        path = _worksheet_path(spec)
+        if not path.exists():
+            continue
+        front, sections = brief.sections(clean_text(path.read_text(encoding="utf-8")))
+        count = len(labelled(sections))
+        if not 0 < count <= MAX_SECTIONS:
+            skipped[f"{'no' if not count else 'too many'} sections"] += 1
+            continue
+        (out / f"{spec['id']}.txt").write_text(build_role_prompt(front, sections), encoding="utf-8")
+        written += 1
+    print(f"{written} role prompts in {out}" + (f" (skipped: {dict(skipped)})" if skipped else ""))
+    print(f"Run each prompt through your LLM and save the answer as {WORK / 'raw' / 'roles'}/<id>.json")
+    print("Then run label-prompts: documents are cut using these role labels.")
+
+
 def cmd_label_prompts(args: argparse.Namespace) -> None:
     seeds = load_seeds()
     check_seeds(seeds)
@@ -302,7 +422,7 @@ def cmd_label_prompts(args: argparse.Namespace) -> None:
         path = _worksheet_path(spec)
         if not path.exists():
             continue
-        chunks = chunk_worksheet(path.read_text(encoding="utf-8"))
+        chunks = _to_label(chunk_worksheet(path.read_text(encoding="utf-8"), load_roles_answer(spec)))
         if not chunks:
             continue
         steps = "\n\n".join(f"STEP {n}\n{_step_block(c)}" for n, c in enumerate(chunks, start=1))
@@ -472,10 +592,27 @@ def cmd_assemble(args: argparse.Namespace) -> None:
 
     for spec in _read_plan(required=False):
         sheet, label_path = _worksheet_path(spec), WORK / "raw" / "labels" / f"{spec['id']}.json"
-        if not sheet.exists() or not label_path.exists():
-            skipped["not generated or not labelled yet"] += 1
+        if not sheet.exists():
+            skipped["not generated yet"] += 1
             continue
-        chunks = chunk_worksheet(sheet.read_text(encoding="utf-8"))
+        text = sheet.read_text(encoding="utf-8")
+        roles_answer = load_roles_answer(spec)
+        meta = {k: spec[k] for k in ("subject", "template", "split", "hard_cases", "answers")}
+        meta["noisy"] = bool(spec["noisy_of"])
+        if roles_answer is not None:
+            prompt, completion, reasons = role_example(text, roles_answer)
+            row = {"id": f"{spec['id']}#roles", "task": "roles", "worksheet": spec["id"], **meta,
+                   "cleaned": clean_text(text), "prompt": prompt, "completion": completion}
+            if reasons:
+                rejected.append({**row, "reasons": reasons})
+                roles_answer = None  # cut the document by the rules instead
+            else:
+                records[spec["split"]].append(row)
+
+        if not label_path.exists():
+            skipped["chunks not labelled yet"] += 1
+            continue
+        chunks = _to_label(chunk_worksheet(text, roles_answer))
         try:
             labels = load_labels(label_path)
         except ValueError as exc:
@@ -486,11 +623,9 @@ def cmd_assemble(args: argparse.Namespace) -> None:
             continue
 
         gold, sources = label_worksheet(chunks, labels)
-        meta = {k: spec[k] for k in ("subject", "template", "split", "hard_cases", "answers")}
-        meta["noisy"] = bool(spec["noisy_of"])
         for number, source in enumerate(sources, start=1):
             for part, (prompt, completion) in enumerate(source["pairs"]):
-                row = {"id": f"{spec['id']}#{number}.{part}", "worksheet": spec["id"], **meta,
+                row = {"id": f"{spec['id']}#{number}.{part}", "task": "refine", "worksheet": spec["id"], **meta,
                        "prompt": prompt, "completion": completion}
                 if source["reasons"]:
                     rejected.append({**row, "reasons": source["reasons"]})
@@ -512,7 +647,7 @@ def cmd_assemble(args: argparse.Namespace) -> None:
                 "hard_cases": [], "answers": "blank", "noisy": False}
         pairs, reasons = label_example(example)
         for part, (prompt, completion) in enumerate(pairs or [("", "")]):
-            row = {"id": f"{example_id}.{part}", "worksheet": example_id, **meta,
+            row = {"id": f"{example_id}.{part}", "task": "refine", "worksheet": example_id, **meta,
                    "prompt": prompt, "completion": completion}
             if reasons:
                 rejected.append({**row, "body": example.get("body"), "reasons": reasons})
@@ -527,14 +662,18 @@ def cmd_assemble(args: argparse.Namespace) -> None:
     _write_jsonl(DATASET / "rejected.jsonl", rejected)
 
     accepted = [r for rows in records.values() for r in rows]
+    refine_rows = [r for r in accepted if r["task"] == "refine"]
+    role_rows = [r for r in accepted if r["task"] == "roles"]
     report = {
         "accepted": {split: len(rows) for split, rows in records.items()},
         "rejected": len(rejected),
         "rejected_by_reason": dict(Counter(reason for r in rejected for reason in r["reasons"])),
         "worksheets_skipped": dict(skipped),
+        "by_task": {"refine": len(refine_rows), "roles": len(role_rows)},
+        "role_rows_by_doc_type": dict(Counter(json.loads(r["completion"])["doc_type"] for r in role_rows)),
         "needs_split_share": round(
-            sum(1 for r in accepted if json.loads(r["completion"])["needs_split"]) / len(accepted), 3
-        ) if accepted else 0.0,
+            sum(1 for r in refine_rows if json.loads(r["completion"])["needs_split"]) / len(refine_rows), 3
+        ) if refine_rows else 0.0,
         "noisy_share": round(sum(1 for r in accepted if r["noisy"]) / len(accepted), 3) if accepted else 0.0,
         "by_subject": dict(Counter(r["subject"] for r in accepted)),
         "by_template": dict(Counter(r["template"] for r in accepted)),
@@ -555,6 +694,76 @@ def cmd_assemble(args: argparse.Namespace) -> None:
     print(f"Review {len(sample)} examples in {DATASET / 'review_sample.md'}")
 
 
+# --- Batching: fewer pastes ----------------------------------------------------------
+
+# kind -> (prompt folder, answer folder, answer extension, prompts per batch)
+BATCH_KINDS = {
+    "worksheets": ("worksheets", "worksheets", ".txt", 4),
+    "roles": ("roles", "roles", ".json", 10),
+    "labels": ("labels", "labels", ".json", 4),
+}
+_ANSWER_MARK = re.compile(r"^\s*=====\s*(\S+?)\s*=====\s*$", re.MULTILINE)
+
+
+def cmd_batch(args: argparse.Namespace) -> None:
+    """
+    Bundle the prompts still waiting for an answer into files of several
+    prompts each, so one paste into a chat window covers a whole batch.
+    """
+    prompts, answers, extension, default_size = BATCH_KINDS[args.kind]
+    size = args.size or default_size
+    waiting = [
+        path for path in sorted((WORK / "prompts" / prompts).glob("*.txt"))
+        if not (WORK / "raw" / answers / f"{path.stem}{extension}").exists()
+    ]
+    out = WORK / "batches"
+    (out / "answers").mkdir(parents=True, exist_ok=True)
+    for old in out.glob(f"{args.kind}-*.txt"):
+        old.unlink()
+    for number, start in enumerate(range(0, len(waiting), size), start=1):
+        batch = waiting[start:start + size]
+        parts = [
+            f"Below are {len(batch)} separate tasks. Do each one on its own, as if it were the only task; "
+            "do not let one influence another.\n"
+            "Before each answer, write a line containing only the task's marker, exactly as given "
+            "(for example ===== w0007 =====). Write nothing before the first marker, nothing between "
+            "an answer and the next marker, and nothing after the last answer.",
+        ]
+        for path in batch:
+            parts.append(f"########## TASK {path.stem}: begin its answer with the line ===== {path.stem} =====\n\n"
+                         + path.read_text(encoding="utf-8").strip())
+        (out / f"{args.kind}-{number:03d}.txt").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+    batches = -(-len(waiting) // size)
+    print(f"{len(waiting)} prompts waiting, in {batches} batch files: {out}\\{args.kind}-NNN.txt")
+    print(f"Paste each file into your LLM and save the whole reply as {out / 'answers'}\\<same file name>")
+    print(f"Then run: unbatch {args.kind}")
+
+
+def cmd_unbatch(args: argparse.Namespace) -> None:
+    """Split saved batch replies back into one answer file per prompt."""
+    prompts, answers, extension, _ = BATCH_KINDS[args.kind]
+    expected = {path.stem for path in (WORK / "prompts" / prompts).glob("*.txt")}
+    target = WORK / "raw" / answers
+    target.mkdir(parents=True, exist_ok=True)
+    written, unknown = 0, []
+    for reply in sorted((WORK / "batches" / "answers").glob(f"{args.kind}-*.txt")):
+        pieces = _ANSWER_MARK.split(reply.read_text(encoding="utf-8"))
+        # pieces: [text before the first marker, id, answer, id, answer, ...]
+        for task_id, answer in zip(pieces[1::2], pieces[2::2]):
+            if task_id not in expected:
+                unknown.append(f"{reply.name}: {task_id}")
+            elif answer.strip():
+                (target / f"{task_id}{extension}").write_text(_strip_fence(answer) + "\n", encoding="utf-8")
+                written += 1
+    missing = sorted(i for i in expected if not (target / f"{i}{extension}").exists())
+    print(f"{written} answers written to {target}")
+    if unknown:
+        print(f"ignored {len(unknown)} markers that match no prompt: {unknown[:5]}")
+    if missing:
+        print(f"{len(missing)} prompts still have no answer (run 'batch {args.kind}' again for just these): "
+              f"{', '.join(missing[:8])}{' ...' if len(missing) > 8 else ''}")
+
+
 def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stub-embeddings", action="store_true",
@@ -571,6 +780,13 @@ def main(argv: Optional[List[str]] = None) -> None:
     noise.add_argument("--seed", type=int, default=7)
     noise.set_defaults(run=cmd_noise)
 
+    for name, run in (("batch", cmd_batch), ("unbatch", cmd_unbatch)):
+        command = commands.add_parser(name)
+        command.add_argument("kind", choices=sorted(BATCH_KINDS))
+        if name == "batch":
+            command.add_argument("--size", type=int, help="prompts per batch file")
+        command.set_defaults(run=run)
+    commands.add_parser("role-prompts").set_defaults(run=cmd_role_prompts)
     commands.add_parser("label-prompts").set_defaults(run=cmd_label_prompts)
 
     examples = commands.add_parser("example-prompts")

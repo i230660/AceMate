@@ -1,0 +1,34 @@
+ECON1010 Principles of Microeconomics
+Problem Set 4: A Tax on Ground Coffee (Answer Key)
+
+Scenario for all parts. In the town of Marlow Cross, ground coffee is sold in 250 g bags by a large number of small roasters. Weekly demand is Qd = 600 - 40P and weekly supply is Qs = 80P - 120, where P is the price in pounds per bag and Q is the number of bags. The town council is considering a tax of 1.50 pounds per bag, collected from the roasters, to pay for street cleaning.
+
+Section 1: The market before the tax (15 min)
+
+1) Work out the equilibrium price and quantity, showing each step.
+Model answer: Set Qd = Qs: 600 - 40P = 80P - 120. Then 720 = 120P, so P = 6.00 pounds. Substituting, Q = 600 - 40(6) = 360 bags per week. Check with supply: 80(6) - 120 = 360.
+
+2) Calculate the price elasticity of demand at the equilibrium and state whether demand is elastic or inelastic at that point.
+Model answer: PED = (dQd/dP) x (P/Q) = -40 x (6/360) = -0.67. The absolute value is below 1, so demand is inelastic at the equilibrium.
+
+3) A student wrote the working below for the price elasticity of supply. Correct it.
+Student working: PES = (dQs/dP) x (Q/P) = 80 x (360/6) = 4800, so supply is extremely elastic.
+Model answer: The ratio is upside down; elasticity uses P/Q, not Q/P. PES = 80 x (6/360) = 1.33. Supply is elastic, but only moderately so. Award the mark only if both the formula and the conclusion are corrected.
+
+Section 2: The market after the tax (25 min)
+
+4) Derive the supply curve after the tax and find the price buyers pay, the price roasters keep and the quantity sold, showing your steps.
+Model answer: Roasters keep P - 1.50, so Qs = 80(P - 1.50) - 120 = 80P - 240. Set equal to demand: 600 - 40P = 80P - 240, so 840 = 120P and P = 7.00 pounds paid by buyers. Roasters keep 7.00 - 1.50 = 5.50 pounds. Quantity = 600 - 40(7) = 320 bags.
+
+5) Calculate the weekly tax revenue and shade the deadweight loss triangle on a supply and demand diagram.
+Model answer: Revenue = 1.50 x 320 = 480 pounds per week. The diagram should show the triangle between the demand curve and the original supply curve from Q = 320 to Q = 360, with height 1.50. Its area is 0.5 x 1.50 x 40 = 30 pounds per week; accept the diagram without the figure, but give a bonus tick if it is stated.
+
+6) Write a paragraph of 80 to 100 words explaining which side of the market bears more of the tax, and why.
+Model answer: Buyers bear more of the tax. The price they pay rises from 6.00 to 7.00 pounds, so they carry 1.00 of the 1.50, while the price roasters keep falls by only 0.50. This happens because demand is less elastic than supply at the original equilibrium (0.67 against 1.33). Buyers have fewer good substitutes for coffee than roasters have alternative uses for their beans and equipment, so they respond less to the price change. The less responsive side of a market always ends up with the larger share of a tax.
+
+7) Rewrite the following sentence from the local newspaper so that it is accurate, and give the share of the tax that falls on each side.
+Newspaper sentence: "Because the tax is collected from the roasters, it is the roasters who will pay it."
+Model answer: "Although the tax is collected from the roasters, about two thirds of it is passed on to buyers through a higher price." Buyers bear 1.00 / 1.50 = 67% and roasters bear 0.50 / 1.50 = 33%.
+
+8) Without calculating, predict what would happen to the buyers' share if a cheap instant coffee substitute appeared in local shops.
+Model answer: Demand for ground coffee would become more elastic, so the buyers' share of the tax would fall and the roasters' share would rise.

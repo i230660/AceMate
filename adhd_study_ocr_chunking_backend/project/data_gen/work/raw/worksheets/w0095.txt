@@ -1,0 +1,29 @@
+PSY3081 Critical Issues in Experimental Psychology: Coursework 2
+
+This coursework asks you to produce one critical appraisal of a replication study, written for a reader who has a psychology degree but has not read the paper. It exists because the final-year project requires you to judge evidence rather than summarise it, and this appraisal is the last supervised practice you get before your project proposal is assessed. It is an individual piece of work and it counts for 30% of the module mark.
+
+You will appraise one of the four replication attempts summarised in the table near the end of this document. Put a tick in the final column against exactly one row of that table and attach the page to the front of your submission; an appraisal with no row ticked, or with more than one, will be returned unmarked. The full reports for all four are in the reading pack as RP-1 to RP-4. Do not choose an effect you have already written about for PSY2040.
+
+The appraisal has a short factual part and a longer argued part. Complete each of the following, in this order, with each one starting on a new line.
+State in one line the primary outcome measure that the replication team pre-registered.
+Define in one line what makes a study a direct replication rather than a conceptual replication.
+Give in one line the smallest effect size the replication could detect with 80% power at alpha = .05.
+Write a paragraph of 250 to 300 words evaluating whether the replication was adequately powered to detect the effect reported in the original study, taking account of the likelihood that the original estimate was inflated by publication bias.
+Write a paragraph of about 300 words arguing which single difference between the original and the replication (sample, materials, setting or analysis) most plausibly explains the gap between the two results.
+Write a closing paragraph of no more than 150 words describing the one further study you would run and what result would change your mind.
+
+Your work will be graded against the School's level 6 written-work scale, with four things looked for in particular. The first is accuracy: effect sizes, sample sizes and tests must be reported correctly and in APA 7th edition style, for example d = 0.12, 95% CI [-0.03, 0.27]. The second is the quality of the power evaluation, which carries the most weight; a first-class answer runs a sensitivity analysis in G*Power or the pwr package and reports the inputs, whereas a pass-level answer only remarks that the sample was large. The third is the argument in the second paragraph: marks go to a single well-defended explanation, not to a list of every difference you can find. The fourth is concision. The three one-line answers are marked right or wrong and together make up 10 of the 100 marks; the three paragraphs carry 35, 35 and 20 marks respectively.
+
+The total length must not exceed 900 words, not counting the three one-line answers, the reference list or the attached table page. Use 12-point type, double line spacing and numbered pages, and put your student number, not your name, in the header.
+
+Effect	Reading pack	Original N	Original d	Replication N	Replication d	My choice
+Ego depletion (sequential-task paradigm)	RP-1	54	0.62	2,141	0.04
+Facial feedback (pen-in-mouth procedure)	RP-2	92	0.43	1,894	0.03
+Power posing and risk-taking	RP-3	42	0.60	200	-0.18
+Stereotype threat in mathematics performance	RP-4	60	0.55	2,064	0.05
+
+The figures in the table are rounded teaching summaries; when you write, take the exact values from the report in the reading pack and cite the report, not this sheet.
+
+Hand in through the PSY3081 submission point on the virtual learning environment by 14:00 on Wednesday 18 November 2026. Upload a single PDF; scanned handwriting is not accepted except for the ticked table page. Work submitted up to 24 hours late is capped at 40, and work later than that receives zero unless an extension has been granted by the Student Support Office before the deadline. Marks and written feedback will be released within fifteen working days.
+
+If you are unsure whether an explanation counts as a single difference or as several, bring a one-sentence statement of it to the drop-in session on Thursday 5 November, 11:00 to 12:00, in room B214. Drafts will not be read in advance, and questions sent by email in the final 48 hours may not be answered in time.

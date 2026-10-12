@@ -1,0 +1,39 @@
+STAT 1004 Introductory Statistics
+Week 9 Problem Sheet: Confidence Intervals and One-Sample Tests
+ANSWER KEY (tutors' copy)
+
+Section 1: Calculations
+Show every step. Give final answers to two decimal places unless told otherwise.
+
+Q1 Nine students were asked how long their journey to campus took this morning, in minutes: 22, 25, 19, 31, 28, 24, 27, 20, 29.
+(a) Calculate the sample mean.
+Answer: Sum = 225, n = 9, so the mean is 225 / 9 = 25.00 minutes.
+(b) Calculate the sample standard deviation.
+Answer: Deviations from the mean are -3, 0, -6, 6, 3, -1, 2, -5, 4. Squared deviations sum to 9 + 0 + 36 + 36 + 9 + 1 + 4 + 25 + 16 = 136. Samplc variance = 136 / (9 - 1) = 17.00. Standard deviation = sqrt(17) = 4.12 minutes.
+- Construct a 95% confidence interval for the population mean journey time.
+Answer: Standard error = 4.123 / sqrt(9) = 1.374 With 8 degrees of freedom the critical value is t = 2.306. Margin of error = 2.306 x 1.374 = 3.17. Intcrval: 25.00 plus or minus 3.17, that is (21.83, 28.17) minutes.
+
+Q2 A campus cafe claims that 60% of its customers use the loyalty card In a random sample of 150 customers, 78 used the card.
+a) State the null and alternative hypotheses for a two-sided test.
+Answer: H0: p = 0.60. H1: p is not equal to 0.60.
+(b) Calculate the test statistic.
+Answer: Sample proportion = 78 / 150 = 0.52. Standard error under H0 = sqrt(0.60 x 0.40 / 150) = sqrt(0.0016) = 0.04. z = (0.52 - 0.60) / 0.04 = -2.00.
+• Find the p-value and state your conclusion at the 5% significance level.
+Answer: P(Z < -2.00) = 0.0228, so the two-sided p-value is 0.0455. Since 0.0455 < 0.05, reject H0. There is evidence at the 5% level that the proportion of customers using the card differs from 60%.
+(d) Would the conclusion change at the 1% level?
+Answer: Yes. 0.0455 > 0.01, so H0 would not be rejected at the 1% level.
+
+
+Section 2: Checking your interpretations
+Students compare each sentence they wrote in Q1 and Q2 with the table below. The final column gives the comment tutors should make when the weak version appears.
+What is being interpreted	Strong wording	Weak wording	Tutor comment
+95% confidence interval in Q1(c)	We are 95% confident that the mean journey time for all students lies between 21.83 and 28.17 minutes	95% of students take between 21.83 and 28.17 minutes	The interval is about the population mean, not about individual students
+The meaning of "95% confident"	If we repeated the sampling many times, about 95% of the intervals built this way would contain the true mean	There is a 95% chance the true mean is 25 The true mean is fixed; the procedure is what has a 95% success rate
+p-value in Q2(c)	If the true proportion were 0.60, a sample result at least this far from 0.60 would occur about 4.6% of the time	There is a 4.6% chance that the cafe's claim is true	A p-value is calculated assuming H0; it is not the probability of H0
+Conclusion in Q2(c)	There is evidence at the 5% level that the proportion differs from 60%	This proves the cafe lied	A test gives evidence, not proof, and says nothing about motive
+Failing to reject in Q2(d)	At the 1% level the data do not give sufficient evidence against the claim	At the 1% level the claim is true	Not rejecting H0 is different from showing H0 is correct
+
+Q3 After checking against the table, students rewrite any one of their own sentences that matched the weak column.
+Answer: Any rewrite that matches the strong column in meaning earns the mark; do not penalise different phrasing.
+
+Marking note: Q1 is worth 8 marks, Q2 is worth 8 and Q3 is worth 2.

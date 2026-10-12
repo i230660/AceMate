@@ -1,0 +1,24 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Sections:
+[1] "Year 11 Computer Science" (1 lines): Python: finding and fixing bugs in the marks program
+[2] "Section A: Spot the fault" (13 lines, 2 numbered, table with columns Line of code | What goes wrong | Corrected line; 0 rows): Each line of code in the table in this section comes from a program that stores test marks in a list called marks. For every ...
+[3] "Section B: Strong and weak test plans" (8 lines, 2 numbered, table with columns Feature | Strong example | Weak example; 4 rows): Compare the test plan you wrote for homework against the table below. Put a tick beside each feature where your plan looks like the strong ...
+[4] "Section C: Notes" (4 lines): Your completed table from Section A, with all five rows filled in. A test plan with at least six tests, including two boundary tests and ...
+[5] "Section D: Risky code" (5 lines, 4 numbered): The lines below run without an error message on a good day, but each one is a risk. For each, say what could go wrong ...

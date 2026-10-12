@@ -1,0 +1,42 @@
+PSYC 3605 Research Methods in Cognitive Psychology
+Seminar sheet 8: validity in classic memory and attention studies
+
+Reading
+
+Read this summary before the seminar. Nothing is written in this part.
+
+Internal validity is the extent to which a change in the dependent variable can be attributed to the manipulation of the independent variable rather than to something else. It is threatened by confounds such as order effects, differences between groups that existed before the study, and demand characteristics, which are cues that let participants guess the hypothesis and adjust their behaviour. External validity is the extent to which a finding generalises to other people, settings and times; ecological validity is the narrower question of whether the task resembles what people do outside the laboratory. Construct validity concerns whether the measure actually captures the concept it is meant to capture. A study can be strong on one kind of validity and weak on another: tightly controlled laboratory tasks usually gain internal validity at the cost of ecological validity.
+
+Loftus and Palmer (1974)
+
+Name the independent variable.
+The verb used in the question about speed: smashed, collided, bumped, hit or contacted.
+Name the dependent variable.
+The participant's estimate of the cars' speed in miles per hour.
+Give the main threat to validity.
+Low ecological validity, because watching a film clip of a crash lacks the stress and personal stake of witnessing a real one.
+State one way the threat could be reduced.
+Compare the estimates with those of witnesses to real, recorded collisions.
+This is the layout we agreed on the board in week 7, and it shows the level of detail that is enough for one line.
+
+Your studies
+
+Study	Independent variable	Dependent variable	Main threat to validity
+For each study below, fill in the three empty cells; one line per cell is enough.
+Stroop (1935), naming the ink colour of colour words			
+Peterson and Peterson (1959), recall of consonant trigrams after counting backwards			
+Baddeley (1966), recall of acoustically or semantically similar word lists			
+Godden and Baddeley (1975), divers learning word lists on land or underwater			
+Craik and Tulving (1975), structural, phonemic or semantic questions about words			
+
+Define counterbalancing in one line.
+
+State what a double-blind procedure controls for.
+
+Define a confounding variable in one line.
+
+Name the study in the table whose task is closest to an everyday activity.
+
+State the difference between a repeated measures design and an independent groups design.
+
+Give the retention interval at which recall fell to about 10 per cent in Peterson and Peterson.

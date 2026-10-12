@@ -1,0 +1,99 @@
+CHEM 4310 Advanced Analytical Chemistry Laboratory
+Team Report 2: HPLC-UV Determination of Caffeine in Energy Drinks
+Demonstrator Copy with Model Answers
+
+Due
+Friday 6 March, 12:00 noon
+Weight
+30% of the laboratory mark
+Format
+One team report as a single PDF, maximum 3,000 words, with the data workbook attached
+Graded On
+Calibration quality, treatment of uncertainty, discussion, safety and data integrity
+Team Size
+Three students
+Lab Sessions
+Weeks 5 to 7, Thursdays 13:00 to 17:00, Laboratory B204
+Instrument
+Reversed-phase HPLC with a C18 column (150 mm x 4.6 mm, 5 micrometre particles), UV detection at 273 nm
+
+Why This Report Exists
+By the final year you can run an instrument. What employers and examiners want to see is whether you can defend a number. This report asks your team to quantify caffeine in three commercial drinks and to state, with evidence, how far each result can be trusted. The calibration, limits of detection and uncertainty budget matter as much as the final figures.
+
+Required Components
+1. Calibration and Validation
+A five-point calibration plot with regression equation and coefficient of determination
+A table giving the limit of detection and limit of quantification
+The limits must be calculated from the residual standard deviation of the regression, not estimated by eye from baseline noise
+2. Sample Results
+Caffeine content of each drink in mg per 250 mL can, with expanded uncertainty (k = 2)
+Raw chromatograms as an appendix
+3. Discussion
+A discussion of no more than 800 words comparing each result with the label claim
+4. Safety and Data Integrity Statement
+A COSHH summary for methanol and the mobile phase
+A statement signed by all three members that no data point was removed without a recorded reason
+
+Strong and Weak Reports
+Component
+Strong report
+Weak report
+Calibration and Validation
+Residual plot shown, standards bracket the samples, limits calculated as 3.3 s/m and 10 s/m
+Only R squared quoted, samples fall above the top standard
+Sample Results
+Dilution factors traceable, uncertainty combined from calibration, volumetric and repeatability terms
+Results quoted to six figures with no uncertainty
+Discussion
+Explains differences from the label using the uncertainty and named sources of bias
+Says the results were "fairly accurate"
+Safety and Data Integrity
+Hazards and controls specific to methanol at the volumes used
+A copied safety data sheet with no controls
+
+Submission Checklist
+- File named CHEM4310_TR2_GroupLetter.pdf
+- Workbook attached as .xlsx with one sheet per session
+- Word count stated on the title page
+- Signed data integrity statement scanned into the PDF
+- Uploaded by one member to the Team Report 2 link on the course site
+
+Addendum B: Calibration Section Guide
+
+1. What the Calibration Component Contains (5 min read)
+The Calibration and Validation component includes:
+- concentrations of the five standards in mg/L and how each was prepared from the 1,000 mg/L stock
+- mean peak area for each standard from triplicate injections
+- the regression equation with slope and intercept and their standard errors
+- a residual plot
+- the limit of detection and limit of quantification with the formula used
+
+2. Process
+1. Prepare standards at 10, 25, 50, 75 and 100 mg/L by dilution of the stock in mobile phase.
+2. Inject each standard three times and record the peak area at the caffeine retention time.
+3. Plot mean peak area against concentration and fit a straight line by least squares.
+4. Plot the residuals and look for curvature.
+5. Calculate the limit of detection as 3.3 s/m and the limit of quantification as 10 s/m, where s is the residual standard deviation and m is the slope.
+6. Dilute each drink so that its peak area falls between the second and fourth standards.
+
+3. Worked Example: Before and After
+Before: The calibration was linear (R squared = 0.99) and the sample had 80 mg of caffeine.
+After: The calibration was linear from 10 to 100 mg/L (y = 41.2x + 3.1, R squared = 0.9994, residuals random). The sample, diluted 1:10, gave 32.0 mg/L, equivalent to 80.0 plus or minus 2.4 mg per 250 mL can (k = 2).
+
+4. Marked Tasks (30 min)
+1. A team's calibration is y = 41.2x + 3.1, with y in mAU s and x in mg/L. A drink diluted 1:10 gives a peak area of 1,322. Calculate the caffeine concentration in the undiluted drink and state the mass of caffeine in a 250 mL can.
+Model answer: x = (1,322 - 3.1) / 41.2 = 32.0 mg/L in the diluted solution. Undiluted: 32.0 x 10 = 320 mg/L. Mass per can: 320 mg/L x 0.250 L = 80.0 mg.
+2. A team found that the 100 mg/L standard fell below the line and deleted it without comment. Identify what is risky about this and say how to fix it.
+Model answer: Removing a point without a recorded reason is a data integrity breach and also hides possible detector saturation, which would bias high-concentration samples. Keep the point in the workbook, show the residual plot, justify restricting the range to 10 to 75 mg/L, and make sure all samples are diluted to fall inside that range.
+3. Methanol for the mobile phase was poured on the open bench beside a hotplate. Identify the hazard and state one control.
+Model answer: Methanol is highly flammable (flash point about 11 degrees C) and toxic by inhalation, so vapour near a hot surface is a fire and exposure risk. Measure and mix it in a fume cupboard away from ignition sources.
+4. Write a paragraph of 100 to 120 words explaining why a measured caffeine value may differ from the label claim.
+Model answer: A measured value can differ from the label for reasons on both sides. Manufacturers formulate to a target and batches vary, and the label may round to the nearest 5 mg. On the analytical side, incomplete degassing changes the volume pipetted, co-eluting compounds such as taurine derivatives or colourings can add to the peak area at 273 nm, and dilution errors scale directly into the result. Calibration uncertainty also widens the interval around the measured figure. A difference is only meaningful if the label value lies outside the expanded uncertainty of the measurement, so a result of 80.0 plus or minus 2.4 mg is consistent with a claim of 80 mg but not with one of 75 mg.
+5. Rewrite the Before sentence in Section 3 for a drink that gave 27.5 mg/L after 1:10 dilution, and list the two extra pieces of information a reader would need to trust it.
+Model answer: The sample, diluted 1:10, gave 27.5 mg/L against a calibration that was linear from 10 to 100 mg/L, equivalent to 68.8 mg per 250 mL can. The reader also needs the expanded uncertainty of the result and evidence of linearity beyond R squared, such as the residual plot.
+
+5. Self-Check (5 min)
+- Do all sample peak areas fall inside the calibration range?
+- Is every deleted or repeated injection explained in the workbook?
+- Are the limits calculated from the regression, with the formula shown?
+- Does each result carry units and an uncertainty?

@@ -1,0 +1,41 @@
+ECON3015 Advanced Microeconomic Analysis
+Problem Set 4: Market Power, Taxation and Strategic Choice
+Attempt every case. Marks are shown in the tables.
+
+S0 Warm-up
+Answer each of these in the space below it.
+1) Define deadweight loss.
+
+2) State the Lerner index formula.
+
+3) Name one Pigouvian tax.
+
+4) What does a Nash equilibrium require?
+
+
+S1 Calculation Cases
+Each row is a separate case. Work out the quantities asked for in the fourth column, showing every step on a separate sheet. Prices are in pounds and quantities in thousands of units.
+Case	Setting	Data	Find	Marks
+1)	Monopoly	Demand P = 120 - 2Q; marginal cost 20	Profit-maximising Q and P, and the Lerner index	6
+2)	Cournot duopoly	Demand P = 100 - Q; each firm has marginal cost 10	Each firm's output, the market price and each firm's profit	8
+3)	Per-unit tax	Demand Q = 200 - 4P; supply Q = 6P - 50; tax of 5 per unit on sellers	Price paid by buyers, price kept by sellers, and the deadweight loss	8
+4)	Investment appraisal	Outlay 500 now; returns of 150 at the end of each of 4 years; discount rate 8%	Net present value to the nearest whole number	5
+5)	Price discrimination	Market A: P = 80 - Q; market B: P = 50 - 0.5Q; marginal cost 10	Price and quantity in each market under third-degree price discrimination	8
+
+S2 Decision Cases
+Each row is a separate case. For every row, choose one of the two options and justify it in one sentence.
+Case	Situation	Option A	Option B	Your choice and one-sentence reason
+1)	A regulator wants to cut emissions from 400 firms whose abatement costs differ widely and are unknown to it	Uniform emission standard	Tradable permits
+2)	A natural monopoly water company has falling average cost over the whole range of demand	Marginal cost pricing with a subsidy	Average cost pricing
+3)	Two airlines on one route compete by setting capacity a season in advance	Model as Bertrand	Model as Cournot
+4)	A seller auctions one licence to bidders with independent private values and wants bidders to bid their true value	First-price sealed bid	Second-price sealed bid
+5)	A government must raise a fixed revenue from two goods with own-price elasticities of -0.3 and -1.8	Higher tax rate on the inelastic good	Equal tax rates
+
+Written tasks
+1) Using your answer to S1 case 2, write a paragraph of 150 to 180 words explaining why the two Cournot firms would both earn more by each producing half the monopoly output, yet neither can be expected to do so in a one-shot game.
+
+2) Return to S1 case 3. Suppose the government replaces the per-unit tax of 5 on sellers with a tax of the same size collected from buyers, and at the same time the supply curve becomes perfectly elastic at a price of 25. Recalculate the price paid by buyers and the price kept by sellers, state who now bears the burden of the tax, calculate the new tax revenue and deadweight loss, and then explain in no more than 100 words why the legal incidence of the tax made no difference to your answer while the change in supply elasticity did.
+
+3) For S2 case 5, state the Ramsey inverse-elasticity rule and say in two or three sentences why following it may conflict with equity.
+
+Hand your answers to the departmental office (Room 2.14) by 12:00 on Friday 30 October. Feedback classes run in Week 6.

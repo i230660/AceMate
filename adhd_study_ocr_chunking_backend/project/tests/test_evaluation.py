@@ -38,6 +38,8 @@ INPUTS = {
 
 def fake_model(prompt: str) -> str:
     """Splits the two-sentence step, titles everything else by its first verb."""
+    if "Now the step to label:" not in prompt:
+        return "not a role answer"  # the role prompt: refused, so the rules decide
     step = prompt.split("Now the step to label:")[1].split("Step:")[1]
     if "[2] Then explain" in step:
         return _answer("Write and justify pseudocode", points=[2])
@@ -107,13 +109,13 @@ def test_prepare_and_report_on_local_files(tmp_path, monkeypatch, capsys):
     assert not any(name.startswith(("data_gen", "tests", "evaluation/real_test")) for name in names)
 
     inputs = json.loads((tmp_path / "work" / "eval_input.json").read_text(encoding="utf-8"))
-    assert len(inputs["real"][0]["chunks"]) == 2 and "Pick method: course sections case" in inputs["examples"]
+    assert len(inputs["real"][0]["worksheet_chunks"]) == 2 and "Pick method: course sections case" in inputs["examples"]
 
     run.main(["report"])
     assert "only the rule-only system is shown" in capsys.readouterr().out
 
     core.fill_cache(inputs, lambda prompt: _answer("Rewrite the survey question")
-                    if "survey item" in prompt.split("Now the step to label:")[1] else fake_model(prompt),
+                    if "survey item" in prompt.split("Now the step to label:")[-1] else fake_model(prompt),
                     str(tmp_path / "work" / "responses_baseline.jsonl"))
     run.main(["report", "--name", "baseline"])
     out = capsys.readouterr().out
@@ -128,3 +130,21 @@ def test_rows_built_with_older_instructions_still_read_correctly():
     old_prompt = "Some older wording of the instructions.\n\nShared instruction: Pick one.\nStep:\n[1] Case: a long one."
     chunk = core.chunk_from_prompt(old_prompt)
     assert (chunk.shared_instruction, chunk.content) == ("Pick one.", "Pick one.\nCase: a long one.")
+
+
+def test_role_task_is_scored_against_gold_labels_for_rules_and_model():
+    from app.preprocessing.text_cleaner import clean_text
+
+    cleaned = clean_text(
+        "Group Project: Campus Recycling App\nThis project is worth 30% and is due on Friday.\n\n"
+        "Your Tasks\n• Write a two-page problem statement about recycling on campus.\n"
+        "How to Hand In\nUpload a single PDF to the course page before the deadline.\n"
+    )
+    gold = {"doc_type": "brief", "roles": ["overview", "deliverable", "submission"]}
+    inputs = {**INPUTS, "simulated": [], "roles": [{"id": "d#roles", "cleaned": cleaned, "completion": json.dumps(gold)}]}
+
+    rules = core.evaluate(inputs, None)["roles"]["summary"]
+    assert rules["doc_type_accuracy"] == 0.0  # no metadata block: the rules call it a worksheet
+
+    model = core.evaluate(inputs, lambda prompt: json.dumps(gold) if "Sections:" in prompt else "{}")["roles"]["summary"]
+    assert (model["doc_type_accuracy"], model["role_accuracy"]) == (1.0, 1.0)

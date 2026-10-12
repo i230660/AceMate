@@ -1,0 +1,28 @@
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: human-computer interaction
+Level: upper secondary school
+
+Layout: An essay assignment: the essay question in a short paragraph, 'Requirements' (word count, number of sources, citation style), a grading rubric table whose columns are levels (Excellent, Good, Needs Work) and whose rows are criteria, 'Example Thesis Statements' as reference, and a 'Before You Submit' checklist.
+Number of sections: 3
+How items are numbered: Q1 Q2 Q3
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- work out a numerical or symbolic answer, showing the steps
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- Include two tasks that look like two outputs but are one: choose-and-justify, or diagnose-and-mitigate, in a single sentence.
+- At least two tasks must ask for two different outputs in a single sentence (for example 'Rewrite the heading and draw the revised layout').
+
+Fill in model answers, as a teacher's answer key would have them.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

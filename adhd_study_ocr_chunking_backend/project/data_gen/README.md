@@ -25,15 +25,20 @@ Run everything from the project directory.
 
 | # | Who | Command or action | Result |
 |---|---|---|---|
-| 1 | script | `python -m data_gen.pipeline plan` | `work/plan.jsonl`, one prompt per worksheet in `work/prompts/worksheets/` |
-| 2 | **you** | Run each worksheet prompt through your LLM | Save each answer as `work/raw/worksheets/<same name>.txt` |
-| 3 | script | `python -m data_gen.pipeline noise` | Noisy copies (`w0012n.txt`) of about 30% of the worksheets |
-| 4 | script | `python -m data_gen.pipeline label-prompts` | One labelling prompt per worksheet in `work/prompts/labels/` |
-| 5 | **you** | Run each label prompt through your LLM | Save each answer as `work/raw/labels/<id>.json` |
-| 6 | script | `python -m data_gen.pipeline assemble` | `dataset/train.jsonl`, `val.jsonl`, `test.jsonl`, `rejected.jsonl`, `report.json`, `review_sample.md`, `gold/<id>.json` |
-| 7 | **you** | Review `dataset/review_sample.md` against the checklist below | Fix or drop what fails, then rerun step 6 |
+| 1 | script | `python -m data_gen.pipeline plan` | `work/plan.jsonl`, one prompt per document in `work/prompts/worksheets/` (worksheets and briefs) |
+| 2 | **you** | Run each document prompt through your LLM | Save each answer as `work/raw/worksheets/<same name>.txt` |
+| 3 | script | `python -m data_gen.pipeline noise` | Noisy copies (`w0012n.txt`) of about 30% of the documents |
+| 4 | script | `python -m data_gen.pipeline role-prompts` | One role prompt per document in `work/prompts/roles/`: worksheet or brief, and a role for each section |
+| 5 | **you** | Run each role prompt through your LLM | Save each answer as `work/raw/roles/<id>.json` |
+| 6 | script | `python -m data_gen.pipeline label-prompts` | One chunk-labelling prompt per document in `work/prompts/labels/`, cut using the role labels from step 5 |
+| 7 | **you** | Run each label prompt through your LLM | Save each answer as `work/raw/labels/<id>.json` |
+| 8 | script | `python -m data_gen.pipeline assemble` | `dataset/train.jsonl`, `val.jsonl`, `test.jsonl` (rows of both tasks, `"task": "roles"` or `"refine"`), `rejected.jsonl`, `report.json`, `review_sample.md`, `gold/<id>.json` |
+| 9 | **you** | Review `dataset/review_sample.md` against the checklist below | Fix or drop what fails, then rerun step 8 |
 
-Steps 4 and 6 run the real chunker, which loads the MiniLM embedding model, so
+Steps 5 must come before 6: a brief is cut into chunks according to its section
+roles, so the chunk labels have to be made on the same cut the system will make.
+
+Steps 6 and 8 run the real chunker, which loads the MiniLM embedding model, so
 they need the backend's Python environment. Add `--stub-embeddings` before the
 command name for a quick dry run without the model; do not build the final
 dataset that way, because chunk boundaries can differ.
@@ -71,6 +76,14 @@ real page (shared instructions, table rows, noise). Use it to add volume, not
 as the only source, and keep the test set from the worksheet route.
 
 ## What is varied
+
+**Document types.** About a third of the plan is assignment briefs, in six
+deliberately different layouts (metadata block with an addendum, deadline in
+prose with a marking-scheme table, numbered tasks with a criteria list, a lab
+report brief with a prose rubric, an essay with a levels rubric, and plain
+paragraphs with no headings). The section-role model has to learn to judge a
+section by what it says, so no single course's headings may dominate. The lab
+report layout is held out for test and the essay layout for validation.
 
 Set in `pipeline.py`; `plan` cycles through every subject and layout pair.
 

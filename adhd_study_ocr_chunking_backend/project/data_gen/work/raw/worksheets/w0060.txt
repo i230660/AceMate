@@ -1,0 +1,60 @@
+INFO4420 Interaction Design Studio
+Assignment 1: Heuristic Evaluation of a Hospital Self Check-In Kiosk
+Tutor version with model answers to the warm-up items
+
+This assignment is due at 17:00 on Friday 23 October and is worth 35% of the unit. It is done in groups of three, allocated by the unit coordinator and posted on the unit page in week 2; groups of two are permitted only where the class size leaves a remainder. All members receive the group mark, adjusted by peer assessment of up to plus or minus 10%.
+
+Overview
+
+Outpatient clinics at the fictional Harrowgate General Hospital have replaced the reception desk queue with touchscreen kiosks. Patients scan an appointment letter or type their date of birth and surname, confirm their details, and are told which waiting area to go to. Reception staff report that around one patient in four gives up and joins the desk queue anyway, and that older patients and wheelchair users are over-represented among them.
+
+A clickable prototype of the kiosk software, with the same 22-inch portrait screen layout as the real device, is linked from the unit page. Your group will carry out a heuristic evaluation of the prototype, the kind of inspection a small design team does before paying for user testing. This assignment exists because the second assignment, a usability test with recruited participants, builds directly on the problems you find here. There is nothing to submit for this section; read it before your first group meeting.
+
+Your Tasks
+
+The first three items are warm-ups answered individually in the week 3 studio. The rest are group work.
+
+Define Fitts's law.
+Model answer: The time to move to a target increases with the distance to it and decreases with its width, commonly written MT = a + b log2(D/W + 1).
+
+Name Nielsen's fourth heuristic.
+Model answer: Consistency and standards.
+
+State the SUS score range.
+Model answer: 0 to 100, with 68 usually taken as the average.
+
+State in one line what a severity rating records.
+Model answer: How serious a usability problem is, on Nielsen's scale from 0 (not a problem) to 4 (usability catastrophe), considering its frequency, impact and persistence.
+
+Each evaluator inspects the prototype alone, working through the three supplied scenarios, and records every problem with a screenshot, the heuristic violated and a severity rating.
+
+Merge the individual lists into one consolidated problem table with duplicates removed and an agreed severity for each problem.
+
+Choose either Nielsen's ten heuristics or Shneiderman's eight golden rules as the framework for your evaluation and justify the choice in one sentence.
+Model answer: Nielsen's ten heuristics, because they include help and documentation and error recovery, both central to a walk-up kiosk used once by untrained people, and they have an established severity scale.
+
+On the "Confirm your details" screen the Cancel and Confirm buttons are the same colour and sit 8 mm apart at the bottom edge; identify the usability risk this creates and say how you would reduce it.
+Model answer: Patients with tremor or reaching from a wheelchair are likely to press Cancel by mistake and lose their progress, a slip made worse by small, close targets; separate the buttons, enlarge them to at least 20 mm, give Confirm a distinct colour and add an undo step after Cancel.
+
+Produce redesign sketches for the three most severe problems, annotated to show which heuristic each change addresses.
+
+Write a report of no more than 2,500 words presenting your method, the consolidated table, the redesigns and a reflection on the limits of heuristic evaluation.
+
+Marking Scheme
+
+Criterion	Marks	What we look for
+Method	15	Evaluators worked independently before merging; scenarios and framework stated; choice of framework justified
+Problem identification	30	Problems are specific, located on a named screen and tied to the correct heuristic; accessibility issues are not overlooked
+Severity and prioritisation	15	Ratings are consistent and explained; the top three follow from the ratings
+Redesign	25	Sketches solve the stated problem without creating new ones; annotations are clear
+Reflection and presentation	15	Honest account of what inspection cannot find; report is organised and within the limit
+
+Marks are out of 100. The individual warm-up items are not marked, but they are checked off in studio and a missing check-off reduces that member's peer-assessment adjustment.
+
+How to Hand In
+
+Submit one PDF per group through the Assignment 1 link on the INFO4420 Canvas site. The file name must be the group number followed by A1, for example G07_A1.pdf. The consolidated problem table goes in the body of the report; individual evaluators' raw lists go in an appendix, which does not count towards the word limit. Sketches may be hand drawn and photographed, provided the annotations are legible at normal zoom.
+
+Each member must also complete the peer-assessment form on Canvas by 17:00 on Monday 26 October. A member who does not complete it receives no upward adjustment.
+
+Late reports lose 5% of the available marks per day, including weekend days, for up to seven days, after which they are not accepted. Applications for special consideration are made through the student portal by any one member and, if approved, apply to the whole group.

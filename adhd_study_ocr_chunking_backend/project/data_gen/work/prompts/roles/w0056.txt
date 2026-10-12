@@ -1,0 +1,24 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Sections:
+[1] "CHEM1011 Laboratory Skills" (1 lines): Report Preparation Sheet for Experiment 4: Standardisation of Sodium Hydroxide
+[2] "S0 Requirements" (2 lines): Solid sodium hydroxide absorbs water and carbon dioxide from the air, so a solution cannot be made to an exact concentration by weighing the pellets. ...
+[3] "S1 Titration calculations" (8 lines, table with columns Run | Mass of KHP (g) | Initial burette reading (mL) | Final burette reading (mL) | NaOH concentration (mol/L); 4 rows): For each run, calculate the concentration of the NaOH solution in mol/L to four significant figures, showing each step on the lines below the table. ...
+[4] "S2 Reporting decisions" (7 lines, table with columns Case | Option A | Option B | Choice and one-sentence reason; 5 rows): For each case, choose option A or option B and justify the choice in one sentence.
+[5] "S3 Notes" (8 lines, table with columns Measurement | Value | Uncertainty | Percentage uncertainty; 3 rows): For each measurement, calculate the percentage uncertainty to two significant figures, showing the division. Working: State which of the three measurements contributes most to the ...

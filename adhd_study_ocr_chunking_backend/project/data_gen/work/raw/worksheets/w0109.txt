@@ -1,0 +1,35 @@
+ECON 3420 Industrial Organisation
+Problem Set 5: Oligopoly and Collusion
+Answer Key for Tutors
+
+For every part of question 3, use the pricing-game payoff table printed after the answers to question 2. Payoffs are annual profits in millions of pounds, with Firm A's profit listed first in each cell.
+
+1) Define the Herfindahl-Hirschman Index in one line.
+Model answer: The sum of the squared market shares of all firms in a market, which lies between near 0 and 10,000 when shares are measured in percent.
+
+2) Two firms sell an identical product. Inverse demand is P = 120 - Q, where Q = q1 + q2, and each firm has constant marginal cost of 30 with no fixed cost.
+(a) Derive firm 1's best-response function.
+Model answer: Profit for firm 1 is (120 - q1 - q2 - 30) q1. The first-order condition is 90 - 2 q1 - q2 = 0, so q1 = 45 - q2 / 2.
+(b) Find the Cournot equilibrium quantities, the market price and each firm's profit.
+Model answer: By symmetry q = 45 - q / 2, so q1 = q2 = 30 and Q = 60. Price is 120 - 60 = 60. Profit per firm is (60 - 30) x 30 = 900.
+(c) Find the joint-profit-maximising output and each firm's profit if they split it equally.
+Model answer: A monopolist sets marginal revenue 120 - 2Q equal to 30, so Q = 45 and P = 75. Total profit is 45 x 45 = 2,025, or 1,012.50 each with 22.5 units each.
+
+Pricing game
+Strategy	Firm B: High price	Firm B: Low price
+Firm A: High price	10, 10	2, 14
+Firm A: Low price	14, 2	5, 5
+
+3) The two firms now choose between a high and a low price each year.
+(a) State the Nash equilibrium of the one-shot game.
+Model answer: (Low, Low) with payoffs of 5 each, because Low is a dominant strategy for both firms (14 > 10 and 5 > 2).
+(b) Under a grim trigger strategy in the infinitely repeated game, find the smallest discount factor that sustains (High, High).
+Model answer: Cooperation is worth 10 / (1 - d). Deviation is worth 14 + 5d / (1 - d). Cooperation holds when 10 >= 14 (1 - d) + 5d, that is 9d >= 4, so d >= 4/9, about 0.44.
+(c) Choose one: which change makes collusion harder to sustain, a rise in the number of firms from 2 to 5, or a move from annual to monthly publication of prices? Justify your choice in one sentence.
+Model answer: The rise in the number of firms, because each firm's share of collusive profit shrinks while the one-period gain from undercutting grows, which raises the critical discount factor, whereas faster price observation shortens the period in which a cheat can profit.
+
+4) Write a paragraph of 120 to 150 words explaining the Bertrand paradox and naming one assumption whose relaxation restores positive price-cost margins.
+Model answer: In the Bertrand model two firms with identical constant marginal cost sell a homogeneous product and compete by setting prices. Consumers buy from the cheaper firm, so any price above marginal cost invites the rival to undercut by a tiny amount and capture the whole market. The only pair of prices from which neither firm wishes to deviate is price equal to marginal cost for both, giving zero economic profit. The paradox is that two firms are enough to reproduce the perfectly competitive outcome, which sits badly with evidence that concentrated industries earn margins. Relaxing homogeneity resolves it: with differentiated products, as in the Hotelling line, a firm that raises its price loses only some customers, so equilibrium prices exceed marginal cost. Capacity constraints, following Kreps and Scheinkman, have a similar effect.
+
+5) In one line, what does a cartel leniency programme offer?
+Model answer: Full or partial immunity from fines to the first cartel member that reports the agreement and cooperates with the competition authority.

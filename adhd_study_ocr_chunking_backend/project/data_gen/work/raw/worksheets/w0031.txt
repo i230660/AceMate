@@ -1,0 +1,17 @@
+DBMS 1100: Introduction to Databases
+Written Response Sheet
+
+Section 1: Background
+This sheet is worth 5% of the module, is due on Friday 21 November at 17:00 and is completed individually. It exists to check that you can reason about table design before the lab on normalisation. Read chapter 3 of the course text first; no written response is needed.
+
+Section 2: Sentence Starters
+
+Complete the sentence: A primary key is...
+Complete the sentence: A foreign key is used to...
+Complete the sentence: Normalisation reduces...
+
+Section 3: Short Answers
+4. A table stores 40,000 customer rows and each row takes 120 bytes. Work out the table size in megabytes (1 MB = 1,000,000 bytes), showing your steps.
+5. Write the SQL to return all customers in Karachi and explain what the query does.
+6. Choose a primary key for an Orders table and state why in a short paragraph.
+7. Rewrite the column name “Cust Name 1” and describe the naming convention you used.

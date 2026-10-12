@@ -1,0 +1,43 @@
+MATH 4002 Advanced Calculus
+Problem Sheet 8: Multiple Integrals and Vector Calculus
+Write your responses in the space under each prompt. Full sentences are expected wherever you are asked to explain.
+
+Section One: Finish the Statement
+Complete each sentence so that it is a precise mathematical statement.
+The Jacobian determinant for the change from Cartesian to polar coordinates in the plane is ...
+
+Fubini's theorem allows the order of integration in a double integral to be swapped provided that ...
+
+A continuously differentiable vector field F on a simply connected domain is conservative exactly when ...
+
+Green's theorem relates the line integral of P dx + Q dy around a positively oriented simple closed curve C to ...
+
+The divergence theorem says that the outward flux of F through a closed surface S equals ...
+
+Section Two: Work It Out
+Evaluate the double integral of xy over the region bounded by the line y = x and the parabola y = x^2, showing the limits you choose and every step of the integration.
+
+Use the method of Lagrange multipliers to find the maximum value of f(x, y) = xy subject to the constraint x^2 + 4y^2 = 8, writing out the system of equations you solve and checking which critical points give the maximum.
+
+Show that the integral of e^(-x^2) over the whole real line equals the square root of pi by squaring the integral and changing to polar coordinates. Write out each step, including where the Jacobian enters.
+
+Use Green's theorem to compute the line integral of -y dx + x dy anticlockwise around the ellipse x^2 / 9 + y^2 / 4 = 1, and state the area fact you rely on.
+
+Find the volume of the solid that lies under the paraboloid z = 4 - x^2 - y^2 and above the plane z = 0, showing the change of coordinates you make.
+
+Section Three: Choose and Explain
+To integrate f(x, y, z) = z over the region inside the sphere x^2 + y^2 + z^2 = 4 and above the cone z = sqrt(x^2 + y^2), you could use Cartesian, cylindrical or spherical coordinates. Choose one and justify your choice in one sentence.
+
+To decide whether the integral from 1 to infinity of sin(x) / x^2 dx converges, you could use direct comparison, the limit comparison test or integration by parts. Choose one and justify your choice in one sentence.
+
+To compute the flux of F = (x, y, z) outward through the surface of the unit cube, you could parametrise the six faces or apply the divergence theorem. Choose one and justify your choice in one sentence.
+
+The iterated integrals of (x^2 - y^2) / (x^2 + y^2)^2 over the unit square give pi / 4 in one order and -pi / 4 in the other. In four or five sentences, explain why this does not contradict Fubini's theorem.
+
+In a short paragraph, describe how you would check a Lagrange multiplier answer when the constraint set is closed and bounded, and say what changes when it is not bounded.
+
+The step on this sheet where I was least sure of my reasoning was ...
+
+If I had to explain to a second-year student why the extra factor of r appears in polar integrals, I would say ...
+
+One result from this sheet that I could not yet prove without notes is ...

@@ -1,0 +1,25 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: Computer Science 11: Python Fundamentals
+Sections:
+[1] "Worksheet 9: Tracing, Fixing and Building" (1 lines): ANSWER KEY (teacher copy)
+[2] "S0 Warm-up case (3 min)" (4 lines): Remember three rules before you trace anything. The operator // gives the whole-number part of a division and % gives the remainder, so 17 // ...
+[3] "S1 Trace the value (10 min)" (7 lines, 5 numbered, table with columns Case | Code | Working | Final value; 5 rows): For each case, work out the final value by hand and show the steps in the Working column.
+[4] "S2 Fix the line (10 min)" (7 lines, 5 numbered, table with columns Case | Broken code | What goes wrong | Corrected code; 5 rows): Each case has one fault. Say what goes wrong when it runs, then rewrite the code so it works.
+[5] "S3 Build and test" (18 lines, 5 numbered, table with columns Case | Call | Working | Expected result; 5 rows): Write a function ticket_price(age, day, is_member) for a cinema. The standard price is 9.00. Children under 12 pay 5.50 and anyone aged 65 or over ...

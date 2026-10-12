@@ -1,0 +1,22 @@
+Chemistry Practical Report: Titration of Vinegar
+
+This brief describes the report you will write after the titration practical in week 6. It is due at 15:00 on Wednesday 19 November, is worth 20% of your course mark and must be submitted individually as a single PDF through the class page. Reports without a title and your name are not marked.
+
+Your report will be graded on the accuracy of your results, the clarity of your method, the quality of your analysis and your presentation. Accuracy counts for 40%, method for 20%, analysis for 30% and presentation for 10%.
+
+You must also check your own report against the criteria table provided later in this brief, since most lost marks come from the same few causes.
+
+In the practical you titrate 25.0 mL of diluted vinegar against 0.100 mol/L sodium hydroxide using phenolphthalein indicator, repeat until you have three concordant titres within 0.10 mL, and calculate the percentage by mass of acetic acid.
+
+Q1 Write a paragraph of 150 words explaining how you decided which titres were concordant, and how you calculated the mean titre. State any assumption you made about the density of vinegar, name the glassware you used to measure the 25.0 mL, mention the colour change at the endpoint, and say how you would reduce the random error if you repeated the experiment, giving at least one specific change to technique.
+
+Feature Strong report Weak report
+Titres Three concordant values listed in a table with units Single value, no units
+Calculation Shows every step with the balanced equation Gives only a final answer
+Conclusion Compares result with label value and comments on error States “it worked”
+
+Q2 Give the balanced equation for the reaction of acetic acid with sodium hydroxide.
+
+Q3 Identify one safety risk in the practical and state how you reduced it.
+
+Late reports lose 10% per day, and no report is accepted more than five days after the deadline. If you need an extension, speak to your teacher before the deadline and bring supporting evidence.

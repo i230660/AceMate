@@ -1,0 +1,45 @@
+ECON3420 Applied Policy Evaluation
+Individual Project Specification: Evaluating a Regional Minimum Wage Increase
+Semester 2, 2026. This project carries 40% of the module mark. It is due at 16:00 on Friday 4 December 2026.
+
+Background
+In April 2024 the region of Northmere raised its hourly minimum wage from 10.40 to 12.00, an increase of about 15.4%, while the neighbouring region of Sandwell kept its minimum at 10.40. You are given a quarterly panel, northmere_panel.csv, covering 1,860 fast-food and retail establishments in both regions from 2022 Q1 to 2025 Q4. For each establishment it records full-time-equivalent employment, average hourly pay, weekly hours and whether the site closed. The competitive labour market model predicts lower employment after a binding wage floor; the monopsony model allows employment to stay flat or even rise. Your job is to find out which account the data support and how confident a policymaker should be in that finding. Both regions and the dataset are constructed for teaching, so do not look for published estimates to copy.
+
+Task 1: Describe the Data and the Bite of the Policy
+Before estimating anything, show that the increase actually bound. A wage floor that almost nobody was paid below cannot be expected to move employment, and a reader needs to see this before they see a regression.
+(a) A summary statistics table for both regions, before and after April 2024, covering employment, hourly pay and weekly hours.
+(b) A figure showing the share of workers paid below 12.00 in each region in 2023 Q4.
+(c) A paragraph of no more than 200 words stating whether the policy was binding, and for which type of establishment.
+
+Task 2: Estimate the Employment Effect
+Estimate a difference-in-differences model with establishment and quarter fixed effects, clustering standard errors at the local-authority level (there are 42 local authorities). The identifying assumption is parallel trends: without the policy, employment in Northmere would have moved as it did in Sandwell. You must test this assumption, not merely state it.
+(a) A regression table with three specifications: baseline, with establishment controls, and with region-specific linear trends.
+(b) An event-study plot with coefficients for 8 quarters before and 7 quarters after the increase, with 95% confidence intervals.
+(c) Choose one comparison group, either all Sandwell establishments or only those within 25 km of the regional border, and justify your choice in one sentence.
+(d) The implied elasticity of employment with respect to the minimum wage, with every step of the calculation shown.
+
+Task 3: Robustness and Policy Note
+A single estimate is not a finding. In this task you probe your result and then explain it to a non-economist. Before you write the final version of the policy note, check each element of your draft against the strong and weak descriptions in the comparison table at the end of this task, and revise any element that sits in the weak column.
+(a) One placebo test that assigns a false treatment date of 2023 Q2 and reports the estimated effect.
+(b) One re-estimate using hours worked instead of headcount as the outcome.
+(c) A policy note of 400 words addressed to the Northmere Low Pay Board, recommending whether to proceed with a further rise to 13.00.
+Remember that the Board reads many notes of this kind and none of its members is an econometrician. Tables in the note should have no more than four columns, and coefficients should be translated into jobs.
+Element of the note	Strong	Weak
+Headline finding	States the effect in jobs per 100 workers with its confidence interval	Reports a coefficient and a p-value with no interpretation
+Treatment of uncertainty	Says what result would change the recommendation	Describes the estimate as proving the policy worked or failed
+Use of robustness checks	Explains what the placebo and hours results add to the main estimate	Lists the checks without saying what they show
+Recommendation	One clear recommendation tied to the evidence presented	Several hedged options with no preference stated
+
+Assessment Criteria
+- Identification and econometric method, including the test of parallel trends: 35%
+- Correctness and presentation of tables and figures: 20%
+- Interpretation, including the elasticity and its comparison with the two models: 25%
+- Quality of the policy note for its intended reader: 15%
+- Referencing, reproducibility of code and overall organisation: 5%
+- A mark above 70 requires a credible discussion of at least one threat to identification that the robustness checks do not resolve.
+
+Submission Requirements
+The main report must not exceed 3,000 words, excluding tables, figures, references and the code appendix; the 400-word policy note counts towards this limit. Work more than 10% over the limit loses 5 marks.
+Submit two files through the ECON3420 Turnitin link on the module page: the report as a PDF named ECON3420_candidatenumber_report.pdf and your Stata do-file or R script named ECON3420_candidatenumber_code. Use your candidate number, not your name, in both the file names and the document header.
+Use Harvard referencing with a full reference list. Cite the source of any command or package that is not part of base Stata or base R.
+Late submissions lose 5 marks per working day up to five days, after which a mark of zero is recorded. Extension requests go to the School office, not to the module leader, and must be made before the deadline.

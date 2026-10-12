@@ -1,0 +1,26 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: Year 12 Chemistry (CHM12-B) / Practical Investigation 2: Ethanoic Acid in Shop-Bought Vinegar / ...
+Sections:
+[1] "Background" (1 lines): Vinegar sold in supermarkets is labelled as containing about 5 g of ethanoic acid per 100 cm3. In weeks 5 and 6 you will check ...
+[2] "Task 1" (4 lines): Before you touch any glassware, read the draft method printed below, which was written by a student last year. It contains several things that are ...
+[3] "Task 2" (5 lines): Carry out the titration properly. Dilute 25.0 cm3 of vinegar to 250.0 cm3 in a volumetric flask, then titrate 25.0 cm3 portions of the diluted ...
+[4] "Task 3" (4 lines): The paragraph below is a conclusion taken from another report. It is vague, uses the wrong tense in places and makes a claim the data ...
+[5] "Assessment Criteria" (7 lines, 7 bullets): - Faults in the draft method are correctly identified and the fixes are practical (10 marks) - Risk assessment names the hazard, the risk and ...
+[6] "Submission Requirements" (6 lines): Word limit: 900 to 1,200 words, not counting tables, calculations and the risk assessment form. Reports more than 10% over the limit lose 3 marks. ...

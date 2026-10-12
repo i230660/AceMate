@@ -1,0 +1,42 @@
+Computer Science, Year 13
+Unit 6: Operating Systems
+Essay Assignment: How Should a Processor's Time Be Shared?
+
+The Essay Question
+Every operating system has to decide which process gets the CPU next. Round robin, shortest job first and multilevel feedback queues each make that decision differently, and each one is unfair to somebody. Write an essay that answers this question: "For a general-purpose desktop operating system running a mix of interactive programs and long background jobs, which CPU scheduling algorithm gives the best balance between responsiveness and fairness?" Your essay must take a clear position, compare your chosen algorithm with at least one alternative, and deal honestly with its main weakness. This essay is worth 20% of the Unit 6 grade and is due on Monday 2 March at 9:00 am.
+
+Preparation Tasks
+Complete these three short tasks and bring them to the planning lesson on Wednesday 18 February. They are not marked, but you cannot get planning feedback without them.
+1) Choose one algorithm to defend from this list and justify your choice in one sentence: round robin, shortest job first, multilevel feedback queue.
+2) The paragraph below contains three factual errors; rewrite it so that it is correct. "Round robin gives each process a time slice called a context. When the slice ends the process is terminated and the next one starts. A very short time slice always makes the system faster because no time is wasted on switching."
+3) Shortest job first can leave a long process waiting forever. Name this problem, explain why it is a risk on a busy machine, and describe one technique the operating system can use to reduce it.
+
+Requirements
+Length: 1,000 to 1,300 words, not counting the reference list or any diagrams.
+Sources: at least four, of which at least two must be books or textbook chapters; the class notes do not count as a source.
+Citation style: Harvard (author, year) in the text, with an alphabetical reference list at the end.
+Include one worked example with real numbers, for instance four processes with burst times of 8, 4, 9 and 5 milliseconds, showing the average waiting time under your chosen algorithm and under the one you compare it with.
+Use the terms process, burst time, time quantum, context switch, pre-emption and turnaround time correctly at least once each.
+Write in the third person. Diagrams such as Gantt charts are welcome and must be labelled.
+
+Grading Rubric
+Your essay is marked out of 40 using the four criteria below, 10 marks each.
+Criterion	Excellent (9-10)	Good (6-8)	Needs Work (0-5)
+Argument	Clear position stated in the introduction and defended throughout; the weakness of the chosen algorithm is addressed directly	Position is stated but drifts, or the weakness is mentioned without being answered	No clear position; the essay describes algorithms without choosing between them
+Technical accuracy	All terms used correctly; worked example is correct and average waiting times are calculated properly	One or two minor slips in terms or arithmetic	Major errors, such as confusing pre-emptive and non-pre-emptive scheduling
+Use of evidence	Four or more sources, used to support specific claims and cited correctly	Enough sources but some are only listed, not used	Fewer than four sources, or claims with no support
+Structure and style	Logical paragraphs, each with one main point; within the word count; formal tone	Mostly clear but some paragraphs mix several points	Hard to follow; well outside the word count; informal
+
+Example Thesis Statements
+These are here to show you the level of precision expected. Do not copy them, and do not write a response to them.
+"A multilevel feedback queue is the best choice for a desktop system because it favours short interactive bursts without needing to know burst times in advance, and aging prevents the starvation that would otherwise affect long jobs."
+"Although round robin never achieves the lowest average waiting time, its predictable response time makes it the fairest option for a machine where every user expects the mouse to move when they move it."
+A weak thesis, for comparison: "There are many scheduling algorithms and they all have advantages and disadvantages."
+
+Before You Submit
+1) Check that your introduction names one algorithm and says why.
+2) Check that the worked example shows the working, not only the final averages.
+3) Check that every source in the reference list is cited somewhere in the text.
+4) Check the word count and write it at the bottom of the last page.
+5) Save the file as a PDF named Surname_OSEssay.pdf and upload it to the Unit 6 assignment page; emailed essays are not accepted.
+6) If you need an extension, speak to Ms Adeyemi before Friday 27 February, not on the morning of the deadline.

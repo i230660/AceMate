@@ -1,0 +1,121 @@
+Below are 4 separate tasks. Do each one on its own, as if it were the only task; do not let one influence another.
+Before each answer, write a line containing only the task's marker, exactly as given (for example ===== w0007 =====). Write nothing before the first marker, nothing between an answer and the next marker, and nothing after the last answer.
+
+########## TASK w0000: begin its answer with the line ===== w0000 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: essay writing
+Level: first-year university
+
+Layout: An assignment brief with no metadata block: the deadline, weighting and team size are stated in an opening paragraph. Then sections such as 'Overview', 'Your Tasks' (a bulleted list where each bullet is one thing to produce), 'Marking Scheme' (a table with columns like Criterion, Marks, What we look for) and 'How to Hand In' (file format, where to upload, a late-work policy).
+Number of sections: 2
+How items are numbered: 1. 2. 3.
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- a one-line factual answer or definition
+- identify what is wrong or risky, and say how to fix or reduce it
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- Include at least three tasks of six words or fewer.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0001: begin its answer with the line ===== w0001 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: geography
+Level: final-year university
+
+Layout: A numbered list of tasks in the style '1.', '2.', '3.', some with a line of context above them.
+Number of sections: 3
+How items are numbered: 1. 2. 3.
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- write a full paragraph (state a word count for at least one)
+- something to read or study, with nothing to write
+
+The worksheet must also contain these, worked in naturally:
+- Include at least three tasks of six words or fewer.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0002: begin its answer with the line ===== w0002 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: geography
+Level: first-year university
+
+Layout: A lab report brief: 'Aims', 'Equipment', a numbered 'Procedure' to carry out in the lab, 'What Your Report Must Include' (a list of report sections), a rubric written as prose paragraphs for excellent, adequate and weak reports, and 'Formatting and Submission'.
+Number of sections: 2
+How items are numbered: 1) 2) 3)
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- write a full paragraph (state a word count for at least one)
+- a table of strong versus weak examples or criteria that the student checks their work against
+
+
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.
+
+########## TASK w0003: begin its answer with the line ===== w0003 =====
+
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: geography
+Level: final-year university
+
+Layout: A short assignment brief written as plain paragraphs with no headings at all: what to produce, how it will be graded, when and how to hand it in, all in prose, one topic per paragraph.
+Number of sections: 1
+How items are numbered: Q1 Q2 Q3
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+- a one-line factual answer or definition
+
+
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

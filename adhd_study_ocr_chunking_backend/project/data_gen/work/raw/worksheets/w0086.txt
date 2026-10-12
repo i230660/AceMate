@@ -1,0 +1,34 @@
+CHEM 4302 Advanced Analytical Chemistry
+Report-Writing Workshop 3: Presenting Quantitative HPLC Results
+
+The scenario
+Everything on this sheet refers to the following experiment. A final-year student determined the caffeine content of a commercial energy drink by reversed-phase HPLC. A C18 column (150 mm x 4.6 mm, 5 micrometre particles) was used with an isocratic mobile phase of 70:30 water:methanol containing 0.1% formic acid, at a flow rate of 1.0 mL/min, with UV detection at 273 nm. Five caffeine standards at 10, 25, 50, 100 and 200 mg/L were each injected in triplicate and gave a linear calibration with R squared = 0.9991. The drink was degassed by sonication, filtered through a 0.45 micrometre syringe filter and diluted 1:10 with mobile phase. The diluted sample gave a mean concentration of 31.4 mg/L from three injections, with a relative standard deviation of 1.8%. The can label states 320 mg/L.
+
+Part A: Reading
+Q1 Read pages 4 to 6 of the departmental guide "Reporting Analytical Data", covering significant figures, uncertainty and figures of merit; nothing is to be written for this question.
+Q2 Study the example chromatogram caption on page 7 of the guide so that you know what a complete caption contains; no written answer is required.
+
+Part B: Repairing the student's draft
+The student's draft Results paragraph reads: "The calibration was really good (R2 = 0.99911234) which proves the method is accurate. The caffeine came out at 31.4 so the drink has loads of caffeine in it, basically the same as the label. The peaks looked fine."
+Q3 Rewrite this paragraph in an appropriate scientific register and add the dilution-corrected concentration with its unit.
+Q4 The draft treats a high R squared as proof of accuracy; explain in two or three sentences why linearity does not establish accuracy.
+Q5 Rewrite the figure caption "Graph of results" as a complete caption and sketch the axes, with labels and units, that the calibration plot should have.
+Q6 The draft Method section says "The sample was prepared and run on the HPLC." List the details from the scenario that must be added for another analyst to repeat the work.
+
+Part C: Check your own report against these criteria
+Use this table when you revise your own Experiment 5 report; tick each row only when your report matches the strong column.
+Report element	Strong	Weak
+Reported concentration	314 mg/L, stated with RSD (1.8%, n = 3) and corrected for the 1:10 dilution	31.4, with no unit, no dilution correction and no measure of precision
+Calibration	Equation of the line, R squared to four decimal places, range 10 to 200 mg/L, and a residual plot	R squared quoted to eight figures as the only evidence of quality
+Comparison with label	Difference of 1.9% from the labelled 320 mg/L, discussed against the method's uncertainty	"Basically the same as the label"
+Chromatographic conditions	Column dimensions, mobile phase composition, flow rate, wavelength and injection volume all given	"Run on the HPLC"
+Figures of merit	Limit of detection and limit of quantitation estimated from the calibration and stated with the method used	No mention of detection limits
+Peak identification	Retention time matched to the standard and confirmed by spiking the sample	"The peaks looked fine"
+
+Part D: Extending the analysis
+Q7 Calculate the percentage difference between the measured and labelled concentrations and state whether you consider the label claim supported.
+Q8 The student did not run a spiked recovery; describe how you would carry one out here and state what recovery range you would accept.
+Q9 Suggest one likely interferent in an energy drink at 273 nm and say how you would check for co-elution.
+Q10 Write a three-sentence conclusion for this experiment that a marker would place in the strong column.
+
+Bring your answers to Q3 to Q10 to the workshop on Tuesday; Q5 will be peer-reviewed in pairs.

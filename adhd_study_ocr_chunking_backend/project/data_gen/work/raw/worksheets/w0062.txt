@@ -1,0 +1,69 @@
+CHEM 1042 Foundations of Laboratory Chemistry
+Workshop Sheet 3: Writing Up the Acid-Base Titration
+
+Bring your draft report for Experiment 2 (standardisation of hydrochloric acid against 0.100 mol dm-3 sodium hydroxide) to the workshop. Work through the three sections in order and write in the spaces provided. Your demonstrator will collect the sheet at the end but it is not graded.
+
+Section 1. Check your Results section
+
+1) Compare your draft against each row of the table and write Y or N in the last column.
+
+Feature	Weak version	Strong version	In my draft? (Y/N)
+Titre values	"About 23 and a bit cm3"	23.40, 23.45 and 23.50 cm3, each given to 2 decimal places	
+Rough titre	Averaged in with the accurate titres	Recorded in the table but left out of the mean	
+Units	Missing, or ml and dm3 mixed in one line	cm3 for volumes and mol dm-3 for concentrations throughout	
+Uncertainty	Not mentioned	Burette reading quoted as +/-0.05 cm3 and each titre as +/-0.10 cm3	
+End point	"It changed colour"	"Colourless to a faint permanent pink with phenolphthalein"	
+Table caption	"Table"	"Table 1. Titres of 0.100 mol dm-3 NaOH against 25.00 cm3 portions of HCl"	
+
+2) Name the indicator you used.
+Answer: ____________________
+
+3) State your mean titre.
+Answer: ____________________
+
+4) Define the term concordant titres.
+Answer: ____________________
+
+Section 2. Rewrite and correct
+
+5) The extract below comes from a Method section handed in last year.
+
+"We put some NaOH in the burette and then I add it to the acid until it goes pink. We do this 3 times and it was fine."
+
+(a) Rewrite the extract in the past tense and the passive voice, including the volumes and concentrations that were used.
+Answer:
+
+
+(b) List two pieces of information a reader would still need in order to repeat the experiment.
+Answer:
+
+
+6) A student wrote the working below for the concentration of the acid. The mean titre was 23.45 cm3 of 0.100 mol dm-3 NaOH against 25.00 cm3 of HCl.
+
+n(NaOH) = 0.100 x 23.45 = 2.345 mol
+n(HCl) = 2.345 mol
+c(HCl) = 2.345 / 25.00 = 0.0938 mol dm-3
+
+(a) Correct each line of the working so that the units are consistent.
+Answer:
+
+
+(b) Explain in one sentence why the final answer came out right even though the working is wrong.
+Answer:
+
+7) Correct the significant figures: 0.09380000 mol dm-3.
+Answer: ____________________
+
+Section 3. Decisions
+
+8) Choose one way to present your three accurate titres (a sentence in the text, a table, or a bar chart) and justify your choice in one sentence.
+Answer:
+
+9) The burette was read at the start and at the end of every run. Choose which uncertainty to carry into your percentage error calculation, +/-0.05 cm3 or +/-0.10 cm3, and justify your choice in one sentence.
+Answer:
+
+10) Choose where the balanced equation HCl + NaOH -> NaCl + H2O belongs in your report (Introduction, Method or Results) and justify your choice in one sentence.
+Answer:
+
+11) Your calculated concentration is 0.0938 mol dm-3 and the technician's value for the same batch of acid is 0.0950 mol dm-3. Work out the percentage difference and decide whether it should be discussed under Results or under Evaluation.
+Answer:

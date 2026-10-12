@@ -1,0 +1,59 @@
+BIOL 4025 Molecular and Population Genetics
+Problem Sheet 3: Allele Frequencies, Expression and Kinetics
+Attempt every question. Calculators are allowed. Show working for anything in Part B.
+
+Part A: Recall
+Q1 Define linkage disequilibrium in one line.
+Answer:
+
+Q2: What does the Ct value in a quantitative PCR run represent?
+Answer:
+
+Question 3 Name the enzyme that synthesises cDNA from an RNA template.
+Answer:
+
+Q4 State the two assumptions of Hardy-Weinberg equilibrium that are violated by a population bottleneck.
+Answer:
+
+Part B: Calculations
+Q5 In a sample of 500 individuals, 45 are homozygous for a recessive allele a. Assuming Hardy-Weinberg equilibrium, calculate the frequency of a, the frequency of A, and the expected number of heterozygous carriers. Show each step.
+Working:
+
+Q6: A qPCR experiment gives these mean Ct values. Target gene: 22.0 in treated cells and 24.5 in control cells. Reference gene: 18.0 in treated cells and 18.5 in control cells. Calculate delta Ct for each condition, the delta-delta Ct, and the fold change in expression using the Livak method.
+Working:
+
+Question 7 An enzyme has Vmax = 120 micromoles per minute and Km = 4 mM. Calculate the initial rate at a substrate concentration of 12 mM using the Michaelis-Menten equation.
+Working:
+
+Q8 A competitive inhibitor is added to the enzyme in Question 7 and doubles the apparent Km. Calculate the new rate at 12 mM substrate and express it as a percentage of the uninhibited rate.
+Working:
+
+Q9: A test cross produces 1,000 offspring, of which 80 and 70 fall into the two recombinant classes. Calculate the map distance between the two loci in centimorgans.
+Working:
+
+Question 10 A population of 200 breeding adults contains 20 males and 180 females. Calculate the effective population size using Ne = 4 Nm Nf / (Nm + Nf).
+Working:
+
+Part C: Corrections
+Each item below was taken from a student script and contains at least one error. Rewrite it so that it is correct. Do not just list the errors.
+Q11 Hardy-Weinberg working: "The frequency of affected individuals is q squared = 0.16, so q = 0.08 and p = 0.92. The carrier frequency is pq = 0.074."
+Corrected working:
+
+Q12: Methods sentence: "Total RNA was amplified directly with Taq polymerase and the fold change was calculated as 2 to the power of delta Ct."
+Corrected sentence:
+
+Question 13 Primer design notes: "Both primers were 12 nucleotides long. Their melting temperatures were 52 degrees C and 68 degrees C. The forward primer ended in a run of five G residues at the 3' end to make it bind tightly."
+Corrected notes:
+
+Q14 Results sentence: "The Lineweaver-Burk plot showed that the inhibitor was competitive because the lines for the inhibited and uninhibited enzyme crossed on the x-axis, meaning Km was unchanged."
+Corrected sentence:
+
+Q15: Figure legend: "Figure 2. Western blot showing mRNA levels of p53 in treated and untreated cells, normalised to total DNA."
+Corrected legend:
+
+Part D: To Finish
+Question 16 In one line, state why a reference gene is needed in relative quantification.
+Answer:
+
+Q17 Give the genotype frequencies you would expect in the next generation of the population in Q5 if mating stays random and no evolutionary force acts.
+Answer:

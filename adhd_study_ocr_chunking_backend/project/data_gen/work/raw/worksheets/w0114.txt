@@ -1,0 +1,51 @@
+Computing, Year 11: Human-Computer Interaction
+Worksheet 9: Fixing the Riverside Tram Ticket Machine
+
+About This Sheet
+Last term a group of Year 13 students tested the touchscreen ticket machine at Riverside tram stop with 12 passengers. Only 7 of the 12 managed to buy a single ticket without help, and the average time taken was 2 minutes 40 seconds. The observations below come from their test notes. You will use Nielsen's ten usability heuristics from lesson 8; the list is on the back of this sheet.
+
+Part A: Find the Problems (15 min)
+The table lists six things the testers saw. For each one, write the name of the heuristic that is broken in the third column and one change you would make in the fourth. Keep each fix to a single sentence that a developer could act on.
+Screen element	What the testers saw	Heuristic broken	Your fix
+Start screen	Nine buttons of equal size; "Single ticket" is seventh in the list	____	____
+Payment step	After a card is tapped, nothing changes on screen for 6 seconds	____	____
+Zone picker	Zones are labelled Z1 to Z4 with no map or station names	____	____
+Back button	Pressing "Back" on the payment step cancels the whole purchase	____	____
+Language option	The flag icon appears only on the start screen and is 5 mm wide	____	____
+Confirm button	"Confirm" is red and "Cancel" is green	____	____
+
+Which one of the six problems is most likely to make a passenger miss their tram?
+Answer:
+
+Explain the risk of fixing the confirm button by swapping only the colours.
+Answer:
+
+Part B: Rewrite the Messages (15 min)
+The machine's error messages were written by engineers. Rewrite each one so that it says what went wrong in plain words and tells the passenger what to do next. Use no more than 15 words per message and no codes.
+Message shown on the machine	Your rewritten message
+Error 0x3F: transaction void	____
+Invalid input	____
+Card declined (code 51)	____
+Operation failed. Contact administrator.	____
+Printer fault 12. Ticket not issued.	____
+
+Part C: Short Questions
+Define affordance.
+Answer:
+
+Name two accessibility features.
+Answer:
+
+State one advantage of icons.
+Answer:
+
+Sketch the new start screen.
+
+A passenger using a wheelchair cannot reach the top row of buttons, which is 1.6 m above the ground. Identify the design fault and describe one way to fix it without replacing the machine.
+Answer:
+
+The testers measured success with 12 passengers on a quiet Sunday morning. Say why this is a weak test and suggest one improvement.
+Answer:
+
+Rewrite this instruction from the start screen so that a first-time visitor can follow it: "Select fare product then validate media at reader."
+Answer:

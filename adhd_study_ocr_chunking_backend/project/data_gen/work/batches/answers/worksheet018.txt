@@ -1,0 +1,13 @@
+Statistics Class Project: Survey Bias
+
+For this project you will plan a short survey of students in your school, and the brief explains how it will be graded and when it is due. You will work alone, and the project is due on Friday 21 November at the start of class, on paper or by email to your teacher.
+
+The project is worth 15% of your term mark, and you will be graded on question quality (40%), sampling plan (40%) and your explanation of possible bias (20%). Read the example report in the folder first; no written response is needed on the reading.
+
+(a) A classmate plans to survey only students waiting at the canteen on Monday. Identify what is risky about this plan and say how to reduce the risk.
+
+(b) Choose between a simple random sample and a convenience sample for estimating average sleep hours across all 800 students, and justify your choice in one sentence.
+
+(c) Identify what is wrong with the question “Don’t you agree the canteen food is awful?” and say how to rewrite it.
+
+Late projects lose one grade point per day, and emailed work must be sent before 08:30 to count as on time.

@@ -1,0 +1,27 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: COMP1302 Foundations of Human-Computer Interaction
+Sections:
+[1] "Lab 4 Report Brief: Measuring Pointing Performance with Fitts's Law" (1 lines): This report is worth 15% of the module mark and is due at 12:00 noon on Monday 16 November 2026.
+[2] "Aims" (1 lines): Fitts's law predicts how long it takes a person to move a pointer to a target from the distance to the target and its width. ...
+[3] "Equipment" (5 lines, 5 bullets): - A lab PC with the PointTest application installed (shortcut on the desktop) - A wired optical mouse - The laptop-style trackpad attached to each ...
+[4] "Procedure" (8 lines, 8 numbered): 1. Read the handout "Fitts's Law in One Page" before you touch the equipment. You do not need to write anything about it. 2. Start ...
+[5] "What Your Report Must Include" (7 lines): Write the report individually, using the data for which you were the experimenter. (a) Introduction: state Fitts's law in one line using the Shannon formulation, ...
+[6] "How the Report Is Marked" (3 lines): An excellent report gives a correct and economical account of the law, reports the regression for both devices with correctly labelled axes and units, and ...
+[7] "Formatting and Submission" (1 lines): The report must be between 1,000 and 1,500 words, excluding the table, the figure and the reference list. Use a single-column layout with 11-point type, ...

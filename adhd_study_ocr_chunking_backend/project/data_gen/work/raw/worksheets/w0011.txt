@@ -1,0 +1,92 @@
+COMP 4250: Operating Systems
+Team Deliverable: Kernel Scheduler Design Report
+
+Due
+Friday 5 December, 17:00
+Weight
+30% of the final grade
+Format
+One PDF, maximum 25 pages
+Graded On
+Correctness, analysis, clarity, teamwork evidence
+Team Size
+Four students
+Submission Portal
+Course site, Assessments tab
+Late Policy
+10% deducted per 24 hours
+
+Why this exists
+Real schedulers trade throughput against latency, and engineers have to justify those trade-offs in writing. This deliverable builds that skill over five weeks and prepares you for the capstone project.
+
+Required Components
+
+Design Document
+Hand in a 6-page description of your scheduler design.
+Include a state diagram of process states, with a condition on every transition.
+Simulation Results
+Hand in a spreadsheet of average waiting times for three workloads.
+Hand in a short script, with a README, that reproduces the numbers.
+Analysis
+Hand in a 3-page comparison of your scheduler with round robin.
+Team Log
+Hand in the weekly meeting log.
+Include a signed contribution statement.
+
+Strong and Weak Submissions
+Component
+Strong
+Weak
+Design Document
+States each design choice with a reason
+Describes the code only
+Simulation Results
+Reproducible numbers, clear workloads
+Single run, unclear inputs
+Analysis
+Compares using metrics and explains the cause
+Says “ours is faster”
+Team Log
+Dated entries naming who did what
+One entry written the night before
+
+Submission Checklist
+Report is a single PDF.
+All team members are named on page 1.
+Script runs on the lab machines.
+
+Addendum A: Writing the Analysis Component
+
+A1. What the Analysis Includes
+The analysis includes:
+
+a table of average waiting time, turnaround time and response time
+a paragraph explaining the largest difference between schedulers
+a stated limitation of your simulation
+
+A2. Process
+
+Run each workload at least five times.
+Record the three metrics for each run.
+Compute means and standard deviations.
+Identify the largest gap between your scheduler and round robin.
+Explain the cause using the workload’s burst-time pattern.
+State one limitation.
+
+A3. Worked Example
+Before: “Our scheduler is better because it has lower times.”
+After: “On Workload B, our multilevel feedback queue reduced mean waiting time from 18.4 ms to 11.2 ms because short interactive jobs stayed in the top queue.”
+
+A4. Self-Check
+Does every number have a unit?
+Does every claim name a cause?
+Is a limitation stated?
+
+Tasks
+
+Write a paragraph of 150 words explaining why a multilevel feedback queue favours short jobs.
+Read Addendum A closely; no written response is needed.
+Below, a team wrote “Round robin is unfair because the quantum is too small.” Identify what is wrong with this analysis and say how to fix it.
+Rewrite the sentence in A3 “Before” and add the metric and the workload it refers to.
+Describe the preemption in your design, and draw the state diagram showing where it occurs.
+Your team’s scheduler uses a time quantum of 4 ms, three queues with quanta doubling at each level, and a boost every 500 ms; write a paragraph of at least 100 words that lists the assumptions about workload, explains the effect of the boost on starvation, states the metric you will use to evaluate it, and identifies one scenario where the design performs worse than round robin.

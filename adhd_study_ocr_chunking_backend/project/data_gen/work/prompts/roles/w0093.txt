@@ -1,0 +1,26 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Sections:
+[1] "ECON3420 Applied Policy Evaluation" (1 lines): Individual Project Specification: Evaluating a Regional Minimum Wage Increase Semester 2, 2026. This project carries 40% of the module mark. It is due at 16:00 ...
+[2] "Background" (1 lines): In April 2024 the region of Northmere raised its hourly minimum wage from 10.40 to 12.00, an increase of about 15.4%, while the neighbouring region ...
+[3] "Task 1: Describe the Data and the Bite of the Policy" (4 lines): Before estimating anything, show that the increase actually bound. A wage floor that almost nobody was paid below cannot be expected to move employment, and ...
+[4] "Task 2: Estimate the Employment Effect" (5 lines): Estimate a difference-in-differences model with establishment and quarter fixed effects, clustering standard errors at the local-authority level (there are 42 local authorities). The identifying assumption ...
+[5] "Task 3: Robustness and Policy Note" (10 lines, table with columns Element of the note | Strong | Weak; 4 rows): A single estimate is not a finding. In this task you probe your result and then explain it to a non-economist. Before you write the ...
+[6] "Assessment Criteria" (6 lines, 6 bullets): - Identification and econometric method, including the test of parallel trends: 35% - Correctness and presentation of tables and figures: 20% - Interpretation, including the ...
+[7] "Submission Requirements" (4 lines): The main report must not exceed 3,000 words, excluding tables, figures, references and the code appendix; the 400-word policy note counts towards this limit. Work ...

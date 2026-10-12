@@ -1,0 +1,54 @@
+ECON 4115 Applied Econometrics
+Worksheet 9: Instrumental Variables and the Returns to Schooling
+
+All questions refer to a cross-section of 3,010 working men with log hourly wage (lwage), years of schooling (educ), years of experience (exper) and an indicator for growing up near a four-year college (nearc4).
+
+Part I: Correct the Working
+Each item quotes a student's statement or code. Rewrite it so that it is correct.
+
+A student reports the OLS regression of lwage on educ and exper.
+1) "The coefficient on educ is 0.074, so one more year of schooling raises the hourly wage by 0.074 dollars." Rewrite the interpretation correctly.
+Corrected statement:
+
+The same student moves on to the first stage, regressing educ on nearc4 and exper.
+2) "The first-stage F statistic on the instrument is 4.2, which is above the rule of thumb, so the instrument is strong." Rewrite this so that the rule of thumb and the conclusion are both right.
+Corrected statement:
+
+3) "I ran the second stage by hand, replacing educ with its fitted values, and took the standard errors straight from that OLS output." Rewrite the sentence so that it describes a procedure giving valid standard errors.
+Corrected statement:
+
+The Stata command below should instrument educ with nearc4; in ivregress the endogenous regressor goes on the left of the equals sign inside the brackets and the instrument on the right.
+4) The command ivregress 2sls lwage educ exper (nearc4 = educ) has the endogenous regressor and the instrument the wrong way round; correct it, and note that the corrected line for this question, unlike the rest of the sheet, is to be posted in the Week 9 forum thread before Thursday's seminar at 10:00 rather than brought on paper, then run it and report the coefficient on educ to three decimal places.
+Corrected line:
+Coefficient on educ:
+
+5) "The IV estimate of 0.132 is larger than the OLS estimate, which proves that ability bias pushes OLS upward." Rewrite the conclusion so that it is consistent with the numbers.
+Corrected statement:
+
+Part II: Choose and Justify
+For each item pick one option and give your reason in one sentence.
+
+Three candidate instruments for schooling are on offer: quarter of birth, distance to the nearest college, and father's years of education.
+6) Choose the instrument you think is most likely to satisfy the exclusion restriction, and justify it in one sentence.
+Choice:
+Reason:
+
+A Durbin-Wu-Hausman test of the exogeneity of educ gives a p-value of 0.03.
+7) Choose OLS or 2SLS as your preferred estimator at the 5% level and justify it in one sentence.
+Choice:
+Reason:
+
+With two instruments for one endogenous regressor, the Sargan test of overidentifying restrictions gives a p-value of 0.41.
+8) Choose one reading of this result: the instruments are proven valid, the instruments are not rejected as valid, or the model is underidentified. Justify it in one sentence.
+Choice:
+Reason:
+
+Suppose the return to schooling differs across individuals.
+9) Choose the group whose average return the nearc4 instrument identifies: always-takers, compliers or the whole population. Justify it in one sentence.
+Choice:
+Reason:
+
+The first-stage F statistic is 13.3 and the sample is clustered by county of residence at age 14.
+10) Choose between conventional and cluster-robust standard errors and justify your choice in one sentence.
+Choice:
+Reason:

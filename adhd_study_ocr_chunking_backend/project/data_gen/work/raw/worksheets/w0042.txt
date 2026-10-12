@@ -1,0 +1,51 @@
+Year 12 Computing
+Relational databases revision sheet: answer key
+
+All questions refer to the database used by Kestrel Cycle Hire. It has three tables:
+Customer (CustomerID, Surname, Phone)
+Bike (BikeID, Model, DailyRate)
+Hire (HireID, CustomerID, BikeID, StartDate, Days)
+
+Section A: Key terms
+
+Q1. What is a primary key?
+Answer: A field, or combination of fields, that uniquely identifies each record in a table.
+
+Q2. What is a foreign key?
+Answer: A field in one table that holds the primary key of another table and so links the two.
+
+Customer and Hire are linked by CustomerID.
+Q3. State the type of relationship between Customer and Hire.
+Answer: One-to-many, because one customer can have many hires but each hire belongs to one customer.
+
+Section B: Design choices
+
+Q4. Choose the better data type for the Phone field, integer or text, and justify your choice in one sentence.
+Answer: Text, because phone numbers begin with a zero, which an integer field would drop, and no arithmetic is ever done on them.
+
+Two customers can hire different bikes on the same date.
+Q5. Choose the better primary key for the Hire table, StartDate or HireID, and justify your choice in one sentence.
+Answer: HireID, because StartDate is not unique when two hires begin on the same day.
+
+Section C: Calculations
+
+Each Bike record stores BikeID in 4 bytes, Model in 25 bytes and DailyRate in 8 bytes.
+Q6. Estimate the storage needed for 350 bike records, allowing an extra 10 per cent for overheads, and give the answer in kibibytes to one decimal place. Show your working.
+Answer: One record is 4 + 25 + 8 = 37 bytes. 350 records need 350 x 37 = 12,950 bytes. Adding 10 per cent gives 12,950 x 1.1 = 14,245 bytes. 14,245 / 1024 = 13.9 KiB.
+
+Hires of more than 5 days receive a 10 per cent discount.
+Q7. A bike with a DailyRate of 14.50 pounds is hired for 6 days. Calculate the charge, showing your working.
+Answer: 6 x 14.50 = 87.00 pounds. The discount is 10 per cent of 87.00 = 8.70 pounds. The charge is 87.00 - 8.70 = 78.30 pounds.
+
+Section D: Queries
+
+Q8. Write a single SQL query for the shop manager that lists the surname and phone number of every customer who has hired a bike of the model 'Trail 29', but only for hires that started on or after 1 June 2026 and lasted more than 3 days; the list must not show the same customer twice, it must be sorted by surname from A to Z, and it must use the Hire table to link Customer to Bike rather than assuming that any customer details are stored in the Bike table.
+Answer: SELECT DISTINCT Customer.Surname, Customer.Phone FROM Customer INNER JOIN Hire ON Customer.CustomerID = Hire.CustomerID INNER JOIN Bike ON Hire.BikeID = Bike.BikeID WHERE Bike.Model = 'Trail 29' AND Hire.StartDate >= '2026-06-01' AND Hire.Days > 3 ORDER BY Customer.Surname ASC;
+Marking note: 1 mark for the two joins, 1 for each of the three conditions, 1 for DISTINCT and 1 for ORDER BY.
+
+Q9. Write an SQL statement that raises the DailyRate of every 'Trail 29' bike by 2 pounds.
+Answer: UPDATE Bike SET DailyRate = DailyRate + 2 WHERE Model = 'Trail 29';
+
+An earlier design stored the customer's surname and phone number in every Hire record.
+Q10. Name the problem this causes in one line.
+Answer: Data redundancy, which leads to update anomalies when a customer changes their phone number and only some records are altered.

@@ -1,0 +1,32 @@
+CHEM 4500: Advanced Analytical Methods
+Essay Assignment: Reliability in Chromatographic Quantification
+
+Essay Question
+“Method validation matters more than instrument sensitivity when
+reporting trace analytes.” Discuss with reference to calibration,
+limits of detection and matrix effects.
+
+Requirements
+Word count: 2,000 words (plus or minus 10%). Number of sources: at
+least ten, including four primary research papers. Citation style: ACS.
+
+Grading Rubric
+Criterion Excellent Good Needs Work
+Argument Takes a clear, defended position Position stated but
+inconsistent No position
+Technical depth Explains calibration, LOD and matrix effects accurately
+Covers two of the three Mentions terms without explanation
+Evidence Uses primary literature critically Uses reviews only Uses
+websites
+
+Example Thesis Statements
+Read these examples for reference only; no response is needed.
+“Because matrix effects can suppress signals by more than 30%, a
+validated method with matrix-matched calibration is more reliable than
+a more sensitive detector used with solvent standards.”
+
+Before You Submit
+Write a paragraph of 150 words for your introduction stating your
+position and outlining your three main points.
+Check that every source is cited in ACS style.
+Confirm your word count is within the limit.

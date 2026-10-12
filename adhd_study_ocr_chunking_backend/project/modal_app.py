@@ -48,6 +48,9 @@ ADAPTER_DIR = Path(__file__).parent / "models" / "refine_adapter"
 # chunks. A cold GPU start can take longer than this; the model keeps loading
 # in the background, so the next request finds it warm.
 REFINE_TIMEOUT_S = 90
+# The role call comes first and is one short answer; if the GPU is still
+# waking up, the rules classify the document instead.
+ROLE_TIMEOUT_S = 45
 
 Refiner = None
 if (ADAPTER_DIR / "adapter_config.json").exists():
@@ -82,7 +85,12 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
                 "/root/refine_adapter", torch_dtype=torch.float16, device_map="cuda"
             )
             tokenizer = AutoTokenizer.from_pretrained("/root/refine_adapter")
-            self.generate = make_generate(model.merge_and_unload().eval(), tokenizer)
+            self.generate_fn = make_generate(model.merge_and_unload().eval(), tokenizer)
+
+        @modal.method()
+        def generate(self, prompt: str) -> str:
+            """One raw model answer (the document-type and section-role call)."""
+            return self.generate_fn(prompt)
 
         @modal.method()
         def refine(self, chunks: list) -> list:
@@ -91,7 +99,7 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
             from app.chunking.refine import refine_chunks
             from app.models.schemas import Chunk
 
-            return [asdict(c) for c in refine_chunks([Chunk(**c) for c in chunks], self.generate)]
+            return [asdict(c) for c in refine_chunks([Chunk(**c) for c in chunks], self.generate_fn)]
 
 
 # --- Web API --------------------------------------------------------------------------
@@ -120,6 +128,11 @@ def fastapi_app():
             call = Refiner().refine.spawn([asdict(c) for c in chunks])
             return [Chunk(**c) for c in call.get(timeout=REFINE_TIMEOUT_S)]
 
+        def role_model(prompt):
+            # A failure or timeout here falls back to the keyword rules.
+            return Refiner().generate.spawn(prompt).get(timeout=ROLE_TIMEOUT_S)
+
         routes.REFINER = refine
+        routes.ROLE_MODEL = role_model
 
     return web_app

@@ -1,0 +1,50 @@
+STAT 1105 Introductory Statistics
+Tutorial Sheet 6: Sampling and Confidence Intervals
+
+Section A: Read Before You Start (5 min)
+This sheet is formative and carries no marks, but questions of the same type appear on the mid-term in week 8.
+Bring a calculator and the t-table from the back of the course notes.
+Throughout, a 95% confidence level is used unless a task says otherwise.
+
+Section B: Spot the Problem (15 min)
+A student union surveys 120 students as they leave the campus gym at 7 am and reports that 82% of all students exercise at least three times a week.
+State what is wrong with this sampling method and say how you would fix it.
+Answer:
+
+A lecturer writes: "The 95% confidence interval for the mean commute is 24 to 31 minutes, so 95% of students commute between 24 and 31 minutes."
+Identify the error in this interpretation and write a corrected sentence.
+Answer:
+
+A lab report calculates a mean reaction time of 0.41 s from n = 9 participants and builds its interval using z = 1.96 with the sample standard deviation.
+Explain the risk in using z here and say what should be used instead.
+Answer:
+
+A researcher tests 20 different dietary supplements against a placebo at the 5% significance level, finds one significant result and reports only that one.
+Explain why this is risky and give one way to reduce the risk.
+Answer:
+
+An online poll on a news site receives 4,300 responses, and the editor says the large sample guarantees an accurate result.
+Say what the editor has overlooked and suggest a better design.
+Answer:
+
+Section C: One Longer Calculation (20 min)
+A café records the waiting time of 36 randomly chosen customers during one week and finds a sample mean of 4.2 minutes with a sample standard deviation of 1.5 minutes. Construct a 95% confidence interval for the mean waiting time, stating the critical value you use and why, giving the standard error to two decimal places, rounding both limits of the interval to one decimal place, and finishing with one sentence that interprets the interval in context without claiming anything about individual customers; if you rely on normality or on the central limit theorem, say which one and why it applies here.
+Working:
+
+Interval:
+
+Interpretation:
+
+The café manager wants the margin of error to be no more than 0.25 minutes.
+Calculate the smallest sample size that achieves this, using s = 1.5 and z = 1.96.
+Working:
+
+Section D: Written Response
+Write a paragraph of 120 to 150 words explaining to a classmate why doubling the sample size does not halve the width of a confidence interval.
+Paragraph:
+
+In one or two sentences, say which of the five problems in Section B you think would do most damage to a published result.
+Answer:
+
+Write a paragraph of about 80 words describing the difference between a standard deviation and a standard error, using the café data as your example.
+Paragraph:

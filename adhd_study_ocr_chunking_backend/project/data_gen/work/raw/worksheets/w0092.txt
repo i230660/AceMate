@@ -1,0 +1,37 @@
+Year 12 Computer Science
+Databases Worksheet 7: SQL and Table Design (Teacher Answer Key)
+
+Scenario: Hillcrest School library keeps its records in a relational database with three tables.
+Book(BookID, Title, Author, Genre, CopiesOwned)
+Member(MemberID, FirstName, Surname, YearGroup)
+Loan(LoanID, BookID, MemberID, DateOut, DateDue, DateReturned)
+
+Section A: Correcting SQL (10 min)
+Q1 Each query below contains one error. Rewrite it so that it runs correctly.
+(a) SELECT Title, Author FROM Book WHERE Genre = Fantasy;
+Answer: SELECT Title, Author FROM Book WHERE Genre = 'Fantasy'; Text values must be in quotes, otherwise Fantasy is read as a column name.
+(b) SELECT Surname FROM Member ORDER YearGroup;
+Answer: SELECT Surname FROM Member ORDER BY YearGroup; The keyword is ORDER BY.
+(c) SELECT * FROM Loan WHERE DateReturned = NULL;
+Answer: SELECT * FROM Loan WHERE DateReturned IS NULL; NULL cannot be compared with =, so the original returns no rows.
+Q2: The librarian wanted to add 2 copies to book 114 and wrote the statement below. Rewrite it so that only that one book changes.
+UPDATE Book SET CopiesOwned = CopiesOwned + 2;
+Answer: UPDATE Book SET CopiesOwned = CopiesOwned + 2 WHERE BookID = 114; Without a WHERE clause every row in Book is updated.
+
+Section B: Spotting Risks (15 min)
+Question 3 For each situation, say what is wrong or risky and how you would fix or reduce it.
+(a) The Loan table stores the member's first name and surname in every loan row as well as MemberID.
+Answer: This is redundant data. If a member changes surname, some rows may be updated and others missed (an update anomaly), and storage is wasted. Fix: remove the name fields from Loan and keep only MemberID as a foreign key to Member.
+(b) A search page builds its query by joining text: "SELECT * FROM Member WHERE Surname = '" + userInput + "'".
+Answer: This allows SQL injection, for example typing ' OR '1'='1 returns every member. Fix: use a parameterised (prepared) query and validate the input length and characters.
+(c) The only copy of the database file is on the librarian's desktop PC.
+Answer: A disk failure, theft or fire loses all records. Reduce the risk with a scheduled daily backup kept off site or in cloud storage, and test that it can be restored.
+Q4 MemberID is typed in by hand when a new student joins, and the field has not been set as the primary key. Say what could go wrong and how to prevent it.
+Answer: Two members could be given the same MemberID, so loans could not be matched to one person. Set MemberID as the primary key (unique, not null) and make it an auto-number field so staff never type it.
+
+Section C: Extended Query
+Q5: Write a single SQL query that the librarian can run to list overdue loans. The query must show each member's first name and surname, the title of the book and the date it was due; it must include only loans where DateReturned is empty and DateDue is before 2 June 2025; it must join all three tables using their primary and foreign keys rather than repeating any data; the results must be sorted by DateDue with the oldest first; and members in Year 13 must be left out because they are on study leave.
+Answer: SELECT Member.FirstName, Member.Surname, Book.Title, Loan.DateDue FROM Loan INNER JOIN Member ON Loan.MemberID = Member.MemberID INNER JOIN Book ON Loan.BookID = Book.BookID WHERE Loan.DateReturned IS NULL AND Loan.DateDue < '2025-06-02' AND Member.YearGroup <> 13 ORDER BY Loan.DateDue ASC;
+Marking notes for Q5: 1 mark for the correct four fields, 2 marks for the two joins, 2 marks for the three conditions joined with AND, 1 mark for ORDER BY. Accept != in place of <>. Do not accept = NULL.
+Question 6 A student answers Q5 without the condition on DateReturned. Explain what is wrong with the output.
+Answer: Books that were returned late, or returned on time before 2 June, would still be listed, so members would be chased for books they have already handed back.

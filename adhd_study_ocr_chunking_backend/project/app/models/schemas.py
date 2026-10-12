@@ -117,6 +117,11 @@ class Chunk:
     depends_on: List[int] = field(default_factory=list)
     done_when: str = ""
     shared_instruction: str = ""
+    # Done away from the screen (running a pilot session): no timer.
+    external: bool = False
+    # Optional reference shown behind a "See example" link: worked examples,
+    # samples, templates and explanations that belong to this step.
+    example: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -129,6 +134,8 @@ class Chunk:
             "source_sentences": self.source_sentences,
             "estimated_minutes": self.estimated_minutes,
             "depends_on": self.depends_on,
+            "external": self.external,
+            "example": self.example,
         }
 
 
@@ -138,9 +145,11 @@ class ChunkingResult:
 
     source_text: str
     chunks: List[Chunk]
+    doc_type: str = "worksheet"  # or "brief" (see app/chunking/brief.py)
 
     def to_dict(self) -> dict:
         return {
+            "doc_type": self.doc_type,
             "source_text": self.source_text,
             "chunks": [c.to_dict() for c in self.chunks],
         }

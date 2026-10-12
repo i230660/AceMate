@@ -1,0 +1,33 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: CHEM 4310 Advanced Analytical Chemistry Laboratory / Team Report 2: HPLC-UV Determination of Caffeine ...
+Metadata labels: Due, Weight, Format
+Sections:
+[1] "Graded On" (1 lines): Calibration quality, treatment of uncertainty, discussion, safety and data integrity
+[2] "Team Size" (3 lines, table with columns Three students | Lab Sessions; 2 rows): Weeks 5 to 7, Thursdays 13:00 to 17:00, Laboratory B204 | Instrument
+[3] "Why This Report Exists" (1 lines): By the final year you can run an instrument. What employers and examiners want to see is whether you can defend a number. This report ...
+[4] "1. Calibration and Validation" under "Required Components" (1 lines): A five-point calibration plot with regression equation and coefficient of determination A table giving the limit of detection and limit of quantification The limits must ...
+[5] "2. Sample Results" under "Required Components" (2 lines): Caffeine content of each drink in mg per 250 mL can, with expanded uncertainty (k = 2) Raw chromatograms as an appendix
+[6] "3. Discussion" under "Required Components" (1 lines): A discussion of no more than 800 words comparing each result with the label claim
+[7] "4. Safety and Data Integrity Statement" under "Required Components" (1 lines): A COSHH summary for methanol and the mobile phase A statement signed by all three members that no data point was removed without a recorded ...
+[8] "Strong and Weak Reports" (6 lines, table with columns Component | Strong report | Weak report; 5 rows): Calibration and Validation | Residual plot shown, standards bracket the samples, limits calculated as | 3.3 s/m and 10 s/m
+[9] "Submission Checklist" (5 lines, 5 bullets): - File named CHEM4310_TR2_GroupLetter.pdf - Workbook attached as.xlsx with one sheet per session - Word count stated on the title page - Signed data integrity ...
+[10] "Addendum B: Calibration Section Guide" (7 lines, 1 numbered, 5 bullets): 1. What the Calibration Component Contains (5 min read) The Calibration and Validation component includes: - concentrations of the five standards in mg/L and how ...
+[11] "2. Process" (6 lines, 6 numbered): 1. Prepare standards at 10, 25, 50, 75 and 100 mg/L by dilution of the stock in mobile phase. 2. Inject each standard three times ...
+[12] "3. Worked Example: Before and After" (21 lines, 7 numbered, 4 bullets): Before: The calibration was linear (R squared = 0.99) and the sample had 80 mg of caffeine. After: The calibration was linear from 10 to ...

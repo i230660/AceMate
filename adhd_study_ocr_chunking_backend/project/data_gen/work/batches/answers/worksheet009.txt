@@ -1,0 +1,36 @@
+BIOL 4420: Molecular Ecology
+Project Specification: Environmental DNA Survey Design (Answer Key)
+
+Background
+Environmental DNA (eDNA) sampling detects species from traces shed into water or soil, and it is increasingly used to monitor rare freshwater fish. This project asks you to design, critique and report a survey of a lowland river catchment. Read the supplied review by Taberlet et al. (2018) before starting; no written response is needed for the reading.
+
+Task 1: Sampling Design
+Design a sampling plan for six sites along a 20 km river, taking into account flow direction, seasonal timing, replicate numbers and contamination controls.
+
+Produce a map of the six sites
+Produce a table of replicates and controls
+Model answer: Sites are spaced at roughly 3 km intervals, sampled from downstream to upstream to avoid carrying DNA between sites; three one-litre replicates per site plus one field blank per day.
+
+Task 2: Spotting Risks
+A colleague plans to reuse unbleached sampling bottles between sites and to store filters at room temperature for a week. Identify what is wrong or risky and say how to fix it.
+
+Produce a short list of risks
+Produce a corrected protocol
+Model answer: Reused bottles risk cross-contamination, so use single-use sterile bottles or bleach them for 10 minutes and rinse; room-temperature storage allows DNA degradation, so freeze filters at minus 20 degrees C within 24 hours.
+
+Task 3: Reporting Standards
+Use the criteria table to check your own report before you submit.
+Feature Strong report Weak report
+Controls Field and extraction blanks reported with results No negative controls mentioned
+Replicates Reports detection per replicate and per site Reports one pooled result
+Interpretation Discusses false negatives and false positives Treats detection as proof of presence
+
+Assessment Criteria
+
+Soundness of sampling design
+Contamination control
+Accuracy of interpretation
+Clarity of presentation
+
+Submission Requirements
+Maximum 2,500 words excluding references. Name the file Surname_eDNA_Project.pdf. Reference using the Harvard style, with a minimum of eight peer-reviewed sources.

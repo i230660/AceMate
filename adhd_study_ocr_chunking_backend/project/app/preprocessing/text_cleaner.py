@@ -38,7 +38,7 @@ _HYPHEN_LINEBREAK = re.compile(r"(\w)-\s*\n\s*(\w)")
 _MULTI_SPACE = re.compile(r" {2,}")
 _MULTI_NEWLINE = re.compile(r"\n{3,}")
 _SPACE_BEFORE_PUNCT = re.compile(r"(?<=\S)[ \n]+([.,!?;:])")
-_TRAILING_LINE_SPACE = re.compile(r"[ \t]+\n")
+_TRAILING_LINE_SPACE = re.compile(r" +\n")
 
 # --- Tables and lists ------------------------------------------------------
 
@@ -63,8 +63,159 @@ _LIST_ITEM = re.compile(
 _BARE_ITEM_NUMBER = re.compile(r"^(\d{1,2})\s+(?=[A-Z\"“])")
 
 
+# A list marker followed by a wide gap ("1.   Draft", "•     Opening") - how
+# lists arrive when copied out of a PDF. Without this, the gap reads as a
+# column boundary and every list becomes a two-column table.
+_SPACED_MARKER = re.compile(
+    r"^(\s*)([-•▪◦*–]|\(?\d{1,2}[.)]|\(?[a-zA-Z][.)])[ \t]{2,}(?=\S)", re.MULTILINE
+)
+
+
+def _normalise_markers(text: str) -> str:
+    return _SPACED_MARKER.sub(r"\1\2 ", text)
+
+
+# --- Copied PDF layouts ----------------------------------------------------------
+
+# Labels that open a key/value line in an assignment's metadata block.
+_METADATA_KEYS = {
+    "due", "due date", "deadline", "weight", "weighting", "worth", "format", "graded on",
+    "grading", "marking", "assessed on", "clo", "clos", "clo(s)", "learning outcomes",
+    "supersedes", "length", "word count", "word limit", "submission", "submit", "team size",
+    "group size", "stage", "design thinking stage", "module", "course", "released",
+}
+_LABEL_MAX_WORDS = 4
+_MIN_METADATA_PAIRS = 3
+
+
+def _is_label(line: str) -> bool:
+    words = line.strip().split()
+    return (
+        0 < len(words) <= _LABEL_MAX_WORDS
+        and line.strip()[0].isupper()
+        and not line.strip().endswith((".", "?", "!", ":", ";", ","))
+        and CELL_SEP not in line
+    )
+
+
+def _join_key_value_lines(text: str) -> str:
+    """
+    "Due" / "Week 5" / "Weight" / "2% of final grade" -> "Due: Week 5" /
+    "Weight: 2% of final grade". A PDF metadata block copies as one label
+    per line with its value under it; joined, each fact is one line again.
+    Only a run of three or more such pairs, two of them known labels, counts.
+    """
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        j, pairs = i, []
+        while j + 1 < len(lines) and _is_label(lines[j]) and lines[j + 1].strip():
+            pairs.append(j)
+            j += 2
+        # Title lines can look like a label and its value; the block itself
+        # starts at its first known label.
+        while pairs and lines[pairs[0]].strip().lower() not in _METADATA_KEYS:
+            pairs.pop(0)
+        known = sum(1 for p in pairs if lines[p].strip().lower() in _METADATA_KEYS)
+        if len(pairs) >= _MIN_METADATA_PAIRS and known >= 2:
+            for p in pairs:
+                lines[p] = f"{lines[p].strip()}: {lines[p + 1].strip()}"
+                lines[p + 1] = None
+            i = j
+        else:
+            i += 1
+    return "\n".join(line for line in lines if line is not None)
+
+
+def is_metadata_line(line: str) -> bool:
+    """True for one fact of an assignment's metadata block ("Due: Week 5")."""
+    label, colon, value = line.strip().partition(": ")
+    return bool(colon and value) and label.lower() in _METADATA_KEYS
+
+
+_TABLE_MIN_COLUMNS, _TABLE_MAX_COLUMNS = 2, 6
+_HEADER_CELL_MAX_WORDS = 8
+_SHORT_CELL_WORDS = 5
+# A row of a real table says something: one of its cells has this many words.
+# (Maths broken across lines - "x→−1", "5", "2" - never does.)
+_ROW_MIN_WORDS = 3
+_WORD = re.compile(r"[A-Za-z]{3,}")
+
+
+def _is_header_cell(line: str) -> bool:
+    stripped = line.strip()
+    return (
+        bool(stripped)
+        and len(stripped.split()) <= _HEADER_CELL_MAX_WORDS
+        and not stripped.endswith((".", "?", "!", ":", ";", ",", "”", '"'))
+        and not stripped.startswith(("“", '"'))
+        and not _LIST_ITEM.match(stripped)
+        and CELL_SEP not in stripped
+        and ": " not in stripped  # "Weight: 2%" is a metadata line, not a column name
+        and bool(_WORD.search(stripped))  # a column is named in words
+    )
+
+
+def _best_table(block: list[str]) -> int:
+    """
+    The column count that reads `block` (one cell per line, header first)
+    as a table, or 0 if none does. Every header cell must look like a column
+    name and the cells must fill whole rows; among the column counts that
+    fit, the one whose first column holds short labels wins (ties: fewest).
+    """
+    if any(is_metadata_line(cell) for cell in block):
+        return 0  # an assignment's metadata block, not a table
+    best, best_score = 0, -1.0
+    for columns in range(_TABLE_MIN_COLUMNS, _TABLE_MAX_COLUMNS + 1):
+        if len(block) % columns or len(block) // columns < 3:
+            continue
+        if not all(_is_header_cell(cell) for cell in block[:columns]):
+            continue
+        rows = [block[r:r + columns] for r in range(columns, len(block), columns)]
+        if not all(any(len(_WORD.findall(cell)) >= _ROW_MIN_WORDS for cell in row) for row in rows):
+            continue  # fragments or a run of short headings, not rows
+        score = sum(len(row[0].split()) <= _SHORT_CELL_WORDS for row in rows) / len(rows)
+        if score > best_score:
+            best, best_score = columns, score
+    return best
+
+
+def _rebuild_line_tables(text: str) -> str:
+    """
+    A table copied out of a PDF arrives one cell per line, header first.
+    Rebuild it as one tab-separated line per row, so that it is never read
+    as a paragraph. A table runs from its header to the next blank line.
+    """
+    lines = text.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        end = i
+        while end < len(lines) and lines[end].strip():
+            end += 1
+        run = lines[i:end]
+        start = next(
+            (s for s in range(len(run) - 1)
+             if _is_header_cell(run[s]) and _is_header_cell(run[s + 1]) and _best_table(run[s:])),
+            None,
+        )
+        if start is None:
+            out.extend(run)
+        else:
+            block = [cell.strip() for cell in run[start:]]
+            columns = _best_table(block)
+            out.extend(run[:start])
+            out.extend(CELL_SEP.join(block[r:r + columns]) for r in range(0, len(block), columns))
+        if end < len(lines):
+            out.append(lines[end])
+        i = end + 1
+    return "\n".join(out)
+
+
 def _cells(line: str) -> list[str]:
-    cells = [cell.strip() for cell in _CELL_GAP.split(line.strip())]
+    # Trailing tabs are empty cells (an answer column left blank), so only
+    # spaces are trimmed from the end.
+    cells = [cell.strip() for cell in _CELL_GAP.split(line.lstrip().rstrip(" \r"))]
     # A row drawn with border pipes ("| a | b |") has an empty cell at each end.
     if "|" in line:
         while cells and not cells[0]:
@@ -85,13 +236,21 @@ def _mark_table_rows(text: str) -> str:
     """
     lines = text.split("\n")
     cells = [_cells(line) for line in lines]
-    is_row = [sum(1 for cell in c if cell) >= 2 for c in cells]
+    # A full row has two or more filled cells. A row with one filled cell
+    # and blanks beside it ("Audience<tab><tab>") is a row too, but only next
+    # to full rows: on its own it is just a word followed by whitespace.
+    full = [sum(1 for cell in c if cell) >= 2 for c in cells]
+    partial = [len(c) >= 2 and any(c) for c in cells]
 
-    for i in range(len(lines)):
-        in_run = is_row[i] and (
-            (i > 0 and is_row[i - 1]) or (i + 1 < len(lines) and is_row[i + 1])
-        )
-        lines[i] = CELL_SEP.join(cells[i]) if in_run else lines[i].replace("\t", " ")
+    i = 0
+    while i < len(lines):
+        end = i
+        while end < len(lines) and partial[end]:
+            end += 1
+        is_table = end - i >= 2 and any(full[i:end])
+        for n in range(i, max(end, i + 1)):
+            lines[n] = CELL_SEP.join(cells[n]) if is_table and n < end else lines[n].replace("\t", " ")
+        i = max(end, i + 1)
     return "\n".join(lines)
 
 
@@ -164,12 +323,28 @@ def _rejoin_hyphenated_words(text: str) -> str:
 
 
 _HEADING_MAX_CHARS = 70
+_ALL_CAPS_MIN_LETTERS = 4
 _LINKING_PUNCT = tuple(".!?")
+
+# Short words a Title Case heading leaves in lower case ("Participant
+# Criteria and Sampling Strategy", "What to Look For").
+_MINOR_WORDS = {
+    "a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on",
+    "or", "per", "the", "to", "vs", "via", "with",
+}
+# The title of an attached document ("Addendum to D1A: Piloting ...").
+_ATTACHMENT_TITLE = re.compile(r"^(?:Addendum|Appendix|Annex|Supplement)\b")
+_ATTACHMENT_TITLE_MAX_WORDS = 16
 
 # "S1: Pick the Evidence Source", "Section 2 - Bias clinic", "Part 3: ..."
 _SECTION_LABEL = re.compile(
-    r"^(?:S|Sec\.?|Section|Part)\s*\d+[A-Za-z]?\s*[:.\-–—]\s*\S", re.IGNORECASE
+    r"^(?:S\d+[A-Za-z]?|(?:Sec\.?|Section|Part|Task|Component|Step|Stage|Activity|Exercise)\s*(?:\d+[A-Za-z]?|[A-Z])"
+    r"|[A-Z]\d+\.)"
+    r"(?:(?:\s*[:.\-–—]\s*|\s+)\S|\s*[:.]?\s*$)"
 )
+_SECTION_LABEL_MAX_WORDS = 12
+_BLANK_RUN = "__"  # an answer blank: a line holding one is a slot to fill, never a heading
+_STANDALONE_MAX_WORDS = 8
 
 
 def is_probable_heading(line: str) -> bool:
@@ -191,14 +366,22 @@ def is_probable_heading(line: str) -> bool:
     pattern of "ALL CAPS TITLE" or "Title Case Heading" on its own line.
     """
     stripped = line.strip()
-    if not stripped or len(stripped) > _HEADING_MAX_CHARS:
+    if not stripped or CELL_SEP in stripped:
         return False
-    if CELL_SEP in stripped:
+    if stripped.endswith(_LINKING_PUNCT) or _BLANK_RUN in stripped:
         return False
-    if stripped.endswith(_LINKING_PUNCT):
+    # The title of an attached document is often longer than a heading.
+    if _ATTACHMENT_TITLE.match(stripped) and len(stripped.split()) <= _ATTACHMENT_TITLE_MAX_WORDS:
+        return True
+    if len(stripped) > _HEADING_MAX_CHARS:
         return False
     if _SECTION_LABEL.match(stripped):
-        return True
+        return len(stripped.split()) <= _SECTION_LABEL_MAX_WORDS
+    # A list of things in brackets or commas ("Bike (BikeID, Model, Rate)")
+    # is a schema or a data row; so is a label ending in a bare number
+    # ("Introduction 10"), which is a marks or table row.
+    if stripped.count(",") >= 2 or stripped.split()[-1].strip("()").isdigit():
+        return False
 
     letters = [c for c in stripped if c.isalpha()]
     if not letters:
@@ -208,14 +391,65 @@ def is_probable_heading(line: str) -> bool:
     if len(words) > 10:
         return False
 
-    is_all_caps = stripped.upper() == stripped and any(c.isalpha() for c in stripped)
+    # "A 12" or "Q3" is a stray table row or item label, not a capitalised
+    # heading; and a single word with a colon ("Answer:", "Working:") is an
+    # answer slot.
+    if len(words) == 1 and stripped.endswith(":"):
+        return False
+    is_all_caps = stripped.upper() == stripped and len(letters) >= _ALL_CAPS_MIN_LETTERS
 
-    significant_words = [w for w in words if w[0].isalpha()]
-    is_title_case = bool(significant_words) and all(
-        w[0].isupper() for w in significant_words
-    )
+    # A word is judged by its first letter, past any opening quote or bracket;
+    # an item number ("2.") does not count either way.
+    first_letters = [next((c for c in w if c.isalpha()), "") for w in words]
+    significant = [
+        letter for w, letter in zip(words, first_letters)
+        if letter and w.strip("\"'“”()").lower() not in _MINOR_WORDS
+    ]
+    is_title_case = bool(significant) and all(letter.isupper() for letter in significant)
 
     return is_all_caps or is_title_case
+
+
+def _starts_content(line: str) -> bool:
+    stripped = line.strip()
+    return (
+        stripped.endswith((".", "?", "!", ":", "…", ")", '"', "”"))
+        or len(stripped.split()) > _STANDALONE_MAX_WORDS
+        or CELL_SEP in stripped
+        or bool(_LIST_ITEM.match(stripped))
+        or _BLANK_RUN in stripped
+    )
+
+
+def is_standalone_heading(previous: str, line: str, following: str) -> bool:
+    """
+    A heading recognised by where it stands rather than how it is
+    capitalised: a short line with a blank line above it and text straight
+    below it, not ending like a sentence ("The scenario", "Before you
+    start"). Sentence-case headings are as common as Title Case ones.
+    """
+    stripped = line.strip()
+    if not stripped or previous.strip() or not following.strip():
+        return False
+    words = stripped.split()
+    return (
+        len(words) <= _STANDALONE_MAX_WORDS
+        and stripped[0].isupper()
+        # What follows a heading starts afresh; a lower-case start means the
+        # line above was only the first half of a wrapped sentence.
+        and not following.strip()[0].islower()
+        # ... and it is a sentence, a list item or a table row. If it is just
+        # another short unpunctuated line, both are entries of a list.
+        and _starts_content(following)
+        and not stripped.endswith((".", "?", "!", ",", ";"))
+        and not (len(words) == 1 and stripped.endswith(":"))
+        and stripped.count(",") < 2
+        and not words[-1].strip("()").isdigit()
+        and _BLANK_RUN not in stripped
+        and CELL_SEP not in stripped
+        and not _LIST_ITEM.match(stripped)
+        and not is_metadata_line(stripped)
+    )
 
 
 def _rejoin_wrapped_lines(text: str) -> str:
@@ -226,30 +460,36 @@ def _rejoin_wrapped_lines(text: str) -> str:
     """
     lines = text.split("\n")
     merged: list[str] = []
+    heading: list[bool] = []  # parallel to merged: is that line a heading?
 
-    for line in lines:
+    for i, line in enumerate(lines):
         stripped = line.strip()
         if not stripped:
             merged.append("")  # keep paragraph breaks
+            heading.append(False)
             continue
 
-        if is_probable_heading(stripped) or CELL_SEP in stripped or _LIST_ITEM.match(stripped):
+        is_heading = is_probable_heading(stripped) or is_standalone_heading(
+            lines[i - 1] if i else "", line, lines[i + 1] if i + 1 < len(lines) else ""
+        )
+        if is_heading or CELL_SEP in stripped or _LIST_ITEM.match(stripped) or is_metadata_line(stripped):
             merged.append(stripped)
+            heading.append(is_heading)
             continue
 
         if (
             merged
             and merged[-1] != ""
             and CELL_SEP not in merged[-1]
-            and not is_probable_heading(merged[-1])
+            and not heading[-1]
+            and not is_metadata_line(merged[-1])
+            and not _SENTENCE_END.search(merged[-1])
         ):
-            prev = merged[-1]
-            prev_ends_sentence = bool(_SENTENCE_END.search(prev))
-            if not prev_ends_sentence:
-                merged[-1] = f"{prev} {stripped}"
-                continue
+            merged[-1] = f"{merged[-1]} {stripped}"
+            continue
 
         merged.append(stripped)
+        heading.append(False)
 
     return "\n".join(merged)
 
@@ -294,6 +534,9 @@ def clean_text(raw_text: str) -> str:
         return ""
 
     text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
+    text = _normalise_markers(text)
+    text = _join_key_value_lines(text)
+    text = _rebuild_line_tables(text)
     text = _mark_table_rows(text)
     text = _drop_page_furniture(text)
     text = _remove_artifacts(text)

@@ -6,8 +6,13 @@ export type Sound = { id: string; name: string; sub: string; icon: any; tint: st
 // An uploaded file or pasted note
 // (a photo keeps its file uri, pasted notes keep their full text)
 export type Upload = { name: string; kind: 'Photo' | 'PDF' | 'Paste Text'; due?: string; uri?: string; text?: string };
-// One step of the focus journey (content is the chunk's full text from the backend)
-export type Level = { n: number; title: string; minutes: number; content?: string };
+// One step of the focus journey (content is the chunk's full text from the backend,
+// doneWhen what the student will have finished, when the backend provides it)
+// external: done away from the app, so no timer; example: shown behind "See example"
+export type Level = {
+  n: number; title: string; minutes: number; content?: string; doneWhen?: string;
+  external?: boolean; example?: string;
+};
 
 // All white-noise sounds
 export const SOUNDS: Sound[] = [

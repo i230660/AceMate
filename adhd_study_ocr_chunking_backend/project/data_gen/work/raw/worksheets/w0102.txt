@@ -1,0 +1,59 @@
+COMP3204 Advanced Python Engineering
+Problem Sheet 6: Defensive Code and Concurrency
+Work through this sheet before the Week 9 seminar. Write on the sheet or attach extra pages.
+
+Part A: Repair the Code
+Q1 The function below should give each call its own fresh list, but repeated calls without a second argument share one list. Rewrite it so that the default is safe.
+def add_tag(tag, tags=[]):
+    tags.append(tag)
+    return tags
+Rewritten code:
+
+Q2: The line below is meant to build three functions that multiply by 0, 1 and 2, yet every one of them multiplies by 2. Correct it without changing how the functions are called.
+multipliers = [lambda x: x * i for i in range(3)]
+Rewritten code:
+
+Question 3 Rewrite the code below so that the file is always closed, even when parsing fails, and so that only json.JSONDecodeError is caught.
+f = open("config.json")
+try:
+    cfg = json.loads(f.read())
+except:
+    cfg = {}
+f.close()
+Rewritten code:
+
+Q4 The coroutine below blocks the event loop for two seconds on every call. Rewrite it so that ten calls started with asyncio.gather finish in about two seconds in total.
+async def fetch(delay):
+    time.sleep(2)
+    return delay
+Rewritten code:
+
+Q5: The class below defines equality, but its instances can no longer be placed in a set. Rewrite the class so that two points with equal coordinates are equal and hashable.
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __eq__(self, other):
+        return (self.x, self.y) == (other.x, other.y)
+Rewritten code:
+
+Part B: Risks and Written Answers
+Question 6 A web service reads a session cookie and runs pickle.loads(base64.b64decode(cookie)). Identify what is risky about this and say how you would fix or reduce the risk.
+Answer:
+
+Q7 A reporting script runs cursor.execute(f"SELECT * FROM orders WHERE customer = '{name}'"), where name comes from a web form. Identify the problem and say how you would fix it.
+Answer:
+
+Q8: A team tries to speed up CPU-bound image resizing by starting 8 threads with threading.Thread, but on an 8-core machine the run time barely changes. Explain what is wrong and what they should use instead.
+Answer:
+
+Question 9 A test suite asserts that 0.1 + 0.2 == 0.3 and fails. Say why this comparison is unreliable and how the assertion should be written.
+Answer:
+
+Q10 A long-running service caches results with functools.lru_cache(maxsize=None) on a function whose argument is a user-supplied search string. Identify the risk and say how you would reduce it.
+Answer:
+
+Q11: Write a paragraph of 150 to 200 words comparing multiprocessing and asyncio for this workload: 5,000 HTTP requests to a slow API, followed by parsing each response with a pure-Python parser that takes about 40 ms of CPU time per response. Say which you would use for each stage and why.
+Paragraph:
+
+Question 12 Write one paragraph of about 120 words explaining what the global interpreter lock protects, and why removing it does not by itself make existing multithreaded code correct.
+Paragraph:

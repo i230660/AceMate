@@ -1,0 +1,27 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: Year 12 Digital Design
+Sections:
+[1] "Essay Assignment 2: Touchscreens in Cars" (1 lines): Teacher copy with model answers to the planning questions
+[2] "Essay Question" (1 lines): Many new cars have replaced physical buttons and dials with a single central touchscreen. Manufacturers say this is cleaner, cheaper and easier to update. Critics ...
+[3] "Requirements" (6 lines): Length: 900 to 1,100 words, not counting the reference list. Sources: at least four, of which at least one must be a book or journal ...
+[4] "Planning Questions" (12 lines): Complete these in the planning lesson. They are not marked, but your plan will be checked before you start the draft. Q1 Study the handout ...
+[5] "Grading Rubric" (6 lines, table with columns Criterion | Excellent | Good | Needs Work; 5 rows): Thesis and argument | A clear, arguable position held throughout and qualified where the evidence is mixed | A clear position, but some paragraphs describe ...
+[6] "Example Thesis Statements" (5 lines): These are for reference only. Do not copy them. Strong: "Although touchscreens reduce clutter, they make cars less safe for any task performed while moving, ...
+[7] "Before You Submit" (6 lines): The word count is between 900 and 1,100 and is written at the end of the essay. The thesis appears in the first paragraph and ...

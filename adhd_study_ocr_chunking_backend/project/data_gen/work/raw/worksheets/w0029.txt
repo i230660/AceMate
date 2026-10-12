@@ -1,0 +1,13 @@
+STAT 4900: Biostatistics
+Scenario Sheet
+
+Section 1: Scenario
+A clinic enrols 120 patients in a trial of a blood pressure drug. Patients are randomly allocated to drug or placebo (60 each). After eight weeks the drug group has a mean systolic reduction of 12 mmHg with standard deviation 9, and the placebo group has a mean reduction of 5 mmHg with standard deviation 8. Eleven patients in the drug group dropped out, mostly because of dizziness, and no follow-up data were collected on them.
+
+(a) Read the CONSORT flow diagram guidance on the module site; no written response is needed.
+(b) Work out the difference in mean reduction between groups and the standard error of that difference, showing your steps.
+
+Section 2: Interpretation
+(c) Decide whether to analyse by intention to treat or per protocol and justify your choice in one sentence.
+(d) Identify the bias risk from the dropouts and say how to reduce it in one sentence.
+(e) Write a response of at least 80 words that states the null hypothesis, names the test you would use, explains how you would check its assumptions, describes how you would handle the missing outcomes, and reports the effect size you would present alongside the p-value.

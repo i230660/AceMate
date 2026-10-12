@@ -1,0 +1,43 @@
+CSC1040 Operating Systems Fundamentals
+Worksheet 3: Round-Robin Scheduling
+
+Read the passage, then answer the questions that follow. Write your answers in the spaces provided.
+
+Round-robin scheduling was designed for time-sharing systems, where several users expect the computer to respond to each of them quickly. The scheduler keeps the ready processes in a first-in, first-out queue. It gives the process at the head of the queue the CPU for a fixed interval called the time quantum, typically between 10 and 100 milliseconds. If the process finishes or blocks for input before the quantum ends, it releases the CPU at once. If it is still running when the quantum expires, a timer interrupt fires, the process is pre-empted and it is placed at the back of the queue. Switching from one process to another is not free: the operating system must save the registers and program counter of the outgoing process in its process control block and load those of the incoming one. This is a context switch. A very small quantum gives good response time but wastes CPU time on switching; a very large quantum makes round-robin behave like first-come, first-served.
+
+Questions
+In one sentence, state what happens to a process that is still running when its quantum expires.
+Answer:
+
+Name two items that the operating system saves during a context switch.
+Answer:
+
+Three processes arrive at time 0 in the order P1, P2, P3 with CPU bursts of 10 ms, 4 ms and 7 ms. Using round-robin scheduling with a quantum of 4 ms, draw the Gantt chart for the whole run, assuming that a process which finishes before its quantum ends gives up the CPU immediately, that a pre-empted process always goes to the back of the ready queue, that no further processes arrive, and that context switches take no time at all; then work out the average waiting time for the three processes, showing each step of your working.
+Working:
+
+Answer:
+
+Now suppose every context switch costs 1 ms. If the quantum is 4 ms, calculate the percentage of CPU time lost to switching when every process uses its full quantum. Show your steps.
+Working:
+
+Answer:
+
+Repeat the previous calculation for a quantum of 20 ms and state how the percentage has changed.
+Working:
+
+Answer:
+
+An interactive system has 20 users each running one process. Choose a quantum of either 5 ms or 200 ms for this system and justify your choice in one sentence.
+Answer:
+
+A batch system runs long numerical jobs overnight with nobody waiting at a screen. Choose either round-robin or first-come, first-served for this system and justify your choice in one sentence.
+Answer:
+
+Explain why round-robin with a very large quantum behaves like first-come, first-served.
+Answer:
+
+Complete the table for the three processes in the Gantt chart question. Waiting time is completion time minus burst time, because all three arrive at time 0.
+Process	Burst time (ms)	Completion time (ms)	Waiting time (ms)
+P1	10
+P2	4
+P3	7

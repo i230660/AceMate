@@ -1,0 +1,41 @@
+MATH3310 Calculus of Variations and Optimal Shape
+Project Specification: The Hanging Chain and the Minimal Surface of Revolution
+This project carries 35% of the module mark.
+
+Background
+Many shapes in nature and engineering are the solution of a minimisation problem. A chain hanging under its own weight takes the shape that minimises potential energy, and a soap film stretched between two rings takes the shape of least area. Both problems lead to a functional of the form J[y] = integral of F(y, y') dx, in which the integrand does not depend explicitly on x. For such functionals the Euler-Lagrange equation has a first integral, the Beltrami identity F - y' dF/dy' = C, which reduces a second-order problem to a first-order one. In this project you will repair a faulty derivation, carry out a complete analysis of the soap-film problem, and investigate numerically what happens when the two rings are pulled too far apart.
+
+Task 1: Preparatory Reading
+The later tasks assume that you can derive the Euler-Lagrange equation from first principles and know when the Beltrami identity applies. Nothing is handed in for this task.
+Q1 Read Sections 2.1 to 2.4 of the module notes, on the first variation, the fundamental lemma and the Beltrami identity.
+Q2 Study Worked Example 2.7 (the shortest path on a cylinder) until you can reproduce it without the notes.
+Q3 Read the two-page handout "Natural Boundary Conditions" on the module page.
+
+Task 2: Correct the Derivation
+The working below is from a past script. It attempts to find the extremals of J[y] = integral of y sqrt(1 + y'^2) dx and contains exactly three errors. The corrected derivation carries 30 of the 100 marks, 10 for each error found and repaired, and a correct final answer that leaves a faulty line in place earns no more than 12. Your corrected derivation must be uploaded as a separate file by 17:00 on Friday 13 November 2026, three weeks ahead of the rest of the project, because the feedback on it is needed for Task 3.
+Line 1: F = y sqrt(1 + y'^2), so dF/dy' = y y' / sqrt(1 + y'^2).
+Line 2: Beltrami gives y sqrt(1 + y'^2) - y y'^2 / sqrt(1 + y'^2) = C.
+Line 3: Simplifying, y sqrt(1 + y'^2) = C.
+Line 4: Hence y' = sqrt(C^2 / y^2 - 1).
+Line 5: Separating variables and integrating, y = C cos((x - a) / C).
+Q4 Rewrite the derivation with every line correct and add a one-line reason beside each line you changed.
+Q5 State the corrected general solution and sketch it for C = 1 and a = 0 on the interval from x = -2 to x = 2.
+
+Task 3: The Minimal Surface of Revolution
+Two circular rings of radius 1 are placed on a common axis at x = -b and x = b, and a soap film spans them. This is the main task and should take up most of your report.
+Q6 Find the curve y(x) joining (-b, 1) and (b, 1) that minimises the area of the surface obtained by rotating it about the x-axis: set up the area functional, apply the Beltrami identity, impose both boundary conditions to obtain the equation cosh(b / C) = 1 / C, solve this equation numerically for b = 0.5 using Newton's method and report both roots to six decimal places, decide which root gives the smaller area by evaluating the area integral for each, and compare both areas with the area 2 pi of the two-disc Goldschmidt solution.
+Q7 Plot the two candidate curves for b = 0.5 on one set of axes and tabulate their areas to four decimal places.
+Q8 Find to three decimal places the critical value of b above which the equation in Q6 has no real root, and explain in no more than 150 words what happens physically to the film at that separation.
+Q9 Write the Newton iteration you used as a short program and include a table of its first six iterates from the starting value C = 0.9.
+
+Assessment Criteria
+- Mathematical correctness and completeness of the Task 3 analysis: 40 marks
+- Numerical work, including convergence evidence and sensible choice of starting values: 15 marks
+- Clarity of exposition, notation and figures: 15 marks
+- Work at first-class level justifies each step in the analysis and comments on whether an extremal is a minimum, not only a stationary point.
+
+Submission Requirements
+The final report must not exceed 2,500 words, counting text but not equations, tables, figures or the code appendix. Typeset it in LaTeX or Word with numbered equations; handwritten scans are accepted only for the Task 2 file.
+Name your files MATH3310_studentID_task2.pdf and MATH3310_studentID_report.pdf. Upload the report to the Project dropbox on the module page by 16:00 on Friday 4 December 2026.
+Reference all sources, including the module notes, in Harvard style. Any code you did not write yourself must be acknowledged in a comment at the top of the appendix.
+The University's standard penalty of 5 marks per working day applies to both files separately.

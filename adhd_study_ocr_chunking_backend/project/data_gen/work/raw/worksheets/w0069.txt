@@ -1,0 +1,42 @@
+Year 12 Psychology
+Research Methods Practical Investigation: Replicating the Stroop Effect
+
+This practical investigation is due on Monday 9 February at 8:45 am and counts for 20% of your Year 12 internal assessment grade. You collect data in teams of three, but each of you writes and hands in your own report, and no two reports from the same team should share sentences.
+
+Overview
+In 1935 J. R. Stroop showed that people take longer to name the ink colour of a colour word when the word and the ink disagree (the word RED printed in blue) than when they agree. Your team will replicate this with ten participants using a repeated measures design. Each participant reads two printed lists of 24 items, one congruent and one incongruent, and you time each list in seconds with a stopwatch. Half the participants do the congruent list first and half the incongruent list first. The two lists and a blank data sheet are in the practical pack.
+Signed consent forms from all ten participants and your team's completed raw data sheet must be given to your teacher in the lesson on Thursday 22 January. A report will not be marked unless these have been received, and participants must be 16 or over.
+
+Your Tasks
+- (a) State a directional hypothesis for the study and name the independent and dependent variables.
+- (b) Define the term counterbalancing in one line.
+- (c) Write a method section of 200 to 250 words under the four subheadings Design, Participants, Materials and Procedure. A reader should be able to repeat your study from it, which is where most of the method marks are won or lost, so check it against the table underneath this list before you move on.
+- (d) Using your team's ten pairs of times, calculate the mean, median and range for each condition and show every step of your working. Then carry out a sign test on the differences, stating the value of S, the number of participants N after any ties are removed, and the critical value for a one-tailed test at p less than or equal to 0.05, and say whether the result is significant. If a participant's two times are identical, leave that participant out and reduce N by one. Round means to one decimal place. A spreadsheet may be used only to check answers you have already worked by hand.
+- (e) Draw a bar chart of the two condition means and write a two-sentence summary of what it shows.
+- (f) Write a discussion of 250 to 300 words covering one strength of the study, two limitations and how each limitation could be reduced. A draft of the discussion must be shown to your teacher by Friday 30 January.
+- (g) Give full references for Stroop (1935) and for any textbook you used.
+
+Method section check
+
+Feature	Weak method section	Strong method section
+Design	"We did an experiment on people"	Names repeated measures, both conditions and how order effects were controlled
+Participants	"Ten friends"	Gives number, age range, how they were recruited and the sampling method (opportunity)
+Materials	"Some word lists"	Describes both lists: 24 items, four ink colours, font size, and the stopwatch used
+Procedure	A single sentence	Step by step, including the standardised instructions read to every participant
+Ethics	Not mentioned	States consent, right to withdraw and debriefing
+
+Marking Scheme
+
+Criterion	Marks	What we look for
+Hypothesis and variables	4	Directional, operationalised, IV and DV correctly identified
+Method	6	Replicable; all four subheadings; ethics addressed
+Results and working	10	Correct descriptive statistics with steps shown; sign test carried out and interpreted correctly; chart labelled with units
+Discussion	7	Limitations are specific to this study, not generic; each has a realistic improvement
+Presentation and referencing	3	Clear headings, within word limits, references complete
+Total	30	
+
+How to Hand In
+Save your report as a single PDF named Surname_Initial_Stroop.pdf. Hand-drawn charts and handwritten working are acceptable if they are scanned clearly into the same file.
+Upload the PDF to the Research Methods Practical folder in the Psychology 12 area of the school learning platform. Do not email it and do not hand in paper copies.
+Late work loses 3 marks out of 30 for each school day after the deadline, up to three days. After three days the report is marked for feedback only and scores zero.
+If you need an extension, ask Ms Brandvold before the deadline, not after it. Absence on the day of the deadline does not move the deadline, because upload is online.

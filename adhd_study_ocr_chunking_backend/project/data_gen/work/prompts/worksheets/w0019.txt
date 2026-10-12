@@ -1,0 +1,29 @@
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: biology
+Level: final-year university
+
+Layout: A numbered list of tasks in the style '1.', '2.', '3.', some with a line of context above them.
+Number of sections: 3
+How items are numbered: Q1 Q2 Q3
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- a one-line factual answer or definition
+- work out a numerical or symbolic answer, showing the steps
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+
+The worksheet must also contain these, worked in naturally:
+- Put the instruction for a table several lines above it, with other text in between.
+- Include two tasks that look like two outputs but are one: choose-and-justify, or diagnose-and-mitigate, in a single sentence.
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

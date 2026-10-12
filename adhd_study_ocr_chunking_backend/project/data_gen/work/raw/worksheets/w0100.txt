@@ -1,0 +1,42 @@
+COMP1302 Foundations of Human-Computer Interaction
+Lab 4 Report Brief: Measuring Pointing Performance with Fitts's Law
+This report is worth 15% of the module mark and is due at 12:00 noon on Monday 16 November 2026.
+
+Aims
+Fitts's law predicts how long it takes a person to move a pointer to a target from the distance to the target and its width. Interface designers rely on it when they decide how large to make a button and where to put it. In this lab you will collect pointing data with two input devices, fit the Fitts's law model to your own data, and judge how well the model describes what you measured. You will also practise writing up a small controlled experiment, which is a skill you will need again in the second-year user study.
+
+Equipment
+- A lab PC with the PointTest application installed (shortcut on the desktop)
+- A wired optical mouse
+- The laptop-style trackpad attached to each bench by USB
+- A partner from your lab group, who acts as your participant while you act as theirs
+- The handout "Fitts's Law in One Page", available on the module site
+
+Procedure
+1. Read the handout "Fitts's Law in One Page" before you touch the equipment. You do not need to write anything about it.
+2. Start PointTest and enter your participant code (your bench number followed by A or B). Do not enter a name.
+3. Select the mouse. The application will present circular targets at three distances (128, 256 and 512 pixels) and three widths (16, 32 and 64 pixels), giving nine conditions.
+4. Ask your participant to complete one block of 15 practice trials. Discard these.
+5. Record three blocks with the mouse. Each block contains 15 trials in each of the nine conditions, in random order. Tell the participant to click each target as quickly and accurately as they can.
+6. Allow a two-minute rest, then repeat steps 4 and 5 with the trackpad.
+7. Swap roles with your partner and repeat steps 2 to 6.
+8. Export both result files as CSV and copy them to your own storage before logging out. The lab PCs are wiped each night.
+
+What Your Report Must Include
+Write the report individually, using the data for which you were the experimenter.
+(a) Introduction: state Fitts's law in one line using the Shannon formulation, ID = log2(D / W + 1), and say in one line what the index of difficulty measures and in what unit.
+(b) Method: describe the participant, apparatus, conditions and procedure in enough detail for someone else to repeat the study.
+(c) Results: a table of mean movement time and error rate for each of the nine conditions and each device, and one scatter plot of mean movement time against ID with a fitted line MT = a + b x ID for each device. Report a, b and R-squared.
+(d) Throughput: calculate throughput in bits per second for each device and state which device performed better.
+(e) Threats to validity: identify at least two things in the way the data were collected that are wrong or risky (for example, the mouse was always used first) and say how you would fix or reduce each one.
+(f) Conclusion: two or three sentences on what a designer should take from your results.
+
+How the Report Is Marked
+An excellent report gives a correct and economical account of the law, reports the regression for both devices with correctly labelled axes and units, and interprets the slope b as the time cost of each additional bit of difficulty. It treats the threats to validity seriously: it recognises the order effect built into the procedure and proposes counterbalancing, it notes that a single participant cannot support a general claim, and it checks whether error rates differ between devices before comparing speed.
+
+An adequate report contains all six sections and produces a plausible plot and regression, but tends to report numbers without saying what they mean. Threats to validity are named but the suggested fixes are vague, such as "use more people", and throughput is calculated without any comment on accuracy.
+
+A weak report omits a section, includes the practice trials in the analysis, or plots movement time against distance alone instead of against ID. The law is stated incorrectly or copied without explanation, units are missing, and the conclusion claims that one device is better in general on the strength of one participant.
+
+Formatting and Submission
+The report must be between 1,000 and 1,500 words, excluding the table, the figure and the reference list. Use a single-column layout with 11-point type, number every figure and table, and give each a caption. Cite the handout and any other source in IEEE style. Submit one PDF named COMP1302_lab4_studentID.pdf, together with your two CSV files in a single zip archive, through the Lab 4 submission link on the module site. Reports submitted late lose 10 marks out of 100 for each day or part of a day, up to a maximum of five days. If your partner was absent and you have no data, email the lab tutor before Friday 6 November to book a catch-up slot; a report based on another student's data without permission will be treated as an academic integrity case.

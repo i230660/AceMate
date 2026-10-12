@@ -1,0 +1,24 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: MATH1011 Calculus I / Tutorial Worksheet 6: Differentiation Rules and Their Misuse
+Sections:
+[1] "Part A: Calculations" (13 lines): Show every step. An answer with no working earns no credit, even if it is correct. Q1 Differentiate f(x) = (3x^2 + 1)^4, showing where ...
+[2] "Part B: Find the Error" (18 lines): Each line of working below was taken from a past script and contains a mistake. Say what is wrong and write the correct result. Q7 ...
+[3] "Notes" (4 lines, 3 bullets): Bring the following to the Week 8 tutorial on Tuesday 3 November and give them to your tutor at the start of the hour. - ...
+[4] "About This Worksheet" (1 lines): Tutorial worksheets together make up 5% of the MATH1011 mark, and the credit is for a genuine attempt, not for correct answers. Worksheet 6 covers ...

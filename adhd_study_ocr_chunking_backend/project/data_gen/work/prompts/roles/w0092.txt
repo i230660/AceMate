@@ -1,0 +1,26 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: Year 12 Computer Science
+Sections:
+[1] "Databases Worksheet 7: SQL and Table Design (Teacher Answer Key)" (4 lines): Scenario: Hillcrest School library keeps its records in a relational database with three tables. Book(BookID, Title, Author, Genre, CopiesOwned) Member(MemberID, FirstName, Surname, YearGroup) Loan(LoanID, BookID, ...
+[2] "Section A: Correcting SQL (10 min)" (1 lines): Q1 Each query below contains one error. Rewrite it so that it runs correctly.
+[3] "(a) SELECT Title, Author FROM Book WHERE Genre = Fantasy;" (6 lines): Answer: SELECT Title, Author FROM Book WHERE Genre = 'Fantasy'; Text values must be in quotes, otherwise Fantasy is read as a column name. (b) ...
+[4] "UPDATE Book SET CopiesOwned = CopiesOwned + 2;" (1 lines): Answer: UPDATE Book SET CopiesOwned = CopiesOwned + 2 WHERE BookID = 114; Without a WHERE clause every row in Book is updated.
+[5] "Section B: Spotting Risks (15 min)" (9 lines): Question 3 For each situation, say what is wrong or risky and how you would fix or reduce it. (a) The Loan table stores the ...
+[6] "Section C: Extended Query" (5 lines): Q5: Write a single SQL query that the librarian can run to list overdue loans. The query must show each member's first name and surname, ...

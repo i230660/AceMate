@@ -1,0 +1,24 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: COMP 4417 Advanced Database Systems / Tutorial 7: Estimating the Cost of an Index ...
+Sections:
+[1] "About This Sheet" (1 lines): This tutorial sheet is formative. It is not handed in and carries no marks, but questions of this kind have made up roughly a quarter ...
+[2] "Reading Passage" (1 lines): A B+-tree index stores keys in sorted order across fixed-size pages. Every internal page holds keys and child pointers, so the number of children per ...
+[3] "Questions" (20 lines, 7 numbered): Use these figures throughout. The table ORDERS holds 10,000,000 rows of 100 bytes each. Treat every page as having 8,000 usable bytes. A leaf entry ...
+[4] "Table to Complete" (3 lines, table with columns Selectivity | Rows matched | Index plan cost (page reads) | Sequential scan cost (page reads) | Cheaper plan; 0 rows): Fill in the empty cells for a range query on ORDERS using the unclustered index and the assumptions of question 5. The first column gives ...

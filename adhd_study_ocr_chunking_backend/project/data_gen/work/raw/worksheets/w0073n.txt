@@ -1,0 +1,59 @@
+Page 1
+GEOG 1203 Field Methods in Physical Geography
+Worksheet 5: Planning the Beach Profile Survey at Tarren Bay
+
+Complete this sheet before the field day. Bring it with you; your group will be asked to talk through it at the briefing.
+
+Field Site
+Tarren Bay is a shingle beach about 600 m long, backed along its western half by a soft clay cliff roughly 12 m high. The dominant waves arrive from the south-west, and a timber groyne field was installed at the eastern end in 1998. We will survey beach profiles from the cliff foot to the water's edge using ranging poles, a clinometer and a 30 m tape, and we will sample sediment at both ends of the bay.
+
+1) Define longshore drift in one line.
+Answer: ______________________________
+
+2) State what a clinometer measures.
+Answer: ______________________________
+
+3) Name the scale that classifies sediment by particle diameter, from clay up to boulders.
+Answer: ______________________________
+
+Reference Notes
+4) Choose either systematic or random sampling for placing six transects along the 600 m beach and justify your choice in one sentence.
+Answer:
+- 2 -
+
+5) One slope segment on a trial transect measured 8.0 m along the ground at an angle of 6 degrees.
+(a) Calculate the change in height over this segment, to two decimal places.
+Answer:
+
+(b) Give one reason why segments should end at each break of slope and not at fixed 5 m intervals.
+Answer:
+
+6) Last year's recording sheet had the column headings "Seg", "Dist", "Ang" and "Notes". Rewrite the four headings so that each includes its unit and draw the revised layout of the sheet with room for ten segments.
+Answer:
+
+
+
+7) The long axes of six pebbles were measured at each end of the bay. West end (mm): 62, 55, 71, 48, 66, 58. East end (mm): 34, 41, 29, 38, 45, 35.
+(a) Calculate the mean long axis for each end and write one sentence comparing the two.
+Answer:
+
+(b) Say what this difference suggests about the direction of sediment transport.
+Answer:
+
+8) A draft plan from another group reads: "We will measure five pebbles at each site, picking the ones that look typical." Identify what is wrong with this method and say how to fix it.
+Answer:
+
+9) Choose either a 30 m tape or a handheld GPS unit for fixing the start point of each transect at the cliff foot and justify your choice in one sentence.
+Answer:
+
+Safety on the Day
+High water on the survey day is at 15:40 and the western half of the beach is cut off for about ninety minutes either side of it.
+10) Identify two hazards of working at the foot of the clay cliff on a rising tide and say how you would reduce each one.
+Answer:
+
+
+11) State the latest time your group should leave the western half of the beach.
+Answer: ______________________________
+
+12) A group member suggests splitting up so that one person surveys the western transects alone while the others sample sediment. Identify the risk in this plan and say how to reduce it.
+Answer:

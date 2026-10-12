@@ -1,0 +1,43 @@
+STAT3410 Generalised Linear Models
+Coursework 2: Modelling Daily Cycle-Hire Counts
+
+This coursework is worth 30% of the module mark. It is done in pairs; you may work alone only with written permission from Dr Okafor, requested before the end of week 7. The report and code are due by 16:00 on Friday 27 November. Each pair submits once, and both student numbers must appear on the front page. You should expect to spend about 20 hours each on it.
+
+Overview
+
+The file hire_2023.csv on the module page holds 731 daily records from a city cycle-hire scheme. Each row gives the date, the total number of hires, the mean temperature in degrees Celsius, rainfall in millimetres, mean wind speed in km/h, a weekend flag and a public-holiday flag. The operator wants to understand how weather drives demand so that it can plan how many bikes to move between docking stations overnight.
+
+Counts like these are rarely described well by a normal linear model: the variance grows with the mean and the response cannot be negative. In this coursework you will fit and compare count regression models, check whether they are adequate, and turn the model you prefer into a forecast the operator could use. All analysis must be done in R, version 4.2 or later. You may use the MASS and ggplot2 packages, but automated model-selection functions such as step() and packages that wrap them are not allowed.
+
+Your Tasks
+
+(a) Produce an exploratory summary of no more than one page: a time-series plot of daily hires, a scatterplot of hires against temperature, and a table of the mean and variance of hires for weekdays and weekends.
+(b) Fit a Poisson regression with log link of hires on temperature, rainfall, wind speed, weekend and holiday, and report the coefficient table with standard errors.
+(c) Work out by hand the dispersion estimate for the model in (b) from its Pearson chi-squared statistic and residual degrees of freedom, showing every step of the calculation, and state what the value implies about the Poisson assumption.
+(d) Fit a quasi-Poisson model and a negative binomial model with the same linear predictor, and present the three sets of standard errors side by side in one table.
+(e) Choose one of the three models as your final model and justify the choice in one sentence that refers to a specific diagnostic.
+(f) Calculate, showing your working, the multiplicative effect on expected hires of a 5 degree rise in temperature under your final model, together with a 95% confidence interval.
+(g) Produce a plot of randomised quantile residuals against fitted values and a half-normal plot, with a commentary of about 150 words on any pattern you see.
+(h) Decide whether a quadratic temperature term should be added to the final model, and justify the decision in one sentence that quotes a likelihood ratio statistic or an AIC difference.
+(i) Calculate the expected number of hires and a 90% prediction interval for a dry weekday with a mean temperature of 18 degrees and wind speed of 12 km/h, showing how the interval was obtained.
+(j) Write a summary for the operator of no more than 200 words, free of statistical jargon, saying what the forecast in (i) means for overnight redistribution.
+
+Marking Scheme
+
+Criterion	Marks	What we look for
+Exploratory analysis	10	Clear, labelled plots; the mean-variance table is used to motivate a count model rather than just presented
+Model fitting	20	Correct family and link; coefficients interpreted on the rate-ratio scale, not the log scale
+Hand calculations	15	Every step shown for (c), (f) and (i); correct use of the link scale when building intervals
+Model choice and diagnostics	25	Choices in (e) and (h) follow from evidence; residual plots read critically, including any remaining seasonal pattern
+Communication	20	Summary in (j) is accurate and usable by a non-statistician; report is within the page limit
+Code quality	10	Script runs from a clean session, sets a seed for the randomised residuals and is commented
+
+The total is 100 marks. Marks for hand calculations are awarded for the working, so a correct figure copied from R output with no steps receives at most 3 of the 15.
+
+How to Hand In
+
+Submit two files through the Coursework 2 link on the STAT3410 Blackboard page: a PDF report of at most eight pages including figures and tables, in 11-point type, and a single R script named with both student numbers, for example cw2_2104417_2109932.R. Do not submit R Markdown output in HTML or Word format, and do not upload the data file.
+
+Hand calculations may be typed or neatly handwritten and scanned into the PDF. Pages beyond the eighth will not be read.
+
+Work submitted late loses 5 marks out of 100 for each working day or part of a day, up to five working days, after which it receives zero. Extension requests go to the School office through the online form, not to the lecturer, and must be made before the deadline. If one member of a pair has an approved extension, it applies to the pair.

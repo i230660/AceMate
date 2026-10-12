@@ -1,0 +1,116 @@
+Biology, Year 12
+Unit 4 Ecology: Team Field Investigation
+Deliverable: Biodiversity Survey Report for the School Meadow
+
+Due
+Monday 8 June, 08:45 (start of period 1)
+Weight
+15% of the Unit 4 grade
+Format
+One printed report per team, maximum 8 pages, with the raw data sheet stapled to the back
+Graded On
+Sampling method, data handling, risk assessment, evaluation
+Team Size
+Four students
+Fieldwork Dates
+Tuesday 19 May and Tuesday 26 May, periods 3 and 4
+Equipment Provided
+0.25 square metre frame quadrats, 30 m tapes, random number tables, a wildflower identification key
+
+Why This Investigation Exists
+The meadow behind the sports hall is mown on one side every three weeks and left uncut on the other until August. That gives us two areas with the same soil and weather but different management, which is as close to a controlled comparison as fieldwork gets. The exam board requires every student to have carried out random sampling and to have calculated an index of diversity from their own data. This investigation covers both, and the report is your record that you did them.
+
+Required Components
+Component 1: Sampling Plan
+A labelled sketch map of the meadow showing both sample areas
+A written method for placing ten quadrats in each area
+The method must use random coordinates, not thrown quadrats
+Component 2: Results
+The completed raw data sheet
+A Simpson's index of diversity for each area
+Full working must be shown for at least one of the two areas
+Component 3: Risk Assessment
+A table of at least four hazards with the precaution taken for each
+Component 4: Evaluation
+One page identifying limitations of your method and improvements
+Each improvement must be matched to a named limitation
+
+Strong and Weak Submissions
+Component
+Strong submission
+Weak submission
+Sampling Plan
+Coordinates generated from the random number table and listed for all twenty quadrats
+Quadrats placed where the plants looked interesting
+Results
+Index calculated to two decimal places with every step visible
+A single number with no working
+Risk Assessment
+Hazards specific to this site, such as the pond margin and nettles
+Generic hazards such as "be careful"
+Evaluation
+Each limitation paired with a realistic change to the method
+A list of things that went wrong
+
+Submission Checklist
+- All four names and the teaching group are on the front page
+- The sketch map has a scale and a north arrow
+- The raw data sheet is the original, not a neat copy
+- The index is given for both areas
+- The report is handed to Mr Okonkwo-Reyes in person, not left in the prep room
+
+Addendum: Getting the Results Component Right
+
+Section 1. What the Results Component Contains
+The Results component includes:
+- a tally of individuals of each species in each quadrat
+- a totals row for each area
+- Simpson's index of diversity for the mown area and the uncut area
+- a bar chart of the five most common species in each area
+- one sentence comparing the two index values
+
+Section 2. Calculating Simpson's Index Step by Step
+Use D = 1 - sum of (n / N) squared, where n is the number of individuals of one species and N is the total for the area.
+1. Add up the individuals of each species across all ten quadrats to get n.
+2. Add all the n values to get N.
+3. Divide each n by N.
+4. Square each result.
+5. Add the squares together.
+6. Subtract the total from 1.
+
+Section 3. Worked Example: Before and After
+Before: The uncut side had more types of plants so it was more diverse.
+After: The uncut area contained 9 species and had a Simpson's index of 0.81, compared with 4 species and an index of 0.52 in the mown area, so the uncut area was more diverse both in richness and in evenness.
+
+Section 4. Practice Questions
+Complete these individually before the first fieldwork date and bring them with you.
+Q1 A mown-area sample contains 12 daisies, 6 dandelions and 2 white clover plants. Calculate Simpson's index of diversity, showing each step.
+Working:
+
+Q2 Define species richness.
+Answer:
+
+Q3 Name two abiotic factors.
+Answer:
+
+Q4 A team chooses quadrat positions by throwing the frame over their shoulders. Identify what is wrong with this method and say how to fix it.
+Answer:
+
+Q5 A quadrat is divided into 25 equal squares and clover fills 9 of them. Calculate the percentage cover of clover.
+Working:
+
+Q6 State the area of one quadrat.
+Answer:
+
+Q7 Identify one hazard of sampling within two metres of the pond margin and state how you would reduce it.
+Answer:
+
+Q8 Draw the sketch map of your two areas and write the random coordinates of each quadrat beside it.
+
+Q9 Rewrite the Before sentence from Section 3 using the data in Q1 and add a bar chart of the three species.
+
+Section 5. Self-Check
+- Do your n values add up to N?
+- Is your index between 0 and 1?
+- Have you used the same quadrat size in both areas?
+- Does every hazard have a precaution next to it?

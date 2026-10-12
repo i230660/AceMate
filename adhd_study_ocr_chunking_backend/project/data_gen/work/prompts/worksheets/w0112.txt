@@ -1,0 +1,29 @@
+Write one realistic document that a teacher or lecturer would hand out: a worksheet, or an assignment brief if the layout below describes one. It will be used to test software that reads such documents, so it has to look like a real handout, not like an example made for a program.
+
+Subject: biology
+Level: upper secondary school
+
+Layout: An assignment brief for a multi-week team deliverable, not a question sheet. Open with the course name and deliverable title, then a metadata block with one label per line and its value on the next line (Due, Weight, Format, Graded On, and two or three more). Then a short 'why this exists' section; a 'Required Components' section with three or four numbered components, each listing one to three things to hand in (one per line, some lines adding a condition to the one above); a table comparing strong and weak submissions per component; and a submission checklist. Then an addendum with its own title and numbered sections: what one of the components must contain (a bulleted list after '... includes:'), a step-by-step process of five to seven numbered steps, a worked before/after example, and a short self-check list. Write every table one cell per line, as text copied out of a PDF does.
+Number of sections: 2
+How items are numbered: Q1 Q2 Q3
+
+The tasks on the worksheet must include these kinds, spread across the sheet:
+- identify what is wrong or risky, and say how to fix or reduce it
+- background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)
+- work out a numerical or symbolic answer, showing the steps
+
+The worksheet must also contain these, worked in naturally:
+- Include at least three tasks of six words or fewer.
+- At least two tasks must ask for two different outputs in a single sentence (for example 'Rewrite the heading and draw the revised layout').
+
+Leave every answer space empty: this is the blank sheet handed to students.
+
+Format rules:
+- Plain text only. No Markdown: no "#" headings, no "**bold**", no "|" table borders, no code fences.
+- A table is one row per line, with the cells separated by a single TAB character. Give every table a header row.
+- Put each section heading on its own line.
+- Keep each task or instruction on one line unless it is a list.
+- Use concrete, specific content from the subject (real terms, numbers, scenarios). Do not write placeholder text such as "Question about topic X".
+- Do not mention this prompt, the software, or who the worksheet is for.
+
+Return only the worksheet text, with nothing before or after it.

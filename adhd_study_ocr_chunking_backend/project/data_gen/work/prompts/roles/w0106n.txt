@@ -1,0 +1,30 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: HIST 1042: Reading the Early Modern Archive / Team Deliverable 2: Source Dossier on ...
+Metadata labels: Due, Weight, Format, Graded On, Team Size
+Sections:
+[1] "Why This Dossier Exists" (1 lines): Historians rarely meet a source alone. In the seminar essays so far you have each analysed one document at a time. This deliverable asks you ...
+[2] "Required Components" (1 lines): Check each component against the comparison table headed Strong and Weak Submissions before you finalise it: find the component, mark your draft against both descriptions ...
+[3] "1. Provenance Log" (1 lines): A spreadsheet with one row for every document in Packet C Each row must give author, date, place, intended audience and archive reference
+[4] "2. Corroboration Matrix" (1 lines): A one-page grid showing which sources agree, disagree or are silent on four claims of your choosing Only claims that appear in at least two ...
+[5] "- Price Calculation" (1 lines): A worked calculation of the rise in the price of wheat between the two market reports
+[6] "4. Interpretive Paragraphs" (6 lines, table with columns Strong and Weak Submissions | Component | Strong submission | Weak submission; 3 rows): Two paragraphs of 250 words each A bibliography in Chicago notes-and-bibliography style The bibliography does not count towards the page limit Teams sometimes ask whether ...
+[7] "Submission Checklist" (5 lines, 5 bullets): - The PDF file name follows the pattern HIST1042_D2_TeamNumber - The spreadsheet is uploaded as.xlsx, not as a screenshot - All team members' student numbers ...
+[8] "Addendum A: Working Guide for Components 3 and 4" (17 lines, 6 numbered, 7 bullets): • What the Price Calculation Must Contain (10 min read) A complete Price Calculation includes: - the two prices as written in the documents, with ...
+[9] "3. Worked Example: Before and After" (13 lines, 2 numbered, 6 bullets): The example uses barley, not wheat, so it cannot be reused in your dossier. Before: Barley went up a lot, from 2s 9d to 3s ...

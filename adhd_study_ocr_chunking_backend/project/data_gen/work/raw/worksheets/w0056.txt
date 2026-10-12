@@ -1,0 +1,56 @@
+CHEM1011 Laboratory Skills
+Report Preparation Sheet for Experiment 4: Standardisation of Sodium Hydroxide
+
+S0 Requirements
+
+Solid sodium hydroxide absorbs water and carbon dioxide from the air, so a solution cannot be made to an exact concentration by weighing the pellets. Its concentration has to be found by titrating it against a primary standard. In Experiment 4 the standard is potassium hydrogen phthalate (KHP, molar mass 204.22 g/mol), which reacts with NaOH in a 1:1 mole ratio. The indicator is phenolphthalein, and the end point is the first faint pink that lasts for 30 seconds.
+
+This sheet practises the calculations and reporting decisions that the Results and Discussion sections of your report depend on. The report for Experiment 4 counts for 5% of the laboratory mark. Nothing in this section needs an answer.
+
+S1 Titration calculations
+
+For each run, calculate the concentration of the NaOH solution in mol/L to four significant figures, showing each step on the lines below the table.
+
+Run	Mass of KHP (g)	Initial burette reading (mL)	Final burette reading (mL)	NaOH concentration (mol/L)
+1	0.5105	0.35	25.20	
+2	0.4982	1.10	25.42	
+3	0.5230	0.00	25.48	
+4	0.5067	2.15	27.90	
+
+Working:
+______________________________________________
+______________________________________________
+______________________________________________
+______________________________________________
+
+Calculate the mean concentration from the runs you decide to keep, showing which runs were used.
+______________________________________________
+
+S2 Reporting decisions
+
+For each case, choose option A or option B and justify the choice in one sentence.
+
+Case	Option A	Option B	Choice and one-sentence reason
+One run gives a concentration well below the other three	Include it in the mean	Exclude it and say why in the Discussion	
+Indicator for titrating a weak acid with a strong base	Phenolphthalein, changes at pH 8.2 to 10.0	Methyl orange, changes at pH 3.1 to 4.4	
+Describing the agreement between runs	Quote the range of the titres	Quote the standard deviation and relative standard deviation	
+Recording a burette reading on a 50 mL burette graduated in 0.1 mL	To the nearest 0.1 mL	To the nearest 0.05 mL or better	
+Where to put the raw burette readings	In the Results section as a table	Only in an appendix	
+
+S3 Notes
+
+For each measurement, calculate the percentage uncertainty to two significant figures, showing the division.
+
+Measurement	Value	Uncertainty	Percentage uncertainty
+Mass of KHP by difference	0.5105 g	0.0002 g	
+Titre from two burette readings	24.85 mL	0.10 mL	
+Volume of 250 mL volumetric flask	250.0 mL	0.15 mL	
+
+Working:
+______________________________________________
+______________________________________________
+
+State which of the three measurements contributes most to the uncertainty in the final concentration.
+______________________________________________
+
+Attach the following to the report: the data sheet from your lab notebook signed by your demonstrator on the day; a results table laid out like the one in S1; one fully worked sample calculation for run 1; the percentage uncertainty table above; and a Discussion of 250 to 300 words that includes your decision on the outlying run. The report is uploaded as one PDF to the Experiment 4 folder on the CHEM1011 Moodle page by 17:00 on the Friday of the week after your lab session, and a report without the signed data sheet is returned unmarked.

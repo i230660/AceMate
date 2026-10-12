@@ -1,0 +1,47 @@
+MAT 1051 Calculus I
+Expository Essay Assignment
+Autumn Semester
+
+The Essay Question
+Students usually meet the Fundamental Theorem of Calculus as a rule for evaluating definite integrals by finding an antiderivative. Mathematicians regard it as something larger: a statement that two problems which look unrelated, finding the slope of a curve and finding the area under it, are inverse to each other. In this essay you are asked to answer the following question: "Why does the Fundamental Theorem of Calculus deserve the word 'fundamental'?" Your essay should explain both parts of the theorem in your own words, give a convincing account of why the result is surprising, and illustrate it with one worked example of your own choosing. You are writing for a reader who has finished school mathematics but has not yet taken this course.
+
+When you reach the rubric further down this handout, read each row from left to right and underline the phrase in the "Excellent" column that you think will be hardest for you to achieve; bring the underlined copy to your week 9 tutorial. Nothing needs to be written in the table itself.
+
+Why We Set an Essay in a Calculus Course
+The final examination tests whether you can compute. This essay tests whether you can explain, which is a different skill and one that later courses in analysis assume you have. It carries 10% of the course mark. Essays are marked by your tutorial leader and moderated by Dr Lindqvist.
+
+Preparation
+1. Read Chapter 5, Sections 5.3 and 5.4, of the course textbook before you begin; there is nothing to hand in for this reading.
+2. Read the two-page historical note on Barrow, Newton and Leibniz posted in the week 7 folder; again, nothing to write.
+3. On the cover sheet, state in one line the definition of the derivative of f at a point a as a limit.
+4. On the cover sheet, state in one line what it means for F to be an antiderivative of f on an interval.
+
+Requirements
+Word count: 1,200 to 1,500 words, excluding equations set on their own line, the reference list and the cover sheet.
+Sources: at least three, including the course textbook and at least one source on the history of the theorem. Lecture slides may be cited but do not count towards the three.
+Citation style: APA 7th edition, with in-text citations and a reference list.
+Your worked example must not be one that appears in the textbook or the lectures. A good choice is an accumulation function such as A(x), the integral from 0 to x of a simple function f(t), for which you can compute A'(x) directly and compare it with f(x).
+State both parts of the theorem precisely, including the hypothesis that f is continuous on the closed interval [a, b].
+Typeset all mathematics. Handwritten formulas pasted in as images will not be marked.
+Deadline: Friday of week 10, 17:00. Upload one PDF to the Essay dropbox on the course site. The penalty for late work is 5 percentage points per calendar day, up to five days, after which the essay receives zero.
+
+Grading Rubric
+Criterion	Excellent	Good	Needs Work
+Mathematical accuracy (35%)	Both parts stated correctly with hypotheses; example fully correct; notation consistent	Statements essentially right but a hypothesis is missing or a small slip appears in the example	Theorem misstated, or the two parts confused with each other
+Quality of explanation (30%)	A reader new to calculus could follow why differentiation undoes accumulation; the surprise is made vivid	Explanation is correct but leans on formulas rather than ideas	Restates the theorem without explaining it
+Use of sources (15%)	Three or more sources used to support specific claims; history is accurate	Sources present but mostly decorative	Fewer than three sources or citations missing
+Structure and writing (20%)	Clear thesis, logical order, within the word count, almost no errors	Organised but uneven; some unclear sentences	No clear thesis; hard to follow; far outside the word count
+
+Example Thesis Statements
+These are for reference only, to show what a focused thesis looks like. You should write your own.
+"The theorem is fundamental because it turns the infinite process of summing rectangles into the finite task of evaluating one function at two points."
+"The Fundamental Theorem earns its name less for what it computes than for what it unifies: before it, tangents and areas were separate subjects with separate methods."
+"What makes the theorem fundamental is that it guarantees every continuous function has an antiderivative, even when no formula for one exists."
+
+Before You Submit
+1. Does your first paragraph contain a one-sentence answer to the essay question?
+2. Have you stated the continuity hypothesis each time you state the theorem?
+3. Is your worked example different from every example in Chapter 5?
+4. Does every in-text citation have a matching entry in the reference list?
+5. Is the word count printed on the cover sheet, together with your two one-line definitions?
+6. Is the file a single PDF named with your student number followed by _FTC, for example 20417733_FTC.pdf?

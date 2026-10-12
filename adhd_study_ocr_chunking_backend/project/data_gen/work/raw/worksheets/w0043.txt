@@ -1,0 +1,38 @@
+Year 12 Geography
+Rivers and flooding: the River Ashby storm of 14 October
+
+Section 1: Reading
+
+A storm hydrograph shows how the discharge of a river changes after a rainfall event. Discharge is the volume of water passing a point each second, measured in cumecs (cubic metres per second). On 14 October a storm dropped 38 mm of rain on the drainage basin of the River Ashby in six hours, with peak rainfall at 09:00. At the Millford gauging station, in the rural upper basin, discharge rose slowly from a base flow of 4 cumecs to a peak of 22 cumecs at 21:00. Downstream at Carrow Bridge, just below the town of Carrow, a peak of 61 cumecs arrived at 13:00. Carrow has grown quickly: tarmac and roofs now cover 45 per cent of its part of the basin, and storm drains carry runoff straight to the channel. Upstream, woodland intercepts rain and deep soils allow infiltration, so more water travels as slow throughflow. The river floods at Carrow Bridge when discharge exceeds 55 cumecs.
+
+Section 2: Questions
+
+1) Define the term lag time.
+
+2) Calculate the lag time at Millford and the lag time at Carrow Bridge.
+
+3) Choose the station with the flashier hydrograph and justify your choice in one sentence.
+
+4) Draw both hydrographs on one set of axes and write a title that tells the reader exactly what the graph shows.
+
+5) List two human causes of the short lag time at Carrow and draw an annotated diagram of the route rainwater takes from a roof to the river.
+
+6) Identify the main reason the river flooded at Carrow Bridge and suggest one way to reduce the risk.
+
+7) By how many cumecs did the peak at Carrow Bridge exceed the flood threshold?
+
+8) Write a paragraph of 120 to 150 words explaining why the same storm produced such different hydrographs at the two stations, using the terms interception, infiltration and surface runoff.
+
+Section 3: Managing the flood risk
+
+Complete the table for four options that Carrow Town Council is considering. In the second column write "hard" or "soft".
+
+Option	Hard or soft engineering	One advantage	One disadvantage
+Raised embankments (levees) through the town			
+Planting 200 hectares of woodland in the upper basin			
+Permeable paving and swales on new housing estates			
+A flood relief channel around the east of the town			
+
+9) Choose the option you would recommend to the council and justify it in one sentence.
+
+10) Write a short paragraph, about 80 words, on why a soft engineering option may take many years to have an effect.

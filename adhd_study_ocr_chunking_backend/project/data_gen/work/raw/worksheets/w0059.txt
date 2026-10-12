@@ -1,0 +1,55 @@
+PSYC3055 Research Methods in Cognitive Psychology
+Project Specification: Pre-registering a Replication of the Stroop Effect under Time Pressure
+Marker's copy with model answers to the preparatory exercises
+
+Background
+
+The Stroop effect, the slowing that occurs when a person names the ink colour of a word that spells a different colour, is among the most reliable findings in cognitive psychology. Less settled is whether the size of the interference changes when people are put under time pressure. Before collecting any data for your final-year project you will write a pre-registration: a dated plan that fixes your hypotheses, design, sample size and analysis in advance, so that the eventual results cannot shape the questions. This project is worth 30% of PSYC3055 and is completed individually. The pre-registration is due at 15:00 on Friday 19 February. The three tasks below build towards it; Tasks 1 and 2 contain short exercises that are checked in workshops, and their model answers are given here for markers.
+
+Task 1: Reading and hypotheses
+
+Start from the literature, because a pre-registered hypothesis has to be justified by what is already known. Your predictions must be specific enough that a particular pattern of data could contradict them.
+
+1) Read Stroop (1935) and MacLeod's (1991) review in Psychological Bulletin. There is nothing to write for this step.
+2) Rewrite the following hypothesis so that it is directional and testable: "Time pressure will affect performance on the Stroop task."
+Model answer: "Stroop interference, measured as mean reaction time on incongruent trials minus mean reaction time on congruent trials, will be larger when participants must respond within 800 ms than when there is no response deadline."
+3) Produce a 300-word rationale that links your hypothesis to at least three published studies.
+
+Task 2: Design and sample
+
+Decide how the study will be run and how many participants it needs. Every decision should be one you could defend to an ethics panel and to a sceptical reviewer.
+
+1) Choose a within-subjects or a between-subjects design for the time-pressure manipulation and justify your choice in one sentence.
+Model answer: Within-subjects, because each participant acts as their own control, which removes the large individual differences in baseline reaction time and so gives more power from fewer participants.
+2) Produce an a priori power analysis for a paired-samples t-test, stating the effect size, alpha, power and resulting sample size.
+Model answer: With dz = 0.50, two-tailed alpha = .05 and power = .90, the required sample is 44 participants (G*Power 3.1); recruit 48 to allow for exclusions.
+3) All participants in the pilot completed the untimed block first and the timed block second; identify the main threat this poses to the conclusion and say how you would reduce it.
+Model answer: Order is confounded with condition, so practice or fatigue could produce the difference; counterbalance block order across participants and include order as a factor in a check analysis.
+
+Task 3: Analysis plan and final document
+
+Fix the analysis before seeing data, then assemble the full pre-registration using the template on the module page.
+
+1) Correct the following results sentence so that it follows APA style and does not overclaim: "The t test was significant (t = 3.2, p = 0.002) so the hypothesis is proven."
+Model answer: "Interference was larger under time pressure (M = 112 ms, SD = 41) than without it (M = 87 ms, SD = 38), t(43) = 3.20, p = .002, dz = 0.48, which supports the hypothesis."
+2) Produce a list of exclusion rules for trials and for participants, each with a numerical threshold.
+Model answer (indicative): Exclude trials with reaction times under 200 ms or over 2500 ms and all error trials; exclude participants with accuracy below 80% or who report colour vision deficiency.
+3) Produce the completed pre-registration document, with sections for hypotheses, design, sampling plan, variables, analysis plan and a statement of what result would count against your hypothesis.
+
+Assessment Criteria
+
+- Hypotheses are directional, operationalised and justified by the literature (25%).
+- Design choices are appropriate and the reasoning for each is explicit (20%).
+- Sample size is supported by a correctly reported power analysis (15%).
+- Analysis plan names the exact test, the exclusion rules and how violations of assumptions will be handled (25%).
+- Writing is clear, in APA 7th edition style, and within the word limit (15%).
+- The workshop exercises are not marked separately, but a pre-registration that repeats an error corrected in them, such as an untestable hypothesis, will lose marks under the relevant criterion.
+
+Submission Requirements
+
+The pre-registration must be between 1,800 and 2,200 words, not counting the reference list and the power analysis output. The rationale from Task 1 is included within that total.
+Submit one PDF through the PSYC3055 assignment link on Blackboard. Name the file with your candidate number and the word PREREG, for example 48213_PREREG.pdf. Do not put your name anywhere in the document.
+Reference in APA 7th edition style, with a minimum of eight sources, at least six of them journal articles. Include DOIs where they exist.
+Append a screenshot or exported protocol of the power analysis as the final page.
+Work submitted up to 24 hours late loses 10 percentage points; after 24 hours it is recorded as a non-submission unless an extension has been approved by the School's extenuating circumstances panel.
+Feedback and provisional marks will be released within 15 working days, before data collection begins in week 7.

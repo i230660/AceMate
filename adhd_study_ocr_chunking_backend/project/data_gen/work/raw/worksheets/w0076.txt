@@ -1,0 +1,61 @@
+PHYS 1120 Mechanics Laboratory
+Experiment 3 Report Brief: Measuring g With a Simple Pendulum
+
+About This Experiment
+This is the third of six experiments in the first-year mechanics laboratory, and its report contributes 10% of your laboratory mark, which is itself 30% of PHYS 1120. There is nothing to prepare in writing beforehand, but read this brief in full before your session. The experiment is chosen because the physics is simple and the answer is known, which leaves you free to concentrate on what the report is really assessing: the handling of uncertainty and the presentation of a straight-line graph. You work in pairs in the lab and write the report alone.
+
+Aims
+To determine the acceleration due to gravity, g, from the period of a simple pendulum at seven lengths.
+To use a linearised plot, period squared against length, to obtain g from a gradient.
+To estimate the uncertainty in g and compare the result with the accepted local value of 9.81 m s-2.
+
+Equipment
+Retort stand, boss and clamp with two small wooden blocks to grip the string
+About 1.2 m of light inextensible string
+Brass bob with hook, mass roughly 50 g
+Metre rule, reading to 1 mm
+Vernier calipers
+Digital stopwatch, reading to 0.01 s
+Protractor and a fiducial marker (a pin in a cork)
+
+Procedure
+1. Record every timing in the results table printed below step 9, filling one row per length and leaving the last two columns until after the session.
+2. Clamp the string between the wooden blocks so that the pivot point is sharply defined.
+3. Measure the bob diameter.
+4. Set the length L, measured from the pivot to the centre of the bob, to 1.00 m.
+5. Displace the bob by no more than 10 degrees and release it without pushing, so that it swings in a single plane.
+6. Time 20 complete oscillations.
+7. Repeat each timing three times.
+8. Shorten the pendulum in steps of 0.10 m down to 0.40 m, repeating steps 5 to 7 at each length. Before you leave, ask a demonstrator to initial your completed table; the report is due at 17:00 on the Friday of the week after your lab session, and a report whose data table was not initialled will be returned unmarked.
+9. Choose whether to start and stop the stopwatch as the bob passes its lowest point or as it reaches the end of its swing, and justify your choice in one sentence in your lab notebook.
+
+Length L (m)	t1 for 20 oscillations (s)	t2 (s)	t3 (s)	Mean period T (s)	T squared (s2)
+1.00					
+0.90					
+0.80					
+0.70					
+0.60					
+0.50					
+0.40					
+
+What Your Report Must Include
+(a) An abstract of no more than 100 words giving your value of g with its uncertainty.
+(b) A short theory section deriving T squared = (4 pi squared / g) L from T = 2 pi sqrt(L / g), and stating the small-angle assumption.
+(c) A method section in the past tense, noting anything you did differently from the procedure above.
+(d) The completed results table, with units in the headings and a consistent number of decimal places.
+(e) Plot T squared against L.
+(f) The gradient of the best-fit line with its uncertainty, and the value of g calculated from it.
+(g) A discussion of the two largest sources of uncertainty and whether your result agrees with 9.81 m s-2 within its uncertainty.
+(h) State your final value of g.
+
+How Your Report Will Be Graded
+An excellent report presents a graph with labelled axes, units, error bars and a best-fit line whose gradient and uncertainty are obtained by a stated method, either a least-squares fit or lines of maximum and minimum gradient. The value of g is quoted to a number of significant figures consistent with its uncertainty, for example 9.78 plus or minus 0.06 m s-2. The discussion identifies reaction time and the measurement of L to the centre of the bob as the dominant uncertainties, estimates the size of each, and explains why timing 20 oscillations reduces the first.
+An adequate report obtains a sensible value of g from the gradient but treats uncertainty loosely. Typically the uncertainty is stated without showing where it comes from, the graph has no error bars, or the discussion lists "human error" without saying what the error was or how large. The theory is correct but copied through without the small-angle assumption being mentioned.
+A weak report calculates g separately from each row of the table and averages the results, ignoring the graph. Units are missing from table headings or axes, the final answer is quoted to six or more figures, and the conclusion claims agreement with 9.81 m s-2 without any uncertainty to support it.
+
+Formatting and Submission
+The report must be word processed, no longer than five A4 pages including the graph, in 11 or 12 point type.
+The graph may be drawn by hand on millimetre paper and scanned, or produced with software. Spreadsheet default formatting with a grey background and no axis titles will lose marks.
+Attach a scan or photograph of your initialled data table as the final page.
+Submit a single PDF through the Experiment 3 link on the PHYS 1120 laboratory page, named with your student number and E3, for example 2291847_E3.pdf.
+Reports submitted after the deadline lose 10% of the available marks per day for up to four days and are not accepted after that. If illness prevents you attending your session, contact the laboratory coordinator, Dr Lindqvist, to be moved to a later group.

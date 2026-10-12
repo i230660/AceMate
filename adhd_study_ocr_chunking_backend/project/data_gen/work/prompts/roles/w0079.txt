@@ -1,0 +1,25 @@
+You are reading a document a student has to work through. It has been cut into numbered sections; each is shown by its heading, the heading it sits under (if any), its shape, and its first words. Decide what kind of document it is and what each section is for.
+
+Return a JSON object with exactly these keys:
+
+"doc_type": "brief" if the document sets a project or assignment: things to produce and hand in, usually over days or weeks, with a deadline or grading. "worksheet" if it is a set of questions or exercises to answer, usually in one sitting.
+
+"roles": a list with exactly one role per numbered section, in order. The roles are:
+- "overview": background, purpose, context, logistics, deadlines, weighting, rules that apply to the whole document. Nothing to produce.
+- "deliverable": something the student must produce or hand in, or questions and exercises to answer.
+- "process": ordered steps saying how to do the work.
+- "criteria": how the work is judged: a rubric, a marking scheme, strong versus weak examples, quality criteria.
+- "submission": what to check or include when handing in: a submission checklist, file or format requirements, a late policy, a self-check.
+- "reference": examples, samples, templates, definitions or explanations that help with the work but are not work themselves.
+
+Judge each section by what it says, not by its heading alone.
+
+Return only the JSON object.
+
+Opening lines: History: Britain 1780-1850
+Sections:
+[1] "Source Skills Worksheet 4: Children in the Textile Mills" (1 lines): This sheet is practice for the source paper. Work through it in class today; we will mark it together on Thursday. It does not count ...
+[2] "Section A: Read the source" (2 lines): Source A: adapted from evidence given by an overseer at a worsted mill near Bradford to a parliamentary committee investigating the labour of factory children, ...
+[3] "Section B: Questions on Source A" (7 lines, 7 numbered): 1) How many hours, including the dinner break, did the children spend at the mill during the "brisk time"? 2) Give two details from the ...
+[4] "Section C: Complete the table" (4 lines, table with columns Feature of the source | What we know | How it helps a historian | How it limits the source; 2 rows): Fill in the empty cells for each feature of Source A. The first row shows the amount of detail expected, but you still need to ...
+[5] "Purpose" under "Audience" (3 lines, 1 numbered): Tone and language 8) Using your completed table, write a paragraph of five or six sentences answering: "How far can a historian rely on Source ...

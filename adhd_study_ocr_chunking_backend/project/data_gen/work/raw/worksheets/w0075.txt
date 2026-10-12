@@ -1,0 +1,103 @@
+Mathematics Extension: Year 12 Calculus
+Team Project: The Minimum-Material Can
+
+Due
+Friday 5 June, 3:30 pm
+Weight
+15% of the semester grade
+Format
+One team report as a PDF and one A3 poster
+Graded On
+Correctness of the calculus, clarity of working, quality of the graph, and the team record
+Team Size
+Three or four students, assigned in class
+Duration
+Three weeks, Weeks 6 to 8
+Questions To
+Ms Okonkwo-Reyes, Room M14, Tuesday and Thursday lunchtimes
+
+Why This Project Exists
+Optimisation is the part of differential calculus most used outside school, and it is the part where marks are most often lost through poor explanation and not through poor algebra. A drinks can is a closed cylinder that must hold 330 cubic centimetres. Aluminium costs money, so a manufacturer wants the can with the least surface area. This project asks your team to find that can, to check the answer in two independent ways, and to explain why the cans on a shop shelf do not match it.
+
+Required Components
+
+1. Model and Derivation
+A written derivation of the radius and height that minimise the surface area of a closed cylinder of volume 330 cm3.
+The derivation must use the first derivative to locate the stationary point and the second derivative to classify it.
+Correct the faulty line of working printed under this list and explain in one sentence what went wrong.
+Faulty working: S = 2 pi r^2 + 660/r, so dS/dr = 4 pi r + 660/r^2.
+
+2. Graph and Numerical Check
+Draw a graph of S against r for r between 1 cm and 8 cm and mark the minimum point with its coordinates.
+The graph must be produced with software and have both axes labelled with units.
+A table of at least six values of S, three on each side of the minimum.
+
+3. Comparison With a Real Can
+Measure the radius and height of a real 330 ml drinks can and calculate its surface area.
+Give the percentage by which the real can's surface area exceeds your minimum.
+Choose the one reason you think best explains why manufacturers depart from the optimum shape and justify it in one sentence.
+
+4. Team Record
+A one-page log showing who did what in each of the three weeks.
+The log must be signed by every member of the team.
+
+Strong and Weak Submissions
+
+Component
+Strong submission
+Weak submission
+Model and Derivation
+Every line follows from the one before, variables are defined, and the minimum is confirmed with the second derivative
+Jumps from the formula to the answer; the stationary point is assumed to be a minimum
+Graph and Numerical Check
+Curve is smooth, axes carry units, the minimum is marked and agrees with the derivation to two decimal places
+Hand sketch with no scale, or a graph whose minimum contradicts the derivation without comment
+Comparison With a Real Can
+Measurements given with units and precision, percentage difference calculated, one reason argued clearly
+Dimensions copied from a website, several reasons listed and none justified
+Team Record
+Specific entries such as "Week 7: Priya differentiated S and checked units"
+"Everyone helped with everything"
+
+Submission Checklist
+The report is a single PDF of no more than six pages.
+The poster is A3, landscape, and readable from two metres.
+All four components appear in the report in the order above.
+The file is named CanProject_Team followed by your team letter, for example CanProject_TeamD.pdf.
+One team member uploads the PDF to the Calculus class page; the poster is handed to Ms Okonkwo-Reyes in person.
+Late projects lose 10% of the available marks per school day.
+
+Addendum: Writing Up an Optimisation Derivation
+
+A1. What the Derivation Must Contain
+A complete derivation for Component 1 includes:
+- a labelled diagram of the cylinder showing r and h
+- a statement of what is being minimised and what is held constant
+- the constraint used to eliminate h, written as h = 330 / (pi r^2)
+- the surface area written as a function of r alone
+- the first derivative, set equal to zero and solved
+- the second derivative, evaluated at the stationary point
+- a final answer for r, h and S with units, to two decimal places
+
+A2. Process
+1. Draw the diagram and define every variable in words.
+2. Write the quantity to be optimised and the constraint as two separate equations.
+3. Use the constraint to remove one variable.
+4. Differentiate, writing each term as a power of r first.
+5. Solve dS/dr = 0 and reject any value that makes no physical sense.
+6. Classify the stationary point with the second derivative.
+7. State the answer in a sentence and check it against the graph.
+
+A3. Worked Before and After Example
+The example uses a different problem so that it cannot be copied: an open box made by cutting squares of side x from the corners of a 30 cm square sheet.
+Before:
+V = x(30 - 2x)^2. dV/dx = 0. x = 5. V = 2000.
+After:
+Let x cm be the side of each square removed, with 0 < x < 15. The volume of the box is V = x(30 - 2x)^2 = 900x - 120x^2 + 4x^3. Differentiating, dV/dx = 900 - 240x + 12x^2 = 12(x - 5)(x - 15). Setting this to zero gives x = 5 or x = 15; x = 15 leaves no base, so it is rejected. The second derivative is 24x - 240, which is -120 at x = 5, so the volume is a maximum there. The largest box has x = 5 cm and volume 2000 cm3.
+
+A4. Self-Check
+Is every variable defined before it is used?
+Could a classmate follow each line without asking a question?
+Have I shown that the stationary point is a minimum and not simply said so?
+Do my final values of r and h satisfy pi r^2 h = 330?
+Does every number in my final answer carry a unit?

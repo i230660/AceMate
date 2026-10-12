@@ -1,0 +1,38 @@
+PSYC 1101 Introduction to Psychology
+Tutorial 7 Worksheet: Memory
+
+Part A: About this tutorial
+This worksheet goes with the week 7 lectures on memory. It is not graded, but tutors record whether you brought a completed copy, and completed copies count towards the 5% tutorial preparation mark. Your tutorial is in your usual room; the Friday 2 pm group moves to Room 3.14 this week only.
+For the small table in Part D, tick one box in each row to show which store of the working memory model you think is mainly involved; do this after you have finished Parts B and C, not before.
+
+Part B: Reading
+1. Read the summary below carefully. There is nothing to write for this item.
+Baddeley and Hitch (1974) proposed that short-term memory is not a single store but a working memory system with several components. The phonological loop holds speech-based information for about two seconds unless it is rehearsed. The visuospatial sketchpad holds visual and spatial information. The central executive directs attention and coordinates the other components but has very limited capacity. In 2000 Baddeley added the episodic buffer, which binds information from the other components and from long-term memory into a single episode. Evidence comes from dual-task studies: people can do a verbal task and a visual task together far better than two verbal tasks.
+2. Look again at Figure 7.4 in the textbook, the diagram of the multi-store model by Atkinson and Shiffrin (1968), and compare it in your head with the summary above. Nothing to write.
+
+Part C: Sentence starters
+Complete each sentence in your own words.
+3. The main difference between the multi-store model and the working memory model is...
+4. Miller's "magical number seven, plus or minus two" refers to...
+5. The word-length effect supports the idea of a phonological loop because...
+6. A dual-task experiment shows that two components are separate when...
+7. Patient K.F., who had poor verbal short-term memory but could still form long-term memories, is a problem for the multi-store model because...
+8. Maintenance rehearsal differs from elaborative rehearsal in that...
+9. One criticism of the central executive as a concept is...
+
+Part D: Short written responses
+10. A student revises by reading her notes aloud while a podcast plays in the background, and finds she remembers very little. In four or five sentences, use the working memory model to explain why.
+11. Which of the following is the best single piece of evidence for separate verbal and visual stores? Choose one and justify your choice in one sentence: (i) the serial position curve, (ii) dual-task interference studies, (iii) the capacity limit of about seven items.
+12. Peterson and Peterson (1959) found that recall of consonant trigrams fell to about 10% after 18 seconds when rehearsal was prevented by counting backwards in threes. Write a short paragraph saying what this tells us about the duration of short-term memory and suggesting one reason other than decay for the forgetting.
+13. Describe one everyday situation in which the episodic buffer would be needed, and explain what it would be combining.
+
+Everyday task	Phonological loop	Visuospatial sketchpad	Central executive
+Repeating a phone number to yourself			
+Picturing the route to the library			
+Switching between writing notes and listening			
+Mentally rotating a shape			
+
+Part E: Looking ahead
+14. Before next week I would like my tutor to explain...
+15. The idea from this week that I found least convincing was...
+Next week's topic is forgetting and eyewitness testimony. Read Chapter 8, pages 231 to 249, before the lecture.

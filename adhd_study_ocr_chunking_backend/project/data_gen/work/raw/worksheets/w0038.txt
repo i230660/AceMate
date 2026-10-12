@@ -1,0 +1,41 @@
+Digital Technology, Year 12
+Usability and accessibility cases: teacher copy with model answers
+
+S0 Background
+
+This sheet belongs to Unit 3, Designing for People, and is used in lesson 4 after the class has watched the short film on Jakob Nielsen's ten usability heuristics. It is a classroom exercise, so it is not graded and nothing is handed in. Allow about 25 minutes. The last column of each table holds the model answer; accept any answer that names the same idea in different words. Students receive the same sheet with that column blank.
+
+S1 Which heuristic is broken?
+
+Each row describes something a user meets in an app or website. Name the usability heuristic that is being broken.
+
+Case	What the user meets	Heuristic broken
+(a)	A 300 MB video upload shows no progress bar for 40 seconds	Visibility of system status
+(b)	The same action is called Remove on one screen and Bin on the next	Consistency and standards
+(c)	Deleting a photo album happens at once, with no confirmation and no undo	User control and freedom
+(d)	A mistyped postcode produces the message "Error 0x80040"	Help users recognise, diagnose and recover from errors
+(e)	A date field accepts 31/02/2026 and only fails after the whole form is sent	Error prevention
+(f)	A checkout makes the user retype the delivery address they entered two screens earlier	Recognition rather than recall
+
+S2 Key terms
+
+Give a one-line definition of each term.
+
+Item	Term	Definition
+(a)	Affordance	A feature of an object that suggests how it can be used, such as a raised button that looks pressable
+(b)	Feedback	Information the system gives back to show that an action has been received and what it did
+(c)	Mental model	The user's own idea of how a system works, built from earlier experience
+(d)	Accessibility	Designing so that people with disabilities can perceive, operate and understand the product
+(e)	Prototype	An early, cheap version of a design made to test ideas before the real product is built
+
+S3 Accessibility cases
+
+For each case, state the problem in one line and give one fix. Where a figure is asked for, use the Web Content Accessibility Guidelines (WCAG) level AA.
+
+Case	Design	Problem	Fix
+(a)	Light grey text (#999999) on a white page, contrast ratio 2.8 to 1	Below the AA minimum of 4.5 to 1 for normal text, so hard to read with low vision	Darken the text, for example to #595959, which gives about 7 to 1
+(b)	A magnifying-glass image is used as the search button, with no alt text	A screen reader announces only "button" or the file name	Add the text alternative "Search"
+(c)	Order status is shown only by a red or green dot	Users with red-green colour blindness cannot tell the two apart	Add a word or an icon as well as the colour
+(d)	A two-minute instruction video has no captions	Deaf and hard-of-hearing users miss the spoken content	Add synchronised captions and a transcript
+(e)	A quiz logs the user out after 60 seconds without warning	Users who read or type slowly lose their work	Warn before the time limit and let the user extend it
+(f)	A menu opens only when the mouse hovers over it	Keyboard and switch users cannot reach the menu items	Make the menu open on focus and with the Enter key

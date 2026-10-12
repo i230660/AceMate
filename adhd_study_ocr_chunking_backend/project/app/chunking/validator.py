@@ -21,6 +21,8 @@ Checks (reason codes):
     done_when_new_number  "Done when" states a number the task never gives,
                           which is usually the answer (heuristic)
     two_deliverables      asks for more than one output (heuristic)
+    flattened_table       table cells run together as a list of fragments
+    extra_reading_chunk   (briefs) a chunk with nothing to do, after the overview
 
 Run on a JSON file of chunks (a list, or an object with a "chunks" list):
     python -m app.chunking.validator chunks.json
@@ -224,10 +226,35 @@ def title_reasons(title: str, body: str) -> List[str]:
     return reasons
 
 
-def validate_chunks(chunks: Sequence[ChunkLike]) -> ValidationReport:
+# A flattened table: this many short, unpunctuated lines in a row.
+_FLAT_TABLE_LINES = 4
+_FLAT_CELL_MAX_WORDS = 4
+_READING_TYPES = {"concept", "definition", "example", "other"}
+
+
+def _has_flattened_table(body: str) -> bool:
+    run = 0
+    for line in body.split("\n"):
+        stripped = line.strip()
+        # A table cell reads like a label: capitalised words, no sentence
+        # end. Commands ("docker ps") and bare markers ("a)") are not cells.
+        is_fragment = (
+            0 < len(stripped.split()) <= _FLAT_CELL_MAX_WORDS
+            and stripped[0].isupper()
+            and not stripped.endswith((".", "?", "!", ":", "…", ")"))
+            and not re.match(r"^(\(?\w{1,2}[.)]|[-•*]|check:)\s", stripped, re.IGNORECASE)
+        )
+        run = run + 1 if is_fragment else 0
+        if run >= _FLAT_TABLE_LINES:
+            return True
+    return False
+
+
+def validate_chunks(chunks: Sequence[ChunkLike], doc_type: str = "worksheet") -> ValidationReport:
     """
     Check every chunk and return the report. Accepts `Chunk` objects or
     plain dicts with the same fields (so saved JSON can be validated as is).
+    For a brief, only the first chunk (the overview) may be reading-only.
     """
     reports: List[ChunkReport] = []
     seen_bodies: List[tuple] = []  # (normalised text, meaningful words)
@@ -273,6 +300,10 @@ def validate_chunks(chunks: Sequence[ChunkLike]) -> ValidationReport:
 
         if count_deliverables(body) >= 2:
             report.reasons.append("two_deliverables")
+        if _has_flattened_table(body):
+            report.reasons.append("flattened_table")
+        if doc_type == "brief" and position > 1 and data.get("type") in _READING_TYPES:
+            report.reasons.append("extra_reading_chunk")
 
         reports.append(report)
 

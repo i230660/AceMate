@@ -1,0 +1,42 @@
+Year 12 Chemistry (CHM12-B)
+Practical Investigation 2: Ethanoic Acid in Shop-Bought Vinegar
+Project Specification
+
+Background
+Vinegar sold in supermarkets is labelled as containing about 5 g of ethanoic acid per 100 cm3. In weeks 5 and 6 you will check this claim for one brand by titrating diluted vinegar against 0.100 mol/dm3 sodium hydroxide using phenolphthalein as the indicator. This investigation counts for 15% of your practical endorsement grade and is the first full lab report you write this year, so the report matters as much as the result. You work in pairs at the bench, but each person writes and hands in their own report. Mr Okonkwo will be in Lab C2 during both double periods and at Thursday lunchtime if you need to repeat a run.
+
+Task 1
+Before you touch any glassware, read the draft method printed below, which was written by a student last year. It contains several things that are unsafe or that would give a poor result. Draft method: "Pour some vinegar into the burette up to the top using a beaker held above your head so you can see the line. Pipette 25 cm3 of sodium hydroxide by mouth into a conical flask. Add about 10 drops of indicator. Run in vinegar quickly until the colour changes, then write down the reading. Do it once."
+(a) A list of at least five faults in the draft method, each marked as either a safety risk or a source of error.
+(b) For each fault, one sentence saying how to fix or reduce it.
+(c) A completed risk assessment for 0.100 mol/dm3 sodium hydroxide and phenolphthalein solution, using the department's blank form.
+
+Task 2
+Carry out the titration properly. Dilute 25.0 cm3 of vinegar to 250.0 cm3 in a volumetric flask, then titrate 25.0 cm3 portions of the diluted vinegar with the sodium hydroxide from the burette. Do one rough run and then accurate runs until you have two titres within 0.10 cm3 of each other. Record every burette reading to two decimal places. The finished report is due by 3:30 pm on Friday 14 November, and nothing will be accepted from students who have not had their raw results sheet initialled in the lab on the day they collected the data, so do not leave the room without that initial. From your concordant titres, work out the concentration of ethanoic acid in the original vinegar in mol/dm3 and in g per 100 cm3 (Mr of CH3COOH = 60.0).
+(a) A results table with headings and units, showing initial reading, final reading and titre for every run.
+(b) The mean titre, with the runs you used clearly ticked.
+(c) A full calculation, set out line by line, ending in g per 100 cm3.
+(d) The percentage difference between your value and the label value.
+
+Task 3
+The paragraph below is a conclusion taken from another report. It is vague, uses the wrong tense in places and makes a claim the data cannot support. Original conclusion: "Our experiment worked really well and proved the vinegar company is lying. We got 4.6 which is lower. There was human error. Next time I will be more careful."
+(a) A rewritten version of this conclusion, between 80 and 120 words, in the past tense and third person, quoting the value with its unit.
+(b) Two named sources of error to replace the phrase "human error", each with its likely effect on the titre (too high or too low).
+(c) Your own conclusion and evaluation for your own results, written to the same standard.
+
+Assessment Criteria
+- Faults in the draft method are correctly identified and the fixes are practical (10 marks)
+- Risk assessment names the hazard, the risk and the control measure for each chemical (5 marks)
+- Results table is complete, with consistent decimal places and correct units (8 marks)
+- Calculation is correct, shows every step and uses an appropriate number of significant figures (10 marks)
+- Rewritten conclusion is accurate, specific and in the correct scientific style (7 marks)
+- Evaluation names real sources of error and suggests realistic improvements (10 marks)
+- Total: 50 marks. A report with no risk assessment cannot score above 30.
+
+Submission Requirements
+Word limit: 900 to 1,200 words, not counting tables, calculations and the risk assessment form. Reports more than 10% over the limit lose 3 marks.
+File naming: save as a single PDF named CHM12B_Inv2_Surname_Initial.pdf, for example CHM12B_Inv2_Hartley_J.pdf.
+Upload to the Investigation 2 folder on the school learning platform. Paper copies are only accepted if the platform is down, and must go in the tray outside C2.
+Referencing: give the source of any data value you did not measure yourself, including the label value and the Mr, as a numbered list at the end. A textbook page number or a full web address with the date you looked at it is enough.
+Attach a photograph or scan of your initialled raw results sheet as the last page.
+Late reports lose 5 marks per school day unless you have an extension note signed by your tutor.

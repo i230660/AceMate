@@ -6,7 +6,12 @@ import type { Upload } from './state';
 const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '');
 
 // One study chunk returned by the backend
-export type Chunk = { id: number; type: string; title: string; content: string; estimated_minutes: number };
+// (done_when is empty when the backend served rule-based chunks only)
+export type Chunk = {
+  id: number; type: string; title: string; content: string; estimated_minutes: number; done_when?: string;
+  // briefs: external steps (running a pilot) have no timer; example is optional reference text
+  external?: boolean; example?: string;
+};
 
 // Sends a request and returns its chunks, or throws the backend's error message
 async function post(path: string, init: RequestInit): Promise<Chunk[]> {
