@@ -1,0 +1,422 @@
+{
+  "worksheet": "w0104",
+  "subject": "chemistry lab reports",
+  "template": "q_style",
+  "split": "train",
+  "hard_cases": [
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the worksheet heading",
+      "content": "Worksheet 5: Getting Ready to Write Up Experiment 5 (Titration of Vinegar)",
+      "done_when": "you know which experiment this worksheet prepares you for.",
+      "summary": "This is Worksheet 5: getting ready to write up Experiment 5, the titration of vinegar.",
+      "word_count": 12,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Note the reading-only section",
+      "content": "Read this section; there is nothing to write here.",
+      "done_when": "you know this section is reading only.",
+      "summary": "Read this section. There is nothing to write here.",
+      "word_count": 9,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the titration report overview",
+      "content": "In Experiment 5 you will find the concentration of ethanoic acid in a commercial vinegar by titrating 25.00 cm^3 portions of a ten-fold diluted sample against 0.100 mol dm^-3 sodium hydroxide, with phenolphthalein as the indicator. The written report for this experiment is worth 8% of your laboratory mark. It is due one week after your practical session, at the start of your next session, and is handed on paper to your demonstrator. This worksheet is not marked, but your demonstrator will check that it is complete before you are allowed to begin the titration, because students who can answer these questions write noticeably better reports.",
+      "done_when": "you can explain the experiment in your own words and say when the report is due.",
+      "summary": "In Experiment 5, titrate 25.00 cm^3 portions of ten-fold diluted vinegar against 0.100 mol dm^-3 sodium hydroxide (phenolphthalein indicator) to find its ethanoic acid concentration.\n\n- Report: 8% of your laboratory mark.\n- Due one week after your practical, at the start of your next session, on paper to your demonstrator.\n- This worksheet is unmarked, but your demonstrator checks it is complete before you may begin the titration.",
+      "word_count": 106,
+      "source_sentences": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Define concordant titres",
+      "content": "Q1 Answer each of the following in one line.\n1) Define the term \"concordant titres\".\nAnswer:",
+      "done_when": "you've written a one-line definition.",
+      "summary": "Define the term \"concordant titres\" in one line.",
+      "word_count": 16,
+      "source_sentences": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "State the phenolphthalein colour change",
+      "content": "Q1 Answer each of the following in one line.\nQ1 Answer each of the following in one line.\n2) State the colour change of phenolphthalein at the end point when sodium hydroxide is run into the acid.\nAnswer:",
+      "done_when": "you've written one line giving the colour before and after.",
+      "summary": "State in one line the colour change of phenolphthalein at the end point when sodium hydroxide is run into the acid.",
+      "word_count": 38,
+      "source_sentences": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Write the neutralisation equation",
+      "content": "Q1 Answer each of the following in one line.\n3) Write the balanced equation for the reaction of ethanoic acid with sodium hydroxide.\nAnswer:",
+      "done_when": "you've written one balanced equation.",
+      "summary": "Write the balanced equation for the reaction of ethanoic acid with sodium hydroxide.",
+      "word_count": 24,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "State the burette reading precision",
+      "content": "Q1 Answer each of the following in one line.\nQ1 Answer each of the following in one line.\n4) State the precision, in cm^3, to which a burette reading should be recorded.\nAnswer:",
+      "done_when": "you've written a precision with its unit.",
+      "summary": "State in one line the precision, in cm^3, to which a burette reading should be recorded.",
+      "word_count": 33,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Define a primary standard",
+      "content": "Q1 Answer each of the following in one line.\n5) What is meant by a \"primary standard\"?\nAnswer:\nQ2: These concern the calculation section of your report.",
+      "done_when": "you've written a one-line meaning of the term.",
+      "summary": "Say in one line what is meant by a \"primary standard\". The Q2 questions that follow concern the calculation section of your report.",
+      "word_count": 27,
+      "source_sentences": [
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Give the amount-concentration-volume equation",
+      "content": "One line each.\n1) Give the equation that links amount of substance, concentration and volume.\nAnswer:",
+      "done_when": "you've written one equation linking the three quantities.",
+      "summary": "Give in one line the equation that links amount of substance, concentration and volume.",
+      "word_count": 16,
+      "source_sentences": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "State the justified significant figures",
+      "content": "One line each.\nOne line each.\n2) State how many significant figures are justified in a mean titre of 23.45 cm^3.\nAnswer:",
+      "done_when": "you've written a number of significant figures.",
+      "summary": "State in one line how many significant figures are justified in a mean titre of 23.45 cm^3.",
+      "word_count": 22,
+      "source_sentences": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Calculate ethanoic acid's molar mass",
+      "content": "One line each.\n3) What is the molar mass of ethanoic acid, CH3COOH, to one decimal place?\nAnswer:",
+      "done_when": "you've written the molar mass to one decimal place.",
+      "summary": "Give in one line the molar mass of ethanoic acid, CH3COOH, to one decimal place.",
+      "word_count": 18,
+      "source_sentences": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "State the dilution multiplier",
+      "content": "One line each.\nOne line each.\n4) By what factor must the concentration of the diluted vinegar be multiplied to give the concentration of the original vinegar?\nAnswer:",
+      "done_when": "you've written one factor.",
+      "summary": "Say in one line by what factor the concentration of the diluted vinegar must be multiplied to give the concentration of the original vinegar.",
+      "word_count": 28,
+      "source_sentences": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Choose the titration indicator",
+      "content": "Question 3 Each of these needs a single sentence.\n1) Choose either methyl orange or phenolphthalein for titrating a weak acid with a strong base and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've named one indicator and written one sentence justifying it.",
+      "summary": "Choose either methyl orange or phenolphthalein for titrating a weak acid with a strong base and justify your choice in one sentence.",
+      "word_count": 33,
+      "source_sentences": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Decide which titres to average",
+      "content": "Question 3 Each of these needs a single sentence.\nQuestion 3 Each of these needs a single sentence.\n2) A student records titres of 24.10, 23.40, 23.45 and 23.50 cm^3; decide which of these to include in the mean and give your reason in one sentence.\nAnswer:",
+      "done_when": "you've listed the titres you would include and written one sentence of reasoning.",
+      "summary": "A student records titres of 24.10, 23.40, 23.45 and 23.50 cm^3. Decide which of these to include in the mean and give your reason in one sentence.",
+      "word_count": 47,
+      "source_sentences": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Diagnose the air bubble error",
+      "content": "3) An air bubble in the burette tip disappears during the first titration; say what this does to the recorded titre and how you would prevent it.",
+      "done_when": "you've said how the titre is affected and written one way to prevent it.",
+      "summary": "An air bubble in the burette tip disappears during the first titration. Say what this does to the recorded titre and how you would prevent it.",
+      "word_count": 27,
+      "source_sentences": [
+        36
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Note the report-writing question set",
+      "content": "Answer:\nQ4 These concern how the report is written.",
+      "done_when": "the answer space is filled and you know what the next questions are about.",
+      "summary": "Write your answer to the previous question in the space. The Q4 questions that follow concern how the report is written.",
+      "word_count": 9,
+      "source_sentences": [
+        37,
+        38
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Choose the section for the explanation",
+      "content": "1) Choose either the Results section or the Discussion section as the place to explain why your value differs from the 5% stated on the bottle and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've named one section and written one sentence justifying it.",
+      "summary": "Choose either the Results section or the Discussion section as the place to explain why your value differs from the 5% stated on the bottle, and justify your choice in one sentence.",
+      "word_count": 34,
+      "source_sentences": [
+        39,
+        40,
+        41
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Correct the draft Method sentence",
+      "content": "2) A draft Method section reads \"Add about 25 ml of vinegar to the flask and add NaOH until it goes pink\"; say what is wrong with this sentence and how you would correct it.",
+      "done_when": "you've said what is wrong and written how you would correct it.",
+      "summary": "A draft Method section reads \"Add about 25 ml of vinegar to the flask and add NaOH until it goes pink\". Say what is wrong with this sentence and how you would correct it.",
+      "word_count": 35,
+      "source_sentences": [
+        39,
+        40,
+        41
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Identify the burette table section",
+      "content": "Answer:\n3) In which section of the report does the table of burette readings belong?\nAnswer:\nQ5: One line each.",
+      "done_when": "you've written the name of one report section.",
+      "summary": "Say in which section of the report the table of burette readings belongs. The Q5 questions that follow need one line each.",
+      "word_count": 20,
+      "source_sentences": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Name the delivery glassware",
+      "content": "Answer:\n1) Name the piece of glassware used to deliver exactly 25.00 cm^3 of solution.\nAnswer:",
+      "done_when": "you've written the name of one piece of glassware.",
+      "summary": "Name the piece of glassware used to deliver exactly 25.00 cm^3 of solution.",
+      "word_count": 16,
+      "source_sentences": [
+        46,
+        47,
+        48,
+        49
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "State the burette reading uncertainty",
+      "content": "Answer:\nAnswer:\n2) State the uncertainty usually quoted for a single reading of a 50 cm^3 class B burette.\nAnswer:",
+      "done_when": "you've written an uncertainty with its unit.",
+      "summary": "State the uncertainty usually quoted for a single reading of a 50 cm^3 class B burette.",
+      "word_count": 20,
+      "source_sentences": [
+        46,
+        47,
+        48,
+        49
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Explain the flask rinsing choice",
+      "content": "Answer:\n3) Why is the conical flask rinsed with deionised water and not with the vinegar solution?\nAnswer:",
+      "done_when": "you've written a reason in the answer space.",
+      "summary": "Explain why the conical flask is rinsed with deionised water and not with the vinegar solution.",
+      "word_count": 18,
+      "source_sentences": [
+        50,
+        51
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "worksheet": "w0037n",
+  "subject": "geography",
+  "template": "instruction_then_table",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the seminar worksheet topic",
+      "content": "Seminar worksheet 4: shoreline management on the Wrenmouth frontage",
+      "done_when": "you can say what this worksheet is about.",
+      "summary": "This is seminar worksheet 4, on shoreline management on the Wrenmouth frontage.",
+      "word_count": 9,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the policy table task",
+      "content": "The Wrenmouth frontage is 9 km of soft coast divided into five policy units. Shoreline management plans in England assign one of four policies to each unit: hold the line, advance the line, managed realignment or no active intervention. For each unit in the table, choose one policy for the next 50 years and justify it in one sentence.\nPolicy unit\nMean recession rate (m per year)\nWhat lies behind the shoreline\nChosen policy\nOne-sentence justification",
+      "done_when": "you can name the four policies and say what to write for each unit.",
+      "summary": "Background:\n\n- The Wrenmouth frontage is 9 km of soft coast divided into five policy units.\n- Shoreline management plans in England assign one of four policies to each unit: hold the line, advance the line, managed realignment or no active intervention.\n\nTask:\n\n- For each unit in the table, choose one policy for the next 50 years and justify it in one sentence.\n\nThe table columns are: policy unit, mean recession rate (m per year), what lies behind the shoreline, chosen policy and one-sentence justification.",
+      "word_count": 76,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Choose policy: town seafront",
+      "content": "The Wrenmouth frontage is 9 km of soft coast divided into five policy units.\n(a) Wrenmouth town seafront\n0.3\n1,900 homes, a sewage pumping station and the A-road",
+      "done_when": "you've named one policy and written one sentence justifying it.",
+      "summary": "Unit (a), Wrenmouth town seafront, has a mean recession rate of 0.3 and has 1,900 homes, a sewage pumping station and the A-road behind it. Fill in a chosen policy and a one-sentence justification for this unit.",
+      "word_count": 28,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Choose policy: cliffs unit",
+      "content": "The Wrenmouth frontage is 9 km of soft coast divided into five policy units.\n(b) Holm Cliffs\n1.8\nGlacial till cliffs, grazing land, 6 static caravans",
+      "done_when": "you've picked a policy for this unit and justified it in one sentence.",
+      "summary": "Unit (b), Holm Cliffs, has a mean recession rate of 1.8 and has glacial till cliffs, grazing land and 6 static caravans behind it. Fill in a chosen policy and a one-sentence justification for this unit.",
+      "word_count": 26,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Choose policy: reclaimed farmland unit",
+      "content": "The Wrenmouth frontage is 9 km of soft coast divided into five policy units.\n(c) The Saltings\n0.9\n140 ha of reclaimed arable land behind a 1950s clay bank",
+      "done_when": "this row has a policy and a one-sentence justification.",
+      "summary": "Unit (c), The Saltings, has a mean recession rate of 0.9 and has 140 ha of reclaimed arable land behind a 1950s clay bank. Fill in a chosen policy and a one-sentence justification for this unit.",
+      "word_count": 29,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Choose policy: shingle spit unit",
+      "content": "The Wrenmouth frontage is 9 km of soft coast divided into five policy units.\n(d) Tern Spit\nAccreting at 0.4\nShingle spit, little tern colony, no buildings",
+      "done_when": "you've written a policy and one justifying sentence for the spit.",
+      "summary": "Unit (d), Tern Spit, is accreting at 0.4 and is a shingle spit with a little tern colony and no buildings. Fill in a chosen policy and a one-sentence justification for this unit.",
+      "word_count": 27,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Choose policy: estuary harbour unit",
+      "content": "The Wrenmouth frontage is 9 km of soft coast divided into five policy units.\n(e) Estuary mouth, north bank\n0.5\nSmall harbour, 40 moorings, a listed lifeboat station",
+      "done_when": "you've written a policy and one justifying sentence for the estuary unit.",
+      "summary": "Unit (e), Estuary mouth, north bank, has a mean recession rate of 0.5 and has a small harbour, 40 moorings and a listed lifeboat station behind it. Fill in a chosen policy and a one-sentence justification for this unit.",
+      "word_count": 28,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Note the prose answer rules",
+      "content": "Answer in continuous prose. Use the sediment cell concept where it is relevant, and refer to units by their letters.",
+      "done_when": "you can state the three rules for these answers.",
+      "summary": "- Answer in continuous prose.\n- Use the sediment cell concept where it is relevant.\n- Refer to units by their letters.",
+      "word_count": 20,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Draft the seawall sediment paragraph",
+      "content": "(a) Write a paragraph of 180 to 220 words explaining how holding the line at unit (a) with a concrete seawall could alter the sediment budget of units (b) and (d).",
+      "done_when": "you've written one paragraph of 180 to 220 words.",
+      "summary": "- Write a paragraph of 180 to 220 words.\n- Explain how holding the line at unit (a) with a concrete seawall could alter the sediment budget of units (b) and (d).",
+      "word_count": 31,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 9.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Draft the costs and gains paragraph",
+      "content": "(b) Write a paragraph of about 150 words on who bears the cost and who gains when a policy of no active intervention is adopted for a unit containing privately owned land.",
+      "done_when": "you've written about 150 words covering both who pays and who gains.",
+      "summary": "- Write a paragraph of about 150 words.\n- Cover who bears the cost and who gains when a policy of no active intervention is adopted for a unit containing privately owned land.",
+      "word_count": 32,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 8.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Define coastal squeeze",
+      "content": "(c) In one sentence, state what is meant by coastal squeeze.",
+      "done_when": "you've written a one-sentence definition.",
+      "summary": "In one sentence, state what is meant by coastal squeeze.",
+      "word_count": 11,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate and rank option ratios",
+      "content": "Four options for unit (c) have been costed over a 100-year appraisal period, with all figures as present values in millions of pounds. Calculate the benefit-cost ratio for each option to two decimal places and then rank the options from 1 (best ratio)",
+      "done_when": "every option has a ratio to two decimal places and a rank.",
+      "summary": "- Four options for unit (c) have been costed over a 100-year appraisal period, with all figures as present values in millions of pounds.\n- Calculate the benefit-cost ratio for each option to two decimal places.\n- Then rank the options from 1 (best ratio).",
+      "word_count": 43,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "definition",
+      "title": "Note the realignment definition",
+      "content": "to 4.\nManaged realignment here means breaching the clay bank to create roughly 110 ha of saltmarsh and building a shorter set-back bank inland.",
+      "done_when": "you can explain what managed realignment involves here in your own words.",
+      "summary": "The ranking of the options runs to 4.\n\nHere, managed realignment means breaching the clay bank to create roughly 110 ha of saltmarsh and building a shorter set-back bank inland.",
+      "word_count": 24,
+      "source_sentences": [
+        15,
+        16
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Calculate ratio: raised clay bank",
+      "content": "Appraising the options for The Saltings (fill in: Benefit-cost ratio, Rank)\nOption: Hold the line by raising the clay bank 1.2 m\nPresent value of costs: 14.2\nPresent value of benefits: 19.9",
+      "done_when": "you've written a ratio and a rank for this option.",
+      "summary": "For the option of holding the line by raising the clay bank 1.2 m, fill in the benefit-cost ratio and rank. Present value of costs is 14.2 and present value of benefits is 19.9.",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Calculate ratio: rock revetment option",
+      "content": "Appraising the options for The Saltings (fill in: Benefit-cost ratio, Rank)\nOption: Advance the line with a rock revetment and beach recharge\nPresent value of costs: 31.5\nPresent value of benefits: 22.1",
+      "done_when": "this option's ratio and rank are both filled in.",
+      "summary": "For the option of advancing the line with a rock revetment and beach recharge, fill in the benefit-cost ratio and rank. Present value of costs is 31.5 and present value of benefits is 22.1.",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Calculate ratio: realignment option",
+      "content": "Appraising the options for The Saltings (fill in: Benefit-cost ratio, Rank)\nOption: Managed realignment\nPresent value of costs: 6.8\nPresent value of benefits: 15.0",
+      "done_when": "you've filled in the ratio and rank for managed realignment.",
+      "summary": "For the managed realignment option, fill in the benefit-cost ratio and rank. Present value of costs is 6.8 and present value of benefits is 15.0.",
+      "word_count": 24,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Calculate ratio: do-nothing option",
+      "content": "Appraising the options for The Saltings (fill in: Benefit-cost ratio, Rank)\nOption: No active intervention\nPresent value of costs: 0.4\nPresent value of benefits: 0.6",
+      "done_when": "you've filled in the ratio and rank for no active intervention.",
+      "summary": "For the option of no active intervention, fill in the benefit-cost ratio and rank. Present value of costs is 0.4 and present value of benefits is 0.6.",
+      "word_count": 25,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Recommend an option to committee",
+      "content": "(a) Choose the option you would recommend to the regional flood and coastal committee and justify it in one sentence.",
+      "done_when": "you've named one option and written one sentence justifying it.",
+      "summary": "Choose the option you would recommend to the regional flood and coastal committee and justify it in one sentence.",
+      "word_count": 20,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Draft the saltmarsh benefit paragraph",
+      "content": "(b) Write a paragraph of 120 to 150 words on one benefit of the new saltmarsh that is difficult to value in money and how an appraisal might still take it into account.",
+      "done_when": "you've written 120 to 150 words on one benefit and how to account for it.",
+      "summary": "- Write a paragraph of 120 to 150 words.\n- Cover one benefit of the new saltmarsh that is difficult to value in money.\n- Say how an appraisal might still take it into account.",
+      "word_count": 33,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Explain a possible funding barrier",
+      "content": "(c) State one reason why the option with the best ratio might still not be funded.",
+      "done_when": "you've written one reason.",
+      "summary": "State one reason why the option with the best ratio might still not be funded.",
+      "word_count": 16,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

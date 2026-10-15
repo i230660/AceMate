@@ -1,0 +1,149 @@
+[
+ {
+  "title": "Note the scheduler report details",
+  "summary": "Team report on kernel scheduler design, worth 30% of the final grade.\n\n- Due Friday 5 December, 17:00; late work loses 10% per 24 hours.\n- One PDF, maximum 25 pages, to the course site, Assessments tab.\n- Teams of four, working over five weeks.\n- Graded on correctness, analysis, clarity and teamwork evidence.",
+  "done_when": "you can name the deadline, the format and where to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the scheduler design description",
+  "summary": "Hand in a 6-page description of your scheduler design.",
+  "done_when": "your 6-page design description is ready to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Add the process state diagram",
+  "summary": "Include a state diagram of process states, with a condition on every transition.",
+  "done_when": "your diagram shows the process states with a condition on every transition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the waiting times spreadsheet",
+  "summary": "Hand in a spreadsheet of average waiting times for three workloads.",
+  "done_when": "your spreadsheet has average waiting times for all three workloads.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the script and README",
+  "summary": "Hand in a short script, with a README, that reproduces the numbers.",
+  "done_when": "your script and README are ready and reproduce the numbers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the round robin comparison",
+  "summary": "Hand in a 3-page comparison of your scheduler with round robin.",
+  "done_when": "your 3-page comparison is ready to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the team meeting log",
+  "summary": "Hand in the weekly meeting log.",
+  "done_when": "your weekly meeting log is ready to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Add statement, review submission quality",
+  "summary": "Include a signed contribution statement, then compare your work with the table of strong and weak submissions.",
+  "done_when": "you've added the signed statement and checked each component against the table.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Add the contribution statement",
+    "summary": "Include a signed contribution statement.",
+    "done_when": "the signed statement is in your submission."
+   },
+   {
+    "title": "Review strong versus weak submissions",
+    "summary": "Compare each component with the strong and weak versions:\n\n- Design Document: strong states each design choice with a reason; weak describes the code only.\n- Simulation Results: strong has reproducible numbers and clear workloads; weak has a single run and unclear inputs.\n- Analysis: strong compares using metrics and explains the cause; weak says “ours is faster”.\n- Team Log: strong has dated entries naming who did what; weak has one entry written the night before.",
+    "done_when": "you have checked every item on the list."
+   }
+  ]
+ },
+ {
+  "title": "Note what the analysis needs",
+  "summary": "This line introduces the list of what the analysis includes.",
+  "done_when": "you know that a list of analysis contents comes next.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the analysis contents",
+  "summary": "The analysis must include:\n\n- A table of average waiting time, turnaround time and response time.\n- A paragraph explaining the largest difference between schedulers.\n- A stated limitation of your simulation.",
+  "done_when": "your analysis has the table, the paragraph and the limitation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain feedback queue and short jobs",
+  "summary": "Write a paragraph of 150 words explaining why a multilevel feedback queue favours short jobs.",
+  "done_when": "you've written a paragraph of about 150 words giving the reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the first addendum",
+  "summary": "Read Addendum A closely. No written response is needed.",
+  "done_when": "you can explain what Addendum A says in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the round robin claim",
+  "summary": "A team wrote “Round robin is unfair because the quantum is too small.” Identify what is wrong with this analysis and say how to fix it.",
+  "done_when": "you've named the flaw and written how to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the A3 sentence",
+  "summary": "Rewrite the sentence in A3 “Before” and add the metric and the workload it refers to.",
+  "done_when": "your rewritten sentence names a metric and a workload.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Describe and draw the preemption",
+  "summary": "Describe the preemption in your design, then draw the state diagram showing where it occurs.",
+  "done_when": "you've written the description and drawn the diagram.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Describe your design's preemption",
+    "summary": "Describe the preemption in your design.",
+    "done_when": "you've written how preemption works in your design."
+   },
+   {
+    "title": "Draw the preemption state diagram",
+    "summary": "Draw the state diagram showing where the preemption occurs.",
+    "done_when": "your diagram marks where preemption happens."
+   }
+  ]
+ },
+ {
+  "title": "Draft the scheduler evaluation paragraph",
+  "summary": "Scheduler: 4 ms quantum, three queues, quanta doubling each level, boost every 500 ms. Write a paragraph of at least 100 words:\n\n- List workload assumptions.\n- Explain how the boost affects starvation.\n- State your evaluation metric.\n- Give one scenario where it performs worse than round robin.",
+  "done_when": "you've written at least 100 words covering every listed point.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the report before submitting",
+  "summary": "Before handing in, check:\n\n- The report is a single PDF.\n- All team members are named on page 1.\n- The script runs on the lab machines.\n- Every number has a unit.\n- Every claim names a cause.\n- A limitation is stated.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

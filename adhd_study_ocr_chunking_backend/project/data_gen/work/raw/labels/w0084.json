@@ -1,0 +1,107 @@
+[
+ {
+  "title": "Read the project overview",
+  "summary": "Data project replacing the end-of-term statistics test, worth 25% of your MS2 grade.\n\n- Collect your own data from our school and decide whether there is evidence that Year 12 students sleep less on school nights than Year 9 students.\n- You have three weeks, including four timetabled lessons in the computer room.\n- Due Thursday 4 December.",
+  "done_when": "you can explain the project question and name the deadline.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plan the data collection",
+  "summary": "Plan and collect your data:\n\n- Sample 30 students from Year 9 and 30 from Year 12.\n- Ask each: \"How many hours did you sleep last night, to the nearest half hour?\"\n- Collect on a Tuesday, Wednesday or Thursday.\n- Pick each 30 carefully; friends are not a random sample.",
+  "done_when": "you have responses from both year groups collected on a suitable day.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the sampling plan",
+  "summary": "Hand in a short sampling plan that names the method you used (simple random, systematic or stratified) and explains how you carried it out with the year-group registers.",
+  "done_when": "your plan names one method and explains how you applied it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write out the raw data",
+  "summary": "Hand in your raw data for both year groups in a clearly labelled table.",
+  "done_when": "both year groups' data sit in one labelled table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Describe a remaining bias",
+  "summary": "Write one paragraph on a source of bias you could not remove.",
+  "done_when": "you've written one paragraph about one source of bias.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate statistics: pilot then real",
+  "summary": "- Practise by hand, every step shown, on the pilot Year 12 sample: 6.5, 7, 8, 5.5, 7.5, 6, 9, 6.5 hours.\n- Then summarise and compare your two real samples; spreadsheet allowed if you state the formulas used.",
+  "done_when": "the pilot is worked by hand and both real samples are calculated.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the pilot's averages and quartiles",
+  "summary": "Find the mean, median, lower quartile, upper quartile and interquartile range of the pilot sample, with working.",
+  "done_when": "you've written all five statistics with working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the pilot's standard deviation",
+  "summary": "Find the standard deviation of the pilot sample, using the formula with n - 1, with working.",
+  "done_when": "you've written the standard deviation with every step of working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List statistics for real samples",
+  "summary": "Give the same six statistics for each of your real samples, in one summary table.",
+  "done_when": "one table shows all six statistics for both samples.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw the paired box plots",
+  "summary": "Draw two box plots on the same scale, one for each year group, with any outliers identified using the 1.5 x IQR rule.",
+  "done_when": "both plots share one scale and any outliers are marked.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Interpret and check your comparison",
+  "summary": "Interpret what you found and judge how far it can be trusted.\n\n- Write a comparison of the two year groups using both an average and a measure of spread, in the context of sleep.\n- Before handing in, check each sentence against the table; each should look like the strong example.\n\nThe table covers:\n- Comparing averages: give both medians and the difference, and what it means.\n- Comparing spread: compare the IQRs and say what that shows about consistency.\n- Context: turn the difference into something real, such as hours over a school week.\n- Strength of claim: say the samples suggest, not prove; 30 students from one school on one night is limited evidence.\n- Dealing with outliers: name the outlier and explain why the median is used; do not delete it.",
+  "done_when": "every sentence of your comparison matches the strong column.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the written comparison",
+  "summary": "Hand in a written comparison of 150 to 200 words.",
+  "done_when": "you've written a comparison of 150 to 200 words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List two method limitations",
+  "summary": "List two limitations of your method, each with a realistic improvement.",
+  "done_when": "you've listed two limitations, each paired with an improvement.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer the project question",
+  "summary": "Give a one-sentence answer to the project question.",
+  "done_when": "you've written one sentence that answers the question.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and marks",
+  "summary": "- Written parts (sampling plan, bias paragraph, comparison and limitations): 800 to 1,000 words; tables, working and plots not counted.\n- Submit one document, as a PDF or on paper in a plastic wallet; pilot calculations may be handwritten and scanned.\n- Electronic copies: MS2_Sleep_Surname_Firstname.pdf, uploaded to the MS2 project folder by 4:00 pm on the due date.\n- Late without an agreed extension: capped at 20 marks out of 40.\n- Quoted published sleep figures need organisation, year and where found; unreferenced statistics are ignored.\n- No student names in raw data; number the responses 1 to 30.\n\nMarks (total 40):\n- Sampling method: appropriate, clearly described, random (6)\n- Pilot calculations: correct, every step shown (8)\n- Summary statistics: accurate, with units (6)\n- Box plots: common scale, labelled, outliers treated correctly (6)\n- Comparison: an average and a measure of spread, in context (8)\n- Limitations: specific to this project (4)\n- Presentation and statistical vocabulary (2)",
+  "done_when": "you can name the word limit, the deadline time and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,265 @@
+{
+  "worksheet": "w0109",
+  "subject": "economics",
+  "template": "numbered_paren",
+  "split": "test",
+  "hard_cases": [
+    "instruction_separated_from_table"
+  ],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note which payoff table applies",
+      "content": "For every part of question 3, use the pricing-game payoff table printed after the answers to question 2.",
+      "done_when": "you can say which table question 3 uses and where it is printed.",
+      "summary": "For every part of question 3, use the pricing-game payoff table printed after the answers to question 2.",
+      "word_count": 18,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Define the concentration index",
+      "content": "Payoffs are annual profits in millions of pounds, with Firm A's profit listed first in each cell.\n1) Define the Herfindahl-Hirschman Index in one line.\nModel answer: The sum of the squared market shares of all firms in a market, which lies between near 0 and 10,000 when shares are measured in percent.",
+      "done_when": "you've written a one-line definition and compared it with the model answer.",
+      "summary": "Define the Herfindahl-Hirschman Index in one line, then compare your line with the model answer.",
+      "word_count": 53,
+      "source_sentences": [
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the duopoly setup",
+      "content": "Payoffs are annual profits in millions of pounds, with Firm A's profit listed first in each cell.\n2) Two firms sell an identical product. Inverse demand is P = 120 - Q, where Q = q1 + q2, and each firm has constant marginal cost of 30 with no fixed cost.",
+      "done_when": "you can explain the demand and cost setup in your own words.",
+      "summary": "Read the setup for question 2: two firms sell an identical product, inverse demand is P = 120 - Q where Q = q1 + q2, and each firm has constant marginal cost of 30 with no fixed cost.",
+      "word_count": 51,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Derive the reaction curve",
+      "content": "Payoffs are annual profits in millions of pounds, with Firm A's profit listed first in each cell.\n(a) Derive firm 1's best-response function.\nModel answer: Profit for firm 1 is (120 - q1 - q2 - 30) q1. The first-order condition is 90 - 2 q1 - q2 = 0, so q1 = 45 - q2 / 2.",
+      "done_when": "you've written the function with your working and compared it with the model answer.",
+      "summary": "Derive firm 1's best-response function, then check your working against the model answer.",
+      "word_count": 58,
+      "source_sentences": [
+        9,
+        10,
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Calculate the Cournot outcome",
+      "content": "Payoffs are annual profits in millions of pounds, with Firm A's profit listed first in each cell.\n(b) Find the Cournot equilibrium quantities, the market price and each firm's profit.\nModel answer: By symmetry q = 45 - q / 2, so q1 = q2 = 30 and Q = 60. Price is 120 - 60 = 60. Profit per firm is (60 - 30) x 30 = 900.",
+      "done_when": "you've written the quantities, the price and the profit with working shown.",
+      "summary": "Find the Cournot equilibrium quantities, the market price and each firm's profit, then check your working against the model answer.",
+      "word_count": 69,
+      "source_sentences": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Calculate the collusive outcome",
+      "content": "Payoffs are annual profits in millions of pounds, with Firm A's profit listed first in each cell.\n(c) Find the joint-profit-maximising output and each firm's profit if they split it equally.\nModel answer: A monopolist sets marginal revenue 120 - 2Q equal to 30, so Q = 45 and P = 75. Total profit is 45 x 45 = 2,025, or 1,012.50 each with 22.5 units each.",
+      "done_when": "you've written the output and the profit per firm with working shown.",
+      "summary": "Find the joint-profit-maximising output and each firm's profit if they split it equally, then check your working against the model answer.",
+      "word_count": 67,
+      "source_sentences": [
+        16,
+        17,
+        18
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Read payoffs: A prices high",
+      "content": "Pricing game\nStrategy: Firm A: High price\nFirm B: High price: 10, 10\nFirm B: Low price: 2, 14",
+      "done_when": "you can say what each firm earns in both cells of this row.",
+      "summary": "Read this row of the pricing game: when Firm A sets a high price, the payoffs are 10, 10 if Firm B sets a high price and 2, 14 if Firm B sets a low price.",
+      "word_count": 19,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Read payoffs: A prices low",
+      "content": "Pricing game\nStrategy: Firm A: Low price\nFirm B: High price: 14, 2\nFirm B: Low price: 5, 5",
+      "done_when": "you can say what each firm earns in both cells of this row.",
+      "summary": "Read this row of the pricing game: when Firm A sets a low price, the payoffs are 14, 2 if Firm B sets a high price and 5, 5 if Firm B sets a low price.",
+      "word_count": 19,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Read the price-choice setup",
+      "content": "3) The two firms now choose between a high and a low price each year.",
+      "done_when": "you can explain the choice each firm makes every year.",
+      "summary": "Read the setup for question 3: the two firms now choose between a high and a low price each year.",
+      "word_count": 15,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Identify the single-play equilibrium",
+      "content": "(a) State the Nash equilibrium of the one-shot game.\nModel answer: (Low, Low) with payoffs of 5 each, because Low is a dominant strategy for both firms (14 > 10 and 5 > 2).",
+      "done_when": "you've written the equilibrium and a reason for it.",
+      "summary": "State the Nash equilibrium of the one-shot game, then compare with the model answer.",
+      "word_count": 34,
+      "source_sentences": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Calculate the critical discount factor",
+      "content": "(b) Under a grim trigger strategy in the infinitely repeated game, find the smallest discount factor that sustains (High, High).\nModel answer: Cooperation is worth 10 / (1 - d). Deviation is worth 14 + 5d / (1 - d). Cooperation holds when 10 >= 14 (1 - d) + 5d, that is 9d >= 4, so d >= 4/9, about 0.44.",
+      "done_when": "you've written the condition on the discount factor with working shown.",
+      "summary": "Under a grim trigger strategy in the infinitely repeated game, find the smallest discount factor that sustains (High, High), then check your working against the model answer.",
+      "word_count": 62,
+      "source_sentences": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Choose what weakens collusion",
+      "content": "(c) Choose one: which change makes collusion harder to sustain, a rise in the number of firms from 2 to 5, or a move from annual to monthly publication of prices? Justify your choice in one sentence.\nModel answer: The rise in the number of firms, because each firm's share of collusive profit shrinks while the one-period gain from undercutting grows, which raises the critical discount factor, whereas faster price observation shortens the period in which a cheat can profit.",
+      "done_when": "you've named one change and written one sentence justifying it.",
+      "summary": "Choose which change makes collusion harder to sustain: a rise in the number of firms from 2 to 5, or a move from annual to monthly publication of prices. Justify your choice in one sentence, then compare with the model answer.",
+      "word_count": 80,
+      "source_sentences": [
+        27,
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Draft the Bertrand paragraph",
+      "content": "4) Write a paragraph of 120 to 150 words explaining the Bertrand paradox and naming one assumption whose relaxation restores positive price-cost margins.\nModel answer: In the Bertrand model two firms with identical constant marginal cost sell a homogeneous product and compete by setting prices. Consumers buy from the cheaper firm, so any price above marginal cost invites the rival to undercut by a tiny amount and capture the whole market. The only pair of prices from which neither firm wishes to deviate is price equal to marginal cost for both, giving zero economic profit. The paradox is that two firms are enough to reproduce the perfectly competitive outcome, which sits badly with evidence that concentrated industries earn margins. Relaxing homogeneity resolves it: with differentiated products, as in the Hotelling line, a firm that raises its price loses only some customers, so equilibrium prices exceed marginal cost. Capacity constraints, following Kreps and Scheinkman, have a similar effect.",
+      "done_when": "you've written 120 to 150 words that explain the paradox and name one assumption.",
+      "summary": "- Write a paragraph of 120 to 150 words.\n- Explain the Bertrand paradox.\n- Name one assumption whose relaxation restores positive price-cost margins.\n- Compare your paragraph with the model answer.",
+      "word_count": 157,
+      "source_sentences": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "question",
+      "title": "Describe the leniency offer",
+      "content": "5) In one line, what does a cartel leniency programme offer?\nModel answer: Full or partial immunity from fines to the first cartel member that reports the agreement and cooperates with the competition authority.",
+      "done_when": "you've written one line and compared it with the model answer.",
+      "summary": "Say in one line what a cartel leniency programme offers, then compare with the model answer.",
+      "word_count": 34,
+      "source_sentences": [
+        37,
+        38
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

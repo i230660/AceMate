@@ -1,0 +1,65 @@
+[
+ {
+  "title": "Read the Experiment 4 background",
+  "summary": "Preparation sheet for the Experiment 4 report (standardisation of sodium hydroxide); the report counts for 5% of the laboratory mark. Nothing in this section needs an answer.\n\n- NaOH concentration is found by titrating against a primary standard: potassium hydrogen phthalate (KHP, molar mass 204.22 g/mol), reacting 1:1 with NaOH.\n- Indicator: phenolphthalein; the end point is the first faint pink lasting 30 seconds.\n- The sheet practises the calculations and reporting decisions for your Results and Discussion sections.",
+  "done_when": "you can explain why NaOH must be standardised and how the end point is recognised.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate NaOH concentration per run",
+  "summary": "For each run in the table, calculate the concentration of the NaOH solution in mol/L to four significant figures, showing each step on the lines below the table.\n\nThe table gives, for runs 1 to 4, the mass of KHP (g) and the initial and final burette readings (mL).",
+  "done_when": "every run has a concentration to four significant figures with its steps shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Show the concentration working",
+  "summary": "Write your working for the concentration calculations in this space.",
+  "done_when": "your working for every run is written out.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate mean of kept runs",
+  "summary": "Calculate the mean concentration from the runs you decide to keep, showing which runs were used.",
+  "done_when": "you've written the mean and listed the runs it uses.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose reporting options with reasons",
+  "summary": "For each case, choose A or B with a one-sentence reason.\n\n- One run well below the other three: include in the mean, or exclude and explain in the Discussion.\n- Weak acid, strong base indicator: phenolphthalein (pH 8.2 to 10.0) or methyl orange (pH 3.1 to 4.4).\n- Agreement between runs: range of titres, or standard deviation and relative standard deviation.\n- 50 mL burette graduated in 0.1 mL: read to nearest 0.1 mL, or 0.05 mL or better.\n- Raw burette readings: Results table, or appendix only.",
+  "done_when": "every case has A or B chosen with one sentence of reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate percentage uncertainties",
+  "summary": "For each measurement, calculate the percentage uncertainty to two significant figures, showing the division:\n\n- Mass of KHP by difference: 0.5105 g, uncertainty 0.0002 g.\n- Titre from two burette readings: 24.85 mL, uncertainty 0.10 mL.\n- Volume of 250 mL volumetric flask: 250.0 mL, uncertainty 0.15 mL.",
+  "done_when": "every measurement has a percentage uncertainty with its division shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Show the uncertainty working",
+  "summary": "Write your working for the percentage uncertainty calculations in this space.",
+  "done_when": "your working for every measurement is written out.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the largest uncertainty source",
+  "summary": "State which of the three measurements contributes most to the uncertainty in the final concentration.",
+  "done_when": "you've named one of the measurements.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check attachments and upload rules",
+  "summary": "Attach:\n- Lab notebook data sheet signed by your demonstrator on the day; without it, returned unmarked.\n- Results table laid out like S1.\n- One worked sample calculation for run 1.\n- Percentage uncertainty table.\n- Discussion of 250 to 300 words, including your decision on the outlying run.\n\nUpload one PDF to Experiment 4 on CHEM1011 Moodle by 17:00 on the Friday of the week after your lab.",
+  "done_when": "you can name the deadline and every item to attach.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

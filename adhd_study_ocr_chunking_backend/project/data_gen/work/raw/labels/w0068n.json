@@ -1,0 +1,163 @@
+[
+ {
+  "title": "Read the table task",
+  "summary": "Each row of the table at the bottom of the page gives a sentence from a student essay on whether the voting age should be lowered to 16. Name the slip in the second column and write a polished version in the third.",
+  "done_when": "you can explain what goes in the second and third columns.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the style notes first",
+  "summary": "- Keep the writer's meaning and do not add new evidence.\n- Part (a): read the notes first; there is nothing to write for this part.",
+  "done_when": "you can state the rule for polishing and know part (a) is reading only.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Learn three common sentence slips",
+  "summary": "- Comma splice: two complete sentences joined by only a comma. Fix with a full stop, semicolon or conjunction.\n- Dangling modifier: an opening phrase not attached to the subject after it.\n- Vague pronoun: \"this\", \"it\" or \"they\" with no clear noun behind it.",
+  "done_when": "you can explain each of the three slips in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the hedging rule",
+  "summary": "Hedging is useful once. Stacked hedges such as \"it could perhaps possibly be argued\" make the writer sound unsure of everything.",
+  "done_when": "you can explain in your own words why stacked hedges weaken writing.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the register rule",
+  "summary": "Formal register avoids contractions, slang and direct address to the reader.",
+  "done_when": "you can name the three things formal register avoids.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the overgeneralisation warning",
+  "summary": "A claim about \"everyone\" or \"no one\" is almost always false and is easy for a marker to challenge.",
+  "done_when": "you can explain in your own words why sweeping claims are risky.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Apply the checklist to your essay",
+  "summary": "Part (b): use the checklist below on your own most recent essay. Tick mentally; you do not hand this part in.",
+  "done_when": "you have your most recent essay ready to check against the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your opening sentence",
+  "summary": "Feature: opening sentence. A weaker essay begins \"Since the dawn of time\" or with a dictionary definition; a stronger essay begins with the issue and the writer's position.",
+  "done_when": "you have checked how your own essay opens.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your use of evidence",
+  "summary": "Feature: evidence. A weaker essay says \"Studies show\" with no study named; a stronger essay names the source, such as the 2014 Scottish referendum turnout figures.",
+  "done_when": "you have checked whether your essay names its sources.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check how paragraphs end",
+  "summary": "Feature: paragraph endings. A weaker essay stops on a quotation; a stronger essay ends with the writer's own comment linking back to the question.",
+  "done_when": "you have checked the last sentence of each paragraph in your essay.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check for an opposing view",
+  "summary": "Feature: counter-argument. In a weaker essay it is missing or mocked; in a stronger essay it is stated fairly and then answered.",
+  "done_when": "you have checked how your essay handles an opposing view.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your closing paragraph",
+  "summary": "Feature: conclusion. A weaker essay repeats the introduction word for word; a stronger essay weighs the points and reaches a judgement.",
+  "done_when": "you have checked what your essay's ending does.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the voting paragraph",
+  "summary": "Part (c): rewrite the paragraph that follows so that it would earn a top-band mark for style.",
+  "done_when": "you've written a full rewritten version of the paragraph.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the rewrite requirements",
+  "summary": "Your version must:\n- Be 70 to 90 words.\n- Open with a topic sentence stating a clear position.\n- Keep the 2014 Scottish independence referendum reference (16- and 17-year-olds voting).\n- Use no contractions, rhetorical questions or first-person pronouns.\n- End by linking back to the essay question, not on the evidence.",
+  "done_when": "you can list the word range and the other rules your rewrite must meet.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the original's first sentence",
+  "summary": "Read the opening of the original paragraph, which says informally that 16 year olds should vote and asks a rhetorical question.",
+  "done_when": "you can say what is informal about this opening sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare original and model rewrite",
+  "summary": "Read the rest of the original paragraph, which mentions Scotland in 2014, jobs and tax, and adults who do not vote. Then read the model rewrite, which opens with a clear position, uses the 2014 Scottish independence referendum in which 16- and 17-year-olds voted, adds the point about paid work and taxation, and ends by linking back to lowering the voting age to 16.",
+  "done_when": "you have compared your rewrite with the model and can say how they differ.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Polish sentence: asking young people",
+  "summary": "Name the slip in the draft sentence about young people caring about politics and write a polished version. The answer key gives the slip as a comma splice and a polished version that uses a semicolon.",
+  "done_when": "you've named the slip and written a polished version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Polish sentence: leaving school rule",
+  "summary": "Name the slip in the draft sentence about leaving school and working full time after turning 16, and write a polished version. The answer key gives the slip as a dangling modifier and direct address, and a polished version whose subject is a person.",
+  "done_when": "you've named the slip and written a polished version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Polish sentence: youth turnout",
+  "summary": "Name the slip in the draft sentence about low turnout among 18 to 24 year olds and write a polished version. The answer key gives the slip as a vague pronoun and a polished version that says what the low turnout suggests.",
+  "done_when": "you've named the slip and written a polished version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Polish sentence: immature teenagers",
+  "summary": "Name the slip in the draft sentence about some teenagers being immature and write a polished version. The answer key gives the slip as stacked hedging and a polished version with a single hedge.",
+  "done_when": "you've named the slip and written a polished version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Polish sentence: politicians and teenagers",
+  "summary": "Name the slip in the draft sentence about politicians ignoring teenagers and write a polished version. The answer key gives the slip as overgeneralisation and a polished version that makes a narrower claim about those who cannot vote.",
+  "done_when": "you've named the slip and written a polished version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Polish sentence: lowering the age",
+  "summary": "Name the slip in the draft sentence about lowering the age not fixing everything and write a polished version. The answer key gives the slip as informal register and a polished version in formal wording.",
+  "done_when": "you've named the slip and written a polished version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Polish sentence: citizenship teaching",
+  "summary": "Name the slip in the draft sentence about schools not teaching enough citizenship and write a polished version. The answer key gives the slip as redundant phrasing and a shorter polished version.",
+  "done_when": "you've named the slip and written a polished version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

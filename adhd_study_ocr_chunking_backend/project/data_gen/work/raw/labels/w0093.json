@@ -1,0 +1,114 @@
+[
+ {
+  "title": "Read the wage project background",
+  "summary": "Individual project: evaluate a regional minimum wage increase. Worth 40% of the module mark; due 16:00 on Friday 4 December 2026.\n\n- In April 2024 Northmere raised its hourly minimum wage from 10.40 to 12.00 (about 15.4%); neighbouring Sandwell stayed at 10.40.\n- Data: northmere_panel.csv, a quarterly panel of 1,860 fast-food and retail establishments, 2022 Q1 to 2025 Q4, with full-time-equivalent employment, average hourly pay, weekly hours and closures.\n- Find which the data support, the competitive model (lower employment) or monopsony (flat or rising), and how confident a policymaker should be.\n- Regions and data are constructed for teaching; do not look for published estimates.",
+  "done_when": "you can explain the policy change, the dataset and your job in your own words, and name the deadline.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note why bindingness comes first",
+  "summary": "Before estimating anything, show that the increase actually bound. A wage floor almost nobody was paid below cannot be expected to move employment, and the reader needs to see this before any regression.",
+  "done_when": "you can explain in your own words why this check comes before the regression.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build the summary statistics table",
+  "summary": "Produce a table of summary statistics for both regions, before and after April 2024, covering employment, hourly pay and weekly hours.",
+  "done_when": "you have one table showing all three variables for both regions in both periods.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot the below-floor worker share",
+  "summary": "Make a figure showing the share of workers paid below 12.00 in each region in 2023 Q4.",
+  "done_when": "you have one figure showing the share for each region.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the binding-policy paragraph",
+  "summary": "Write a paragraph of no more than 200 words stating whether the policy was binding, and for which type of establishment.",
+  "done_when": "you've written one paragraph within the word limit that gives a verdict and names an establishment type.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Estimate the difference-in-differences model",
+  "summary": "- Estimate a difference-in-differences model with establishment and quarter fixed effects.\n- Cluster standard errors at the local-authority level (there are 42 local authorities).\n- The identifying assumption is parallel trends: without the policy, employment in Northmere would have moved as it did in Sandwell.\n- You must test this assumption, not merely state it.",
+  "done_when": "your model runs with both fixed effects and clustered errors, and you know how you will test parallel trends.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build the three-specification regression table",
+  "summary": "Produce a regression table with three specifications: baseline, with establishment controls, and with region-specific linear trends.",
+  "done_when": "your table has one column for each of the three specifications.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot the event study",
+  "summary": "Make an event-study plot with coefficients for 8 quarters before and 7 quarters after the increase, with 95% confidence intervals.",
+  "done_when": "your plot shows every pre and post coefficient with its confidence interval.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the comparison group",
+  "summary": "Choose one comparison group, either all Sandwell establishments or only those within 25 km of the regional border, and justify your choice in one sentence.",
+  "done_when": "you've named one comparison group and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the employment elasticity",
+  "summary": "Work out the implied elasticity of employment with respect to the minimum wage, showing every step of the calculation.",
+  "done_when": "you've written the elasticity with every step of working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the robustness task overview",
+  "summary": "Probe your result, then explain it to a non-economist.\n\n- Before the final policy note, check each draft element against the strong and weak descriptions in the comparison table at the end of this task; revise any in the weak column.",
+  "done_when": "you can explain what this task asks for and how you will use the comparison table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run the placebo test",
+  "summary": "Run one placebo test that assigns a false treatment date of 2023 Q2 and report the estimated effect.",
+  "done_when": "you've run the placebo test and reported its estimated effect.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Redo the estimate using hours",
+  "summary": "Run one re-estimate using hours worked instead of headcount as the outcome.",
+  "done_when": "you have a second estimate with hours worked as the outcome.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the Low Pay Board note",
+  "summary": "Write a policy note of 400 words addressed to the Northmere Low Pay Board, recommending whether to proceed with a further rise to 13.00.",
+  "done_when": "you've written a note of the required length that ends in a recommendation on the further rise.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare your note with the table",
+  "summary": "The Board reads many such notes and none of its members is an econometrician.\n\n- Tables: no more than four columns.\n- Translate coefficients into jobs.\n\nCheck the note against the strong column:\n- Headline finding: effect in jobs per 100 workers with its confidence interval\n- Treatment of uncertainty: say what result would change the recommendation\n- Use of robustness checks: explain what the placebo and hours results add\n- Recommendation: one clear recommendation tied to the evidence",
+  "done_when": "you have checked every element of your note against the strong and weak descriptions.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the submission and marking rules",
+  "summary": "- Main report: at most 3,000 words, excluding tables, figures, references and code appendix; the 400-word policy note counts. More than 10% over loses 5 marks.\n- Submit two files through the ECON3420 Turnitin link on the module page: the report as ECON3420_candidatenumber_report.pdf and your Stata do-file or R script as ECON3420_candidatenumber_code.\n- Candidate number, not name, in file names and document header.\n- Harvard referencing, full reference list; cite the source of any command or package outside base Stata or R.\n- Late: 5 marks lost per working day up to five days, then zero.\n- Extension requests: School office, not the module leader, before the deadline.\n\nMarking:\n- Identification and econometric method: 35%\n- Tables and figures: 20%\n- Interpretation: 25%\n- Policy note: 15%\n- Referencing, reproducibility and organisation: 5%\n- Above 70 needs credible discussion of at least one threat to identification the robustness checks do not resolve.",
+  "done_when": "you can name the word limit, the two files to hand in and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

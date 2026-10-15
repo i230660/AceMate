@@ -1,0 +1,44 @@
+[
+ {
+  "title": "Read the eDNA project background",
+  "summary": "Design, critique and report an eDNA survey of a lowland river catchment.\n\n- Read the supplied review by Taberlet et al. (2018) before starting; no written response is needed.",
+  "done_when": "you can explain what eDNA sampling is and what the project asks for in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Design the river sampling plan",
+  "summary": "Design a sampling plan for six sites along a 20 km river. Take into account:\n\n- flow direction\n- seasonal timing\n- replicate numbers\n- contamination controls",
+  "done_when": "you've written a plan that covers every listed factor.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw the site map and table",
+  "summary": "- Produce a map of the six sites.\n- Produce a table of replicates and controls.\n- Compare your work with the model answer.\n- Use the criteria table to check your own report before you submit.",
+  "done_when": "you've made the map and the table and compared them with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the colleague's sampling protocol",
+  "summary": "A colleague plans to reuse unbleached sampling bottles between sites and to store filters at room temperature for a week. Identify what is wrong or risky and say how to fix it.",
+  "done_when": "you've named each risk and written how to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List risks and correct protocol",
+  "summary": "- Produce a short list of risks.\n- Produce a corrected protocol.\n- Compare both with the model answer.",
+  "done_when": "you've written the list of risks and the corrected protocol.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note report rules and criteria",
+  "summary": "- Maximum 2,500 words excluding references.\n- Name the file Surname_eDNA_Project.pdf.\n- Harvard referencing, minimum eight peer-reviewed sources.\n- Graded on sampling design, contamination control, accuracy of interpretation and clarity of presentation.\n- Strong reports give blank results, detection per replicate and per site, and discuss false negatives and positives.",
+  "done_when": "you can name the word limit, the file name and what the report is graded on.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

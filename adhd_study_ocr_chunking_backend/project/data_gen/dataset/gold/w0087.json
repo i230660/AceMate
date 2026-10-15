@@ -1,0 +1,440 @@
+{
+  "worksheet": "w0087",
+  "subject": "chemistry lab reports",
+  "template": "instruction_inside_table",
+  "split": "train",
+  "hard_cases": [
+    "two_deliverables_one_sentence",
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the write-up introduction",
+      "content": "Last week you measured how the concentration of sodium thiosulfate affects the rate of its reaction with dilute hydrochloric acid. You timed how long it took for a black cross under the flask to disappear as sulfur formed. This sheet is about turning those results into a good write-up. Finish it for homework and bring it on Monday.",
+      "done_when": "you can say what the sheet is for and when it is due.",
+      "summary": "- Last week you measured how the concentration of sodium thiosulfate affects the rate of its reaction with dilute hydrochloric acid, by timing how long a black cross under the flask took to disappear as sulfur formed.\n- This sheet is about turning those results into a good write-up.\n- Finish it for homework and bring it on Monday.",
+      "word_count": 58,
+      "source_sentences": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Rewrite the student's aim",
+      "content": "Part of report What a student wrote Your improved version For each row below, read what the student wrote, then write a corrected and more precise version in the third column. The first three rows need one output each; rows (d) and (e) ask for two things.\n(a) Aim\nTo see what happens with the acid.",
+      "done_when": "you've written one improved aim in the third column.",
+      "summary": "Read the student's aim, \"To see what happens with the acid\", and write a corrected and more precise version in the third column.",
+      "word_count": 56,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Rewrite the student's hypothesis",
+      "content": "Part of report What a student wrote Your improved version For each row below, read what the student wrote, then write a corrected and more precise version in the third column.\n(b) Hypothesis\nIt will go faster.",
+      "done_when": "you've written one improved hypothesis in the third column.",
+      "summary": "Read the student's hypothesis, \"It will go faster\", and write a corrected and more precise version in the third column.",
+      "word_count": 37,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Rewrite the vague method step",
+      "content": "Part of report What a student wrote Your improved version For each row below, read what the student wrote, then write a corrected and more precise version in the third column.\n(c) Method step\nWe put some thiosulfate in and added acid and timed it.",
+      "done_when": "you've written one improved method step in the third column.",
+      "summary": "Read the student's method step about putting some thiosulfate in, adding acid and timing it, and write a corrected and more precise version in the third column.",
+      "word_count": 45,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Rewrite the table's title",
+      "content": "Part of report What a student wrote Your improved version For each row below, read what the student wrote, then write a corrected and more precise version in the third column.\n(d) Results heading\n\"Table\" (rewrite the title.",
+      "done_when": "you've written one precise title for the results table.",
+      "summary": "The student's results heading was just \"Table\". Rewrite the title in the third column.",
+      "word_count": 38,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "List headings with units",
+      "content": "Part of report What a student wrote Your improved version For each row below, read what the student wrote, then write a corrected and more precise version in the third column.\nList the column headings with units)",
+      "done_when": "every column heading is written with its unit.",
+      "summary": "List the column headings for the results table, with units.",
+      "word_count": 37,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Rewrite the vague conclusion",
+      "content": "Part of report What a student wrote Your improved version For each row below, read what the student wrote, then write a corrected and more precise version in the third column.\n(e) Conclusion\n\"It went quicker when stronger, human error affected it\" (rewrite the conclusion.",
+      "done_when": "you've written one corrected, more precise conclusion.",
+      "summary": "The student's conclusion said it went quicker when stronger and that human error affected it. Rewrite the conclusion in the third column.",
+      "word_count": 45,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Identify one source of error",
+      "content": "Part of report What a student wrote Your improved version For each row below, read what the student wrote, then write a corrected and more precise version in the third column.\nName one specific source of error)",
+      "done_when": "you've named one specific source of error.",
+      "summary": "Name one specific source of error in the experiment.",
+      "word_count": 37,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Read the results table headings",
+      "content": "Use these class results if you have lost your own. The volume of sodium thiosulfate solution was 50 cm3 each time and 5 cm3 of 1.0 mol/dm3 hydrochloric acid was added.\nConcentration of sodium thiosulfate (g/dm3)\nTime for cross to disappear (s)",
+      "done_when": "you can name both columns and their units.",
+      "summary": "Use these class results if you have lost your own. The table's columns are the concentration of sodium thiosulfate (g/dm3) and the time for the cross to disappear (s).",
+      "word_count": 42,
+      "source_sentences": [
+        9,
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Read the first class result",
+      "content": "Use these class results if you have lost your own.\n8\n118",
+      "done_when": "you have this row copied into your results if you need it.",
+      "summary": "Class result to use if you have lost your own: concentration 8, time 118.",
+      "word_count": 12,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Read the second class result",
+      "content": "Use these class results if you have lost your own.\n16\n61",
+      "done_when": "you have this row copied into your results if you need it.",
+      "summary": "Class result to use if you have lost your own: concentration 16, time 61.",
+      "word_count": 12,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Read the third class result",
+      "content": "Use these class results if you have lost your own.\n24\n40",
+      "done_when": "you have this row copied into your results if you need it.",
+      "summary": "Class result to use if you have lost your own: concentration 24, time 40.",
+      "word_count": 12,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Read the fourth class result",
+      "content": "Use these class results if you have lost your own.\n32\n31",
+      "done_when": "you have this row copied into your results if you need it.",
+      "summary": "Class result to use if you have lost your own: concentration 32, time 31.",
+      "word_count": 12,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Read the fifth class result",
+      "content": "Use these class results if you have lost your own.\n40\n24",
+      "done_when": "you have this row copied into your results if you need it.",
+      "summary": "Class result to use if you have lost your own: concentration 40, time 24.",
+      "word_count": 12,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Calculate the rate values",
+      "content": "(f) Calculate 1000/time for each row.",
+      "done_when": "every row has a calculated value written beside it.",
+      "summary": "For part (f), calculate 1000/time for each row.",
+      "word_count": 6,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Identify what was changed",
+      "content": "(g) Name the independent variable.",
+      "done_when": "you've written the name of one variable.",
+      "summary": "For part (g), name the independent variable.",
+      "word_count": 5,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "List two controlled factors",
+      "content": "(h) Name two control variables.",
+      "done_when": "you've written two variables that were kept the same.",
+      "summary": "For part (h), name two control variables.",
+      "word_count": 5,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "i) State the dependent variable. (j...",
+      "content": "(i) State the dependent variable.\n(j) Plot a graph of concentration against 1000/time and describe the shape of the line in one sentence.",
+      "done_when": "you can explain the main idea in your own words",
+      "summary": "",
+      "word_count": 23,
+      "source_sentences": [
+        14,
+        15
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Explain the anomalous result",
+      "content": "(k) One result in a different class was 95 s at 24 g/dm3; explain why this is an anomaly and say what should be done with it.",
+      "done_when": "you've written why it is an anomaly and what to do with it.",
+      "summary": "For part (k): one result in a different class was 95 s at 24 g/dm3. Explain why this is an anomaly and say what should be done with it.",
+      "word_count": 27,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Compare your aim",
+      "content": "Before handing in, compare each part of your write-up with the table below. If yours looks like the right-hand column, change it.\nFeature: Aim\nStrong example: To investigate how the concentration of sodium thiosulfate affects the rate of reaction with hydrochloric acid\nWeak example: To do the cross experiment",
+      "done_when": "your aim reads like the strong example.",
+      "summary": "Before handing in, compare your aim with the table. If yours looks like the weak example, change it.\n\n- Strong example: to investigate how the concentration of sodium thiosulfate affects the rate of reaction with hydrochloric acid.\n- Weak example: to do the cross experiment.",
+      "word_count": 49,
+      "source_sentences": [
+        18,
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Compare your hypothesis",
+      "content": "Before handing in, compare each part of your write-up with the table below.\nFeature: Hypothesis\nStrong example: As concentration increases the rate increases, because there are more particles in the same volume so collisions are more frequent\nWeak example: It will be faster because it is stronger",
+      "done_when": "your hypothesis reads like the strong example.",
+      "summary": "Before handing in, compare your hypothesis with the table and change it if it looks like the weak example.\n\n- Strong example: as concentration increases the rate increases, because there are more particles in the same volume so collisions are more frequent.\n- Weak example: it will be faster because it is stronger.",
+      "word_count": 47,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Compare your method",
+      "content": "Before handing in, compare each part of your write-up with the table below.\nFeature: Method\nStrong example: Measured 50 cm3 of solution with a measuring cylinder; started the stopwatch as the acid was added\nWeak example: Added stuff and timed",
+      "done_when": "your method reads like the strong example.",
+      "summary": "Before handing in, compare your method with the table and change it if it looks like the weak example.\n\n- Strong example: measured 50 cm3 of solution with a measuring cylinder; started the stopwatch as the acid was added.\n- Weak example: added stuff and timed.",
+      "word_count": 40,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 23,
+      "type": "task",
+      "title": "Compare your table of results",
+      "content": "Before handing in, compare each part of your write-up with the table below.\nFeature: Results table\nStrong example: Headings with units; times to the nearest second; repeats and a mean\nWeak example: No units; one reading only",
+      "done_when": "your results table matches the strong example.",
+      "summary": "Before handing in, compare your results table with the table and change it if it looks like the weak example.\n\n- Strong example: headings with units; times to the nearest second; repeats and a mean.\n- Weak example: no units; one reading only.",
+      "word_count": 37,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 24,
+      "type": "task",
+      "title": "Compare your conclusion",
+      "content": "Before handing in, compare each part of your write-up with the table below.\nFeature: Conclusion\nStrong example: Refers to the data: doubling concentration from 16 to 32 g/dm3 roughly halved the time, from 61 s to 31 s\nWeak example: It worked",
+      "done_when": "your conclusion reads like the strong example.",
+      "summary": "Before handing in, compare your conclusion with the table and change it if it looks like the weak example.\n\n- Strong example: refers to the data, for instance that doubling concentration from 16 to 32 g/dm3 roughly halved the time, from 61 s to 31 s.\n- Weak example: it worked.",
+      "word_count": 42,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 25,
+      "type": "task",
+      "title": "Compare your evaluation",
+      "content": "Before handing in, compare each part of your write-up with the table below.\nFeature: Evaluation\nStrong example: Judging when the cross disappears is subjective; use a light sensor and data logger instead\nWeak example: Human error",
+      "done_when": "your evaluation reads like the strong example.",
+      "summary": "Before handing in, compare your evaluation with the table and change it if it looks like the weak example.\n\n- Strong example: judging when the cross disappears is subjective; use a light sensor and data logger instead.\n- Weak example: human error.",
+      "word_count": 36,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 26,
+      "type": "task",
+      "title": "l) Write your own evaluation in...",
+      "content": "(l) Write your own evaluation in 50 to 80 words.\n(m) Explain why the same person should judge the cross each time.",
+      "done_when": "you have completed the required work and checked it",
+      "summary": "",
+      "word_count": 22,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 27,
+      "type": "concept",
+      "title": "State a gas safety precaution",
+      "content": "(n) Sulfur dioxide gas is given off in this experiment; state one safety precaution and say why it matters for anyone with asthma.",
+      "done_when": "you've written one precaution and why it matters.",
+      "summary": "For part (n): sulfur dioxide gas is given off in this experiment. State one safety precaution and say why it matters for anyone with asthma.",
+      "word_count": 23,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 28,
+      "type": "concept",
+      "title": "Note what gets collected",
+      "content": "Your teacher will collect Section 1 and parts (l) to (n). Section 2 stays in your book as a checklist for the next practical.",
+      "done_when": "you can say what to hand in and what stays in your book.",
+      "summary": "Your teacher will collect Section 1 and parts (l) to (n). Section 2 stays in your book as a checklist for the next practical.",
+      "word_count": 24,
+      "source_sentences": [
+        23,
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

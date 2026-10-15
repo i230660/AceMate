@@ -9,6 +9,8 @@ const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '');
 // (done_when is empty when the backend served rule-based chunks only)
 export type Chunk = {
   id: number; type: string; title: string; content: string; estimated_minutes: number; done_when?: string;
+  // summary: the model's shorter version of content (content stays the original text)
+  summary?: string;
   // briefs: external steps (running a pilot) have no timer; example is optional reference text
   external?: boolean; example?: string;
 };

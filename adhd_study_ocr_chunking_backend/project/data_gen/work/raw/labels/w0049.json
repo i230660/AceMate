@@ -1,0 +1,86 @@
+[
+ {
+  "title": "Read the cycle-hire coursework overview",
+  "summary": "Coursework 2: model daily cycle-hire counts. Worth 30% of the module mark.\n\n- Report and code due by 16:00 on Friday 27 November.\n- Work in pairs; working alone needs written permission from Dr Okafor, requested before the end of week 7.\n- Each pair submits once, with both student numbers on the front page.\n- Expect about 20 hours each.\n\n- Data: hire_2023.csv on the module page, 731 daily records with date, total hires, mean temperature (degrees Celsius), rainfall (millimetres), mean wind speed (km/h), a weekend flag and a public-holiday flag.\n- Fit and compare count regression models, check whether they are adequate, and turn your preferred model into a forecast the operator could use.\n- Do all analysis in R, version 4.2 or later.\n- MASS and ggplot2 are allowed; automated model-selection functions such as step(), and packages that wrap them, are not.",
+  "done_when": "you can name the deadline, the weighting and what the coursework asks you to produce.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Create the exploratory summary page",
+  "summary": "Produce an exploratory summary of no more than one page containing:\n\n- A time-series plot of daily hires.\n- A scatterplot of hires against temperature.\n- A table of the mean and variance of hires for weekdays and weekends.",
+  "done_when": "you have two plots and one table that fit on a single page.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run the Poisson regression model",
+  "summary": "Fit a Poisson regression with log link of hires on temperature, rainfall, wind speed, weekend and holiday. Report the coefficient table with standard errors.",
+  "done_when": "you have a coefficient table that includes standard errors.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the dispersion by hand",
+  "summary": "Work out by hand the dispersion estimate for the model in (b) from its Pearson chi-squared statistic and residual degrees of freedom, showing every step. Then state what the value implies about the Poisson assumption.",
+  "done_when": "you've written the estimate with every step and one statement on what it implies.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run quasi-Poisson and negative binomial",
+  "summary": "Fit a quasi-Poisson model and a negative binomial model with the same linear predictor. Present the three sets of standard errors side by side in one table.",
+  "done_when": "you have one table showing three sets of standard errors side by side.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose your final count model",
+  "summary": "Choose one of the three models as your final model and justify the choice in one sentence that refers to a specific diagnostic.",
+  "done_when": "you've named one model and written one sentence citing a diagnostic.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate temperature's multiplicative effect",
+  "summary": "Under your final model, calculate the multiplicative effect on expected hires of a 5 degree rise in temperature, together with a 95% confidence interval. Show your working.",
+  "done_when": "you've written the effect and its interval with the working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot and discuss model residuals",
+  "summary": "- Produce a plot of randomised quantile residuals against fitted values.\n- Produce a half-normal plot.\n- Add a commentary of about 150 words on any pattern you see.",
+  "done_when": "you have both plots and a commentary of about 150 words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Decide on quadratic temperature term",
+  "summary": "Decide whether a quadratic temperature term should be added to the final model. Justify the decision in one sentence that quotes a likelihood ratio statistic or an AIC difference.",
+  "done_when": "you've stated your decision in one sentence that quotes a statistic.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the dry weekday forecast",
+  "summary": "Calculate the expected number of hires and a 90% prediction interval for a dry weekday with a mean temperature of 18 degrees and wind speed of 12 km/h. Show how the interval was obtained.",
+  "done_when": "you've written the expected hires and the interval with the method shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the operator summary",
+  "summary": "- Write a summary for the operator of no more than 200 words.\n- Keep it free of statistical jargon.\n- Say what the forecast in (i) means for overnight redistribution.",
+  "done_when": "you've written a jargon-free summary within the word limit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and marking",
+  "summary": "Submit two files through the Coursework 2 link on the STAT3410 Blackboard page:\n\n- A PDF report of at most eight pages including figures and tables, in 11-point type; later pages are not read.\n- One R script named with both student numbers, for example cw2_2104417_2109932.R.\n- No R Markdown output in HTML or Word; no data file.\n- Hand calculations: typed, or neatly handwritten and scanned into the PDF.\n\n- Late work loses 5 marks out of 100 per working day or part day, up to five working days, then zero.\n- Extensions: School office online form, before the deadline, not the lecturer; one member's approved extension covers the pair.\n\nMarked out of 100 on exploratory analysis, model fitting (rate-ratio scale, not log scale), hand calculations, model choice and diagnostics, communication and code quality.\n\n- Hand calculations: show every step for (c), (f) and (i); a figure copied from R output with no steps gets at most 3 of the 15.\n- The script must run from a clean session, set a seed for the randomised residuals and be commented.",
+  "done_when": "you can name the two files to hand in, the page limit and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

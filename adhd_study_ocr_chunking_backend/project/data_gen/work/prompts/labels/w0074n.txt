@@ -1,0 +1,189 @@
+A worksheet has been cut into small steps for a student with ADHD. Each step is shown alone on a screen with a title, the task text, a "Done when:" line and a timer. Your job is to label every step below. The labels will be used as training data, so follow the format exactly.
+
+Each step's text is split into numbered units. For every step, give a JSON object with these keys:
+
+"title": at most 6 words, starting with an action verb, for example "Rewrite the survey question" or "Pick method: course sections case". Name what is specific to this step, so no two steps of the worksheet share a title. Do not copy a phrase from the step's text and do not end with "...".
+
+"summary": what the step says, shorter. A short step is restated in one sentence. A long step, such as assignment guidelines, is cut down to a few sentences or "- " bullets, one requirement per bullet, with a blank line between separate topics. Keep every requirement, deliverable, deadline, word limit, file format, grading rule, restriction and submission detail, and keep separate requirements separate. Keep it an instruction to the student ("Write ...", never "The student wrote ..."). Do not invent details, do not state any number the step does not state, and do not answer the task.
+
+"done_when": one short line that completes the sentence "Done when: ...", saying what the student will have produced, for example "you've written one sentence naming the method and why". Do not start it with "Done when". Describe the form of the finished work, never its content: the student sees this line before they start, so it must not give the answer or any part of it ("you've written the decimal value", not "you've written the decimal value 11").
+
+"needs_split": true if the step asks for two or more separate outputs, otherwise false. Choosing something and giving its reason is one output. Diagnosing a problem and saying how to reduce it is one output. Showing your working is part of the same output. A step is only worth splitting if each part can be understood on its own screen.
+
+"split_points": if needs_split is true, the numbers of the units where a new step should begin, in ascending order (never 1). If needs_split is false, []. A split can only fall between two numbered units. If the two outputs sit inside one unit, set needs_split to false.
+
+"parts": only when needs_split is true. One object per resulting part, in order, each with its own "title", "summary" and "done_when" written for that part alone. The number of parts is one more than the number of split points.
+
+Every step gets all of these, including an overview, guidelines, a reference table and a final checklist. A step that is only something to read still gets an action title ("Read the lab safety notes") and a "Done when" the student can check ("you can state the three safety rules without looking"); for guidelines, "you can name the deadline and what to hand in"; for a checklist, "you have checked every item on the list".
+
+Examples:
+
+Shared instruction: For each case, pick the best research method and give a one-sentence reason.
+Step:
+[1] Case: How common is difficulty finding available course sections across a cohort?
+ANSWER: {"title": "Pick method: course sections case", "summary": "Pick the research method that best fits this case and give one sentence of reasoning.", "done_when": "you've named one method and written one sentence saying why it fits.", "needs_split": false, "split_points": []}
+
+Shared instruction: For each scenario, name the bias risk and say how you would reduce it.
+Step:
+[1] Scenario: The team interviews only its close friends about their gift-giving habits.
+ANSWER: {"title": "Diagnose bias: friends-only interviews", "summary": "Name the bias risk in this scenario and say how you would reduce it.", "done_when": "you've named the bias and written one way to reduce it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Weak survey item: "How frustrating and time-consuming is course registration?" Rewrite it so that it is neutral and has a clear scale.
+[2] Weak mitigation: "Bias may occur." Rewrite it so that it names the bias and how to reduce it.
+ANSWER: {"title": "Rewrite survey item and mitigation", "summary": "Rewrite a weak survey item and a weak bias mitigation.", "done_when": "you've rewritten both the survey item and the mitigation.", "needs_split": true, "split_points": [2], "parts": [{"title": "Rewrite the survey question", "done_when": "you've written one neutral question with a clear scale.", "summary": "Rewrite the survey item so that it is neutral and has a clear scale."}, {"title": "Rewrite the bias mitigation", "done_when": "you've named the bias and said how you will reduce it.", "summary": "Rewrite the mitigation so that it names the bias and how to reduce it."}]}
+
+Shared instruction: For each scenario, choose the most suitable normal form and justify your choice in one sentence.
+Step:
+[1] Scenario: A table stores each customer's phone numbers as a comma-separated list in one column.
+ANSWER: {"title": "Choose normal form: phone list", "summary": "Choose the normal form that suits this table and justify it in one sentence.", "done_when": "you've named a normal form and given one sentence of justification.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Query: SELECT name FROM students WHERE enrolment_year = 2024 ORDER BY name;
+[2] Pick the best index for this query
+[3] and justify it in one sentence.
+ANSWER: {"title": "Pick index: enrolment year query", "summary": "Pick the best index for the query and justify it in one sentence.", "done_when": "you've named one index and written one sentence justifying it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Draw the state diagram for a process moving between ready, running and blocked.
+[2] Then list two events that move a process from running to blocked.
+ANSWER: {"title": "Draw and explain process states", "summary": "Draw the process state diagram, then list events that block a process.", "done_when": "you've drawn the diagram and listed two events.", "needs_split": true, "split_points": [2], "parts": [{"title": "Draw the process state diagram", "done_when": "you've drawn all three states with arrows between them.", "summary": "Draw the state diagram for a process moving between ready, running and blocked."}, {"title": "List two blocking events", "done_when": "you've written two events that block a running process.", "summary": "List two events that move a process from running to blocked."}]}
+
+Step:
+[1] Q3. Find the derivative of f(x) = 3x^2 sin(x) using the product rule.
+[2] Show each step.
+ANSWER: {"title": "Find derivative: product rule function", "summary": "Differentiate the function with the product rule, showing each step.", "done_when": "you've written the derivative with every step of working shown.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Write one paragraph of about 120 words arguing whether social media has improved political debate.
+[2] Use at least one piece of evidence.
+ANSWER: {"title": "Draft the social media paragraph", "summary": "- Write one paragraph of about 120 words.\n- Argue whether social media has improved political debate.\n- Use at least one piece of evidence.", "done_when": "you've written about 120 words that include one piece of evidence.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Read the safety notes before you start: wear goggles at all times, tie back long hair, and never heat a sealed container.
+ANSWER: {"title": "Read the lab safety notes", "summary": "Read the safety notes before starting:\n\n- Wear goggles at all times.\n- Tie back long hair.\n- Never heat a sealed container.", "done_when": "you can state the three safety rules without looking.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Scenario: The thermometer was read while still touching the bottom of the beaker.
+[2] Identify the source of error
+[3] and suggest how to avoid it.
+ANSWER: {"title": "Diagnose error: thermometer on beaker", "summary": "Identify the source of error in the thermometer reading and suggest how to avoid it.", "done_when": "you've named the error and written one way to avoid it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] State the null hypothesis for this test: does the new fertiliser change mean crop yield?
+ANSWER: {"title": "State the fertiliser null hypothesis", "summary": "State the null hypothesis for the fertiliser and crop yield test.", "done_when": "you've written the null hypothesis as one sentence or equation.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Label the diagram of the plant cell with its six main organelles
+[2] and
+[3] then write two sentences comparing the roles of the chloroplast and the mitochondrion.
+ANSWER: {"title": "Label and compare cell organelles", "summary": "Label the plant cell diagram, then compare two of its organelles.", "done_when": "you've labelled the diagram and written the comparison.", "needs_split": true, "split_points": [2], "parts": [{"title": "Label the plant cell organelles", "done_when": "all six organelles on the diagram have a label.", "summary": "Label the plant cell diagram with its six main organelles."}, {"title": "Compare chloroplast and mitochondrion roles", "done_when": "you've written two sentences comparing the two organelles.", "summary": "Write two sentences comparing the roles of the chloroplast and the mitochondrion."}]}
+
+Step:
+[1] The acceleration of the trolley increased when we added mass to the hanger because…
+ANSWER: {"title": "Explain the trolley's acceleration", "summary": "Finish the sentence explaining why the trolley's acceleration increased.", "done_when": "you've finished the sentence with a reason based on force.", "needs_split": false, "split_points": []}
+
+Shared instruction: Rewrite each snippet so that it follows the style guide.
+Step:
+[1] Snippet: def f(a,b): return a+b
+ANSWER: {"title": "Rewrite snippet: two-argument function", "summary": "Rewrite the snippet so that it follows the style guide.", "done_when": "the function has a clear name, spacing and a docstring.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Your essay must be between 1,400 and 1,600 words, not counting the reference list.
+[2] Use at least six academic sources, of which no more than two may be websites, and cite them in APA 7th style.
+[3] Essays more than 10% over the word limit lose 5 marks.
+[4] Upload one PDF named with your student number to the course page by Friday 14 March at 17:00.
+[5] Late essays lose 10% per day and are not marked after five days.
+[6] Do not include your name anywhere in the file, because marking is anonymous.
+ANSWER: {"title": "Note the essay requirements", "summary": "Length and sources:\n\n- 1,400 to 1,600 words, not counting the reference list.\n- At least six academic sources, no more than two of them websites, in APA 7th style.\n- More than 10% over the word limit loses 5 marks.\n\nHanding in:\n\n- One PDF named with your student number, uploaded to the course page.\n- Due Friday 14 March at 17:00.\n- Late essays lose 10% per day and are not marked after five days.\n- Do not put your name in the file: marking is anonymous.", "done_when": "you can say the word limit, the deadline and how to hand in.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Before you hand in, check that the report is a single PDF, that the filename has your group number, that the raw data table is attached as an appendix, and that every graph has labelled axes with units.
+ANSWER: {"title": "Check the report before submitting", "summary": "Before handing in, check:\n\n- The report is a single PDF.\n- The filename has your group number.\n- The raw data table is attached as an appendix.\n- Every graph has labelled axes with units.", "done_when": "you have checked every item on the list.", "needs_split": false, "split_points": []}
+
+Now label these 9 steps. Return only a JSON array with exactly 9 objects, in the same order as the steps, and nothing before or after it.
+
+STEP 1
+Step:
+[1] STAT 3306 Computational Statistics
+[2] Lab 4 Report Brief: Do Confidence Intervals Deliver the Coverage They Promise?
+[3] This lab runs in the Week 7 computing session.
+[4] The individual report based on it is worth 15% of the module mark and is due at 12:00 noon on Thursday 12 November.
+[5] Aims
+[6] To estimate by simulation the actual coverage of three nominal 95% confidence intervals for a population mean when the data are skewed.
+[7] To compare the classical t interval with the bootstrap percentile and bootstrap BCa intervals at three sample sizes.
+[8] To practise reporting a simulation study so that another statistician could reproduce it exactly.
+[9] Equipment
+[10] A lab workstation or your own laptop with R version 4.2 or later.
+[11] The boot package, installed from CRAN.
+[12] The starter script lab4_starter.R from the module page, which contains an empty function coverage_sim() for you to complete.
+[13] Your student ID number, the last four digits of which are your random seed.
+
+STEP 2
+Step:
+[1] (a) An introduction of 150 to 200 words stating the question the simulation answers and why skewness might cause a nominal 95% interval to undercover.
+
+STEP 3
+Step:
+[1] b) A methods section giving the data-generating distribution, sample sizes, number of replications, number of bootstrap resamples, software version and seed.
+
+STEP 4
+Step:
+[1] (c) One table of the nine estimated coverages with their Monte Carlo standard errors, and one figure showing coverage against n for the three methods, with a horizontal reference line at 0.95.
+[2] • One table of mean interval widths.
+[3] • A discussion paragraph of 250 to 300 words interpreting the results.
+[4] It must say which differences from 0.95 are larger than simulation noise and which are not.
+
+STEP 5
+Step:
+[1] f. A limitations paragraph of about 100 words naming at least two things the study did not vary.
+
+STEP 6
+Step:
+[1] (g) An appendix containing your complete, commented R code.
+
+STEP 7
+Step:
+[1] Before you write, compare your draft results section with the examples below.
+[2] Element	Weak report	Strong report
+[3] Coverage figures	"The t interval got 0.9"	"The t interval covered the true mean in 90.3% of samples at n = 20 (MC s.e.
+[4] 0.7%)"
+[5] Comparison with nominal level	"BCa was better"	States whether each estimate lies within two standard errors of 0.95
+[6] Figure	Default axis labels, no reference line	Axes labelled "Sample size n" and "Estimated coverage", line at 0.95, legend naming all three methods
+[7] Explanation	"Bootstrap is more accurate"	Links undercoverage to the right skew of the lognormal and to the short upper limits it produces
+[8] Reproducibility	Seed not stated	Seed, R version, boot version, R and B all given
+
+STEP 8
+Step:
+[1] 1. Open lab4_starter.R
+[2] and set the seed with set.seed() using the last four digits of your student ID.
+[3] 2. Write code that draws a sample of size n = 20 from a lognormal distribution with meanlog 0 and sdlog 1.
+[4] The true mean of this distribution is exp(0.5), which is 1.6487 to four decimal places.
+[5] 3. For that sample, compute the 95% t interval for the mean, and then the percentile and BCa bootstrap intervals using B = 999 resamples.
+[6] 4) Record, for each of the three intervals, whether it contains the true mean and how wide it is.
+[7] (5) Wrap steps 2 to 4 in coverage_sim() and repeat them for R = 2,000 independent samples.
+[8] The proportion of intervals containing the true mean is your estimated coverage.
+[9] 7. For every estimated coverage, compute the Monte Carlo standard error, sqrt(p(1 - p) / R).
+[10] At p = 0.95 and R = 2,000 this is about 0.005.
+
+STEP 9
+Step:
+[1] Maximum length is four A4 pages excluding the code appendix, in 11 point type with margins of at least 2 cm.
+[2] Tables and figures must be numbered and captioned.
+[3] Submit one PDF through the Lab 4 submission link on the module page.
+[4] Name it STAT3306_Lab4_ followed by your student ID, for example STAT3306_Lab4_20417733.pdf.
+[5] Submit your.R script as a second file through the same link.
+[6] Reports are marked anonymously, so do not put your name anywhere in the document.
+[7] Late reports lose five percentage points per working day or part of a day, to a maximum of five days, after which a mark of zero is recorded.
+[8] Requests for an extension go to the School office, not to the lab demonstrators.
+[9] You may discuss the lab with other students, but the code and the writing must be your own.
+[10] Because every student has a different seed, identical tables will be treated as evidence of copying.
+[11] An excellent report (70 and above) states the simulation design completely, reports every coverage estimate with its Monte Carlo standard error, and uses those standard errors when drawing conclusions.
+[12] Its discussion explains why the intervals behave as they do instead of only describing the table, and it acknowledges that results for one skewed distribution do not generalise to all of them.
+[13] The code runs from a clean session without changes and reproduces the reported numbers.
+[14] An adequate report (50 to 69) has correct code
+[15] and correct tables but treats every difference between methods as real, without reference to simulation error.
+[16] The methods section leaves out one or two details, typically the seed or the value of B.
+[17] The discussion describes which method did best at each sample size but offers little explanation.
+[18] A weak report (below 50) presents output pasted from the console in place of formatted tables, omits standard errors altogether, or draws conclusions the numbers do not support, such as claiming that the bootstrap "always" outperforms the t interval.
+[19] Code that does not run, or that uses a different design from the one specified, will also place a report in this band.

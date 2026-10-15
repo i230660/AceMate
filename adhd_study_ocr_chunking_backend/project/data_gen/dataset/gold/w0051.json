@@ -1,0 +1,204 @@
+{
+  "worksheet": "w0051",
+  "subject": "economics",
+  "template": "lettered_parts",
+  "split": "test",
+  "hard_cases": [
+    "two_deliverables_one_sentence",
+    "stated_times"
+  ],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the coffee market scenario",
+      "content": "Scenario for all parts.\nIn the town of Marlow Cross, ground coffee is sold in 250 g bags by a large number of small roasters. Weekly demand is Qd = 600 - 40P and weekly supply is Qs = 80P - 120, where P is the price in pounds per bag and Q is the number of bags. The town council is considering a tax of 1.50 pounds per bag, collected from the roasters, to pay for street cleaning.",
+      "done_when": "you can state the demand and supply equations and the size of the tax.",
+      "summary": "Scenario for all parts (Marlow Cross, ground coffee in 250 g bags, many small roasters):\n\n- Weekly demand: Qd = 600 - 40P.\n- Weekly supply: Qs = 80P - 120.\n- P is the price in pounds per bag, Q the number of bags.\n- Proposed tax: 1.50 pounds per bag, collected from the roasters.",
+      "word_count": 79,
+      "source_sentences": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Calculate equilibrium price and quantity",
+      "content": "1) Work out the equilibrium price and quantity, showing each step.\nModel answer: Set Qd = Qs: 600 - 40P = 80P - 120. Then 720 = 120P, so P = 6.00 pounds. Substituting, Q = 600 - 40(6) = 360 bags per week. Check with supply: 80(6) - 120 = 360.",
+      "done_when": "you've written a price and a quantity with each step of working shown.",
+      "summary": "Work out the equilibrium price and quantity, showing each step. A model answer follows the question for checking.",
+      "word_count": 52,
+      "source_sentences": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Calculate demand elasticity at equilibrium",
+      "content": "2) Calculate the price elasticity of demand at the equilibrium and state whether demand is elastic or inelastic at that point.\nModel answer: PED = (dQd/dP) x (P/Q) = -40 x (6/360) = -0.67. The absolute value is below 1, so demand is inelastic at the equilibrium.",
+      "done_when": "you've written the elasticity value and said which kind of demand it shows.",
+      "summary": "Calculate the price elasticity of demand at the equilibrium and state whether demand is elastic or inelastic at that point. A model answer follows the question for checking.",
+      "word_count": 47,
+      "source_sentences": [
+        12,
+        13,
+        14
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Correct the supply elasticity working",
+      "content": "3) A student wrote the working below for the price elasticity of supply. Correct it.\nStudent working: PES = (dQs/dP) x (Q/P) = 80 x (360/6) = 4800, so supply is extremely elastic.\nModel answer: The ratio is upside down; elasticity uses P/Q, not Q/P. PES = 80 x (6/360) = 1.33.",
+      "done_when": "you've written corrected working and a corrected conclusion.",
+      "summary": "A student's working for the price elasticity of supply contains a mistake. Correct it. A model answer follows the student's working for checking.",
+      "word_count": 52,
+      "source_sentences": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Note the marking condition",
+      "content": "Supply is elastic, but only moderately so. Award the mark only if both the formula and the conclusion are corrected.",
+      "done_when": "you can say what must be corrected for the mark to be awarded.",
+      "summary": "Marking note for the corrected working: supply is elastic, but only moderately so. Award the mark only if both the formula and the conclusion are corrected.",
+      "word_count": 20,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Derive post-tax supply and prices",
+      "content": "4) Derive the supply curve after the tax and find the price buyers pay, the price roasters keep and the quantity sold, showing your steps.\nModel answer: Roasters keep P - 1.50, so Qs = 80(P - 1.50) - 120 = 80P - 240. Set equal to demand: 600 - 40P = 80P - 240, so 840 = 120P and P = 7.00 pounds paid by buyers. Roasters keep 7.00 - 1.50 = 5.50 pounds. Quantity = 600 - 40(7) = 320 bags.",
+      "done_when": "you've written the new supply equation, two prices and a quantity with steps shown.",
+      "summary": "Derive the supply curve after the tax. Then find the price buyers pay, the price roasters keep and the quantity sold, showing your steps. A model answer follows the question for checking.",
+      "word_count": 83,
+      "source_sentences": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Calculate revenue and shade loss",
+      "content": "5) Calculate the weekly tax revenue and shade the deadweight loss triangle on a supply and demand diagram.\nModel answer: Revenue = 1.50 x 320 = 480 pounds per week. The diagram should show the triangle between the demand curve and the original supply curve from Q = 320 to Q = 360, with height 1.50. Its area is 0.5 x 1.50 x 40 = 30 pounds per week; accept the diagram without the figure, but give a bonus tick if it is stated.",
+      "done_when": "you've written the revenue and shaded one triangle on your diagram.",
+      "summary": "Calculate the weekly tax revenue and shade the deadweight loss triangle on a supply and demand diagram. A model answer follows; the diagram is accepted without the area figure, with a bonus tick if it is stated.",
+      "word_count": 84,
+      "source_sentences": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Draft the tax burden paragraph",
+      "content": "6) Write a paragraph of 80 to 100 words explaining which side of the market bears more of the tax, and why.\nModel answer: Buyers bear more of the tax. The price they pay rises from 6.00 to 7.00 pounds, so they carry 1.00 of the 1.50, while the price roasters keep falls by only 0.50. This happens because demand is less elastic than supply at the original equilibrium (0.67 against 1.33). Buyers have fewer good substitutes for coffee than roasters have alternative uses for their beans and equipment, so they respond less to the price change. The less responsive side of a market always ends up with the larger share of a tax.",
+      "done_when": "you've written 80 to 100 words that name a side and give a reason.",
+      "summary": "Write a paragraph of 80 to 100 words explaining which side of the market bears more of the tax, and why. A model answer follows the question for checking.",
+      "word_count": 114,
+      "source_sentences": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "estimated_minutes": 8.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Rewrite the newspaper tax claim",
+      "content": "7) Rewrite the following sentence from the local newspaper so that it is accurate, and give the share of the tax that falls on each side.\nNewspaper sentence: \"Because the tax is collected from the roasters, it is the roasters who will pay it.\"\nModel answer: \"Although the tax is collected from the roasters, about two thirds of it is passed on to buyers through a higher price.\" Buyers bear 1.00 / 1.50 = 67% and roasters bear 0.50 / 1.50 = 33%.",
+      "done_when": "you've written an accurate sentence and a share for each side.",
+      "summary": "Rewrite the newspaper sentence, \"Because the tax is collected from the roasters, it is the roasters who will pay it\", so that it is accurate. Give the share of the tax that falls on each side. A model answer follows for checking.",
+      "word_count": 83,
+      "source_sentences": [
+        38,
+        39,
+        40
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Predict the substitute's effect",
+      "content": "8) Without calculating, predict what would happen to the buyers' share if a cheap instant coffee substitute appeared in local shops.\nModel answer: Demand for ground coffee would become more elastic, so the buyers' share of the tax would fall and the roasters' share would rise.",
+      "done_when": "you've written a prediction for the buyers' share with a reason.",
+      "summary": "Without calculating, predict what would happen to the buyers' share if a cheap instant coffee substitute appeared in local shops. A model answer follows the question for checking.",
+      "word_count": 46,
+      "source_sentences": [
+        41,
+        42
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

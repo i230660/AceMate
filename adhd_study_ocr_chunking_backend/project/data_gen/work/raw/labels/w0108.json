@@ -1,0 +1,128 @@
+[
+ {
+  "title": "Read the essay heading",
+  "summary": "Read the heading: this is the Year 12 Psychology essay assignment for Unit 3 (Memory), on how reliable eyewitness testimony is.",
+  "done_when": "you can say the subject, the unit and the essay topic.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the essay question",
+  "summary": "Essay: to what extent does psychological research support the claim that eyewitness testimony is too unreliable to be the main evidence in a criminal trial?\n\n- Worth 20% of your Unit 3 grade, out of 40.\n- Keep both studies in mind: Loftus and Palmer (1974), one changed verb raised speed estimates from 34.0 mph to 40.8 mph; Yuille and Cutshall, 13 real-shooting witnesses stayed accurate after four to five months despite misleading questions.",
+  "done_when": "you can explain the essay question and both studies in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the word limit",
+  "summary": "- Write 1,000 to 1,200 words, not counting the reference list.\n- Essays under 900 words cannot score above Good on any criterion.",
+  "done_when": "you can state the word range and what happens to a short essay.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the source requirements",
+  "summary": "- Use at least four sources.\n- Two of them must be original studies (for example Loftus and Palmer, 1974, or Johnson and Scott, 1976), not textbook summaries of them.",
+  "done_when": "you can say how many sources you need and how many must be original studies.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note referencing and hand-in rules",
+  "summary": "- APA 7th edition: in-text citations, reference list on a separate page.\n- Submit as .docx to the Unit 3 folder on the school portal by 4:00 pm, Thursday 12 March; emailed essays are not marked.\n- Check every citation has a matching reference beforehand.",
+  "done_when": "you can name the deadline, the file type and where to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the required essay structure",
+  "summary": "Structure your essay as:\n\n- An introduction ending in a thesis statement.\n- Three body paragraphs.\n- One paragraph dealing with a counter-argument.\n- A conclusion that answers the question directly.",
+  "done_when": "you can list the parts of the essay in order without looking.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the evaluation rule",
+  "summary": "- Follow every study you describe with at least one strength or weakness, such as ecological validity, sample size or demand characteristics.\n- Check that each study is evaluated and that the evaluation is tied back to the question.",
+  "done_when": "you can explain what must follow each study you describe.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose your essay position",
+  "summary": "- Complete the planning tasks in your exercise book before you start the draft.\n- Your teacher will check tasks 1 to 4 in the lesson on Monday 2 March.\n- Task 1: choose one position (testimony is largely reliable, largely unreliable, or reliable only under certain conditions) and justify your choice in one sentence.",
+  "done_when": "you've picked one position and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write down your position",
+  "summary": "Write the position you chose in the answer space.",
+  "done_when": "you've written your chosen position on the line.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List your essay sources",
+  "summary": "Write your justification in the answer space, then for task 2 list your four sources.",
+  "done_when": "you've written your justification and listed four sources.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify each study's weakness",
+  "summary": "Write your sources in the answer space, then for task 3 name one weakness per study.",
+  "done_when": "every study on your list has one weakness written next to it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the misleading-information paragraph",
+  "summary": "- Write your weaknesses in the answer space.\n- Task 4: write your first body paragraph (150 to 180 words) on the misleading-information effect.\n- Use the point, evidence, explanation, link pattern.",
+  "done_when": "you've written a paragraph of 150 to 180 words that follows the pattern.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify thesis and pick topic",
+  "summary": "Write your paragraph and underline your thesis statement, then decide the topic of your second body paragraph and say why.",
+  "done_when": "you've underlined your thesis and chosen a topic with a reason.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Identify your thesis sentence",
+    "summary": "Write your paragraph in the answer space, then for task 5 underline your thesis statement.",
+    "done_when": "your thesis statement has a line under it."
+   },
+   {
+    "title": "Pick the second paragraph topic",
+    "summary": "Task 6: decide which of weapon focus, anxiety or post-event discussion you will use for your second body paragraph, and give one sentence saying why it suits your position.",
+    "done_when": "you've named one topic and written one sentence saying why it suits your position."
+   }
+  ]
+ },
+ {
+  "title": "Write your topic choice",
+  "summary": "Write your choice in the answer space.",
+  "done_when": "you've written your choice on the line.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State why it fits",
+  "summary": "Write your reason in the answer space.",
+  "done_when": "you've written one sentence giving your reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the essay before submitting",
+  "summary": "Before handing in, check:\n- Word count is written under the title.\n- Thesis statement is the last sentence of the introduction.\n- Every study has a date and at least one evaluation point.\n- The counter-argument paragraph is answered, not just stated.\n- Reference list is alphabetical with hanging indents.\n- Your name and teaching group are in the header.\n\nLate essays lose 4 marks for each school day after the deadline unless an extension form was signed beforehand.\n\nCriteria, 10 marks each:\n- Knowledge of research: at least four studies, accurate, with figures.\n- Argument and thesis: sustained thesis, counter-argument answered.\n- Sources and referencing: APA 7th throughout; original studies cited.\n\nCompare your work with the Check examples in the full text.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

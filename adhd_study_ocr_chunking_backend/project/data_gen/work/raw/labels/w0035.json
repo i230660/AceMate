@@ -1,0 +1,121 @@
+[
+{
+"title": "Note the worksheet topic",
+"summary": "This worksheet is about finding and fixing bugs in the Python marks program.",
+"done_when": "you can say what this worksheet is about.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Read the bug table instructions",
+"summary": "- Each line of code in the table comes from a program that stores test marks in a list called marks.\n- For every row, write what goes wrong when the line runs.\n- Then write a corrected version of the line.\n- Work in pencil, because sheets will be swapped at the end.",
+"done_when": "you can say the two things to write for each row.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Review the three error types",
+"summary": "Reminder from last lesson:\n\n- A syntax error stops the program from starting at all.\n- A runtime error crashes it part-way through.\n- A logic error lets it finish but gives the wrong answer.",
+"done_when": "you can describe each error type without looking.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Note the list and variable",
+"summary": "- The list used throughout is marks = [72, 45, 88, 0, 61].\n- The variable average holds the number 53.2.\n- Test a line in IDLE only after you have written your prediction.",
+"done_when": "you can say what marks and average hold and when testing is allowed.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Classify each row's error",
+"summary": "Question 1: Next to each row of the table, write the type of error: syntax, runtime or logic. Mr Adeyemi will come round with the laptops after ten minutes.",
+"done_when": "every row of the table has an error type beside it.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Explain the hardest-to-spot fault",
+"summary": "Question 2: Explain why the fault in the second row is the hardest to notice when the program is run.",
+"done_when": "you've written a reason why that fault is easy to miss.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Compare plan: choice of data",
+"summary": "Compare your homework test plan with this feature, the test data chosen. Put a tick if your plan looks like the strong example and a cross if it looks like the weak one.\n\n- Strong example: normal (61), boundary (0 and 100) and erroneous (\"abc\", -5) values.\n- Weak example: only marks such as 50 and 60.",
+"done_when": "you've put a tick or a cross beside this feature.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Compare plan: stated outcomes",
+"summary": "Compare your homework test plan with the examples for the expected result.\n\n- Strong example: entering 101 should print \"Mark must be 0 to 100\" and ask again.\n- Weak example: \"It should work\".",
+"done_when": "you've marked which example your expected results look like.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Compare plan: proof of testing",
+"summary": "Compare your homework test plan with the examples for evidence.\n\n- Strong example: a screenshot of the actual output beside each expected result.\n- Weak example: \"Tested, all fine\".",
+"done_when": "you've marked which example your evidence looks like.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Compare plan: naming of variables",
+"summary": "Compare your homework work with the examples for variable names in the code.\n\n- Strong example: highest_mark, pupil_count.\n- Weak example: x, a2, thing.",
+"done_when": "you've marked which example your variable names look like.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Pick one weak test",
+"summary": "Question 3: Copy out one test from your own plan that matches the weak column.",
+"done_when": "you've copied out one test from your plan.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Strengthen your weak test",
+"summary": "Question 4: Rewrite that test so that it would match the strong column.",
+"done_when": "you've written a new version of the test you copied.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Note table and plan hand-ins",
+"summary": "You need:\n\n- Your completed table from Section A, with all five rows filled in.\n- A test plan with at least six tests, including two boundary tests and two erroneous tests.",
+"done_when": "you can name both items and what each must include.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Note the program file name",
+"summary": "The program file must be saved as surname_marks.py in the 11CS shared folder.",
+"done_when": "you can say the file name and the folder it goes in.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Note the Thursday deadline",
+"summary": "All three items are needed by the end of Thursday's lesson. The test plan can be handwritten.",
+"done_when": "you can say when everything is needed.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Assess three risky lines",
+"summary": "Each line runs without an error message on a good day but is a risk. For each one, say what could go wrong and how you would reduce the risk:\n\n- 5. mark = int(input(\"Enter a mark: \"))\n- 6. while mark!= -1: total = total + mark\n- 7. average = total / len(marks)",
+"done_when": "you've written a risk and a way to reduce it for all three lines.",
+"needs_split": false,
+"split_points": []
+},
+{
+"title": "Pick the hardest risk to recover",
+"summary": "Question 8: Say which of the three risks above would be hardest for a user to recover from, and why.",
+"done_when": "you've named one risk and written why it is hardest to recover from.",
+"needs_split": false,
+"split_points": []
+}
+]

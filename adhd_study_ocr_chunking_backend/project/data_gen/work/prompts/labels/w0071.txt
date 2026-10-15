@@ -1,0 +1,226 @@
+A worksheet has been cut into small steps for a student with ADHD. Each step is shown alone on a screen with a title, the task text, a "Done when:" line and a timer. Your job is to label every step below. The labels will be used as training data, so follow the format exactly.
+
+Each step's text is split into numbered units. For every step, give a JSON object with these keys:
+
+"title": at most 6 words, starting with an action verb, for example "Rewrite the survey question" or "Pick method: course sections case". Name what is specific to this step, so no two steps of the worksheet share a title. Do not copy a phrase from the step's text and do not end with "...".
+
+"summary": what the step says, shorter. A short step is restated in one sentence. A long step, such as assignment guidelines, is cut down to a few sentences or "- " bullets, one requirement per bullet, with a blank line between separate topics. Keep every requirement, deliverable, deadline, word limit, file format, grading rule, restriction and submission detail, and keep separate requirements separate. Keep it an instruction to the student ("Write ...", never "The student wrote ..."). Do not invent details, do not state any number the step does not state, and do not answer the task.
+
+"done_when": one short line that completes the sentence "Done when: ...", saying what the student will have produced, for example "you've written one sentence naming the method and why". Do not start it with "Done when". Describe the form of the finished work, never its content: the student sees this line before they start, so it must not give the answer or any part of it ("you've written the decimal value", not "you've written the decimal value 11").
+
+"needs_split": true if the step asks for two or more separate outputs, otherwise false. Choosing something and giving its reason is one output. Diagnosing a problem and saying how to reduce it is one output. Showing your working is part of the same output. A step is only worth splitting if each part can be understood on its own screen.
+
+"split_points": if needs_split is true, the numbers of the units where a new step should begin, in ascending order (never 1). If needs_split is false, []. A split can only fall between two numbered units. If the two outputs sit inside one unit, set needs_split to false.
+
+"parts": only when needs_split is true. One object per resulting part, in order, each with its own "title", "summary" and "done_when" written for that part alone. The number of parts is one more than the number of split points.
+
+Every step gets all of these, including an overview, guidelines, a reference table and a final checklist. A step that is only something to read still gets an action title ("Read the lab safety notes") and a "Done when" the student can check ("you can state the three safety rules without looking"); for guidelines, "you can name the deadline and what to hand in"; for a checklist, "you have checked every item on the list".
+
+Examples:
+
+Shared instruction: For each case, pick the best research method and give a one-sentence reason.
+Step:
+[1] Case: How common is difficulty finding available course sections across a cohort?
+ANSWER: {"title": "Pick method: course sections case", "summary": "Pick the research method that best fits this case and give one sentence of reasoning.", "done_when": "you've named one method and written one sentence saying why it fits.", "needs_split": false, "split_points": []}
+
+Shared instruction: For each scenario, name the bias risk and say how you would reduce it.
+Step:
+[1] Scenario: The team interviews only its close friends about their gift-giving habits.
+ANSWER: {"title": "Diagnose bias: friends-only interviews", "summary": "Name the bias risk in this scenario and say how you would reduce it.", "done_when": "you've named the bias and written one way to reduce it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Weak survey item: "How frustrating and time-consuming is course registration?" Rewrite it so that it is neutral and has a clear scale.
+[2] Weak mitigation: "Bias may occur." Rewrite it so that it names the bias and how to reduce it.
+ANSWER: {"title": "Rewrite survey item and mitigation", "summary": "Rewrite a weak survey item and a weak bias mitigation.", "done_when": "you've rewritten both the survey item and the mitigation.", "needs_split": true, "split_points": [2], "parts": [{"title": "Rewrite the survey question", "done_when": "you've written one neutral question with a clear scale.", "summary": "Rewrite the survey item so that it is neutral and has a clear scale."}, {"title": "Rewrite the bias mitigation", "done_when": "you've named the bias and said how you will reduce it.", "summary": "Rewrite the mitigation so that it names the bias and how to reduce it."}]}
+
+Shared instruction: For each scenario, choose the most suitable normal form and justify your choice in one sentence.
+Step:
+[1] Scenario: A table stores each customer's phone numbers as a comma-separated list in one column.
+ANSWER: {"title": "Choose normal form: phone list", "summary": "Choose the normal form that suits this table and justify it in one sentence.", "done_when": "you've named a normal form and given one sentence of justification.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Query: SELECT name FROM students WHERE enrolment_year = 2024 ORDER BY name;
+[2] Pick the best index for this query
+[3] and justify it in one sentence.
+ANSWER: {"title": "Pick index: enrolment year query", "summary": "Pick the best index for the query and justify it in one sentence.", "done_when": "you've named one index and written one sentence justifying it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Draw the state diagram for a process moving between ready, running and blocked.
+[2] Then list two events that move a process from running to blocked.
+ANSWER: {"title": "Draw and explain process states", "summary": "Draw the process state diagram, then list events that block a process.", "done_when": "you've drawn the diagram and listed two events.", "needs_split": true, "split_points": [2], "parts": [{"title": "Draw the process state diagram", "done_when": "you've drawn all three states with arrows between them.", "summary": "Draw the state diagram for a process moving between ready, running and blocked."}, {"title": "List two blocking events", "done_when": "you've written two events that block a running process.", "summary": "List two events that move a process from running to blocked."}]}
+
+Step:
+[1] Q3. Find the derivative of f(x) = 3x^2 sin(x) using the product rule.
+[2] Show each step.
+ANSWER: {"title": "Find derivative: product rule function", "summary": "Differentiate the function with the product rule, showing each step.", "done_when": "you've written the derivative with every step of working shown.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Write one paragraph of about 120 words arguing whether social media has improved political debate.
+[2] Use at least one piece of evidence.
+ANSWER: {"title": "Draft the social media paragraph", "summary": "- Write one paragraph of about 120 words.\n- Argue whether social media has improved political debate.\n- Use at least one piece of evidence.", "done_when": "you've written about 120 words that include one piece of evidence.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Read the safety notes before you start: wear goggles at all times, tie back long hair, and never heat a sealed container.
+ANSWER: {"title": "Read the lab safety notes", "summary": "Read the safety notes before starting:\n\n- Wear goggles at all times.\n- Tie back long hair.\n- Never heat a sealed container.", "done_when": "you can state the three safety rules without looking.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Scenario: The thermometer was read while still touching the bottom of the beaker.
+[2] Identify the source of error
+[3] and suggest how to avoid it.
+ANSWER: {"title": "Diagnose error: thermometer on beaker", "summary": "Identify the source of error in the thermometer reading and suggest how to avoid it.", "done_when": "you've named the error and written one way to avoid it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] State the null hypothesis for this test: does the new fertiliser change mean crop yield?
+ANSWER: {"title": "State the fertiliser null hypothesis", "summary": "State the null hypothesis for the fertiliser and crop yield test.", "done_when": "you've written the null hypothesis as one sentence or equation.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Label the diagram of the plant cell with its six main organelles
+[2] and
+[3] then write two sentences comparing the roles of the chloroplast and the mitochondrion.
+ANSWER: {"title": "Label and compare cell organelles", "summary": "Label the plant cell diagram, then compare two of its organelles.", "done_when": "you've labelled the diagram and written the comparison.", "needs_split": true, "split_points": [2], "parts": [{"title": "Label the plant cell organelles", "done_when": "all six organelles on the diagram have a label.", "summary": "Label the plant cell diagram with its six main organelles."}, {"title": "Compare chloroplast and mitochondrion roles", "done_when": "you've written two sentences comparing the two organelles.", "summary": "Write two sentences comparing the roles of the chloroplast and the mitochondrion."}]}
+
+Step:
+[1] The acceleration of the trolley increased when we added mass to the hanger because…
+ANSWER: {"title": "Explain the trolley's acceleration", "summary": "Finish the sentence explaining why the trolley's acceleration increased.", "done_when": "you've finished the sentence with a reason based on force.", "needs_split": false, "split_points": []}
+
+Shared instruction: Rewrite each snippet so that it follows the style guide.
+Step:
+[1] Snippet: def f(a,b): return a+b
+ANSWER: {"title": "Rewrite snippet: two-argument function", "summary": "Rewrite the snippet so that it follows the style guide.", "done_when": "the function has a clear name, spacing and a docstring.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Your essay must be between 1,400 and 1,600 words, not counting the reference list.
+[2] Use at least six academic sources, of which no more than two may be websites, and cite them in APA 7th style.
+[3] Essays more than 10% over the word limit lose 5 marks.
+[4] Upload one PDF named with your student number to the course page by Friday 14 March at 17:00.
+[5] Late essays lose 10% per day and are not marked after five days.
+[6] Do not include your name anywhere in the file, because marking is anonymous.
+ANSWER: {"title": "Note the essay requirements", "summary": "Length and sources:\n\n- 1,400 to 1,600 words, not counting the reference list.\n- At least six academic sources, no more than two of them websites, in APA 7th style.\n- More than 10% over the word limit loses 5 marks.\n\nHanding in:\n\n- One PDF named with your student number, uploaded to the course page.\n- Due Friday 14 March at 17:00.\n- Late essays lose 10% per day and are not marked after five days.\n- Do not put your name in the file: marking is anonymous.", "done_when": "you can say the word limit, the deadline and how to hand in.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Before you hand in, check that the report is a single PDF, that the filename has your group number, that the raw data table is attached as an appendix, and that every graph has labelled axes with units.
+ANSWER: {"title": "Check the report before submitting", "summary": "Before handing in, check:\n\n- The report is a single PDF.\n- The filename has your group number.\n- The raw data table is attached as an appendix.\n- Every graph has labelled axes with units.", "done_when": "you have checked every item on the list.", "needs_split": false, "split_points": []}
+
+Now label these 20 steps. Return only a JSON array with exactly 20 objects, in the same order as the steps, and nothing before or after it.
+
+STEP 1
+Step:
+[1] Tutor answer key.
+[2] Take g = 9.81 m s-2 throughout.
+
+STEP 2
+Step:
+[1] There is nothing to write in this part.
+[2] Study this method before attempting the questions.
+[3] Draw only real forces acting on it: weight, normal force, friction, tension and any applied force.
+[4] Choose axes parallel and perpendicular to the slope, so that the acceleration lies along one axis.
+
+STEP 3
+Step:
+[1] Resolve the weight into mg sin(theta) down the slope and mg cos(theta) into the slope.
+[2] Because there is no acceleration perpendicular to the surface, N = mg cos(theta) when no other force has a perpendicular component.
+[3] Kinetic friction has magnitude mu_k N and opposes the motion; static friction can take any value up to mu_s N.
+
+STEP 4
+Step:
+[1] Q1 State Newton's second law.
+[2] Answer: The net force on a body equals the rate of change of its momentum; for constant mass, F = ma.
+
+STEP 5
+Step:
+[1] Q2: Define impulse.
+[2] Answer: The product of a force and the time for which it acts, equal to the change in momentum.
+[3] Unit: N s.
+
+STEP 6
+Step:
+[1] Question 3 Give the SI unit of torque.
+[2] Answer: The newton metre, N m.
+
+STEP 7
+Step:
+[1] Q4 Is kinetic friction a conservative force?
+[2] Answer: No. The work it does depends on the path taken.
+
+STEP 8
+Step:
+[1] Q5: A 4.0 kg block slides down a slope inclined at 30 degrees to the horizontal.
+[2] The coefficient of kinetic friction is 0.20.
+[3] Find the acceleration of the block.
+
+STEP 9
+Step:
+[1] Answer: N = mg cos 30 = 4.0 x 9.81 x 0.866 = 33.98 N.
+[2] Friction = 0.20 x 33.98 = 6.80 N up the slope.
+[3] Weight component down the slope = 4.0 x 9.81 x 0.500 = 19.62 N.
+[4] Net force = 19.62 - 6.80 = 12.82 N. a = 12.82 / 4.0 = 3.2 m s-2 down the slope.
+
+STEP 10
+Step:
+[1] Question 6 The same block is released from rest at the top of a frictionless ramp of vertical height 1.25 m.
+[2] Choose either energy conservation or constant-acceleration kinematics to find its speed at the bottom
+[3] and justify your choice in one sentence.
+[4] Answer: Energy conservation, because the speed depends only on the height dropped and neither the slope length nor the angle is given. v = sqrt(2gh) = sqrt(2 x 9.81 x 1.25) = sqrt(24.5) = 4.95 m s-1.
+
+STEP 11
+Step:
+[1] Q7 A student's free-body diagram for Q5 shows four arrows: weight, normal force, friction and an arrow labelled "ma" pointing down the slope.
+[2] Identify the error and say how to prevent it.
+[3] Answer: "ma" is not a force; it is the result of the net force.
+[4] Prevent it by asking of every arrow "which object exerts this force?" and by drawing the acceleration separately, beside the diagram.
+
+STEP 12
+Step:
+[1] Q8: Choose the better pair of axes for Q5, horizontal and vertical or parallel and perpendicular to the slope
+[2] and justify in one sentence.
+[3] Answer: Parallel and perpendicular, because the acceleration then has a single component and only the weight needs resolving.
+
+STEP 13
+Step:
+[1] Question 9 Find the minimum coefficient of static friction needed for the block to stay at rest on the 30 degree slope.
+
+STEP 14
+Step:
+[1] Answer: At the point of slipping, mg sin(theta) = mu_s mg cos(theta), so mu_s = tan 30 = 0.58.
+
+STEP 15
+Shared instruction: Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in. Answer: Expect all six strong features; the commonest miss is a vertical normal force.
+Step:
+[1] Feature: Body
+[2] Weak diagram: Detailed sketch of block and slope with arrows scattered around it
+[3] Strong diagram: Body isolated as a dot or box, with the slope shown only as a reference line
+
+STEP 16
+Shared instruction: Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.
+Step:
+[1] Feature: Weight
+[2] Weak diagram: Drawn perpendicular to the slope
+[3] Strong diagram: Drawn vertically downward and labelled mg = 39.2 N
+
+STEP 17
+Shared instruction: Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.
+Step:
+[1] Feature: Normal force
+[2] Weak diagram: Drawn vertically upward, equal to mg
+[3] Strong diagram: Drawn perpendicular to the surface and labelled N = 34.0 N
+
+STEP 18
+Shared instruction: Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.
+Step:
+[1] Feature: Friction
+[2] Weak diagram: Missing, or pointing down the slope
+[3] Strong diagram: Drawn up the slope, opposing the motion, labelled 6.8 N
+
+STEP 19
+Shared instruction: Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.
+Step:
+[1] Feature: Extra arrows
+[2] Weak diagram: Includes "ma" or "force of motion"
+[3] Strong diagram: Only real forces; acceleration shown beside the diagram
+
+STEP 20
+Shared instruction: Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.
+Step:
+[1] Feature: Axes
+[2] Weak diagram: Not shown
+[3] Strong diagram: x along the slope, y perpendicular to it, both labelled

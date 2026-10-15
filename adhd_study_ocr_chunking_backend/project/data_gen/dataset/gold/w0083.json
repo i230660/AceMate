@@ -1,0 +1,329 @@
+{
+  "worksheet": "w0083",
+  "subject": "statistics",
+  "template": "numbered_paren",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note this is the tutors' key",
+      "content": "ANSWER KEY (tutors' copy)",
+      "done_when": "you can say what kind of document this is.",
+      "summary": "This page is the answer key, the tutors' copy.",
+      "word_count": 4,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Note the working and rounding rules",
+      "content": "Show every step. Give final answers to two decimal places unless told otherwise.",
+      "done_when": "you can state both rules without looking.",
+      "summary": "- Show every step.\n- Give final answers to two decimal places unless told otherwise.",
+      "word_count": 13,
+      "source_sentences": [
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the journey time data",
+      "content": "Q1 Nine students were asked how long their journey to campus took this morning, in minutes: 22, 25, 19, 31, 28, 24, 27, 20, 29.",
+      "done_when": "you can explain what the data values measure in your own words.",
+      "summary": "Read the data for Q1: nine students gave their journey time to campus this morning, in minutes: 22, 25, 19, 31, 28, 24, 27, 20, 29.",
+      "word_count": 25,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Calculate the mean journey time",
+      "content": "(a) Calculate the sample mean.\nAnswer: Sum = 225, n = 9, so the mean is 225 / 9 = 25.00 minutes.",
+      "done_when": "you've written the mean in minutes with the working shown.",
+      "summary": "Calculate the sample mean of the journey times. The key gives the sum, the sample size and the division as the working to check against.",
+      "word_count": 22,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Calculate the journey time spread",
+      "content": "(b) Calculate the sample standard deviation.\nAnswer: Deviations from the mean are -3, 0, -6, 6, 3, -1, 2, -5, 4. Squared deviations sum to 9 + 0 + 36 + 36 + 9 + 1 + 4 + 25 + 16 = 136. Sample variance = 136 / (9 - 1) = 17.00. Standard deviation = sqrt(17) = 4.12 minutes.",
+      "done_when": "you've written the standard deviation in minutes with every step shown.",
+      "summary": "Calculate the sample standard deviation. The key's working lists the deviations from the mean, sums the squared deviations, divides to get the sample variance and takes the square root.",
+      "word_count": 61,
+      "source_sentences": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Calculate the Q1 confidence limits",
+      "content": "(c) Construct a 95% confidence interval for the population mean journey time.",
+      "done_when": "you've written the lower and upper limits of the interval.",
+      "summary": "Construct a 95% confidence interval for the population mean journey time.",
+      "word_count": 12,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Check the interval working",
+      "content": "Answer: Standard error = 4.123 / sqrt(9) = 1.374. With 8 degrees of freedom the critical value is t = 2.306. Margin of error = 2.306 x 1.374 = 3.17. Interval: 25.00 plus or minus 3.17, that is (21.83, 28.17) minutes.",
+      "done_when": "you have compared each line of your working with the key.",
+      "summary": "Read the key's answer for the interval. It finds the standard error, uses the t critical value for 8 degrees of freedom, works out the margin of error and then states the interval in minutes.",
+      "word_count": 41,
+      "source_sentences": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Read the cafe claim",
+      "content": "Q2 A campus cafe claims that 60% of its customers use the loyalty card. In a random sample of 150 customers, 78 used the card.",
+      "done_when": "you can state the claim and the sample result in your own words.",
+      "summary": "Read the setup for Q2: a campus cafe claims that 60% of its customers use the loyalty card, and in a random sample of 150 customers, 78 used the card.",
+      "word_count": 25,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "State the cafe test hypotheses",
+      "content": "(a) State the null and alternative hypotheses for a two-sided test.\nAnswer: H0: p = 0.60. H1: p is not equal to 0.60.",
+      "done_when": "you've written both hypotheses in symbols or words.",
+      "summary": "State the null and alternative hypotheses for a two-sided test, then check them against the key.",
+      "word_count": 23,
+      "source_sentences": [
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Calculate the z statistic",
+      "content": "(b) Calculate the test statistic.\nAnswer: Sample proportion = 78 / 150 = 0.52. Standard error under H0 = sqrt(0.60 x 0.40 / 150) = sqrt(0.0016) = 0.04. z = (0.52 - 0.60) / 0.04 = -2.00.",
+      "done_when": "you've written the test statistic with its working.",
+      "summary": "Calculate the test statistic. The key's working finds the sample proportion, then the standard error under H0, then z.",
+      "word_count": 37,
+      "source_sentences": [
+        24,
+        25,
+        26
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Find the p-value and conclude",
+      "content": "(c) Find the p-value and state your conclusion at the 5% significance level.\nAnswer: P(Z < -2.00) = 0.0228, so the two-sided p-value is 0.0455. Since 0.0455 < 0.05, reject H0. There is evidence at the 5% level that the proportion of customers using the card differs from 60%.",
+      "done_when": "you've written the p-value and a conclusion in context.",
+      "summary": "Find the p-value and state your conclusion at the 5% significance level. The key finds the tail probability, makes it two-sided, compares it with the significance level and words the conclusion in context.",
+      "word_count": 49,
+      "source_sentences": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Check the stricter level",
+      "content": "(d) Would the conclusion change at the 1% level?\nAnswer: Yes. 0.0455 > 0.01, so H0 would not be rejected at the 1% level.",
+      "done_when": "you've written yes or no with a reason.",
+      "summary": "Decide whether the conclusion would change at the 1% level, comparing the p-value with that level as the key does.",
+      "word_count": 24,
+      "source_sentences": [
+        31,
+        32,
+        33
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Compare wording: interval in Q1(c)",
+      "content": "Students compare each sentence they wrote in Q1 and Q2 with the table below. The final column gives the comment tutors should make when the weak version appears.\nWhat is being interpreted: 95% confidence interval in Q1(c)\nStrong wording: We are 95% confident that the mean journey time for all students lies between 21.83 and 28.17 minutes\nWeak wording: 95% of students take between 21.83 and 28.17 minutes\nTutor comment: The interval is about the population mean, not about individual students",
+      "done_when": "you can say which wording your sentence matches.",
+      "summary": "Compare your sentence about the 95% confidence interval in Q1(c) with the table row.\n\n- Strong wording: we are 95% confident that the mean journey time for all students lies between 21.83 and 28.17 minutes.\n- Weak wording: 95% of students take between 21.83 and 28.17 minutes.\n- Tutor comment: the interval is about the population mean, not about individual students.",
+      "word_count": 81,
+      "source_sentences": [
+        35,
+        36
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Compare wording: being confident",
+      "content": "Students compare each sentence they wrote in Q1 and Q2 with the table below.\nWhat is being interpreted: The meaning of \"95% confident\"\nStrong wording: If we repeated the sampling many times, about 95% of the intervals built this way would contain the true mean\nWeak wording: There is a 95% chance the true mean is 25\nTutor comment: The true mean is fixed; the procedure is what has a 95% success rate",
+      "done_when": "you can say which wording your sentence matches.",
+      "summary": "Compare your sentence about the meaning of \"95% confident\" with the table row.\n\n- Strong wording: if the sampling were repeated many times, about 95% of the intervals built this way would contain the true mean.\n- Weak wording: there is a 95% chance the true mean is 25.\n- Tutor comment: the true mean is fixed; the procedure is what has a 95% success rate.",
+      "word_count": 73,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Compare wording: the p-value",
+      "content": "Students compare each sentence they wrote in Q1 and Q2 with the table below.\nWhat is being interpreted: p-value in Q2(c)\nStrong wording: If the true proportion were 0.60, a sample result at least this far from 0.60 would occur about 4.6% of the time\nWeak wording: There is a 4.6% chance that the cafe's claim is true\nTutor comment: A p-value is calculated assuming H0; it is not the probability of H0",
+      "done_when": "you can say which wording your sentence matches.",
+      "summary": "Compare your Q2(c) p-value sentence with the table.\n\n- Strong: how often a result this extreme occurs if the true proportion were 0.60.\n- Weak: the chance the claim is true.\n- A p-value assumes H0; it is not the probability of H0.",
+      "word_count": 73,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Compare wording: the test conclusion",
+      "content": "Students compare each sentence they wrote in Q1 and Q2 with the table below.\nWhat is being interpreted: Conclusion in Q2(c)\nStrong wording: There is evidence at the 5% level that the proportion differs from 60%\nWeak wording: This proves the cafe lied\nTutor comment: A test gives evidence, not proof, and says nothing about motive",
+      "done_when": "you can say which wording your sentence matches.",
+      "summary": "Compare your conclusion in Q2(c) with the table row.\n\n- Strong wording: there is evidence at the 5% level that the proportion differs from 60%.\n- Weak wording: this proves the cafe lied.\n- Tutor comment: a test gives evidence, not proof, and says nothing about motive.",
+      "word_count": 56,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Compare wording: not rejecting",
+      "content": "Students compare each sentence they wrote in Q1 and Q2 with the table below.\nWhat is being interpreted: Failing to reject in Q2(d)\nStrong wording: At the 1% level the data do not give sufficient evidence against the claim\nWeak wording: At the 1% level the claim is true\nTutor comment: Not rejecting H0 is different from showing H0 is correct",
+      "done_when": "you can say which wording your sentence matches.",
+      "summary": "Compare your sentence about failing to reject in Q2(d) with the table row.\n\n- Strong wording: at the 1% level the data do not give sufficient evidence against the claim.\n- Weak wording: at the 1% level the claim is true.\n- Tutor comment: not rejecting H0 is different from showing H0 is correct.",
+      "word_count": 61,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Rewrite one weak sentence",
+      "content": "Q3 After checking against the table, students rewrite any one of their own sentences that matched the weak column.",
+      "done_when": "you've rewritten one sentence so it reads like the strong column.",
+      "summary": "For Q3, after checking against the table, rewrite any one of your own sentences that matched the weak column.",
+      "word_count": 19,
+      "source_sentences": [
+        37
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Note the marks per question",
+      "content": "Answer: Any rewrite that matches the strong column in meaning earns the mark; do not penalise different phrasing.\nMarking note: Q1 is worth 8 marks, Q2 is worth 8 and Q3 is worth 2.",
+      "done_when": "you can say how many marks each question carries.",
+      "summary": "- For Q3, any rewrite that matches the strong column in meaning earns the mark; different phrasing is not penalised.\n- Q1 is worth 8 marks, Q2 is worth 8 and Q3 is worth 2.",
+      "word_count": 34,
+      "source_sentences": [
+        38,
+        39
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

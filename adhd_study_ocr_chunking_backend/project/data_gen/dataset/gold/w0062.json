@@ -1,0 +1,422 @@
+{
+  "worksheet": "w0062",
+  "subject": "chemistry lab reports",
+  "template": "numbered_paren",
+  "split": "train",
+  "hard_cases": [
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note the workshop instructions",
+      "content": "Bring your draft report for Experiment 2 (standardisation of hydrochloric acid against 0.100 mol dm-3 sodium hydroxide) to the workshop. Work through the three sections in order and write in the spaces provided.",
+      "done_when": "you can say what to bring and how to work through the sheet.",
+      "summary": "- Bring your draft report for Experiment 2 (standardisation of hydrochloric acid against 0.100 mol dm-3 sodium hydroxide) to the workshop.\n- Work through the three sections in order.\n- Write in the spaces provided.",
+      "word_count": 33,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note the sheet is ungraded",
+      "content": "Your demonstrator will collect the sheet at the end but it is not graded.",
+      "done_when": "you can say what happens to the sheet at the end.",
+      "summary": "Your demonstrator will collect the sheet at the end, but it is not graded.",
+      "word_count": 14,
+      "source_sentences": [
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Compare draft against table rows",
+      "content": "1) Compare your draft against each row of the table and write Y or N in the last column.",
+      "done_when": "every row of the table has a Y or an N.",
+      "summary": "Compare your draft against each row of the table and write Y or N in the last column.",
+      "word_count": 19,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Check draft: titre values",
+      "content": "Check your Results section (fill in: In my draft? (Y/N))\nFeature: Titre values\nWeak version: \"About 23 and a bit cm3\"\nStrong version: 23.40, 23.45 and 23.50 cm3, each given to 2 decimal places",
+      "done_when": "you've written Y or N for this row.",
+      "summary": "Check how your Results section gives titre values, and write Y or N for your draft.\n\n- Weak version: \"About 23 and a bit cm3\".\n- Strong version: 23.40, 23.45 and 23.50 cm3, each given to 2 decimal places.",
+      "word_count": 34,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Check draft: rough titre",
+      "content": "Check your Results section (fill in: In my draft? (Y/N))\nFeature: Rough titre\nWeak version: Averaged in with the accurate titres\nStrong version: Recorded in the table but left out of the mean",
+      "done_when": "you've written Y or N for this row.",
+      "summary": "Check how your Results section treats the rough titre, and write Y or N for your draft.\n\n- Weak version: averaged in with the accurate titres.\n- Strong version: recorded in the table but left out of the mean.",
+      "word_count": 33,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Check draft: units",
+      "content": "Check your Results section (fill in: In my draft? (Y/N))\nFeature: Units\nWeak version: Missing, or ml and dm3 mixed in one line\nStrong version: cm3 for volumes and mol dm-3 for concentrations throughout",
+      "done_when": "you've written Y or N for this row.",
+      "summary": "Check the units in your Results section, and write Y or N for your draft.\n\n- Weak version: missing, or ml and dm3 mixed in one line.\n- Strong version: cm3 for volumes and mol dm-3 for concentrations throughout.",
+      "word_count": 34,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Check draft: uncertainty",
+      "content": "Check your Results section (fill in: In my draft? (Y/N))\nFeature: Uncertainty\nWeak version: Not mentioned\nStrong version: Burette reading quoted as +/-0.05 cm3 and each titre as +/-0.10 cm3",
+      "done_when": "you've written Y or N for this row.",
+      "summary": "Check how your Results section states uncertainty, and write Y or N for your draft.\n\n- Weak version: not mentioned.\n- Strong version: burette reading quoted as +/-0.05 cm3 and each titre as +/-0.10 cm3.",
+      "word_count": 30,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Check draft: end point",
+      "content": "Check your Results section (fill in: In my draft? (Y/N))\nFeature: End point\nWeak version: \"It changed colour\"\nStrong version: \"Colourless to a faint permanent pink with phenolphthalein\"",
+      "done_when": "you've written Y or N for this row.",
+      "summary": "Check how your Results section describes the end point, and write Y or N for your draft.\n\n- Weak version: \"It changed colour\".\n- Strong version: \"Colourless to a faint permanent pink with phenolphthalein\".",
+      "word_count": 28,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Check draft: table caption",
+      "content": "Check your Results section (fill in: In my draft? (Y/N))\nFeature: Table caption\nWeak version: \"Table\"\nStrong version: \"Table 1. Titres of 0.100 mol dm-3 NaOH against 25.00 cm3 portions of HCl\"",
+      "done_when": "you've written Y or N for this row.",
+      "summary": "Check the table caption in your Results section, and write Y or N for your draft.\n\n- Weak version: \"Table\".\n- Strong version: \"Table 1. Titres of 0.100 mol dm-3 NaOH against 25.00 cm3 portions of HCl\".",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Identify your titration indicator",
+      "content": "2) Name the indicator you used.\nAnswer: ____________________",
+      "done_when": "the answer line has the name of one indicator.",
+      "summary": "Name the indicator you used and write it on the answer line.",
+      "word_count": 8,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Give your mean titre value",
+      "content": "3) State your mean titre.\nAnswer: ____________________",
+      "done_when": "the answer line has one titre value with its unit.",
+      "summary": "State your mean titre on the answer line.",
+      "word_count": 7,
+      "source_sentences": [
+        9,
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Define concordant titres",
+      "content": "4) Define the term concordant titres.\nAnswer: ____________________",
+      "done_when": "the answer line has a definition of the term.",
+      "summary": "Define the term concordant titres on the answer line.",
+      "word_count": 8,
+      "source_sentences": [
+        11,
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Read the Method extract introduction",
+      "content": "5) The extract below comes from a Method section handed in last year.",
+      "done_when": "you know where the extract comes from.",
+      "summary": "Question 5 uses an extract from a Method section handed in last year; the extract follows.",
+      "word_count": 13,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Read the weak Method extract",
+      "content": "\"We put some NaOH in the burette and then I add it to the acid until it goes pink. We do this 3 times and it was fine.\"",
+      "done_when": "you can say what the extract leaves vague.",
+      "summary": "Read the extract: the writer says they put some NaOH in the burette, added it to the acid until it went pink, did this 3 times and \"it was fine\".",
+      "word_count": 28,
+      "source_sentences": [
+        15,
+        16
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Rewrite the Method extract",
+      "content": "(a) Rewrite the extract in the past tense and the passive voice, including the volumes and concentrations that were used.\nAnswer:",
+      "done_when": "your version is in the past tense and passive voice and includes volumes and concentrations.",
+      "summary": "Rewrite the extract in the past tense and the passive voice, including the volumes and concentrations that were used.",
+      "word_count": 21,
+      "source_sentences": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "List two missing method details",
+      "content": "(b) List two pieces of information a reader would still need in order to repeat the experiment.\nAnswer:",
+      "done_when": "you've written two pieces of missing information.",
+      "summary": "List two pieces of information a reader would still need in order to repeat the experiment.",
+      "word_count": 18,
+      "source_sentences": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Read the student's concentration working",
+      "content": "6) A student wrote the working below for the concentration of the acid. The mean titre was 23.45 cm3 of 0.100 mol dm-3 NaOH against 25.00 cm3 of HCl.\nn(NaOH) = 0.100 x 23.45 = 2.345 mol n(HCl) = 2.345 mol c(HCl) = 2.345 / 25.00 = 0.0938 mol dm-3",
+      "done_when": "you have read every line of the student's working.",
+      "summary": "A student wrote working for the concentration of the acid. The mean titre was 23.45 cm3 of 0.100 mol dm-3 NaOH against 25.00 cm3 of HCl. Read the student's lines for n(NaOH), n(HCl) and c(HCl).",
+      "word_count": 50,
+      "source_sentences": [
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Correct the working's units",
+      "content": "(a) Correct each line of the working so that the units are consistent.\nAnswer:",
+      "done_when": "every line of the working is rewritten with consistent units.",
+      "summary": "Correct each line of the working so that the units are consistent.",
+      "word_count": 14,
+      "source_sentences": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Explain the lucky right answer",
+      "content": "(b) Explain in one sentence why the final answer came out right even though the working is wrong.\nAnswer:",
+      "done_when": "you've written one sentence of explanation.",
+      "summary": "Explain in one sentence why the final answer came out right even though the working is wrong.",
+      "word_count": 19,
+      "source_sentences": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Fix the concentration's significant figures",
+      "content": "7) Correct the significant figures: 0.09380000 mol dm-3.\nAnswer: ____________________",
+      "done_when": "the answer line has the value with a sensible number of significant figures.",
+      "summary": "Correct the significant figures in 0.09380000 mol dm-3 and write the result on the answer line.",
+      "word_count": 10,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Choose how to present titres",
+      "content": "8) Choose one way to present your three accurate titres (a sentence in the text, a table, or a bar chart) and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've named one format and written one sentence justifying it.",
+      "summary": "Choose one way to present your three accurate titres (a sentence in the text, a table, or a bar chart) and justify your choice in one sentence.",
+      "word_count": 29,
+      "source_sentences": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Choose the burette uncertainty value",
+      "content": "9) The burette was read at the start and at the end of every run. Choose which uncertainty to carry into your percentage error calculation, +/-0.05 cm3 or +/-0.10 cm3 and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've picked one of the two values and written one sentence justifying it.",
+      "summary": "The burette was read at the start and at the end of every run. Choose which uncertainty to carry into your percentage error calculation, +/-0.05 cm3 or +/-0.10 cm3, and justify your choice in one sentence.",
+      "word_count": 38,
+      "source_sentences": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 23,
+      "type": "task",
+      "title": "Choose where the equation belongs",
+      "content": "10) Choose where the balanced equation HCl + NaOH -> NaCl + H2O belongs in your report (Introduction, Method or Results) and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've named one section and written one sentence justifying it.",
+      "summary": "Choose where the balanced equation HCl + NaOH -> NaCl + H2O belongs in your report (Introduction, Method or Results) and justify your choice in one sentence.",
+      "word_count": 29,
+      "source_sentences": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 24,
+      "type": "task",
+      "title": "Calculate and place percentage difference",
+      "content": "11) Your calculated concentration is 0.0938 mol dm-3 and the technician's value for the same batch of acid is 0.0950 mol dm-3. Work out the percentage difference and decide whether it should be discussed under Results or under Evaluation.\nAnswer:",
+      "done_when": "you've written the percentage difference and named the section it belongs in.",
+      "summary": "Your calculated concentration is 0.0938 mol dm-3 and the technician's value for the same batch of acid is 0.0950 mol dm-3. Work out the percentage difference and decide whether it should be discussed under Results or under Evaluation.",
+      "word_count": 40,
+      "source_sentences": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

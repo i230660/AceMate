@@ -1,0 +1,135 @@
+[
+ {
+  "title": "Note the tutorial sheet topic",
+  "summary": "This is tutorial sheet 5, on reading the output of a fitted model.",
+  "done_when": "you can say what this sheet is about.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare before the tutorial",
+  "summary": "Study this section before the tutorial. There is nothing to write here.",
+  "done_when": "you have studied the section through once.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the house price setup",
+  "summary": "Sale price (thousands of pounds) of 84 houses, with floor area (square metres), age (years) and garage (1 = yes, 0 = no).\n\n- Linear regression of price on the three predictors, ordinary least squares.\n- Residual standard error 21.7 on 80 degrees of freedom; R-squared 0.71.\n- Two-sided 5 per cent critical t on 80 degrees of freedom: 1.990.",
+  "done_when": "you can explain the data and the fitted model in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the intercept row",
+  "summary": "In the model, the intercept has an estimate of 42.10 and a standard error of 11.32.",
+  "done_when": "you can find the intercept's estimate and standard error.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the floor area row",
+  "summary": "In the model, floor area has an estimate of 2.15 and a standard error of 0.24.",
+  "done_when": "you can find the floor area estimate and its standard error.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the age row",
+  "summary": "In the model, age has an estimate of -0.62 and a standard error of 0.31.",
+  "done_when": "you can find the age estimate and its standard error.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the garage row",
+  "summary": "In the model, garage has an estimate of 18.40 and a standard error of 6.90.",
+  "done_when": "you can find the garage estimate and its standard error.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate two t statistics",
+  "summary": "Two of the six quantities in the table are the t statistic for floor area and the t statistic for age. For each one, write its value in the second column, to three significant figures where rounding is needed, and in the third column give a one-line interpretation that uses the units of the data.",
+  "done_when": "you've written a value and a one-line interpretation for both t statistics.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate garage interval and adjusted R-squared",
+  "summary": "From Section 1, work out the 95 per cent confidence interval for the garage coefficient and the adjusted R-squared, and write each in the table.",
+  "done_when": "you've written the interval and the adjusted R-squared in the table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate F statistic and prediction",
+  "summary": "From Section 1, work out the overall F statistic and the predicted price of a 100 square metre, 20-year-old house with a garage, and write each in the table.",
+  "done_when": "you've written the F statistic and the predicted price in the table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the heteroscedasticity term",
+  "summary": "Question 1: Define heteroscedasticity.",
+  "done_when": "you've written a definition in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write out the F-test hypothesis",
+  "summary": "Question 2: State the null hypothesis of the F-test.",
+  "done_when": "you've written the null hypothesis as one sentence or equation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define leverage briefly",
+  "summary": "Question 3: Define leverage in one line.",
+  "done_when": "you've written a one-line definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State residual degrees of freedom",
+  "summary": "Question 4: Give the residual degrees of freedom.",
+  "done_when": "you've written the number of degrees of freedom.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain falling adjusted R-squared",
+  "summary": "Question 5: State in one line why adjusted R-squared can fall when a predictor is added.",
+  "done_when": "you've written one line giving the reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Test the age coefficient's significance",
+  "summary": "Question 6: Decide whether the age coefficient is significant at the 5 per cent level. Answer yes or no and quote the number you compared.",
+  "done_when": "you've written yes or no and quoted the number you compared.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the diagnostic table instructions",
+  "summary": "Each row below describes something seen in a diagnostic plot for this model. For each row, write the assumption that is put in doubt and one remedy you would try first.",
+  "done_when": "you can say the two things to write for each row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name the first plot to check",
+  "summary": "Question 7: Name the plot you would look at first. Assume the plots were produced from the standardised residuals.\n\nThe table of patterns lists:\n\n- Residuals against fitted values fan out as fitted price increases.\n- Normal Q-Q plot bends away from the line in both tails.\n- Residuals against floor area show a clear U shape.\n- One house has Cook's distance of 1.3 while all others are below 0.1.\n- Floor area and number of bedrooms (if added) have a correlation of 0.93.",
+  "done_when": "you've written the name of one plot.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State a supporting formal test",
+  "summary": "Question 8: State one formal test that could back up the first row of the table.",
+  "done_when": "you've named one formal test.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

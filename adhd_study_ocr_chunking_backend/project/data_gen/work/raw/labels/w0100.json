@@ -1,0 +1,104 @@
+[
+ {
+  "title": "Read the pointing lab overview",
+  "summary": "Lab 4 report on Fitts's law, worth 15% of the module mark, due 12:00 noon on Monday 16 November 2026.\n\nIn the lab:\n- Collect pointing data with two input devices.\n- Fit the Fitts's law model to your own data.\n- Judge how well the model describes what you measured.\n\nEquipment:\n- Lab PC with the PointTest application (desktop shortcut)\n- Wired optical mouse\n- Trackpad attached to each bench by USB\n- A partner from your lab group; you act as each other's participant\n- The handout \"Fitts's Law in One Page\", on the module site",
+  "done_when": "you can explain the aims in your own words and name the deadline.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note whose data to use",
+  "summary": "Write the report individually, using the data for which you were the experimenter.",
+  "done_when": "you know which data set your report must use.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the introduction lines",
+  "summary": "(a) Introduction:\n\n- State Fitts's law in one line using the Shannon formulation, ID = log2(D / W + 1).\n- Say in one line what the index of difficulty measures and in what unit.",
+  "done_when": "you've written one line stating the law and one line on the index of difficulty.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Describe the method",
+  "summary": "(b) Method: describe the participant, apparatus, conditions and procedure in enough detail for someone else to repeat the study.",
+  "done_when": "your method covers all four items in repeatable detail.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build the results table and plot",
+  "summary": "(c) Results:\n\n- A table of mean movement time and error rate for each of the nine conditions and each device.\n- One scatter plot of mean movement time against ID with a fitted line MT = a + b x ID for each device.\n- Report a, b and R-squared.",
+  "done_when": "you have the table, the plot with fitted lines and the three fit values reported.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate throughput for each device",
+  "summary": "(d) Throughput: calculate throughput in bits per second for each device and state which device performed better.",
+  "done_when": "you've written a throughput for each device and named the better one.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the validity threats",
+  "summary": "(e) Threats to validity: identify at least two things in the way the data were collected that are wrong or risky (for example, the mouse was always used first) and say how you would fix or reduce each one.",
+  "done_when": "you've named at least two threats, each with a fix or a way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the designer takeaway",
+  "summary": "(f) Conclusion: write two or three sentences on what a designer should take from your results.",
+  "done_when": "you've written two or three sentences aimed at a designer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run the pointing experiment",
+  "summary": "Follow the lab procedure: read the handout, set up, record with both devices, swap roles and export the data.",
+  "done_when": "both partners' data are recorded and exported.",
+  "needs_split": true,
+  "split_points": [
+   3,
+   9,
+   12,
+   14
+  ],
+  "parts": [
+   {
+    "title": "Read the one-page handout",
+    "summary": "Read the handout \"Fitts's Law in One Page\" before you touch the equipment. You do not need to write anything about it.",
+    "done_when": "you can explain the handout's main idea in your own words."
+   },
+   {
+    "title": "Set up and run practice",
+    "summary": "- Start PointTest and enter your participant code (your bench number followed by A or B). Do not enter a name.\n- Select the mouse. The application presents circular targets at three distances (128, 256 and 512 pixels) and three widths (16, 32 and 64 pixels), giving nine conditions.\n- Ask your participant to complete one block of 15 practice trials. Discard these.",
+    "done_when": "the practice block is finished and discarded."
+   },
+   {
+    "title": "Record the mouse blocks",
+    "summary": "- Record three blocks with the mouse.\n- Each block contains 15 trials in each of the nine conditions, in random order.\n- Tell the participant to click each target as quickly and accurately as they can.",
+    "done_when": "three mouse blocks have been recorded."
+   },
+   {
+    "title": "Redo with trackpad, then swap",
+    "summary": "- Allow a two-minute rest, then repeat steps 4 and 5 with the trackpad.\n- Swap roles with your partner and repeat steps 2 to 6.",
+    "done_when": "both of you have been the participant on both devices."
+   },
+   {
+    "title": "Copy the result files",
+    "summary": "Export both result files as CSV and copy them to your own storage before logging out. The lab PCs are wiped each night.",
+    "done_when": "both CSV files are saved in your own storage."
+   }
+  ]
+ },
+ {
+  "title": "Note the format and quality levels",
+  "summary": "- 1,000 to 1,500 words, excluding table, figure and reference list.\n- Single-column layout, 11-point type; number and caption every figure and table.\n- Cite the handout and any other source in IEEE style.\n- Submit one PDF named COMP1302_lab4_studentID.pdf with your two CSV files in a single zip archive, through the Lab 4 submission link on the module site.\n- Late reports lose 10 marks out of 100 per day or part day, up to five days.\n- Partner absent, no data? Email the lab tutor before Friday 6 November for a catch-up slot.\n- Using another student's data without permission is an academic integrity case.\n\nAn excellent report:\n\n- Gives a correct, economical account of the law.\n- Reports the regression for both devices, with labelled axes and units.\n- Interprets the slope b as the time cost of each additional bit of difficulty.\n- Takes validity threats seriously: order effect (propose counterbalancing), single participant, error rates checked before comparing speed.\n\nAvoid:\n\n- Numbers without meaning, vague fixes such as \"use more people\", throughput with no comment on accuracy.\n- Omitting one of the six sections, analysing practice trials, or plotting movement time against distance alone instead of ID.\n- Misstating the law or copying it unexplained, missing units, or claiming one device is better in general from one participant.",
+  "done_when": "you can name the word range, what to hand in and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

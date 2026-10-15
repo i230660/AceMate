@@ -1,0 +1,163 @@
+[
+ {
+  "title": "Note the tutorial sheet rules",
+  "summary": "- Bring this sheet to your week 6 tutorial.\n- Write your working in the spaces provided.\n- In Section B, a bare final number earns no credit.",
+  "done_when": "you can say when to bring the sheet and why working must be shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the scheduling notes section",
+  "summary": "Read section 5.3 of the course notes (pages 88 to 94) on first-come first-served, shortest-job-first and round-robin scheduling. There is nothing to write for this question.",
+  "done_when": "you can explain each scheduling method in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Study the waiting-time example",
+  "summary": "Study the worked example until you can explain where each waiting time comes from. You do not hand anything in for it.",
+  "done_when": "you can explain each waiting time in the example without looking.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review FCFS waiting-time working",
+  "summary": "Worked example (FCFS): P1, P2, P3 arrive at time 0 with bursts 6, 2 and 4 ms and run in that order.\n\n- Follow how each start time gives the wait: 0, 6 and 8 ms.\n- Average waiting time = (0 + 6 + 8) / 3 = 4.67 ms.",
+  "done_when": "you can explain how each waiting time and the average were found.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note P1 arrival and burst",
+  "summary": "Note this row of the shared workload: process P1 has an arrival time of 0 ms and a burst time of 8 ms.",
+  "done_when": "you can state this process's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note P2 arrival and burst",
+  "summary": "Note this row of the shared workload: process P2 has an arrival time of 1 ms and a burst time of 4 ms.",
+  "done_when": "you can state this process's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note P3 arrival and burst",
+  "summary": "Note this row of the shared workload: process P3 has an arrival time of 2 ms and a burst time of 9 ms.",
+  "done_when": "you can state this process's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note P4 arrival and burst",
+  "summary": "Note this row of the shared workload: process P4 has an arrival time of 3 ms and a burst time of 5 ms.",
+  "done_when": "you can state this process's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw chart and average FCFS waits",
+  "summary": "Draw the FCFS Gantt chart for the workload, then calculate the average waiting time with each step shown.",
+  "done_when": "you've drawn the chart and written the average with its working.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Draw the FCFS Gantt chart",
+    "summary": "Draw the Gantt chart for FCFS scheduling of the workload.",
+    "done_when": "your chart shows every process with its start and finish time."
+   },
+   {
+    "title": "Calculate average FCFS waiting time",
+    "summary": "Calculate the average waiting time under FCFS, showing each step.",
+    "done_when": "you've written the average waiting time with every step of working."
+   }
+  ]
+ },
+ {
+  "title": "Record the FCFS waiting average",
+  "summary": "Write your working in the space, then fill in the average waiting time in ms.",
+  "done_when": "your working is written out and the blank is filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate SJF average turnaround",
+  "summary": "Calculate the average turnaround time under non-preemptive shortest-job-first. Show how you chose the next process at each scheduling point.",
+  "done_when": "you've written the average with the choice made at each scheduling point.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record the SJF turnaround average",
+  "summary": "Write your working in the space, then fill in the average turnaround time in ms.",
+  "done_when": "your working is written out and the blank is filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Work out round-robin completion times",
+  "summary": "- Use round robin with a time quantum of 4 ms and a context-switch cost of 0 ms.\n- Work out the completion time of each of the four processes.\n- Show the contents of the ready queue after every quantum.\n- Write your working and fill in the blanks for P1, P2, P3 and P4.",
+  "done_when": "all four blanks are filled and the ready queue is shown after every quantum.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate page offset and table size",
+  "summary": "For a system with 32-bit virtual addresses and 4 KB pages, work out the number of bits in the page offset and, from that, the number of entries in a single-level page table. Show the steps.",
+  "done_when": "you've written the offset bits and the number of entries with the steps shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record the page table answer",
+  "summary": "Write your working in the space, then write your answer on the line.",
+  "done_when": "your working is written out and the answer line is filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Translate virtual address to physical",
+  "summary": "On the same system, virtual page 3 is mapped to physical frame 0x1F. Translate the virtual address 0x00003A7C to a physical address, showing how you split the address.",
+  "done_when": "you've written the physical address and shown how the virtual address was split.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record the translated physical address",
+  "summary": "Write your working in the space, then fill in the physical address.",
+  "done_when": "your working is written out and the blank is filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose scheduler for interactive desktop",
+  "summary": "Choose either round robin or shortest-job-first for an interactive desktop system and justify your choice in one sentence.",
+  "done_when": "you've named one scheduler and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the busy-disk server",
+  "summary": "A server with 4 GB of RAM shows CPU utilisation of 12% while its disk is constantly busy and the page-fault rate is above 2000 per second. Diagnose the most likely cause and say how you would mitigate it.",
+  "done_when": "you've named the likely cause and written one way to mitigate it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the context switch paragraph",
+  "summary": "- Write a paragraph of 120 to 150 words.\n- Explain why a context switch is expensive.\n- Mention the process control block, the translation lookaside buffer and the CPU caches.",
+  "done_when": "you've written 120 to 150 words that mention all three required items.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read tutor feedback on Sheet 4",
+  "summary": "Read the feedback your tutor wrote on Tutorial Sheet 4 before you leave. There is nothing to write.",
+  "done_when": "you can say the main point of your tutor's feedback.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

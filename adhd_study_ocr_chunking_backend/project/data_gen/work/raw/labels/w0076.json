@@ -1,0 +1,99 @@
+[
+ {
+  "title": "Read the pendulum experiment overview",
+  "summary": "Experiment 3: measuring g with a simple pendulum. The report is 10% of your laboratory mark, which is 30% of PHYS 1120.\n\n- Read this brief in full before your session; nothing to prepare in writing.\n- Work in pairs in the lab; write the report alone.\n- The report is assessed on handling of uncertainty and presenting a straight-line graph.\n\nAims:\n- Determine g from the period of a simple pendulum at seven lengths.\n- Plot period squared against length and obtain g from the gradient.\n- Estimate the uncertainty in g and compare with the accepted local value of 9.81 m s-2.\n\nEquipment: retort stand, boss and clamp with two wooden blocks; about 1.2 m of string; brass bob (roughly 50 g); metre rule (1 mm); vernier calipers; digital stopwatch (0.01 s); protractor and fiducial marker.",
+  "done_when": "you can explain the aims, the weighting and what the report is really assessing in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the abstract",
+  "summary": "Write an abstract of no more than 100 words giving your value of g with its uncertainty.",
+  "done_when": "you've written an abstract within the word limit that states g and its uncertainty.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Derive the pendulum relation",
+  "summary": "Write a short theory section deriving T squared = (4 pi squared / g) L from T = 2 pi sqrt(L / g), and state the small-angle assumption.",
+  "done_when": "you've written the derivation and stated the assumption.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write up the method",
+  "summary": "Write a method section in the past tense, noting anything you did differently from the procedure above.",
+  "done_when": "you've written the method in the past tense with any changes noted.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete the results table",
+  "summary": "Include the completed results table, with units in the headings and a consistent number of decimal places.",
+  "done_when": "every row is filled in, the headings have units and the decimal places match.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot the linearised graph",
+  "summary": "Plot T squared against L.",
+  "done_when": "you've plotted one point for each length on labelled axes.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find gradient and g value",
+  "summary": "Give the gradient of the best-fit line with its uncertainty, and the value of g calculated from it.",
+  "done_when": "you've written the gradient with its uncertainty and a value of g.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Discuss uncertainty and agreement",
+  "summary": "Write a discussion of the two largest sources of uncertainty and whether your result agrees with 9.81 m s-2 within its uncertainty.",
+  "done_when": "you've discussed two sources of uncertainty and said whether your result agrees.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the final g result",
+  "summary": "State your final value of g.",
+  "done_when": "you've written one final value with its unit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run the pendulum procedure",
+  "summary": "Follow the timing procedure, get your table initialled before leaving, and choose and justify when to start and stop the stopwatch.",
+  "done_when": "your table is complete and initialled and your stopwatch choice is justified in your notebook.",
+  "needs_split": true,
+  "split_points": [
+   9,
+   10
+  ],
+  "parts": [
+   {
+    "title": "Record the pendulum timings",
+    "summary": "- Record timings in the table below step 9, one row per length; fill the last two columns after the session.\n- Clamp the string between the wooden blocks.\n- Measure the bob diameter.\n- Set L (pivot to bob centre) to 1.00 m.\n- Displace the bob no more than 10 degrees; release without pushing, in one plane.\n- Time 20 complete oscillations.\n- Repeat each timing three times.\n- Shorten by 0.10 m at a time down to 0.40 m, repeating steps 5 to 7.",
+    "done_when": "the table has three timings for every length."
+   },
+   {
+    "title": "Note the initialling rule and deadline",
+    "summary": "- Before you leave, ask a demonstrator to initial your completed table.\n- The report is due at 17:00 on the Friday of the week after your lab session.\n- A report whose data table was not initialled will be returned unmarked.",
+    "done_when": "you can name the deadline and what must be initialled before you leave."
+   },
+   {
+    "title": "Choose the stopwatch timing point",
+    "summary": "Choose whether to start and stop the stopwatch as the bob passes its lowest point or as it reaches the end of its swing, and justify your choice in one sentence in your lab notebook.",
+    "done_when": "you've named one timing point and written one sentence justifying it in your notebook."
+   }
+  ]
+ },
+ {
+  "title": "Note submission rules and bands",
+  "summary": "- Word processed, at most five A4 pages including the graph, in 11 or 12 point type.\n- Graph drawn by hand on millimetre paper and scanned, or produced with software; spreadsheet default formatting (grey background, no axis titles) loses marks.\n- Attach a scan or photograph of your initialled data table as the final page.\n- Submit a single PDF through the Experiment 3 link on the PHYS 1120 laboratory page, named with your student number and E3, for example 2291847_E3.pdf.\n- Late reports lose 10% of the available marks per day for up to four days, then are not accepted.\n- If ill for your session, contact the laboratory coordinator, Dr Lindqvist, to move to a later group.\n\nAn excellent report:\n- Graph with labelled axes, units, error bars and a best-fit line; gradient and uncertainty from a stated method (least-squares fit, or lines of maximum and minimum gradient).\n- Quotes g to significant figures consistent with its uncertainty.\n- Identifies reaction time and the measurement of L to the centre of the bob as the dominant uncertainties, estimates each, and explains why timing 20 oscillations reduces the first.\n\nAvoid:\n- Uncertainty with no stated source, no error bars, unexplained \"human error\".\n- Omitting the small-angle assumption.\n- Averaging g from each table row instead of using the graph.\n- Missing units, six or more figures, or claiming agreement with 9.81 m s-2 without an uncertainty.",
+  "done_when": "you can name the page limit, the file name, where to submit and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

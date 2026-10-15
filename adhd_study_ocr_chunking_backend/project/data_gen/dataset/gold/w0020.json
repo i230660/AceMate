@@ -1,0 +1,115 @@
+{
+  "worksheet": "w0020",
+  "subject": "psychology",
+  "template": "numbered_dot",
+  "split": "val",
+  "hard_cases": [
+    "instruction_separated_from_table"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Read the Milgram study summary",
+      "content": "Worksheet 4\nRead the summary of Milgram’s obedience study on the class page; no written response is needed.\nContext: the sample below came from a class survey.",
+      "done_when": "you can explain the study in your own words.",
+      "summary": "Worksheet 4:\n\n- Read the summary of Milgram's obedience study on the class page; no written response is needed.\n- Note that the sample used in the questions that follow came from a class survey.",
+      "word_count": 27,
+      "source_sentences": [
+        1,
+        3,
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Calculate the mean score",
+      "content": "Work out the mean of these scores: 4, 7, 9, 10 and 15, showing your steps.",
+      "done_when": "you've written the mean with every step of working shown.",
+      "summary": "Work out the mean of the scores 4, 7, 9, 10 and 15, showing your steps.",
+      "word_count": 16,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Read the stress score table",
+      "content": "Use the table later on this page for question 3, after you have read the note below.\nNote: scores are out of 20, and higher scores indicate higher stress.\nStudent Stress score A 12 B 8 C 16",
+      "done_when": "you can say what the scores measure and what a higher score means.",
+      "summary": "Read the note, then use the table for question 3.\n\n- Scores are out of 20, and higher scores indicate higher stress.\n- Student A: 12.\n- Student B: 8.\n- Student C: 16.",
+      "word_count": 38,
+      "source_sentences": [
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Calculate stress range and mean",
+      "content": "3) Calculate the range and the mean for the three students.",
+      "done_when": "you've written both a range and a mean.",
+      "summary": "Calculate the range and the mean of the stress scores for the three students.",
+      "word_count": 11,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Rewrite the stress and sleep claim",
+      "content": "4) Rewrite this sentence so that it is scientifically accurate: “The study proved that stress causes poor sleep.”",
+      "done_when": "you've written one scientifically accurate version of the sentence.",
+      "summary": "Rewrite the sentence claiming the study proved that stress causes poor sleep so that it is scientifically accurate.",
+      "word_count": 18,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Rewrite the biased exam question",
+      "content": "5) Rewrite this sentence to remove bias: “Most reasonable people agree that exams are unfair.\nDo you?”",
+      "done_when": "you've written one version of the question with no bias.",
+      "summary": "Rewrite the survey sentence about exams being unfair so that the bias is removed.",
+      "word_count": 17,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

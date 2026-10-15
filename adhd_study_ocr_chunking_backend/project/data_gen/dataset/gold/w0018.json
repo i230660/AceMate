@@ -1,0 +1,113 @@
+{
+  "worksheet": "w0018",
+  "subject": "geography",
+  "template": "instruction_inside_table",
+  "split": "train",
+  "hard_cases": [
+    "stated_times",
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Describe how discharge changes downstream",
+      "content": "Complete the table using the instruction in the shaded row. Site Discharge (cumecs) Width (m) Complete the discharge column using the data sheet, then compare the rows below.\nUpstream 2.1 4.0: Downstream 22.4 15.0\nMidstream 8.5 9.0: (a) State the downstream trend.",
+      "done_when": "you've filled in the column and written one statement of the trend.",
+      "summary": "Complete the discharge column using the data sheet, then compare the upstream, midstream and downstream rows and state the downstream trend.",
+      "word_count": 42,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Identify the river's erosion process",
+      "content": "Complete the table using the instruction in the shaded row.\nUpstream 2.1 4.0: (b) Name the main erosion process.",
+      "done_when": "you've written the name of one erosion process.",
+      "summary": "Name the main erosion process for the upstream site.",
+      "word_count": 19,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "State a discharge unit",
+      "content": "Complete the table using the instruction in the shaded row.\nMidstream 8.5 9.0: (c) Give one unit of discharge.",
+      "done_when": "you've written one unit.",
+      "summary": "Give one unit of discharge.",
+      "word_count": 19,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Draft the flood risk paragraph",
+      "content": "(a) Write a paragraph of 100 words explaining why flood risk is highest after prolonged rainfall on saturated ground.",
+      "done_when": "you've written a paragraph of about 100 words giving an explanation.",
+      "summary": "Write a paragraph of 100 words explaining why flood risk is highest after prolonged rainfall on saturated ground.",
+      "word_count": 19,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 8.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Rewrite the river width sentence",
+      "content": "(b) A student wrote: “The river got wider because the water went faster at the sides.” Rewrite the sentence so that it is geographically correct.",
+      "done_when": "you've written one corrected sentence.",
+      "summary": "A student wrote that the river got wider because the water went faster at the sides. Rewrite the sentence so that it is geographically correct.",
+      "word_count": 25,
+      "source_sentences": [
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Diagnose risk: floodplain housing",
+      "content": "(c) A town plans houses on the floodplain. Identify what is risky about this plan and say how to reduce the risk.",
+      "done_when": "you've named the risk and written one way to reduce it.",
+      "summary": "A town plans houses on the floodplain. Identify what is risky about this plan and say how to reduce the risk.",
+      "word_count": 22,
+      "source_sentences": [
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

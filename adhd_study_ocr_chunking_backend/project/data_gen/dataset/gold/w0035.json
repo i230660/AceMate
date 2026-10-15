@@ -1,0 +1,296 @@
+{
+  "worksheet": "w0035",
+  "subject": "Python programming",
+  "template": "instruction_then_table",
+  "split": "train",
+  "hard_cases": [
+    "instruction_separated_from_table"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the worksheet topic",
+      "content": "Python: finding and fixing bugs in the marks program",
+      "done_when": "you can say what this worksheet is about.",
+      "summary": "This worksheet is about finding and fixing bugs in the Python marks program.",
+      "word_count": 9,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the bug table instructions",
+      "content": "Each line of code in the table in this section comes from a program that stores test marks in a list called marks. For every row, write what goes wrong when the line runs and then write a corrected version of the line. Work in pencil, because we will swap sheets at the end.",
+      "done_when": "you can say the two things to write for each row.",
+      "summary": "- Each line of code in the table comes from a program that stores test marks in a list called marks.\n- For every row, write what goes wrong when the line runs.\n- Then write a corrected version of the line.\n- Work in pencil, because sheets will be swapped at the end.",
+      "word_count": 54,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Review the three error types",
+      "content": "Reminder from last lesson: a syntax error stops the program from starting at all, a runtime error crashes it part-way through, and a logic error lets it finish but gives the wrong answer.",
+      "done_when": "you can describe each error type without looking.",
+      "summary": "Reminder from last lesson:\n\n- A syntax error stops the program from starting at all.\n- A runtime error crashes it part-way through.\n- A logic error lets it finish but gives the wrong answer.",
+      "word_count": 33,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Note the list and variable",
+      "content": "The list used throughout is marks = [72, 45, 88, 0, 61] and the variable average holds the number 53.2.\nYou may test a line in IDLE only after you have written your prediction.",
+      "done_when": "you can say what marks and average hold and when testing is allowed.",
+      "summary": "- The list used throughout is marks = [72, 45, 88, 0, 61].\n- The variable average holds the number 53.2.\n- Test a line in IDLE only after you have written your prediction.",
+      "word_count": 34,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Classify each row's error",
+      "content": "Mr Adeyemi will come round with the laptops after ten minutes.\nLine of code\tWhat goes wrong\tCorrected line\nif mark = 50:\nfor i in range(1, len(marks)):\nprint(\"Average: \" + average)\nhighest = marks[5]\nif name == \"Sam\" or \"sam\":\n1. Write the type of error (syntax, runtime or logic) next to each row of the table.",
+      "done_when": "every row of the table has an error type beside it.",
+      "summary": "Question 1: Next to each row of the table, write the type of error: syntax, runtime or logic. Mr Adeyemi will come round with the laptops after ten minutes.",
+      "word_count": 58,
+      "source_sentences": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Explain the hardest-to-spot fault",
+      "content": "Line of code\tWhat goes wrong\tCorrected line\n2. Explain why the second row is the hardest fault to notice when the program is run.",
+      "done_when": "you've written a reason why that fault is easy to miss.",
+      "summary": "Question 2: Explain why the fault in the second row is the hardest to notice when the program is run.",
+      "word_count": 25,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Compare plan: choice of data",
+      "content": "Compare the test plan you wrote for homework against the table below. Put a tick beside each feature where your plan looks like the strong example and a cross where it looks like the weak one.\nFeature: Test data chosen\nStrong example: Normal (61), boundary (0 and 100) and erroneous (\"abc\", -5) values\nWeak example: Only marks such as 50 and 60",
+      "done_when": "you've put a tick or a cross beside this feature.",
+      "summary": "Compare your homework test plan with this feature, the test data chosen. Put a tick if your plan looks like the strong example and a cross if it looks like the weak one.\n\n- Strong example: normal (61), boundary (0 and 100) and erroneous (\"abc\", -5) values.\n- Weak example: only marks such as 50 and 60.",
+      "word_count": 62,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Compare plan: stated outcomes",
+      "content": "Compare the test plan you wrote for homework against the table below.\nFeature: Expected result\nStrong example: Entering 101 should print \"Mark must be 0 to 100\" and ask again\nWeak example: It should work",
+      "done_when": "you've marked which example your expected results look like.",
+      "summary": "Compare your homework test plan with the examples for the expected result.\n\n- Strong example: entering 101 should print \"Mark must be 0 to 100\" and ask again.\n- Weak example: \"It should work\".",
+      "word_count": 35,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Compare plan: proof of testing",
+      "content": "Compare the test plan you wrote for homework against the table below.\nFeature: Evidence\nStrong example: Screenshot of the actual output beside each expected result\nWeak example: Tested, all fine",
+      "done_when": "you've marked which example your evidence looks like.",
+      "summary": "Compare your homework test plan with the examples for evidence.\n\n- Strong example: a screenshot of the actual output beside each expected result.\n- Weak example: \"Tested, all fine\".",
+      "word_count": 30,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Compare plan: naming of variables",
+      "content": "Compare the test plan you wrote for homework against the table below.\nFeature: Variable names in the code\nStrong example: highest_mark, pupil_count\nWeak example: x, a2, thing",
+      "done_when": "you've marked which example your variable names look like.",
+      "summary": "Compare your homework work with the examples for variable names in the code.\n\n- Strong example: highest_mark, pupil_count.\n- Weak example: x, a2, thing.",
+      "word_count": 27,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Pick one weak test",
+      "content": "3. Copy out one test from your own plan that matches the weak column.",
+      "done_when": "you've copied out one test from your plan.",
+      "summary": "Question 3: Copy out one test from your own plan that matches the weak column.",
+      "word_count": 14,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Strengthen your weak test",
+      "content": "4. Rewrite that test so that it would match the strong column.",
+      "done_when": "you've written a new version of the test you copied.",
+      "summary": "Question 4: Rewrite that test so that it would match the strong column.",
+      "word_count": 12,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Note table and plan hand-ins",
+      "content": "Your completed table from Section A, with all five rows filled in.\nA test plan with at least six tests, including two boundary tests and two erroneous tests.",
+      "done_when": "you can name both items and what each must include.",
+      "summary": "You need:\n\n- Your completed table from Section A, with all five rows filled in.\n- A test plan with at least six tests, including two boundary tests and two erroneous tests.",
+      "word_count": 28,
+      "source_sentences": [
+        24,
+        25
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Note the program file name",
+      "content": "The program file, saved as surname_marks.py in the 11CS shared folder.",
+      "done_when": "you can say the file name and the folder it goes in.",
+      "summary": "The program file must be saved as surname_marks.py in the 11CS shared folder.",
+      "word_count": 11,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Note the Thursday deadline",
+      "content": "All three are needed by the end of Thursday's lesson; the test plan can be handwritten.",
+      "done_when": "you can say when everything is needed.",
+      "summary": "All three items are needed by the end of Thursday's lesson. The test plan can be handwritten.",
+      "word_count": 16,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "Assess three risky lines",
+      "content": "The lines below run without an error message on a good day, but each one is a risk. For each, say what could go wrong and how you would reduce the risk.\n5. mark = int(input(\"Enter a mark: \"))\n6. while mark!= -1: total = total + mark\n7. average = total / len(marks)",
+      "done_when": "you've written a risk and a way to reduce it for all three lines.",
+      "summary": "Each line runs without an error message on a good day but is a risk. For each one, say what could go wrong and how you would reduce the risk:\n\n- 5. mark = int(input(\"Enter a mark: \"))\n- 6. while mark!= -1: total = total + mark\n- 7. average = total / len(marks)",
+      "word_count": 54,
+      "source_sentences": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Pick the hardest risk to recover",
+      "content": "The lines below run without an error message on a good day, but each one is a risk.\n8. Say which of the three risks above would be hardest for a user to recover from, and why.",
+      "done_when": "you've named one risk and written why it is hardest to recover from.",
+      "summary": "Question 8: Say which of the three risks above would be hardest for a user to recover from, and why.",
+      "word_count": 37,
+      "source_sentences": [
+        34
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

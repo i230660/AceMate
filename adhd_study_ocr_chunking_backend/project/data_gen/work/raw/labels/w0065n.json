@@ -1,0 +1,163 @@
+[
+ {
+  "title": "Read the kiosk project background",
+  "summary": "Unit 4 project for Year 12 Computing and Digital Design: redesign the canteen pre-order kiosk.\n\nBackground:\n\n- Two touchscreen kiosks let students pre-order lunch before period 4.\n- Autumn term logs show 38% of kiosk orders were abandoned before payment, and staff say the kiosk queue is often longer than the till queue.\n- The project folder on the shared drive has screenshots of the five kiosk screens (Welcome, Menu, Basket, Payment, Confirmation) and a one-page summary of the logs.\n\nThe project:\n\n- Apply usability heuristics, accessibility and prototyping to the kiosk.\n- Work individually; it is worth 25% of your Unit 4 grade.\n- Hand in by Friday 20 March at 16:00.\n- You get four timetabled lessons; the rest is done in your own time.",
+  "done_when": "you can explain the project, its weighting and its deadline in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Evaluate the screens with heuristics",
+  "summary": "- Inspect all five screens using Nielsen's ten usability heuristics.\n- Walk through at least twice: once for the flow, once heuristic by heuristic.\n- For every problem, say what is wrong or risky and how to fix or reduce it.\n- Rate severity from 0 (\"not a problem\") to 4 (\"usability catastrophe\").",
+  "done_when": "you've walked through the screens twice and noted each problem with a fix and a severity rating.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build the problem log",
+  "summary": "Write a problem log of at least eight problems, each naming the screen, the heuristic violated and a severity rating.",
+  "done_when": "your log has at least eight entries, each with a screen, a heuristic and a rating.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Recommend a fix per problem",
+  "summary": "For each problem in the log, write a recommendation of one or two sentences that fixes it or reduces its impact.",
+  "done_when": "every problem in your log has a recommendation of one or two sentences.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Summarise the worst problems",
+  "summary": "Write a summary of no more than 150 words naming the three most severe problems and why they matter most.",
+  "done_when": "you've written a summary within the word limit that names three problems and why they matter.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read about the kiosk wording",
+  "summary": "Much of the kiosk's wording was written by the supplier's developers and has never been edited. Four messages that currently appear on the kiosk are listed next.",
+  "done_when": "you can explain in your own words why the kiosk wording needs attention.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note message: error code",
+  "summary": "Read this kiosk message, one of the four you will rewrite: \"ERROR 0x4F: TRANSACTION NULL\".",
+  "done_when": "you can say what a user would find unclear in this message.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note message: rejected entry",
+  "summary": "Read this kiosk message, one of the four you will rewrite: \"Invalid input.\"",
+  "done_when": "you can say what a user would find unclear in this message.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note message: cancel confirmation",
+  "summary": "Read this kiosk message, one of the four you will rewrite: \"Are you sure you don't want to not cancel?\"",
+  "done_when": "you can say what a user would find confusing in this message.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note message: missing allergen data",
+  "summary": "Read this kiosk message, one of the four you will rewrite: \"Allergen data unavailable. Proceed.\"",
+  "done_when": "you can say what a user would find unclear in this message.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the good-message criteria",
+  "summary": "Good error messages:\n\n- Are written in plain language.\n- Say precisely what the problem is.\n- Suggest a way forward.\n\nThe last of the four messages also carries a safety risk, and your answer should deal with that.",
+  "done_when": "you can explain what makes a good error message and which message has a safety risk.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the four kiosk messages",
+  "summary": "Rewrite each of the four messages in plain language and state what the user should be able to do next from that screen.",
+  "done_when": "each of the four messages has a plain rewrite and a stated next action.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Justify each rewrite",
+  "summary": "Give a one-line reason for each rewrite that refers to a heuristic or to a guideline you have studied.",
+  "done_when": "every rewrite has one line of reasoning that names a heuristic or guideline.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Revise the Payment screen",
+  "summary": "Rewrite the heading of the Payment screen, then sketch the revised layout of that screen.",
+  "done_when": "you've written a new heading and sketched the revised layout.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Reword the Payment heading",
+    "summary": "Rewrite the heading of the Payment screen, which currently reads \"Tender Selection\".",
+    "done_when": "you've written one new heading for the Payment screen."
+   },
+   {
+    "title": "Sketch the Payment layout",
+    "summary": "Sketch the revised layout of the Payment screen.",
+    "done_when": "you've drawn a sketch showing the revised layout of the screen."
+   }
+  ]
+ },
+ {
+  "title": "Design the improved kiosk",
+  "summary": "Produce a redesign that addresses the problems you found in Tasks 1 and 2.",
+  "done_when": "you have a redesign that responds to the problems from both earlier tasks.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note prototype rules and testing",
+  "summary": "- Touch targets: at least 44 by 44 pixels.\n- Text contrast: WCAG 2.1 AA, 4.5:1.\n- Test with three people outside this class, think-aloud.\n- Same scenario for each: \"Order a vegetarian meal deal and pay with your lunch card.\"\n- Help only if completely stuck; note when you did.",
+  "done_when": "you can state the size and contrast rules and how the testing must be run.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw wireframes for every screen",
+  "summary": "Produce wireframes of all five screens, on paper or in a digital tool of your choice.",
+  "done_when": "you have one wireframe for each of the five screens.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record the participant test notes",
+  "summary": "Write test notes for the three participants, including time on task in seconds and the number of errors each made.",
+  "done_when": "each participant has notes with a time in seconds and an error count.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain your post-testing changes",
+  "summary": "List the two most important changes you made after testing and explain which observation led to each one.",
+  "done_when": "you've listed two changes, each with the observation that led to it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify a remaining accessibility risk",
+  "summary": "Give one accessibility risk that remains in your final design, with a suggestion for reducing it.",
+  "done_when": "you've named one remaining risk and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and marks",
+  "summary": "- Hand in a single PDF containing all three tasks in order, named Unit4_Kiosk_Surname_Firstname.pdf.\n- Written parts: no more than 1,500 words in total, excluding the problem log, wireframes, test notes and reference list; state your word count on the first page.\n- Photograph or scan paper wireframes and place them inside the PDF, not as separate images.\n- Upload to the Unit 4 Project area of the school learning platform; email submissions will not be marked.\n- Reference every source, including Nielsen's heuristics and the WCAG guidelines, in Harvard style with an alphabetical reference list; project-folder screenshots need no reference, but images from elsewhere do.\n- Up to 24 hours late loses 10 marks out of 100; later work is marked for feedback only unless an extension was agreed with Mr Halvorsen before the deadline.\n\nMarks (total 100, scaled to 25% of the unit):\n- Problem log (20 marks)\n- Recommendations (15 marks)\n- Rewritten text (15 marks)\n- Prototype (25 marks)\n- User testing (15 marks)\n- Communication (10 marks)",
+  "done_when": "you can name the word limit, the file format, where to upload and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,315 @@
+{
+  "worksheet": "w0048",
+  "subject": "operating systems",
+  "template": "numbered_dot",
+  "split": "train",
+  "hard_cases": [
+    "two_deliverables_one_sentence",
+    "very_long_task"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note the working order rules",
+      "content": "Work in the order given. Use wait() and signal() for semaphore operations throughout, as in lectures 13 and 14.",
+      "done_when": "you can say which two semaphore operations to use throughout.",
+      "summary": "- Work in the order given.\n- Use wait() and signal() for semaphore operations throughout, as in lectures 13 and 14.",
+      "word_count": 19,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "State the critical-section conditions",
+      "content": "1. State the three conditions that a correct solution to the critical-section problem must satisfy.",
+      "done_when": "you've written three conditions.",
+      "summary": "State the three conditions that a correct solution to the critical-section problem must satisfy.",
+      "word_count": 15,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Define the term race condition",
+      "content": "2. Define a race condition in one sentence.",
+      "done_when": "you've written a one-sentence definition.",
+      "summary": "Define a race condition in one sentence.",
+      "word_count": 8,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Give your own race example",
+      "content": "Give one example of a race from a program you have written or used.",
+      "done_when": "you've described one race from a program you know.",
+      "summary": "Give one example of a race from a program you have written or used.",
+      "word_count": 14,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Read the shared counter setup",
+      "content": "Two threads share the variable count, which starts at 0, and each runs the statement count = count + 1 exactly 100 000 times with no locking.",
+      "done_when": "you can describe what the two threads do in your own words.",
+      "summary": "Two threads share the variable count, which starts at 0. Each thread runs the statement count = count + 1 exactly 100 000 times with no locking.",
+      "word_count": 27,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Explain the lost count updates",
+      "content": "3. Explain why the final value of count can be less than 200 000, referring to the load, add and store steps of the statement.",
+      "done_when": "you've written an explanation that refers to the load, add and store steps.",
+      "summary": "Explain why the final value of count can be less than 200 000, referring to the load, add and store steps of the statement.",
+      "word_count": 25,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Read the bounded-buffer setup",
+      "content": "The function below is from a student's bounded-buffer producer. The buffer holds 8 items; the semaphore empty starts at 8, full starts at 0 and mutex starts at 1.",
+      "done_when": "you can state the buffer size and each semaphore's starting value.",
+      "summary": "The function that follows is from a student's bounded-buffer producer.\n\n- The buffer holds 8 items.\n- The semaphore empty starts at 8.\n- full starts at 0.\n- mutex starts at 1.",
+      "word_count": 29,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Rewrite produce() to avoid deadlock",
+      "content": "void produce(int item) { wait(mutex);\nwait(empty);\nbuffer[in] = item;\nin = (in + 1) % 8;\nsignal(mutex);\nsignal(full);\n}\n4. Rewrite produce() so that it cannot deadlock when the buffer is full.",
+      "done_when": "you've written a new version of produce() that cannot deadlock on a full buffer.",
+      "summary": "Read the student's produce() function, then rewrite it so that it cannot deadlock when the buffer is full.",
+      "word_count": 32,
+      "source_sentences": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Correct the consume() function",
+      "content": "The matching consumer contains two separate mistakes.\nint consume(void) { wait(full);\nwait(mutex);\nint item = buffer[out];\nout = (out + 1) % 6;\nsignal(mutex);\nsignal(full);\nreturn item;\n}\n5. Correct both faulty lines of consume() and describe what a user of the program would see go wrong if each mistake were left in.",
+      "done_when": "you've corrected two lines and described what a user would see for each mistake.",
+      "summary": "The matching consumer, consume(), contains two separate mistakes.\n\n- Correct both faulty lines.\n- Describe what a user of the program would see go wrong if each mistake were left in.",
+      "word_count": 53,
+      "source_sentences": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Write readers-writers lock pseudocode",
+      "content": "6. Write pseudocode for a readers-writers lock protecting the access log of a web server, subject to all of the following conditions: any number of reader threads may be inside at the same time; only one writer may hold the lock and no reader may be inside while it does; a writer that is already waiting must not be overtaken by readers that arrive after it; you may use only counting semaphores and integer variables, with no busy waiting; and every wait() must be matched by a signal() on every path through the code, including the path where a reader finds the log empty and returns early.",
+      "done_when": "you've written pseudocode and checked it against every condition.",
+      "summary": "Write pseudocode for a readers-writers lock on a web server's access log, meeting all of these:\n\n- Any number of readers may be inside at once.\n- One writer at a time, with no reader inside.\n- Later readers must not overtake a waiting writer.\n- Use only counting semaphores and integer variables; no busy waiting.\n- Match every wait() with a signal() on every path, including a reader returning early on an empty log.",
+      "word_count": 107,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Draw the lock timeline",
+      "content": "7. Draw a timeline for two readers and one writer using your lock, with the writer arriving second, and mark on it every point at which a thread blocks.",
+      "done_when": "your timeline shows all three threads with every blocking point marked.",
+      "summary": "Draw a timeline for two readers and one writer using your lock, with the writer arriving second. Mark every point at which a thread blocks.",
+      "word_count": 29,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Compare wait() call order",
+      "content": "Compare your answers to tasks 4, 5 and 6 with the table before you ask a demonstrator to sign you off.\nCriterion: Order of wait() calls\nStrong answer: Waits on the counting semaphore (empty or full) before taking mutex\nWeak answer: Takes mutex first, so a blocked thread holds the lock",
+      "done_when": "you can say which column your answers fall in for this criterion.",
+      "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, the order of wait() calls, before asking a demonstrator to sign you off.\n\n- Strong answer: waits on the counting semaphore (empty or full) before taking mutex.\n- Weak answer: takes mutex first, so a blocked thread holds the lock.",
+      "word_count": 51,
+      "source_sentences": [
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Compare signal matching",
+      "content": "Compare your answers to tasks 4, 5 and 6 with the table before you ask a demonstrator to sign you off.\nCriterion: Matching signals\nStrong answer: Every path, including early returns, releases what it acquired\nWeak answer: A return or error path leaves mutex held",
+      "done_when": "you can say which column your answers fall in for this criterion.",
+      "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, matching signals, before asking a demonstrator to sign you off.\n\n- Strong answer: every path, including early returns, releases what it acquired.\n- Weak answer: a return or error path leaves mutex held.",
+      "word_count": 45,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Compare buffer index wrapping",
+      "content": "Compare your answers to tasks 4, 5 and 6 with the table before you ask a demonstrator to sign you off.\nCriterion: Buffer arithmetic\nStrong answer: Index wraps with the same size as the buffer array\nWeak answer: Index wraps with a different constant, skipping or overrunning slots",
+      "done_when": "you can say which column your answers fall in for this criterion.",
+      "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, buffer arithmetic, before asking a demonstrator to sign you off.\n\n- Strong answer: the index wraps with the same size as the buffer array.\n- Weak answer: the index wraps with a different constant, skipping or overrunning slots.",
+      "word_count": 48,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Compare writer fairness",
+      "content": "Compare your answers to tasks 4, 5 and 6 with the table before you ask a demonstrator to sign you off.\nCriterion: Fairness to writers\nStrong answer: Uses a turnstile or queue semaphore so new readers wait behind a waiting writer\nWeak answer: Readers can keep arriving and the writer never runs",
+      "done_when": "you can say which column your answers fall in for this criterion.",
+      "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, fairness to writers, before asking a demonstrator to sign you off.\n\n- Strong answer: uses a turnstile or queue semaphore so new readers wait behind a waiting writer.\n- Weak answer: readers can keep arriving and the writer never runs.",
+      "word_count": 52,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Compare explanation quality",
+      "content": "Compare your answers to tasks 4, 5 and 6 with the table before you ask a demonstrator to sign you off.\nCriterion: Explanation\nStrong answer: Names the interleaving of threads that would cause the fault\nWeak answer: Says only that the code \"might break\"",
+      "done_when": "you can say which column your answers fall in for this criterion.",
+      "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, explanation, before asking a demonstrator to sign you off.\n\n- Strong answer: names the interleaving of threads that would cause the fault.\n- Weak answer: says only that the code \"might break\".",
+      "word_count": 44,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Tick your column per row",
+      "content": "(space for timeline)\n8. For each row of the table, tick the column your answer to task 6 falls in.",
+      "done_when": "every row of the table has one tick.",
+      "summary": "Use the space for your timeline. Then, for each row of the table, tick the column your answer to task 6 falls in.",
+      "word_count": 20,
+      "source_sentences": [
+        33,
+        36
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Rewrite weak pseudocode parts",
+      "content": "Rewrite any part of your pseudocode that falls in the weak column.",
+      "done_when": "no part of your pseudocode is left in the weak column.",
+      "summary": "Rewrite any part of your pseudocode that falls in the weak column.",
+      "word_count": 12,
+      "source_sentences": [
+        33,
+        36
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

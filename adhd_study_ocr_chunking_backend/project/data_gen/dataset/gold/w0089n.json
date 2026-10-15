@@ -1,0 +1,353 @@
+{
+  "worksheet": "w0089n",
+  "subject": "history source analysis",
+  "template": "sections_with_tables",
+  "split": "test",
+  "hard_cases": [
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the worksheet heading",
+      "content": "Seminar 5 Worksheet: Evaluating Primary Sources on the 1918-19 Influenza",
+      "done_when": "you can say what this worksheet is about.",
+      "summary": "This is the Seminar 5 worksheet on evaluating primary sources on the 1918-19 influenza.",
+      "word_count": 10,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Note the quick-answer instruction",
+      "content": "Answer these quickly, in a few words each, before the seminar starts.",
+      "done_when": "you can say how long each answer should be.",
+      "summary": "Answer the next questions quickly, in a few words each, before the seminar starts.",
+      "word_count": 12,
+      "source_sentences": [
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "• Define \"provenance\". 2. Define \"primary...",
+      "content": "• Define \"provenance\".\n2. Define \"primary source\".",
+      "done_when": "you have completed the required work and checked it",
+      "summary": "",
+      "word_count": 7,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Name an official source type",
+      "content": "3) Name one type of official source.",
+      "done_when": "you've written one type of official source.",
+      "summary": "Name one type of official source.",
+      "word_count": 7,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "question",
+      "title": "Explain silence in sources",
+      "content": "4) What is meant by \"silence\" in a source?",
+      "done_when": "you've written a few words explaining the term.",
+      "summary": "Say what is meant by \"silence\" in a source.",
+      "word_count": 9,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Read the case table instructions",
+      "content": "Each row describes a source and an inference a previous student drew from it. In the last two columns, say what is wrong or risky about the inference and how the student could fix it, for example by qualifying the claim or by naming a second source to check against.\nCase\nSource\nStudent's inference\nWhat is wrong or risky\nHow to fix it",
+      "done_when": "you can explain what goes in the last two columns.",
+      "summary": "Each row of the table describes a source and an inference a previous student drew from it.\n\n- The columns are: case, source, student's inference, what is wrong or risky, and how to fix it.\n- In the last two columns, say what is wrong or risky about the inference and how the student could fix it.\n- A fix could be qualifying the claim or naming a second source to check against.",
+      "word_count": 63,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Diagnose inference: censored newspaper",
+      "content": "Each row describes a source and an inference a previous student drew from it.\n5)\nA city newspaper, October 1918, operating under wartime censorship, reports that \"the epidemic is well in hand\"\nThe outbreak was mild in that city",
+      "done_when": "you've filled in both empty cells for this row.",
+      "summary": "Case 5): a city newspaper from October 1918, operating under wartime censorship, reports that the epidemic is \"well in hand\". The student inferred that the outbreak was mild in that city. Say what is wrong or risky about the inference and how to fix it.",
+      "word_count": 39,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Diagnose inference: death register",
+      "content": "Each row describes a source and an inference a previous student drew from it.\n6)\nA municipal death register recording 412 deaths from \"pneumonia\" and 37 from \"influenza\" in one month\nInfluenza killed only 37 people that month",
+      "done_when": "you've filled in both empty cells for this row.",
+      "summary": "Case 6): a municipal death register records 412 deaths from \"pneumonia\" and 37 from \"influenza\" in one month. The student inferred that influenza killed only 37 people that month. Say what is wrong or risky about the inference and how to fix it.",
+      "word_count": 38,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Diagnose inference: nurse's letter",
+      "content": "Each row describes a source and an inference a previous student drew from it.\n7)\nA private letter from a nurse to her sister describing a ward where \"half the beds were emptied by morning\"\nMortality in the hospital was 50 per cent",
+      "done_when": "you've filled in both empty cells for this row.",
+      "summary": "Case 7): a private letter from a nurse to her sister describes a ward where \"half the beds were emptied by morning\". The student inferred that mortality in the hospital was 50 per cent. Say what is wrong or risky about the inference and how to fix it.",
+      "word_count": 43,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Diagnose inference: oral history",
+      "content": "Each row describes a source and an inference a previous student drew from it.\n8)\nAn oral history interview recorded in 1976 with a man who was six years old in 1918\nThis is an exact account of what happened in his street",
+      "done_when": "you've filled in both empty cells for this row.",
+      "summary": "Case 8): an oral history interview recorded in 1976 with a man who was six years old in 1918. The student inferred that it is an exact account of what happened in his street. Say what is wrong or risky about the inference and how to fix it.",
+      "word_count": 43,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Diagnose inference: tonic advertisement",
+      "content": "Each row describes a source and an inference a previous student drew from it.\n9)\nAn advertisement for a tonic claiming it \"prevents the Spanish grippe\"\nDoctors at the time believed tonics prevented influenza",
+      "done_when": "you've filled in both empty cells for this row.",
+      "summary": "Case 9): an advertisement for a tonic claims it \"prevents the Spanish grippe\". The student inferred that doctors at the time believed tonics prevented influenza. Say what is wrong or risky about the inference and how to fix it.",
+      "word_count": 34,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "title": "Submit your forum thread work",
+      "content": "By Friday at noon, post the following to the seminar forum thread for your group: your completed S1 table, typed; a 200-word paragraph comparing the reliability of the sources in cases 6) and 7) for estimating how many people died; and a full footnote, in Chicago style, for one published primary source on the pandemic that you have located yourself through the library catalogue. Paragraphs over 220 words will be returned.",
+      "done_when": "all three items are posted in your group's thread.",
+      "summary": "Post to your group's forum thread by Friday noon:\n\n- Completed S1 table, typed.\n- 200-word paragraph (220 maximum) comparing source reliability in cases 6) and 7) for estimating deaths.\n- Full Chicago-style footnote for one published primary source on the pandemic, found yourself in the library catalogue.",
+      "word_count": 71,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Note how posts are graded",
+      "content": "Forum posts count towards the 10% seminar participation mark.",
+      "done_when": "you can say what the forum posts count towards.",
+      "summary": "Forum posts count towards the 10% seminar participation mark.",
+      "word_count": 9,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Check your paragraph: provenance",
+      "content": "Check the paragraph you wrote against this table before you post it.\nAspect: Provenance\nStrong evaluation: Identifies the author's position and what she could and could not have observed from her ward\nWeak evaluation: \"The nurse was there so it is reliable\"",
+      "done_when": "your paragraph matches the strong evaluation on this aspect.",
+      "summary": "Before posting, check your paragraph for provenance.\n\n- Strong evaluation: identifies the author's position and what she could and could not have observed from her ward.\n- Weak evaluation: \"The nurse was there so it is reliable\".",
+      "word_count": 42,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Check your paragraph: purpose",
+      "content": "Check the paragraph you wrote against this table before you post it.\nAspect: Purpose\nStrong evaluation: Notes that a death register was compiled for administration, under pressure, with inconsistent diagnostic labels\nWeak evaluation: \"It is official so it is accurate\"",
+      "done_when": "your paragraph matches the strong evaluation on this aspect.",
+      "summary": "Before posting, check your paragraph for purpose.\n\n- Strong evaluation: notes that a death register was compiled for administration, under pressure, with inconsistent diagnostic labels.\n- Weak evaluation: \"It is official so it is accurate\".",
+      "word_count": 40,
+      "source_sentences": [],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Check your paragraph: corroboration",
+      "content": "Check the paragraph you wrote against this table before you post it.\nAspect: Corroboration\nStrong evaluation: Tests the letter's impression against the register's totals for the same week\nWeak evaluation: Treats each source separately",
+      "done_when": "your paragraph matches the strong evaluation on this aspect.",
+      "summary": "Before posting, check your paragraph for corroboration.\n\n- Strong evaluation: tests the letter's impression against the register's totals for the same week.\n- Weak evaluation: treats each source separately.",
+      "word_count": 34,
+      "source_sentences": [],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Check your paragraph: language",
+      "content": "Check the paragraph you wrote against this table before you post it.\nAspect: Language\nStrong evaluation: Reads \"half the beds\" as an impression of scale, not a measurement\nWeak evaluation: Converts a figure of speech into a statistic",
+      "done_when": "your paragraph matches the strong evaluation on this aspect.",
+      "summary": "Before posting, check how your paragraph reads the source's language.\n\n- Strong evaluation: reads \"half the beds\" as an impression of scale, not a measurement.\n- Weak evaluation: converts a figure of speech into a statistic.",
+      "word_count": 38,
+      "source_sentences": [],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Check your paragraph: judgement",
+      "content": "Check the paragraph you wrote against this table before you post it.\nAspect: Judgement\nStrong evaluation: Concludes how far each source can be used and for which question\nWeak evaluation: Ends with \"both sources are biased\"",
+      "done_when": "your paragraph matches the strong evaluation on this aspect.",
+      "summary": "Before posting, check your paragraph's judgement.\n\n- Strong evaluation: concludes how far each source can be used and for which question.\n- Weak evaluation: ends with \"both sources are biased\".",
+      "word_count": 36,
+      "source_sentences": [],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Identify your poorest sentence",
+      "content": "10) Underline your weakest sentence.",
+      "done_when": "one sentence in your paragraph is underlined.",
+      "summary": "Underline the weakest sentence in your paragraph.",
+      "word_count": 5,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Rewrite the underlined sentence",
+      "content": "11) Rewrite it using the strong column.",
+      "done_when": "you've written one improved version of the sentence.",
+      "summary": "Rewrite your weakest sentence so that it follows the strong column.",
+      "word_count": 7,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Pick the anachronism-prone case",
+      "content": "- Which case in S1 involves the greatest risk of anachronism, and why?",
+      "done_when": "you've named one case and given a reason.",
+      "summary": "Say which case in S1 involves the greatest risk of anachronism, and why.",
+      "word_count": 13,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "concept",
+      "title": "Note next week's reading",
+      "content": "Reading for next week: the chapter on memory and oral testimony in the course reader, pages 88 to 112.",
+      "done_when": "you can name the chapter and its page range.",
+      "summary": "Read for next week: the chapter on memory and oral testimony in the course reader, pages 88 to 112.",
+      "word_count": 19,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

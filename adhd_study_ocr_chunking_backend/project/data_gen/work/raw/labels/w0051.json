@@ -1,0 +1,72 @@
+[
+ {
+  "title": "Read the coffee market scenario",
+  "summary": "Scenario for all parts (Marlow Cross, ground coffee in 250 g bags, many small roasters):\n\n- Weekly demand: Qd = 600 - 40P.\n- Weekly supply: Qs = 80P - 120.\n- P is the price in pounds per bag, Q the number of bags.\n- Proposed tax: 1.50 pounds per bag, collected from the roasters.",
+  "done_when": "you can state the demand and supply equations and the size of the tax.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate equilibrium price and quantity",
+  "summary": "Work out the equilibrium price and quantity, showing each step. A model answer follows the question for checking.",
+  "done_when": "you've written a price and a quantity with each step of working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate demand elasticity at equilibrium",
+  "summary": "Calculate the price elasticity of demand at the equilibrium and state whether demand is elastic or inelastic at that point. A model answer follows the question for checking.",
+  "done_when": "you've written the elasticity value and said which kind of demand it shows.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Correct the supply elasticity working",
+  "summary": "A student's working for the price elasticity of supply contains a mistake. Correct it. A model answer follows the student's working for checking.",
+  "done_when": "you've written corrected working and a corrected conclusion.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the marking condition",
+  "summary": "Marking note for the corrected working: supply is elastic, but only moderately so. Award the mark only if both the formula and the conclusion are corrected.",
+  "done_when": "you can say what must be corrected for the mark to be awarded.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Derive post-tax supply and prices",
+  "summary": "Derive the supply curve after the tax. Then find the price buyers pay, the price roasters keep and the quantity sold, showing your steps. A model answer follows the question for checking.",
+  "done_when": "you've written the new supply equation, two prices and a quantity with steps shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate revenue and shade loss",
+  "summary": "Calculate the weekly tax revenue and shade the deadweight loss triangle on a supply and demand diagram. A model answer follows; the diagram is accepted without the area figure, with a bonus tick if it is stated.",
+  "done_when": "you've written the revenue and shaded one triangle on your diagram.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the tax burden paragraph",
+  "summary": "Write a paragraph of 80 to 100 words explaining which side of the market bears more of the tax, and why. A model answer follows the question for checking.",
+  "done_when": "you've written 80 to 100 words that name a side and give a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the newspaper tax claim",
+  "summary": "Rewrite the newspaper sentence, \"Because the tax is collected from the roasters, it is the roasters who will pay it\", so that it is accurate. Give the share of the tax that falls on each side. A model answer follows for checking.",
+  "done_when": "you've written an accurate sentence and a share for each side.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict the substitute's effect",
+  "summary": "Without calculating, predict what would happen to the buyers' share if a cheap instant coffee substitute appeared in local shops. A model answer follows the question for checking.",
+  "done_when": "you've written a prediction for the buyers' share with a reason.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

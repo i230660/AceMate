@@ -1,0 +1,11 @@
+[
+{"title": "Diagnose the add_item function", "summary": "Problem Sheet 4, part (a): look at the add_item function, identify what is risky about it and say how to fix it.", "done_when": "you've named the risk and written a fix.", "needs_split": false, "split_points": []},
+{"title": "State the second call's result", "summary": "State what add_item(“a”) returns on the second call if no basket is passed.", "done_when": "you've written the returned value.", "needs_split": false, "split_points": []},
+{"title": "Name the definition-time object term", "summary": "Name the Python term for the object created at function definition time.", "done_when": "you've written the Python term.", "needs_split": false, "split_points": []},
+{"title": "Read the data pipeline scenario", "summary": "Read the scenario: your team maintains a data pipeline that reads 5 GB CSV files into memory with pandas.", "done_when": "you can describe the pipeline scenario in your own words.", "needs_split": false, "split_points": []},
+{"title": "Explain the pipeline's failure risk", "summary": "Write a paragraph of about 150 words explaining why this may fail and what alternatives exist.", "done_when": "you've written about 150 words covering the cause and the alternatives.", "needs_split": false, "split_points": []},
+{"title": "Name a memory-saving pandas parameter", "summary": "Name one pandas parameter that reduces memory use.", "done_when": "you've written one parameter name.", "needs_split": false, "split_points": []},
+{"title": "Read the try/except line", "summary": "Read the line: try: x = int(s) except: x = 0.", "done_when": "you can say what the line does in your own words.", "needs_split": false, "split_points": []},
+{"title": "Fix the bare except", "summary": "Identify what is wrong with the bare except and say how to fix it.", "done_when": "you've named the problem and written a fix.", "needs_split": false, "split_points": []},
+{"title": "Explain silent error handling harm", "summary": "Write a paragraph of 100 words explaining why silent error handling harms debugging.", "done_when": "you've written a paragraph of about 100 words.", "needs_split": false, "split_points": []}
+]

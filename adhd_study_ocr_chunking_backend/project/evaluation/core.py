@@ -153,7 +153,8 @@ def _summarise(items: List[dict], tally: Tally, simulated: bool) -> dict:
         "items": len(items),
         "chunks_out": len(chunks),
         "validator_pass_rate": _rate(sum(passed), len(passed)),
-        "has_model_title_and_done_when": _rate(sum(1 for c in chunks if c["done_when"]), len(chunks)),
+        # A refused answer leaves a generic "Done when" but never a summary.
+        "has_model_title_and_done_when": _rate(sum(1 for c in chunks if c["summary"]), len(chunks)),
         "model_calls": tally.calls,
         "answers_refused": _rate(sum(tally.refused.values()), tally.calls),
         "bad_format": _rate(tally.refused["bad_format"], tally.calls),

@@ -1,0 +1,100 @@
+{
+  "worksheet": "w0024",
+  "subject": "biology",
+  "template": "sections_with_tables",
+  "split": "train",
+  "hard_cases": [
+    "instruction_separated_from_table"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Read ahead before the table",
+      "content": "Read the instruction below before you begin the table.",
+      "done_when": "you have read the instruction and know what the table asks for.",
+      "summary": "Read the instruction that follows before you start the table.",
+      "word_count": 9,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note the wildlife agency scenario",
+      "content": "You are advising a regional wildlife agency. The agency has limited funds and wants a decision for each population.",
+      "done_when": "you can explain your role and what the agency wants in your own words.",
+      "summary": "You are advising a regional wildlife agency. It has limited funds and wants a decision for each population.",
+      "word_count": 19,
+      "source_sentences": [
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Note how the rows work",
+      "content": "Each row is one case to work on. State your answer to the question for each case in the column provided.",
+      "done_when": "you can say where each answer goes in the table.",
+      "summary": "Each row is one case. For each case, write your answer to the question in the column provided.",
+      "word_count": 21,
+      "source_sentences": [
+        6,
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Choose priority populations",
+      "content": "Q1 Choose which population to prioritise in each row and justify your choice in one sentence.",
+      "done_when": "every row has a decision and one sentence of justification.",
+      "summary": "Choose which population to prioritise in each row and justify your choice in one sentence.",
+      "word_count": 16,
+      "source_sentences": [
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Diagnose risk: proposed actions",
+      "content": "Q2 Identify what is wrong or risky about the proposed action in each row, and say how to fix or reduce it.\nPopulation Effective size (Ne) Proposed action Decision and justification Risk and fix Island A 18 Introduce 2 males from a distant population Valley B 240 No action Ridge C 35 Cull competing species.",
+      "done_when": "every row has a risk and a way to fix or reduce it.",
+      "summary": "For each row, identify what is wrong or risky about the proposed action and say how to fix or reduce it.\n\n- Island A: effective size (Ne) 18; introduce 2 males from a distant population.\n- Valley B: effective size (Ne) 240; no action.\n- Ridge C: effective size (Ne) 35; cull competing species.",
+      "word_count": 55,
+      "source_sentences": [
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

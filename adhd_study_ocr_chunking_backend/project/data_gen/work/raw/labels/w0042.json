@@ -1,0 +1,100 @@
+[
+ {
+  "title": "Note the answer key heading",
+  "summary": "This is the answer key for the relational databases revision sheet.",
+  "done_when": "you can say what this sheet is.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the database tables",
+  "summary": "All questions refer to the database used by Kestrel Cycle Hire. It has three tables:\n\n- Customer (CustomerID, Surname, Phone)\n- Bike (BikeID, Model, DailyRate)\n- Hire (HireID, CustomerID, BikeID, StartDate, Days)",
+  "done_when": "you can name the three tables and their fields.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define a primary key",
+  "summary": "Q1: Say what a primary key is. Answer given: a field, or combination of fields, that uniquely identifies each record in a table.",
+  "done_when": "you've written a definition and compared it with the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define a foreign key",
+  "summary": "Q2: Say what a foreign key is. Answer given: a field in one table that holds the primary key of another table and so links the two.",
+  "done_when": "you've written what a foreign key is and checked the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the Customer-Hire relationship type",
+  "summary": "Customer and Hire are linked by CustomerID. Q3: State the type of relationship between Customer and Hire. Answer given: one-to-many, because one customer can have many hires but each hire belongs to one customer.",
+  "done_when": "you've named the relationship type and checked the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the Phone data type",
+  "summary": "Q4: Choose the better data type for the Phone field, integer or text, and justify your choice in one sentence. Answer given: text, because phone numbers begin with a zero, which an integer field would drop, and no arithmetic is ever done on them.",
+  "done_when": "you've named one data type, written one sentence of justification and checked the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the Hire primary key",
+  "summary": "Two customers can hire different bikes on the same date. Q5: Choose the better primary key for the Hire table, StartDate or HireID, and justify your choice in one sentence. Answer given: HireID, because StartDate is not unique when two hires begin on the same day.",
+  "done_when": "you've named one field, justified it in one sentence and checked the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the Bike field sizes",
+  "summary": "Each Bike record stores BikeID in 4 bytes, Model in 25 bytes and DailyRate in 8 bytes.",
+  "done_when": "you can state the size of each Bike field.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Estimate bike record storage",
+  "summary": "Q6: estimate the storage for 350 bike records plus 10 per cent for overheads, in kibibytes to one decimal place, showing your working.\n\nCompare your working with the answer: bytes per record, total bytes, plus 10 per cent, then divide by 1024.",
+  "done_when": "you've written the storage in kibibytes with your working and checked it against the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the discounted hire charge",
+  "summary": "Q7: calculate the charge, showing your working.\n\n- DailyRate 14.50 pounds, hired for 6 days.\n- Hires of more than 5 days get a 10 per cent discount.\n- Compare with the worked answer given.",
+  "done_when": "you've written the charge in pounds with your working and checked the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the customer list query",
+  "summary": "Write a single SQL query for the shop manager:\n\n- List the surname and phone number of every customer who has hired a 'Trail 29' model bike.\n- Only hires that started on or after 1 June 2026 and lasted more than 3 days.\n- No customer shown twice; sorted by surname from A to Z.\n- Link Customer to Bike through the Hire table; do not assume customer details are stored in Bike.\n\nCompare with the given answer. Marking: 1 mark for the two joins, 1 for each of the three conditions, 1 for DISTINCT and 1 for ORDER BY.",
+  "done_when": "you've written one query that meets every requirement and checked it against the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the rate increase statement",
+  "summary": "Q9: Write an SQL statement that raises the DailyRate of every 'Trail 29' bike by 2 pounds. Answer given: UPDATE Bike SET DailyRate = DailyRate + 2 WHERE Model = 'Trail 29';",
+  "done_when": "you've written one SQL statement and checked it against the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the earlier Hire design",
+  "summary": "An earlier design stored the customer's surname and phone number in every Hire record.",
+  "done_when": "you can say what the earlier design stored in each Hire record.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name the earlier design's problem",
+  "summary": "Q10: Name the problem this causes in one line. Answer given: data redundancy, which leads to update anomalies when a customer changes their phone number and only some records are altered.",
+  "done_when": "you've written one line naming the problem and checked the answer given.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

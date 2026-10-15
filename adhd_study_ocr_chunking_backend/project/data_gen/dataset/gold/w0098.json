@@ -1,0 +1,332 @@
+{
+  "worksheet": "w0098",
+  "subject": "operating systems",
+  "template": "reading_then_questions",
+  "split": "train",
+  "hard_cases": [
+    "very_long_task"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note how to answer",
+      "content": "Read the passage, then answer the questions that follow. Write your answers in the spaces provided.",
+      "done_when": "you know to read first and where your answers go.",
+      "summary": "Read the passage, then answer the questions that follow. Write your answers in the spaces provided.",
+      "word_count": 16,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read the round-robin passage",
+      "content": "Round-robin scheduling was designed for time-sharing systems, where several users expect the computer to respond to each of them quickly. The scheduler keeps the ready processes in a first-in, first-out queue. It gives the process at the head of the queue the CPU for a fixed interval called the time quantum, typically between 10 and 100 milliseconds. If the process finishes or blocks for input before the quantum ends, it releases the CPU at once. If it is still running when the quantum expires, a timer interrupt fires, the process is pre-empted and it is placed at the back of the queue. Switching from one process to another is not free: the operating system must save the registers and program counter of the outgoing process in its process control block and load those of the incoming one. This is a context switch.",
+      "done_when": "you can explain the quantum and a context switch in your own words.",
+      "summary": "- Round robin keeps ready processes in a first-in, first-out queue.\n- The head of the queue gets the CPU for a fixed time quantum, typically 10 to 100 milliseconds.\n- A process that finishes or blocks for input early releases the CPU at once.\n- If still running when the quantum expires, it is pre-empted by a timer interrupt and goes to the back of the queue.\n- A context switch is not free: the operating system saves the outgoing process's registers and program counter in its process control block and loads the incoming one's.",
+      "word_count": 142,
+      "source_sentences": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Note the quantum size trade-off",
+      "content": "A very small quantum gives good response time but wastes CPU time on switching; a very large quantum makes round-robin behave like first-come, first-served.",
+      "done_when": "you can explain the trade-off in your own words.",
+      "summary": "A very small quantum gives good response time but wastes CPU time on switching; a very large quantum makes round-robin behave like first-come, first-served.",
+      "word_count": 24,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "State the expired-quantum outcome",
+      "content": "In one sentence, state what happens to a process that is still running when its quantum expires.\nAnswer:",
+      "done_when": "you've written one sentence in the answer space.",
+      "summary": "In one sentence, state what happens to a process that is still running when its quantum expires.",
+      "word_count": 18,
+      "source_sentences": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Name two saved items",
+      "content": "Name two items that the operating system saves during a context switch.\nAnswer:",
+      "done_when": "you've written two items in the answer space.",
+      "summary": "Name two items that the operating system saves during a context switch.",
+      "word_count": 13,
+      "source_sentences": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Draw the round-robin Gantt chart",
+      "content": "Three processes arrive at time 0 in the order P1, P2, P3 with CPU bursts of 10 ms, 4 ms and 7 ms. Using round-robin scheduling with a quantum of 4 ms, draw the Gantt chart for the whole run, assuming that a process which finishes before its quantum ends gives up the CPU immediately, that a pre-empted process always goes to the back of the ready queue, that no further processes arrive, and that context switches take no time at all.",
+      "done_when": "your chart shows every slice of the run with its start and end time.",
+      "summary": "P1, P2, P3 arrive at time 0 in that order; CPU bursts 10 ms, 4 ms, 7 ms. Draw the whole-run Gantt chart for round-robin, quantum 4 ms. Assume:\n\n- Processes finishing early release the CPU immediately.\n- Pre-empted processes rejoin the back of the ready queue.\n- No further arrivals; context switches take no time.",
+      "word_count": 82,
+      "source_sentences": [
+        17,
+        18,
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Calculate the average waiting time",
+      "content": "Work out the average waiting time for the three processes, showing each step of your working.\nWorking:\nAnswer:",
+      "done_when": "you've written the average with every step of working shown.",
+      "summary": "Work out the average waiting time for the three processes, showing each step of your working. Fill in the working and the answer spaces.",
+      "word_count": 18,
+      "source_sentences": [
+        17,
+        18,
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Calculate switching loss: short quantum",
+      "content": "Now suppose every context switch costs 1 ms. If the quantum is 4 ms, calculate the percentage of CPU time lost to switching when every process uses its full quantum. Show your steps.",
+      "done_when": "you've written the percentage with your steps shown.",
+      "summary": "Suppose every context switch costs 1 ms. With a quantum of 4 ms, calculate the percentage of CPU time lost to switching when every process uses its full quantum. Show your steps.",
+      "word_count": 33,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Fill in working and answer",
+      "content": "Working:\nAnswer:",
+      "done_when": "both the working space and the answer space are filled in.",
+      "summary": "Write your working and your answer in the spaces.",
+      "word_count": 2,
+      "source_sentences": [
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Calculate switching loss: longer quantum",
+      "content": "Repeat the previous calculation for a quantum of 20 ms and state how the percentage has changed.",
+      "done_when": "you've written the new percentage and one statement of how it changed.",
+      "summary": "Repeat the previous calculation for a quantum of 20 ms and state how the percentage has changed.",
+      "word_count": 17,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Record the repeat calculation",
+      "content": "Working:\nAnswer:",
+      "done_when": "both the working space and the answer space are filled in.",
+      "summary": "Write your working and your answer in the spaces.",
+      "word_count": 2,
+      "source_sentences": [
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Choose the interactive system quantum",
+      "content": "An interactive system has 20 users each running one process. Choose a quantum of either 5 ms or 200 ms for this system and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've named one quantum and written one sentence justifying it.",
+      "summary": "An interactive system has 20 users each running one process. Choose a quantum of either 5 ms or 200 ms for it and justify your choice in one sentence.",
+      "word_count": 31,
+      "source_sentences": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Choose the batch scheduling method",
+      "content": "A batch system runs long numerical jobs overnight with nobody waiting at a screen. Choose either round-robin or first-come, first-served for this system and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've named one method and written one sentence justifying it.",
+      "summary": "A batch system runs long numerical jobs overnight with nobody waiting at a screen. Choose either round-robin or first-come, first-served for it and justify your choice in one sentence.",
+      "word_count": 31,
+      "source_sentences": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Explain the large-quantum behaviour",
+      "content": "Explain why round-robin with a very large quantum behaves like first-come, first-served.\nAnswer:",
+      "done_when": "you've written an explanation in the answer space.",
+      "summary": "Explain why round-robin with a very large quantum behaves like first-come, first-served.",
+      "word_count": 13,
+      "source_sentences": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Note the waiting time rule",
+      "content": "Complete the table for the three processes in the Gantt chart question.\nWaiting time is completion time minus burst time, because all three arrive at time 0.",
+      "done_when": "you can state how waiting time is worked out for the table.",
+      "summary": "Complete the table for the three processes in the Gantt chart question. Waiting time is completion time minus burst time, because all three arrive at time 0.",
+      "word_count": 27,
+      "source_sentences": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Calculate times: process P1",
+      "content": "Questions (fill in: Completion time (ms), Waiting time (ms))\nProcess: P1\nBurst time (ms): 10",
+      "done_when": "both cells in this row are filled in, with units.",
+      "summary": "Fill in the completion time (ms) and waiting time (ms) for process P1, which has a burst time of 10 ms.",
+      "word_count": 15,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Calculate times: process P2",
+      "content": "Questions (fill in: Completion time (ms), Waiting time (ms))\nProcess: P2\nBurst time (ms): 4",
+      "done_when": "both cells in this row are filled in, with units.",
+      "summary": "Fill in the completion time (ms) and waiting time (ms) for process P2, which has a burst time of 4 ms.",
+      "word_count": 15,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Calculate times: process P3",
+      "content": "Questions (fill in: Completion time (ms), Waiting time (ms))\nProcess: P3\nBurst time (ms): 7",
+      "done_when": "both cells in this row are filled in, with units.",
+      "summary": "Fill in the completion time (ms) and waiting time (ms) for process P3, which has a burst time of 7 ms.",
+      "word_count": 15,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

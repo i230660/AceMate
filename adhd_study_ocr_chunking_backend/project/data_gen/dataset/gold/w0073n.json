@@ -1,0 +1,379 @@
+{
+  "worksheet": "w0073n",
+  "subject": "geography",
+  "template": "numbered_paren",
+  "split": "train",
+  "hard_cases": [
+    "tempting_non_split",
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note when to finish the sheet",
+      "content": "Complete this sheet before the field day.",
+      "done_when": "you can say when the sheet must be finished.",
+      "summary": "Complete this sheet before the field day.",
+      "word_count": 7,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Prepare for the group briefing",
+      "content": "Bring it with you; your group will be asked to talk through it at the briefing.",
+      "done_when": "the sheet is packed and you can talk through your answers.",
+      "summary": "Bring the sheet with you; your group will be asked to talk through it at the briefing.",
+      "word_count": 16,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the Tarren Bay description",
+      "content": "Tarren Bay is a shingle beach about 600 m long, backed along its western half by a soft clay cliff roughly 12 m high. The dominant waves arrive from the south-west, and a timber groyne field was installed at the eastern end in 1998. We will survey beach profiles from the cliff foot to the water's edge using ranging poles, a clinometer and a 30 m tape, and we will sample sediment at both ends of the bay.",
+      "done_when": "you can describe the site and the two things you will measure in your own words.",
+      "summary": "Tarren Bay: shingle beach about 600 m long; clay cliff roughly 12 m high behind the western half; south-west waves; groynes at the eastern end since 1998.\n\n- Survey beach profiles from cliff foot to water's edge with ranging poles, clinometer and 30 m tape.\n- Sample sediment at both ends.",
+      "word_count": 78,
+      "source_sentences": [
+        5,
+        6,
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Write the longshore drift definition",
+      "content": "1) Define longshore drift in one line.\nAnswer: ______________________________",
+      "done_when": "you've written a one-line definition of the term.",
+      "summary": "Define longshore drift in one line and write it in the answer space.",
+      "word_count": 9,
+      "source_sentences": [
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "State the clinometer's purpose",
+      "content": "2) State what a clinometer measures.\nAnswer: ______________________________",
+      "done_when": "you've written what the instrument measures.",
+      "summary": "State what a clinometer measures and write it in the answer space.",
+      "word_count": 8,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Name the sediment size scale",
+      "content": "3) Name the scale that classifies sediment by particle diameter, from clay up to boulders.\nAnswer: ______________________________",
+      "done_when": "you've written the name of one scale.",
+      "summary": "Name the scale that classifies sediment by particle diameter, from clay up to boulders.",
+      "word_count": 17,
+      "source_sentences": [
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Choose transect sampling method",
+      "content": "4) Choose either systematic or random sampling for placing six transects along the 600 m beach and justify your choice in one sentence.\nAnswer:\n5) One slope segment on a trial transect measured 8.0 m along the ground at an angle of 6 degrees.",
+      "done_when": "you've named one sampling method and written one sentence justifying it.",
+      "summary": "Choose either systematic or random sampling for placing six transects along the 600 m beach and justify your choice in one sentence.\n\nThen note the data for the next question: one slope segment on a trial transect measured 8.0 m along the ground at an angle of 6 degrees.",
+      "word_count": 44,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Calculate the segment's height change",
+      "content": "(a) Calculate the change in height over this segment, to two decimal places.\nAnswer:",
+      "done_when": "you've written the height change to two decimal places.",
+      "summary": "Calculate the change in height over this segment, to two decimal places.",
+      "word_count": 14,
+      "source_sentences": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Explain break-of-slope segments",
+      "content": "(b) Give one reason why segments should end at each break of slope and not at fixed 5 m intervals.\nAnswer:",
+      "done_when": "you've written one reason.",
+      "summary": "Give one reason why segments should end at each break of slope and not at fixed 5 m intervals.",
+      "word_count": 21,
+      "source_sentences": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Rewrite the column headings",
+      "content": "6) Last year's recording sheet had the column headings \"Seg\", \"Dist\", \"Ang\" and \"Notes\". Rewrite the four headings so that each includes its unit.",
+      "done_when": "you've written four new headings, each with a unit.",
+      "summary": "Last year's recording sheet had the column headings \"Seg\", \"Dist\", \"Ang\" and \"Notes\". Rewrite the four headings so that each includes its unit.",
+      "word_count": 24,
+      "source_sentences": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Draw the revised sheet layout",
+      "content": "Draw the revised layout of the sheet with room for ten segments.\nAnswer:",
+      "done_when": "you've drawn the sheet with the new headings and ten rows.",
+      "summary": "Draw the revised layout of the recording sheet with room for ten segments.",
+      "word_count": 13,
+      "source_sentences": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Read the pebble measurements",
+      "content": "7) The long axes of six pebbles were measured at each end of the bay. West end (mm): 62, 55, 71, 48, 66, 58. East end (mm): 34, 41, 29, 38, 45, 35.",
+      "done_when": "you can say what was measured and where.",
+      "summary": "The long axes of six pebbles were measured at each end of the bay.\n\n- West end (mm): 62, 55, 71, 48, 66, 58.\n- East end (mm): 34, 41, 29, 38, 45, 35.",
+      "word_count": 33,
+      "source_sentences": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Calculate and compare pebble means",
+      "content": "(a) Calculate the mean long axis for each end and write one sentence comparing the two.\nAnswer:",
+      "done_when": "you've written two means and one sentence comparing them.",
+      "summary": "Calculate the mean long axis for each end and write one sentence comparing the two.",
+      "word_count": 17,
+      "source_sentences": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Interpret the sediment transport direction",
+      "content": "(b) Say what this difference suggests about the direction of sediment transport.\nAnswer:",
+      "done_when": "you've written which way the sediment appears to move and why.",
+      "summary": "Say what this difference suggests about the direction of sediment transport.",
+      "word_count": 13,
+      "source_sentences": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Diagnose flaw: typical pebble picking",
+      "content": "8) A draft plan from another group reads: \"We will measure five pebbles at each site, picking the ones that look typical.\" Identify what is wrong with this method and say how to fix it.",
+      "done_when": "you've named the problem and written one way to fix it.",
+      "summary": "A draft plan from another group reads: \"We will measure five pebbles at each site, picking the ones that look typical.\" Identify what is wrong with this method and say how to fix it.",
+      "word_count": 35,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Choose tool: transect start point",
+      "content": "Answer:\n9) Choose either a 30 m tape or a handheld GPS unit for fixing the start point of each transect at the cliff foot and justify your choice in one sentence.\nAnswer:",
+      "done_when": "you've named one tool and written one sentence justifying it.",
+      "summary": "Write your answer to the previous question. Then choose either a 30 m tape or a handheld GPS unit for fixing the start point of each transect at the cliff foot and justify your choice in one sentence.",
+      "word_count": 33,
+      "source_sentences": [
+        33,
+        34,
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Note the high water time",
+      "content": "High water on the survey day is at 15:40 and the western half of the beach is cut off for about ninety minutes either side of it.",
+      "done_when": "you can state the high water time and how long the western half is cut off.",
+      "summary": "High water on the survey day is at 15:40, and the western half of the beach is cut off for about ninety minutes either side of it.",
+      "word_count": 27,
+      "source_sentences": [
+        37
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Identify two cliff-foot hazards",
+      "content": "10) Identify two hazards of working at the foot of the clay cliff on a rising tide and say how you would reduce each one.\nAnswer:",
+      "done_when": "you've written two hazards, each with a way to reduce it.",
+      "summary": "Identify two hazards of working at the foot of the clay cliff on a rising tide and say how you would reduce each one.",
+      "word_count": 26,
+      "source_sentences": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "State the latest leaving time",
+      "content": "11) State the latest time your group should leave the western half of the beach.\nAnswer: ______________________________.",
+      "done_when": "you've written one clock time in the answer space.",
+      "summary": "State the latest time your group should leave the western half of the beach.",
+      "word_count": 17,
+      "source_sentences": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Diagnose risk: lone surveyor plan",
+      "content": "12) A group member suggests splitting up so that one person surveys the western transects alone while the others sample sediment. Identify the risk in this plan and say how to reduce it.\nAnswer:",
+      "done_when": "you've named the risk and written one way to reduce it.",
+      "summary": "A group member suggests splitting up so that one person surveys the western transects alone while the others sample sediment. Identify the risk in this plan and say how to reduce it.",
+      "word_count": 34,
+      "source_sentences": [
+        42,
+        43,
+        44
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

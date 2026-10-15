@@ -1,0 +1,267 @@
+{
+  "worksheet": "w0107",
+  "subject": "statistics",
+  "template": "numbered_dot",
+  "split": "train",
+  "hard_cases": [
+    "very_long_task",
+    "stated_times"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the sheet's ground rules",
+      "content": "This sheet is formative and carries no marks, but questions of the same type appear on the mid-term in week 8.\nBring a calculator and the t-table from the back of the course notes.\nThroughout, a 95% confidence level is used unless a task says otherwise.",
+      "done_when": "you can say what to bring and which confidence level to use.",
+      "summary": "- This sheet is formative and carries no marks, but questions of the same type appear on the mid-term in week 8.\n- Bring a calculator and the t-table from the back of the course notes.\n- Use a 95% confidence level throughout unless a task says otherwise.",
+      "word_count": 46,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read the gym survey scenario",
+      "content": "A student union surveys 120 students as they leave the campus gym at 7 am and reports that 82% of all students exercise at least three times a week.",
+      "done_when": "you can describe the scenario in your own words.",
+      "summary": "A student union surveys 120 students as they leave the campus gym at 7 am and reports that 82% of all students exercise at least three times a week.",
+      "word_count": 29,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Diagnose the sampling method",
+      "content": "State what is wrong with this sampling method and say how you would fix it.\nAnswer:",
+      "done_when": "you've named the problem and written one way to fix it.",
+      "summary": "State what is wrong with this sampling method and say how you would fix it.",
+      "word_count": 16,
+      "source_sentences": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Correct the interval interpretation",
+      "content": "A lecturer writes: \"The 95% confidence interval for the mean commute is 24 to 31 minutes, so 95% of students commute between 24 and 31 minutes.\"\nIdentify the error in this interpretation and write a corrected sentence.\nAnswer:",
+      "done_when": "you've named the error and written one corrected sentence.",
+      "summary": "A lecturer writes: \"The 95% confidence interval for the mean commute is 24 to 31 minutes, so 95% of students commute between 24 and 31 minutes.\" Identify the error in this interpretation and write a corrected sentence.",
+      "word_count": 38,
+      "source_sentences": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Read the reaction time scenario",
+      "content": "A lab report calculates a mean reaction time of 0.41 s from n = 9 participants and builds its interval using z = 1.96 with the sample standard deviation.",
+      "done_when": "you can describe the scenario in your own words.",
+      "summary": "A lab report calculates a mean reaction time of 0.41 s from n = 9 participants and builds its interval using z = 1.96 with the sample standard deviation.",
+      "word_count": 29,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Explain the z-value risk",
+      "content": "Explain the risk in using z here and say what should be used instead.\nAnswer:",
+      "done_when": "you've explained the risk and named what to use instead.",
+      "summary": "Explain the risk in using z here and say what should be used instead.",
+      "word_count": 15,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Diagnose the supplements reporting risk",
+      "content": "A researcher tests 20 different dietary supplements against a placebo at the 5% significance level, finds one significant result and reports only that one.\nExplain why this is risky and give one way to reduce the risk.\nAnswer:",
+      "done_when": "you've explained the risk and written one way to reduce it.",
+      "summary": "A researcher tests 20 different dietary supplements against a placebo at the 5% significance level, finds one significant result and reports only that one. Explain why this is risky and give one way to reduce the risk.",
+      "word_count": 38,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Read the online poll scenario",
+      "content": "An online poll on a news site receives 4,300 responses, and the editor says the large sample guarantees an accurate result.",
+      "done_when": "you can describe the scenario in your own words.",
+      "summary": "An online poll on a news site receives 4,300 responses, and the editor says the large sample guarantees an accurate result.",
+      "word_count": 21,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Diagnose the editor's oversight",
+      "content": "Say what the editor has overlooked and suggest a better design.\nAnswer:",
+      "done_when": "you've named what was overlooked and written one better design.",
+      "summary": "Say what the editor has overlooked and suggest a better design.",
+      "word_count": 12,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Build the waiting time interval",
+      "content": "A café records the waiting time of 36 randomly chosen customers during one week and finds a sample mean of 4.2 minutes with a sample standard deviation of 1.5 minutes. Construct a 95% confidence interval for the mean waiting time, stating the critical value you use and why, giving the standard error to two decimal places, rounding both limits of the interval to one decimal place, and finishing with one sentence that interprets the interval in context without claiming anything about individual customers; if you rely on normality or on the central limit theorem, say which one and why it applies here.",
+      "done_when": "you've written the interval with its critical value, standard error and one sentence of interpretation.",
+      "summary": "Construct a 95% confidence interval for mean waiting time (36 random customers, sample mean 4.2 minutes, sample standard deviation 1.5 minutes).\n\n- State the critical value and why.\n- Standard error to two decimal places.\n- Both limits to one decimal place.\n- One sentence interpreting it in context, no claims about individual customers.\n- If relying on normality or the central limit theorem, say which and why.",
+      "word_count": 102,
+      "source_sentences": [
+        23,
+        24
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Calculate the required sample size",
+      "content": "Working:\nInterval:\nInterpretation:\nThe café manager wants the margin of error to be no more than 0.25 minutes.\nCalculate the smallest sample size that achieves this, using s = 1.5 and z = 1.96.\nWorking:",
+      "done_when": "the three spaces are filled and you've written a sample size with working.",
+      "summary": "Fill in the working, interval and interpretation spaces for the previous task.\n\nThen: the café manager wants the margin of error to be no more than 0.25 minutes. Calculate the smallest sample size that achieves this, using s = 1.5 and z = 1.96, and show your working.",
+      "word_count": 35,
+      "source_sentences": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "estimated_minutes": 14.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Explain sample size and width",
+      "content": "Write a paragraph of 120 to 150 words explaining to a classmate why doubling the sample size does not halve the width of a confidence interval.",
+      "done_when": "you've written a paragraph within the word range that a classmate could follow.",
+      "summary": "Write a paragraph of 120 to 150 words explaining to a classmate why doubling the sample size does not halve the width of a confidence interval.",
+      "word_count": 26,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Pick the most damaging problem",
+      "content": "Paragraph:\nIn one or two sentences, say which of the five problems in Section B you think would do most damage to a published result.\nAnswer:",
+      "done_when": "you've named one problem in one or two sentences.",
+      "summary": "Write your paragraph in the space. Then, in one or two sentences, say which of the five problems in Section B you think would do most damage to a published result.",
+      "word_count": 26,
+      "source_sentences": [
+        33,
+        34,
+        35
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Describe deviation versus standard error",
+      "content": "Write a paragraph of about 80 words describing the difference between a standard deviation and a standard error, using the café data as your example.\nParagraph:",
+      "done_when": "you've written a paragraph of about the required length that uses the café data.",
+      "summary": "Write a paragraph of about 80 words describing the difference between a standard deviation and a standard error, using the café data as your example.",
+      "word_count": 26,
+      "source_sentences": [
+        36,
+        37
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

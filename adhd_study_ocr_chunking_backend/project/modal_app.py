@@ -21,6 +21,8 @@ import modal
 
 app = modal.App("acemate-ocr-chunking")
 
+ADAPTER_DIR = Path(__file__).parent / "models" / "refine_adapter"
+
 image = (
     modal.Image.debian_slim(python_version="3.11")
     # libgl1 + libglib2.0-0 are needed by opencv (pulled in by paddleocr);
@@ -39,15 +41,21 @@ image = (
         "SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')\"",
     )
 )
+# This file is re-run inside the web container to find the functions, and
+# there `models/` only exists if it is copied in. Without the adapter's config
+# the web app would decide there is no model and never call it.
+if (ADAPTER_DIR / "adapter_config.json").exists():
+    image = image.add_local_file(
+        str(ADAPTER_DIR / "adapter_config.json"), "/root/models/refine_adapter/adapter_config.json", copy=True
+    )
 
 # --- Refinement model (GPU, scale to zero) ------------------------------------------
-
-ADAPTER_DIR = Path(__file__).parent / "models" / "refine_adapter"
 
 # How long a request waits for the model before answering with the rule-based
 # chunks. A cold GPU start can take longer than this; the model keeps loading
 # in the background, so the next request finds it warm.
-REFINE_TIMEOUT_S = 90
+# Every chunk now gets a summary, so a long brief takes a few minutes.
+REFINE_TIMEOUT_S = 300
 # The role call comes first and is one short answer; if the GPU is still
 # waking up, the rules classify the document instead.
 ROLE_TIMEOUT_S = 45
@@ -65,7 +73,9 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
             f"python -c \"from huggingface_hub import snapshot_download; snapshot_download('{BASE_MODEL}')\""
         )
         .add_local_dir("app", "/root/app", copy=True, ignore=["**/__pycache__"])
-        .add_local_dir(str(ADAPTER_DIR), "/root/refine_adapter", copy=True)
+        # Same path as on disk: this file is re-run in the GPU container too, and
+        # must find the adapter there to define the class.
+        .add_local_dir(str(ADAPTER_DIR), "/root/models/refine_adapter", copy=True)
     )
 
     # ponytail: one GPU container and greedy decoding, chunk by chunk, so a
@@ -82,9 +92,9 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
             from app.chunking.refine import make_generate
 
             model = AutoPeftModelForCausalLM.from_pretrained(
-                "/root/refine_adapter", torch_dtype=torch.float16, device_map="cuda"
+                "/root/models/refine_adapter", torch_dtype=torch.float16, device_map="cuda"
             )
-            tokenizer = AutoTokenizer.from_pretrained("/root/refine_adapter")
+            tokenizer = AutoTokenizer.from_pretrained("/root/models/refine_adapter")
             self.generate_fn = make_generate(model.merge_and_unload().eval(), tokenizer)
 
         @modal.method()

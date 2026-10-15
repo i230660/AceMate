@@ -1,0 +1,151 @@
+{
+  "worksheet": "w0019",
+  "subject": "biology",
+  "template": "numbered_dot",
+  "split": "train",
+  "hard_cases": [
+    "instruction_separated_from_table",
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the weighting and deadline",
+      "content": "Problem Set 6\nBackground: this set is worth 8% of the module, is due on Thursday 27 November at 17:00 and is completed individually.",
+      "done_when": "you can name the deadline, the weighting and who you work with.",
+      "summary": "Problem Set 6:\n\n- Worth 8% of the module.\n- Due on Thursday 27 November at 17:00.\n- Complete it individually.",
+      "word_count": 24,
+      "source_sentences": [
+        1,
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read the enzyme kinetics notes",
+      "content": "Read the notes in the course folder on Michaelis-Menten kinetics before you begin; some questions use data from them.",
+      "done_when": "you can explain the main idea of the notes in your own words.",
+      "summary": "Before you begin, read the notes in the course folder on Michaelis-Menten kinetics; some questions use data from them.",
+      "word_count": 19,
+      "source_sentences": [
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "State what Km stands for",
+      "content": "Q1 State the full name of the constant Km in one line.",
+      "done_when": "you've written the full name as one line.",
+      "summary": "State the full name of the constant Km in one line.",
+      "word_count": 12,
+      "source_sentences": [
+        6,
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Calculate rate at given substrate",
+      "content": "Q2 An enzyme has Vmax = 120 umol/min and Km = 4.0 mM. Work out the reaction rate at [S] = 8.0 mM, showing your steps.",
+      "done_when": "you've written a rate with its unit and every step of working.",
+      "summary": "An enzyme has Vmax = 120 umol/min and Km = 4.0 mM. Work out the reaction rate at [S] = 8.0 mM, showing your steps.",
+      "word_count": 26,
+      "source_sentences": [
+        6,
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Pick the inhibitor type",
+      "content": "Context for Q3: the table below gives initial rates for an inhibited reaction.\n3. Q3 Use the instruction here and the data supplied later to decide whether the inhibitor is competitive or non-competitive and justify your choice in one sentence.",
+      "done_when": "you've named one inhibitor type and written one sentence justifying it.",
+      "summary": "The table that follows gives initial rates for an inhibited reaction. Use this instruction and the data supplied later to decide whether the inhibitor is competitive or non-competitive, and justify your choice in one sentence.",
+      "word_count": 40,
+      "source_sentences": [
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Read the inhibitor rate data",
+      "content": "Note that the rows record rates in umol/min.\n[S] (mM) Rate without inhibitor Rate with inhibitor 2 40 25 4 60 40 8 80 58",
+      "done_when": "you can say what each column of the table shows.",
+      "summary": "Read the table of rates, which are recorded in umol/min.\n\n- [S] 2 mM: 40 without inhibitor, 25 with inhibitor.\n- [S] 4 mM: 60 without inhibitor, 40 with inhibitor.\n- [S] 8 mM: 80 without inhibitor, 58 with inhibitor.",
+      "word_count": 25,
+      "source_sentences": [
+        12,
+        13
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Draw the double-reciprocal plot",
+      "content": "4. Q4 Complete a Lineweaver-Burk plot for both data sets.",
+      "done_when": "you've plotted both data sets on labelled axes.",
+      "summary": "Complete a Lineweaver-Burk plot for both data sets.",
+      "word_count": 10,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Check the student's inhibitor conclusion",
+      "content": "5. Q5 A student reports that the inhibitor “lowers Vmax and raises Km”. Identify what is risky about this conclusion and say how to check it in one sentence.",
+      "done_when": "you've named the risk and written one sentence on how to check it.",
+      "summary": "A student reports that the inhibitor lowers Vmax and raises Km. Identify what is risky about this conclusion and say how to check it in one sentence.",
+      "word_count": 29,
+      "source_sentences": [
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

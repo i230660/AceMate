@@ -102,6 +102,10 @@ class Chunk:
     ("Done when: you've written one sentence naming the method and why").
     The rule-based chunker cannot write one, so it leaves this empty.
 
+    `summary` is the model's shorter restatement of `content`, shown in its
+    place on the step screen. `content` always stays the original text, so
+    nothing a summary leaves out is lost. Empty when no model ran.
+
     `shared_instruction` is the instruction a chunk shares with its sibling
     cases (the line(s) `content` opens with), kept separately so the text
     that belongs to this chunk alone can still be told apart from it.
@@ -116,6 +120,7 @@ class Chunk:
     estimated_minutes: float = 1.0
     depends_on: List[int] = field(default_factory=list)
     done_when: str = ""
+    summary: str = ""
     shared_instruction: str = ""
     # Done away from the screen (running a pilot session): no timer.
     external: bool = False
@@ -130,6 +135,7 @@ class Chunk:
             "title": self.title,
             "content": self.content,
             "done_when": self.done_when,
+            "summary": self.summary,
             "word_count": self.word_count,
             "source_sentences": self.source_sentences,
             "estimated_minutes": self.estimated_minutes,

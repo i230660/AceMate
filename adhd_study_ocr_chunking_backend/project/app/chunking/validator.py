@@ -20,6 +20,9 @@ Checks (reason codes):
     missing_done_when     no "Done when" line
     done_when_new_number  "Done when" states a number the task never gives,
                           which is usually the answer (heuristic)
+    missing_summary       no summary
+    summary_new_number    the summary states a number the text never gives:
+                          an invented detail or the answer (heuristic)
     two_deliverables      asks for more than one output (heuristic)
     flattened_table       table cells run together as a list of fragments
     extra_reading_chunk   (briefs) a chunk with nothing to do, after the overview
@@ -57,7 +60,7 @@ TITLE_VERBS = _INSTRUCTION_VERBS | {
     "format", "graph", "increase", "insert", "join", "learn", "measure",
     "memorise", "memorize", "merge", "move", "note", "order", "print",
     "reduce", "refactor", "remove", "rename", "repair", "replace",
-    "restate", "run", "shorten", "swap", "tidy", "weigh",
+    "restate", "run", "shorten", "submit", "swap", "tidy", "understand", "weigh",
     "absorb", "address", "adjust", "argue", "assess", "break", "chain",
     "challenge", "clarify", "compose", "connect", "consider", "cut",
     "debunk", "defend", "examine", "explore", "flag", "focus", "ground",
@@ -111,6 +114,18 @@ _ELLIPSIS_END_RE = re.compile(r"(?:…|\.{3})\s*$")
 _NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
 
 ChunkLike = Union[Chunk, Mapping[str, object]]
+
+
+def summary_reasons(summary: str, body: str) -> List[str]:
+    """Why a chunk's summary is unusable, as reason codes (none if it is fine)."""
+    if not summary.strip():
+        return ["missing_summary"]
+    # ponytail: only invented numbers are caught. A summary that drops a
+    # deadline passes, which is why the original text is always kept beside
+    # it; check that body numbers survive if dropped details show up in review.
+    if set(_NUMBER_RE.findall(summary)) - set(_NUMBER_RE.findall(body)):
+        return ["summary_new_number"]
+    return []
 
 
 @dataclass
@@ -297,6 +312,8 @@ def validate_chunks(chunks: Sequence[ChunkLike], doc_type: str = "worksheet") ->
         # number the task itself states ("120 words") is fine to repeat.
         if set(_NUMBER_RE.findall(done_when)) - set(_NUMBER_RE.findall(body)):
             report.reasons.append("done_when_new_number")
+
+        report.reasons.extend(summary_reasons(str(data.get("summary") or ""), body))
 
         if count_deliverables(body) >= 2:
             report.reasons.append("two_deliverables")

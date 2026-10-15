@@ -1,0 +1,72 @@
+[
+ {
+  "title": "Read the appraisal coursework overview",
+  "summary": "Coursework 2: write one critical appraisal of a replication study, for a reader with a psychology degree who has not read the paper.\n\n- Individual work, worth 30% of the module mark.\n- Judge the evidence rather than summarise it.\n- Take exact values from the report in the reading pack and cite it, not this sheet's rounded table.\n- Unsure if an explanation counts as one difference or several? Bring a one-sentence statement to the drop-in: Thursday 5 November, 11:00 to 12:00, room B214.\n- Drafts are not read in advance; emails in the final 48 hours may not be answered in time.",
+  "done_when": "you can explain what you must write, its weight and when the drop-in session is.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick one replication to appraise",
+  "summary": "- Appraise one of the four replication attempts in the table near the end.\n- Tick exactly one row's final column and attach that page to the front of your submission, or it is returned unmarked.\n- Full reports: reading pack, RP-1 to RP-4.\n- Not an effect you already wrote about for PSY2040.",
+  "done_when": "exactly one row of the table is ticked.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the appraisal structure",
+  "summary": "The appraisal has a short factual part and a longer argued part. Complete each item that follows in the order given, starting each one on a new line.",
+  "done_when": "you can say the two parts of the appraisal and how to lay out the items.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the pre-registered outcome measure",
+  "summary": "State in one line the primary outcome measure that the replication team pre-registered.",
+  "done_when": "you've written one line naming the outcome measure.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define a direct replication",
+  "summary": "Define in one line what makes a study a direct replication rather than a conceptual replication.",
+  "done_when": "you've written a one-line definition that separates the two kinds.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give the smallest detectable effect",
+  "summary": "Give in one line the smallest effect size the replication could detect with 80% power at alpha = .05.",
+  "done_when": "you've written one line stating an effect size.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Evaluate the replication's power",
+  "summary": "- Write a paragraph of 250 to 300 words.\n- Evaluate whether the replication was adequately powered to detect the effect reported in the original study.\n- Take account of the likelihood that the original estimate was inflated by publication bias.",
+  "done_when": "you've written a paragraph within the word range that reaches a judgement on power.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Argue the key difference",
+  "summary": "- Write a paragraph of about 300 words.\n- Argue which single difference between the original and the replication (sample, materials, setting or analysis) most plausibly explains the gap between the two results.",
+  "done_when": "you've written one paragraph defending a single difference.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the closing further-study paragraph",
+  "summary": "Write a closing paragraph of no more than 150 words describing the one further study you would run and what result would change your mind.",
+  "done_when": "you've written a paragraph within the limit that names one study and a mind-changing result.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the format and grading rules",
+  "summary": "- Maximum 900 words, excluding the three one-line answers, the reference list or the attached table page.\n- 12-point type, double line spacing, numbered pages; student number, not name, in the header.\n- Upload a single PDF to the PSY3081 submission point on the virtual learning environment by 14:00 on Wednesday 18 November 2026; no scanned handwriting except the ticked table page.\n- Up to 24 hours late is capped at 40; later work receives zero unless the Student Support Office granted an extension before the deadline.\n- Marks and feedback released within fifteen working days.\n\nGraded on the School's level 6 written-work scale, looking for:\n- Accuracy: effect sizes, sample sizes and tests reported correctly in APA 7th edition style.\n- Quality of the power evaluation (most weight): first-class answers run a sensitivity analysis in G*Power or the pwr package and report the inputs.\n- Argument in the second paragraph: a single well-defended explanation, not a list of differences.\n- Concision.\n\nMarks out of 100: the three one-line answers (right or wrong) make up 10 together; the three paragraphs carry 35, 35 and 20.",
+  "done_when": "you can name the word limit, the deadline and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

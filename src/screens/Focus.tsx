@@ -61,7 +61,7 @@ export function YourTasks() {
                 </>
               )}
             </View>
-            {!!l.content && <Text style={[type.body, { marginTop: 10 }]}>{l.content}</Text>}
+            {!!(l.summary || l.content) && <Text style={[type.body, { marginTop: 10 }]}>{l.summary || l.content}</Text>}
             {!!l.doneWhen && <Text style={[type.cap, styles.doneWhen]}>{`Done when: ${l.doneWhen}`}</Text>}
           </Animated.View>
         ))}
@@ -204,6 +204,7 @@ export function LevelTimer({ route }: any) {
   const [left, setLeft] = useState(total);
   const [running, setRunning] = useState(true);
   const [showExample, setShowExample] = useState(false);
+  const [showFull, setShowFull] = useState(false);
 
   useEffect(() => {
     // an off-screen step (running a pilot session) has no countdown
@@ -236,7 +237,20 @@ export function LevelTimer({ route }: any) {
           </View>
         )}
 
-        {!!level.content && <Text style={[type.body, styles.levelContent]}>{level.content}</Text>}
+        {!!(level.summary || level.content) && (
+          <Text style={[type.body, styles.levelContent]}>{level.summary || level.content}</Text>
+        )}
+        {!!level.summary && !!level.content && (
+          <>
+            <Tappable onPress={() => setShowFull((s) => !s)} style={styles.exampleToggle}>
+              <Text style={[type.cap, { color: colors.primary, fontWeight: '600' }]}>
+                {showFull ? 'Hide full text' : 'See full text'}
+              </Text>
+              <Icon name={showFull ? 'chevron-up' : 'chevron-down'} size={13} color={colors.primary} />
+            </Tappable>
+            {showFull && <Text style={[type.body, styles.levelContent, { marginTop: 8, fontSize: 13 }]}>{level.content}</Text>}
+          </>
+        )}
         {!!level.doneWhen && (
           <Text style={[type.body, styles.doneWhen, { alignSelf: 'stretch', fontSize: 14 }]}>
             {`Done when: ${level.doneWhen}`}

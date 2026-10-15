@@ -1,0 +1,65 @@
+[
+ {
+  "title": "Read the coursework overview",
+  "summary": "Coursework 2, worth 35 per cent of the module mark: evaluate the Northmere Rail self-service ticket machine interface with real participants.\n\n- The clickable prototype (23 screens) is linked from the Coursework 2 folder on the module page; run it in a desktop browser at 1280 by 800.\n- Before recruiting anyone, work through the three short questions below. They carry no marks, but the week 8 seminar assumes them; check yourself against the printed answers.\n\nParticipants:\n- Adults only, not in a dependent relationship with you: no one you supervise or teach.\n- Each signs form E2 before the session.\n- Record screen and audio, but not faces.\n- Sessions last no longer than 25 minutes.\n- Email the module leader first to test with rail staff or people who use assistive technology; otherwise no separate ethical approval is needed.",
+  "done_when": "you can explain what you will evaluate and the participant rules in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note what the report includes",
+  "summary": "One evaluation report, at most 2,500 words excluding appendices:\n\n- Heuristic evaluation, alone, against Nielsen's ten heuristics: each problem tied to a named screen, a named heuristic and a 0 to 4 severity rating.\n- Think-aloud study: five participants, the same three tasks each.\n- Tasks: buy an off-peak return to Hallam Cross with a 16-25 railcard; collect a prepaid ticket by eight-character reference; switch interface language mid-purchase.\n- Per task report completion rate, mean time on task (seconds) and errors; per participant a System Usability Scale score.\n- Redesign of the single worst screen as an annotated wireframe, each change traced to an earlier finding.\n- Appendix: signed consent forms, task script, raw timing data.",
+  "done_when": "you can name the word limit, the three parts of the report and what goes in the appendix.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Recall the average usability score",
+  "summary": "Q1: State the System Usability Scale score that is conventionally treated as average.",
+  "done_when": "you've written down one score.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your Q1 answer",
+  "summary": "Compare your answer with the printed one: 68 out of 100.",
+  "done_when": "you have compared your answer with the printed one.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the violated heuristic",
+  "summary": "Q2: Say which of Nielsen's heuristics is violated when the machine shows only \"Error E-4071\" after a card is declined.",
+  "done_when": "you've named one heuristic.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your Q2 answer",
+  "summary": "Compare your answer with the printed one: Heuristic 9, help users recognise, diagnose and recover from errors.",
+  "done_when": "you have compared your heuristic with the printed one.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose a think-aloud method",
+  "summary": "Q3: Choose either concurrent or retrospective think-aloud for your study and justify the choice in one sentence.",
+  "done_when": "you've named one method and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your Q3 answer",
+  "summary": "Compare your answer with the printed one:\n\n- Retrospective think-aloud, because talking while working would inflate the time-on-task figures the report has to include.\n- Concurrent is also acceptable if you argue that a two-minute purchase is too short for participants to recall their reasoning afterwards.",
+  "done_when": "you have compared your choice and reason with the printed answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission and marking rules",
+  "summary": "- Due 16:00 on Friday 27 November 2026.\n- Upload a single PDF to the Coursework 2 dropbox on the module page, named with your student number followed by _CW2, for example 20417733_CW2.pdf.\n- Late work loses 5 marks per working day for up to five working days, then gets zero.\n- Extension requests go to the school office through the online form, not the module leader.\n- Marks and feedback return within three working weeks.\n\nGraded out of 100: heuristic evaluation 30, user study 30, redesign and its justification 25, writing, referencing and presentation 15.\n\nMost marks are lost through vague findings, so check every finding against the table before you submit:\n\n- Problem description: name the screen, what happens and the heuristic.\n- Severity rating: give a reason, not just the number.\n- Evidence from users: give counts and times, such as four of five participants and a mean time of 94 seconds, not \"most users struggled\".\n- Recommendation: a specific change, not \"more user friendly\".\n- Use of SUS: report the mean with the range and compare with the conventional benchmark.",
+  "done_when": "you can name the deadline, what to hand in and how the marks are shared out.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

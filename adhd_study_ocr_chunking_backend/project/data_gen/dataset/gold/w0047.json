@@ -1,0 +1,378 @@
+{
+  "worksheet": "w0047",
+  "subject": "operating systems",
+  "template": "q_style",
+  "split": "train",
+  "hard_cases": [
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note the tutorial sheet rules",
+      "content": "Bring this sheet to your week 6 tutorial. Write your working in the spaces provided; a bare final number earns no credit in Section B.",
+      "done_when": "you can say when to bring the sheet and why working must be shown.",
+      "summary": "- Bring this sheet to your week 6 tutorial.\n- Write your working in the spaces provided.\n- In Section B, a bare final number earns no credit.",
+      "word_count": 25,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read the scheduling notes section",
+      "content": "Q1 Read section 5.3 of the course notes (pages 88 to 94) on first-come first-served, shortest-job-first and round-robin scheduling.\nThere is nothing to write for this question.",
+      "done_when": "you can explain each scheduling method in your own words.",
+      "summary": "Read section 5.3 of the course notes (pages 88 to 94) on first-come first-served, shortest-job-first and round-robin scheduling. There is nothing to write for this question.",
+      "word_count": 27,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Study the waiting-time example",
+      "content": "Q2: Study the worked example below until you can explain where each waiting time comes from.\nYou do not hand anything in for it.",
+      "done_when": "you can explain each waiting time in the example without looking.",
+      "summary": "Study the worked example until you can explain where each waiting time comes from. You do not hand anything in for it.",
+      "word_count": 24,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Review FCFS waiting-time working",
+      "content": "Worked example.\nThree processes arrive at time 0 with burst times P1 = 6 ms, P2 = 2 ms and P3 = 4 ms, and are run FCFS in the order P1, P2, P3.\n1. P1 runs from 0 to 6, so it waits 0 ms.\n2. P2 runs from 6 to 8, so it waits 6 ms.\n3. P3 runs from 8 to 12, so it waits 8 ms.\nAverage waiting time = (0 + 6 + 8) / 3 = 4.67 ms.",
+      "done_when": "you can explain how each waiting time and the average were found.",
+      "summary": "Worked example (FCFS): P1, P2, P3 arrive at time 0 with bursts 6, 2 and 4 ms and run in that order.\n\n- Follow how each start time gives the wait: 0, 6 and 8 ms.\n- Average waiting time = (0 + 6 + 8) / 3 = 4.67 ms.",
+      "word_count": 84,
+      "source_sentences": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Note P1 arrival and burst",
+      "content": "Questions 3 to 5 all use this workload.\nProcess: P1\nArrival time (ms): 0\nBurst time (ms): 8",
+      "done_when": "you can state this process's arrival and burst times.",
+      "summary": "Note this row of the shared workload: process P1 has an arrival time of 0 ms and a burst time of 8 ms.",
+      "word_count": 18,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Note P2 arrival and burst",
+      "content": "Questions 3 to 5 all use this workload.\nProcess: P2\nArrival time (ms): 1\nBurst time (ms): 4",
+      "done_when": "you can state this process's arrival and burst times.",
+      "summary": "Note this row of the shared workload: process P2 has an arrival time of 1 ms and a burst time of 4 ms.",
+      "word_count": 18,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Note P3 arrival and burst",
+      "content": "Questions 3 to 5 all use this workload.\nProcess: P3\nArrival time (ms): 2\nBurst time (ms): 9",
+      "done_when": "you can state this process's arrival and burst times.",
+      "summary": "Note this row of the shared workload: process P3 has an arrival time of 2 ms and a burst time of 9 ms.",
+      "word_count": 18,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Note P4 arrival and burst",
+      "content": "Questions 3 to 5 all use this workload.\nProcess: P4\nArrival time (ms): 3\nBurst time (ms): 5",
+      "done_when": "you can state this process's arrival and burst times.",
+      "summary": "Note this row of the shared workload: process P4 has an arrival time of 3 ms and a burst time of 5 ms.",
+      "word_count": 18,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Draw the FCFS Gantt chart",
+      "content": "Question 3 Draw the Gantt chart for FCFS scheduling of this workload.",
+      "done_when": "your chart shows every process with its start and finish time.",
+      "summary": "Draw the Gantt chart for FCFS scheduling of the workload.",
+      "word_count": 12,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Calculate average FCFS waiting time",
+      "content": "Calculate the average waiting time, showing each step.",
+      "done_when": "you've written the average waiting time with every step of working.",
+      "summary": "Calculate the average waiting time under FCFS, showing each step.",
+      "word_count": 8,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Record the FCFS waiting average",
+      "content": "Working:\nAverage waiting time: __________ ms",
+      "done_when": "your working is written out and the blank is filled in.",
+      "summary": "Write your working in the space, then fill in the average waiting time in ms.",
+      "word_count": 6,
+      "source_sentences": [
+        18,
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate SJF average turnaround",
+      "content": "Q4: Calculate the average turnaround time under non-preemptive shortest-job-first, showing how you chose the next process at each scheduling point.",
+      "done_when": "you've written the average with the choice made at each scheduling point.",
+      "summary": "Calculate the average turnaround time under non-preemptive shortest-job-first. Show how you chose the next process at each scheduling point.",
+      "word_count": 20,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Record the SJF turnaround average",
+      "content": "Working:\nAverage turnaround time: __________ ms",
+      "done_when": "your working is written out and the blank is filled in.",
+      "summary": "Write your working in the space, then fill in the average turnaround time in ms.",
+      "word_count": 6,
+      "source_sentences": [
+        21,
+        22
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Work out round-robin completion times",
+      "content": "Q5 Under round robin with a time quantum of 4 ms and a context-switch cost of 0 ms, work out the completion time of each of the four processes, showing the contents of the ready queue after every quantum.\nWorking:\nP1: ______ P2: ______ P3: ______ P4: ______",
+      "done_when": "all four blanks are filled and the ready queue is shown after every quantum.",
+      "summary": "- Use round robin with a time quantum of 4 ms and a context-switch cost of 0 ms.\n- Work out the completion time of each of the four processes.\n- Show the contents of the ready queue after every quantum.\n- Write your working and fill in the blanks for P1, P2, P3 and P4.",
+      "word_count": 48,
+      "source_sentences": [
+        23,
+        24,
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Calculate page offset and table size",
+      "content": "Question 6 A system uses 32-bit virtual addresses and 4 KB pages. Work out the number of bits in the page offset and from that the number of entries in a single-level page table, showing the steps.",
+      "done_when": "you've written the offset bits and the number of entries with the steps shown.",
+      "summary": "For a system with 32-bit virtual addresses and 4 KB pages, work out the number of bits in the page offset and, from that, the number of entries in a single-level page table. Show the steps.",
+      "word_count": 37,
+      "source_sentences": [
+        26,
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Record the page table answer",
+      "content": "Working:\nAnswer: ______________________________________",
+      "done_when": "your working is written out and the answer line is filled in.",
+      "summary": "Write your working in the space, then write your answer on the line.",
+      "word_count": 3,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Translate virtual address to physical",
+      "content": "Q7: On the same system, virtual page 3 is mapped to physical frame 0x1F. Translate the virtual address 0x00003A7C to a physical address, showing how you split the address.",
+      "done_when": "you've written the physical address and shown how the virtual address was split.",
+      "summary": "On the same system, virtual page 3 is mapped to physical frame 0x1F. Translate the virtual address 0x00003A7C to a physical address, showing how you split the address.",
+      "word_count": 29,
+      "source_sentences": [
+        30,
+        31
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Record the translated physical address",
+      "content": "Working:\nPhysical address: __________",
+      "done_when": "your working is written out and the blank is filled in.",
+      "summary": "Write your working in the space, then fill in the physical address.",
+      "word_count": 4,
+      "source_sentences": [
+        32,
+        33
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Choose scheduler for interactive desktop",
+      "content": "Q8 Choose either round robin or shortest-job-first for an interactive desktop system and justify your choice in one sentence.",
+      "done_when": "you've named one scheduler and written one sentence justifying it.",
+      "summary": "Choose either round robin or shortest-job-first for an interactive desktop system and justify your choice in one sentence.",
+      "word_count": 19,
+      "source_sentences": [
+        35
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "title": "Diagnose the busy-disk server",
+      "content": "Question 9 A server with 4 GB of RAM shows CPU utilisation of 12% while its disk is constantly busy and the page-fault rate is above 2000 per second; diagnose the most likely cause and say how you would mitigate it.",
+      "done_when": "you've named the likely cause and written one way to mitigate it.",
+      "summary": "A server with 4 GB of RAM shows CPU utilisation of 12% while its disk is constantly busy and the page-fault rate is above 2000 per second. Diagnose the most likely cause and say how you would mitigate it.",
+      "word_count": 41,
+      "source_sentences": [
+        36
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Draft the context switch paragraph",
+      "content": "Q10: Write a paragraph of 120 to 150 words explaining why a context switch is expensive. Your paragraph should mention the process control block, the translation lookaside buffer and the CPU caches.",
+      "done_when": "you've written 120 to 150 words that mention all three required items.",
+      "summary": "- Write a paragraph of 120 to 150 words.\n- Explain why a context switch is expensive.\n- Mention the process control block, the translation lookaside buffer and the CPU caches.",
+      "word_count": 32,
+      "source_sentences": [
+        37,
+        38
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "concept",
+      "title": "Read tutor feedback on Sheet 4",
+      "content": "Q11 Read the feedback your tutor wrote on Tutorial Sheet 4 before you leave.\nNothing to write.",
+      "done_when": "you can say the main point of your tutor's feedback.",
+      "summary": "Read the feedback your tutor wrote on Tutorial Sheet 4 before you leave. There is nothing to write.",
+      "word_count": 17,
+      "source_sentences": [
+        39,
+        40
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

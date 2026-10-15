@@ -1,0 +1,359 @@
+{
+  "worksheet": "w0053",
+  "subject": "Python programming",
+  "template": "free_text_prompts",
+  "split": "train",
+  "hard_cases": [
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the sheet's purpose",
+      "content": "This sheet stays in your folder and is not collected. It prepares you for the practical test in the week beginning 23 November, which has one tracing question and one short-answer question in the same style.",
+      "done_when": "you can say when the practical test is and what it contains.",
+      "summary": "- This sheet stays in your folder and is not collected.\n- It prepares you for the practical test in the week beginning 23 November.\n- The test has one tracing question and one short-answer question in the same style.",
+      "word_count": 36,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the operator booklet pages",
+      "content": "(a) Read pages 41 to 43 of the course booklet on the // and % operators.\nThere is nothing to write for this part.",
+      "done_when": "you can explain what each of the two operators does in your own words.",
+      "summary": "Read pages 41 to 43 of the course booklet on the // and % operators. There is nothing to write for this part.",
+      "word_count": 24,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Study the commented division lines",
+      "content": "(b) Study the three lines below and the comment beside each one until you can predict the result without running them.",
+      "done_when": "you can predict each line's result without running it.",
+      "summary": "Study the three lines that follow and the comment beside each one until you can predict the result without running them.",
+      "word_count": 21,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Study the float division example",
+      "content": "Nothing to write.\nprint(17 / 5)\ngives 3.4 because / always produces a float",
+      "done_when": "you can explain this line's result in your own words.",
+      "summary": "Example to study: print(17 / 5) gives 3.4 because / always produces a float. Nothing to write.",
+      "word_count": 14,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Study the floor division example",
+      "content": "Nothing to write.\nprint(17 // 5)\ngives 3 because // discards the remainder",
+      "done_when": "you can explain this line's result in your own words.",
+      "summary": "Example to study: print(17 // 5) gives 3 because // discards the remainder. Nothing to write.",
+      "word_count": 13,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Study the remainder operator example",
+      "content": "Nothing to write.\nprint(17 % 5)\ngives 2 because 17 = 3 x 5 + 2",
+      "done_when": "you can explain this line's result in your own words.",
+      "summary": "Example to study: print(17 % 5) gives 2 because 17 = 3 x 5 + 2. Nothing to write.",
+      "word_count": 16,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Finish two Python sentences",
+      "content": "(c) The result of 20 / 4 in Python 3 is 5.0 rather than 5 because...\n(d) A while loop is a better choice than a for loop when...",
+      "done_when": "you've finished both sentences, one with a reason and one with a situation.",
+      "summary": "Finish two sentences:\n\n- (c) Explain why the result of 20 / 4 in Python 3 is 5.0 rather than 5.\n- (d) Say when a while loop is a better choice than a for loop.",
+      "word_count": 29,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Finish the modulo test sentence",
+      "content": "(e) The expression n % 2 == 0 is True exactly when...",
+      "done_when": "you've finished the sentence with a condition on n.",
+      "summary": "Finish the sentence saying exactly when the expression n % 2 == 0 is True.",
+      "word_count": 12,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Finish the range() sentence",
+      "content": "(f) range(1, 8) produces the numbers... and does not include... because...",
+      "done_when": "you've filled all three gaps in the sentence.",
+      "summary": "Finish the sentence about range(1, 8): say which numbers it produces, which number it does not include, and why.",
+      "word_count": 11,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Note the program for (g)",
+      "content": "Use this program for (g).",
+      "done_when": "you know which program part (g) refers to.",
+      "summary": "The program that follows is the one to use for part (g).",
+      "word_count": 5,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Trace the loop total",
+      "content": "total = 0 for n in range(1, 8):\nif n % 3 == 0:\ntotal = total + n * 2 else:\ntotal = total + n // 2 print(total)\n(g) Work out the number this program prints, writing down the value of total at the end of every pass through the loop.",
+      "done_when": "you've written total after every pass and the number printed.",
+      "summary": "Read the program, which loops over range(1, 8) and updates total differently depending on n % 3 == 0. Work out the number it prints, writing down the value of total at the end of every pass through the loop.",
+      "word_count": 53,
+      "source_sentences": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate full rows and leftovers",
+      "content": "(h) A school hall has 250 chairs to be set out in rows of 18. Using // and %, work out how many full rows there will be and how many chairs are left over, showing the two expressions and their values.",
+      "done_when": "you've written two expressions, each with its value.",
+      "summary": "A school hall has 250 chairs to be set out in rows of 18. Using // and %, work out how many full rows there will be and how many chairs are left over. Show the two expressions and their values.",
+      "word_count": 42,
+      "source_sentences": [
+        21,
+        22
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Convert seconds to clock units",
+      "content": "(i) Convert 3725 seconds into hours, minutes and seconds using only // and %, showing each step.",
+      "done_when": "you've written the hours, minutes and seconds with each step shown.",
+      "summary": "Convert 3725 seconds into hours, minutes and seconds using only // and %, showing each step.",
+      "word_count": 17,
+      "source_sentences": [
+        23
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Choose loop for password prompt",
+      "content": "Choose a for loop or a while loop for a program that keeps asking for a password until the user types the correct one, and justify your choice in one sentence.",
+      "done_when": "you've named one loop type and written one sentence justifying it.",
+      "summary": "Choose a for loop or a while loop for a program that keeps asking for a password until the user types the correct one, and justify your choice in one sentence.",
+      "word_count": 31,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Study the example answer's detail",
+      "content": "A while loop, because the program cannot know in advance how many attempts the user will need, so there is no fixed number of repetitions to count through.\nThat is the amount of detail expected in the answers below: the choice, then a reason tied to the situation.",
+      "done_when": "you can say what two things each of your answers must contain.",
+      "summary": "Example answer for the password question: a while loop, because the program cannot know in advance how many attempts the user will need, so there is no fixed number of repetitions to count through.\n\nGive this amount of detail in the answers that follow: the choice, then a reason tied to the situation.",
+      "word_count": 48,
+      "source_sentences": [
+        26,
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "Choose structure for pupil scores",
+      "content": "(j) Choose a list or a dictionary for storing the names and test scores of 30 pupils so that a score can be looked up by name and justify your choice in one sentence.",
+      "done_when": "you've named one structure and written one sentence justifying it.",
+      "summary": "Choose a list or a dictionary for storing the names and test scores of 30 pupils so that a score can be looked up by name, and justify your choice in one sentence.",
+      "word_count": 34,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Choose conversion for price text",
+      "content": "(k) Choose int() or float() for converting the text a user types as the price of an item in pounds and pence and justify your choice in one sentence.",
+      "done_when": "you've named one function and written one sentence justifying it.",
+      "summary": "Choose int() or float() for converting the text a user types as the price of an item in pounds and pence, and justify your choice in one sentence.",
+      "word_count": 29,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Note the program for (l)",
+      "content": "Use this program for (l).",
+      "done_when": "you know which program part (l) refers to.",
+      "summary": "The program that follows is the one to use for part (l).",
+      "word_count": 5,
+      "source_sentences": [
+        30
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Read the average-score program",
+      "content": "scores = []\naverage = sum(scores) / len(scores)\nprint(average)",
+      "done_when": "you can say what each line of the program does.",
+      "summary": "Read the three-line program: it creates a scores list, works out an average from sum(scores) and len(scores), and prints it.",
+      "word_count": 9,
+      "source_sentences": [
+        31,
+        32,
+        33
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "title": "Explain and fix the ZeroDivisionError",
+      "content": "(l) This program stops with ZeroDivisionError; explain what causes the error and say how you would change the program to stop it happening.",
+      "done_when": "you've written the cause and one change that prevents the error.",
+      "summary": "The program stops with ZeroDivisionError. Explain what causes the error and say how you would change the program to stop it happening.",
+      "word_count": 23,
+      "source_sentences": [
+        34
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "title": "Respond to the while-True claim",
+      "content": "(m) A friend says, \"I always use while True and break, so I never need a for loop.\" Write two or three sentences saying whether you agree, with one example where a for loop is clearer.",
+      "done_when": "you've written two or three sentences that include one example.",
+      "summary": "A friend says, \"I always use while True and break, so I never need a for loop.\" Write two or three sentences saying whether you agree, with one example where a for loop is clearer.",
+      "word_count": 36,
+      "source_sentences": [
+        35
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

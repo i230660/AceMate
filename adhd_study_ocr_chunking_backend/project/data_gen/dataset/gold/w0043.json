@@ -1,0 +1,279 @@
+{
+  "worksheet": "w0043",
+  "subject": "geography",
+  "template": "reading_then_questions",
+  "split": "train",
+  "hard_cases": [
+    "tempting_non_split",
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the storm case title",
+      "content": "Rivers and flooding: the River Ashby storm of 14 October",
+      "done_when": "you can say what this sheet is about.",
+      "summary": "This sheet is on rivers and flooding: the River Ashby storm of 14 October.",
+      "word_count": 10,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read the Ashby storm background",
+      "content": "A storm hydrograph shows how the discharge of a river changes after a rainfall event. Discharge is the volume of water passing a point each second, measured in cumecs (cubic metres per second). On 14 October a storm dropped 38 mm of rain on the drainage basin of the River Ashby in six hours, with peak rainfall at 09:00. At the Millford gauging station, in the rural upper basin, discharge rose slowly from a base flow of 4 cumecs to a peak of 22 cumecs at 21:00. Downstream at Carrow Bridge, just below the town of Carrow, a peak of 61 cumecs arrived at 13:00. Carrow has grown quickly: tarmac and roofs now cover 45 per cent of its part of the basin, and storm drains carry runoff straight to the channel. Upstream, woodland intercepts rain and deep soils allow infiltration, so more water travels as slow throughflow. The river floods at Carrow Bridge when discharge exceeds 55 cumecs.",
+      "done_when": "you can explain what happened at each station in your own words.",
+      "summary": "Storm hydrograph data for the River Ashby (discharge in cumecs, cubic metres per second):\n\n- 14 October: 38 mm of rain in six hours, peak rainfall at 09:00.\n- Millford (rural upper basin): base flow 4 cumecs, rising slowly to a peak of 22 cumecs at 21:00.\n- Carrow Bridge (downstream, just below Carrow): peak of 61 cumecs at 13:00; the river floods there above 55 cumecs.\n- Carrow: tarmac and roofs cover 45 per cent of its part of the basin; storm drains carry runoff straight to the channel.\n- Upstream: woodland intercepts rain and deep soils allow infiltration, so more water travels as slow throughflow.",
+      "word_count": 159,
+      "source_sentences": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Define lag time",
+      "content": "1) Define the term lag time.",
+      "done_when": "you've written a definition in your own words.",
+      "summary": "Question 1: Define the term lag time.",
+      "word_count": 6,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Calculate both stations' lag times",
+      "content": "2) Calculate the lag time at Millford and the lag time at Carrow Bridge.",
+      "done_when": "you've written one lag time for each station.",
+      "summary": "Question 2: Calculate the lag time at Millford and the lag time at Carrow Bridge.",
+      "word_count": 14,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Choose the flashier station",
+      "content": "3) Choose the station with the flashier hydrograph and justify your choice in one sentence.",
+      "done_when": "you've named one station and written one sentence justifying it.",
+      "summary": "Question 3: Choose the station with the flashier hydrograph and justify your choice in one sentence.",
+      "word_count": 15,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Draw and title both hydrographs",
+      "content": "4) Draw both hydrographs on one set of axes and write a title that tells the reader exactly what the graph shows.",
+      "done_when": "you've drawn both lines on one set of axes and given the graph a title.",
+      "summary": "Question 4: Draw both hydrographs on one set of axes and write a title that tells the reader exactly what the graph shows.",
+      "word_count": 22,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "List causes of short lag",
+      "content": "5) List two human causes of the short lag time at Carrow.",
+      "done_when": "you've written two human causes.",
+      "summary": "Question 5: List two human causes of the short lag time at Carrow.",
+      "word_count": 12,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Sketch the roof-to-river route",
+      "content": "Draw an annotated diagram of the route rainwater takes from a roof to the river.",
+      "done_when": "you've drawn the route and annotated each stage.",
+      "summary": "Draw an annotated diagram of the route rainwater takes from a roof to the river.",
+      "word_count": 15,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Diagnose the Carrow Bridge flood",
+      "content": "6) Identify the main reason the river flooded at Carrow Bridge and suggest one way to reduce the risk.",
+      "done_when": "you've named the main reason and written one way to reduce the risk.",
+      "summary": "Question 6: Identify the main reason the river flooded at Carrow Bridge and suggest one way to reduce the risk.",
+      "word_count": 19,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "question",
+      "title": "Calculate the excess over threshold",
+      "content": "7) By how many cumecs did the peak at Carrow Bridge exceed the flood threshold?",
+      "done_when": "you've written the difference in cumecs.",
+      "summary": "Question 7: Work out by how many cumecs the peak at Carrow Bridge exceeded the flood threshold.",
+      "word_count": 15,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Draft the two-hydrograph explanation",
+      "content": "8) Write a paragraph of 120 to 150 words explaining why the same storm produced such different hydrographs at the two stations, using the terms interception, infiltration and surface runoff.",
+      "done_when": "you've written 120 to 150 words that use all three terms.",
+      "summary": "Question 8:\n\n- Write a paragraph of 120 to 150 words.\n- Explain why the same storm produced such different hydrographs at the two stations.\n- Use the terms interception, infiltration and surface runoff.",
+      "word_count": 30,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Fill in the options table",
+      "content": "Complete the table for four options that Carrow Town Council is considering.",
+      "done_when": "every cell in the table has an entry.",
+      "summary": "Complete the table for four options that Carrow Town Council is considering.",
+      "word_count": 12,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Read the options table headings",
+      "content": "In the second column write \"hard\" or \"soft\".\nOption\tHard or soft engineering\tOne advantage\tOne disadvantage",
+      "done_when": "you can say what goes in each column.",
+      "summary": "In the second column write \"hard\" or \"soft\". The table columns are option, hard or soft engineering, one advantage and one disadvantage.",
+      "word_count": 17,
+      "source_sentences": [
+        22,
+        23
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Review the four flood options",
+      "content": "Raised embankments (levees) through the town Planting 200 hectares of woodland in the upper basin Permeable paving and swales on new housing estates A flood relief channel around the east of the town",
+      "done_when": "you can describe each option in your own words.",
+      "summary": "The options in the table are:\n\n- Raised embankments (levees) through the town.\n- Planting 200 hectares of woodland in the upper basin.\n- Permeable paving and swales on new housing estates.\n- A flood relief channel around the east of the town.",
+      "word_count": 33,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Recommend an option to council",
+      "content": "9) Choose the option you would recommend to the council and justify it in one sentence.",
+      "done_when": "you've named one option and justified it in one sentence.",
+      "summary": "Question 9: Choose the option you would recommend to the council and justify it in one sentence.",
+      "word_count": 16,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Draft the soft engineering paragraph",
+      "content": "10) Write a short paragraph, about 80 words, on why a soft engineering option may take many years to have an effect.",
+      "done_when": "you've written about 80 words giving the reason.",
+      "summary": "Question 10: Write a short paragraph, about 80 words, on why a soft engineering option may take many years to have an effect.",
+      "word_count": 22,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

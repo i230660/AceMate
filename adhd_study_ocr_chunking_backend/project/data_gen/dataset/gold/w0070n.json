@@ -1,0 +1,327 @@
+{
+  "worksheet": "w0070n",
+  "subject": "geography",
+  "template": "free_text_prompts",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Fill in name and date",
+      "content": "Name: ____________________ Date: ____________",
+      "done_when": "your name and the date are written on the sheet.",
+      "summary": "Write your name and the date in the spaces at the top of the sheet.",
+      "word_count": 4,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the worksheet instructions",
+      "content": "Finish each sentence starter in your own words, and answer the longer prompts in full sentences. Use the space under each item.\nCalculators are allowed in Part B.",
+      "done_when": "you can explain how to answer the starters and the longer prompts.",
+      "summary": "- Finish each sentence starter in your own words.\n- Answer the longer prompts in full sentences.\n- Use the space under each item.\n- Calculators are allowed in Part B.",
+      "word_count": 28,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Name a river's drained area",
+      "content": "1. The area of land drained by a river and its tributaries is called...",
+      "done_when": "you've finished the sentence with the correct term.",
+      "summary": "Finish the sentence by giving the term for the area of land drained by a river and its tributaries.",
+      "word_count": 14,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Name where rivers meet",
+      "content": "2. The point where two rivers join is known as...",
+      "done_when": "you've finished the sentence with the correct term.",
+      "summary": "Finish the sentence by giving the term for the point where two rivers join.",
+      "word_count": 10,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "State the units of discharge",
+      "content": "3. Discharge is measured in...",
+      "done_when": "you've finished the sentence with a unit of measurement.",
+      "summary": "Finish the sentence by saying what discharge is measured in.",
+      "word_count": 5,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Write a lag time definition",
+      "content": "4. In one line, define lag time.",
+      "done_when": "you've written a one-line definition of the term.",
+      "summary": "Define lag time in one line.",
+      "word_count": 7,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Describe hydraulic action",
+      "content": "5. Hydraulic action is the process in which...",
+      "done_when": "you've finished the sentence with a description of the process.",
+      "summary": "Finish the sentence describing the process of hydraulic action.",
+      "word_count": 8,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Name the dissolved-load process",
+      "content": "CS-301 Tutorial 1\n6. The load carried in solution by a river is moved by a process called...",
+      "done_when": "you've finished the sentence with the name of a process.",
+      "summary": "Finish the sentence by naming the process that moves the load a river carries in solution.",
+      "word_count": 18,
+      "source_sentences": [
+        12,
+        13
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Calculate channel area and discharge",
+      "content": "7. A river channel is 6.0 m wide and has a mean depth of 0.8 m. The mean velocity of the water is 0.45 m per second. Calculate the cross-sectional area of the channel and then the discharge in cumecs, showing each step.",
+      "done_when": "you've written the area and the discharge in cumecs with each step shown.",
+      "summary": "A river channel is 6.0 m wide with a mean depth of 0.8 m, and the mean velocity of the water is 0.45 m per second. Calculate the cross-sectional area of the channel and then the discharge in cumecs, showing each step.",
+      "word_count": 43,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Calculate the hydraulic radius",
+      "content": "8. The wetted perimeter of the same channel is 7.2 m. Work out the hydraulic radius to two decimal places and show your working.",
+      "done_when": "you've written the radius to two decimal places with working shown.",
+      "summary": "The wetted perimeter of the same channel is 7.2 m. Work out the hydraulic radius to two decimal places and show your working.",
+      "word_count": 24,
+      "source_sentences": [
+        18,
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Calculate the storm lag time",
+      "content": "9. During a storm, peak rainfall was recorded at 14:00 and peak discharge at 21:30 on the same day. Work out the lag time in hours.",
+      "done_when": "you've written the lag time as a number of hours.",
+      "summary": "During a storm, peak rainfall was recorded at 14:00 and peak discharge at 21:30 on the same day. Work out the lag time in hours.",
+      "word_count": 26,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate the river's average gradient",
+      "content": "10. A river rises at 420 m above sea level and reaches a lake at 180 m after flowing 16 km. Calculate the average gradient in metres per kilometre, showing the steps.",
+      "done_when": "you've written the gradient in metres per kilometre with the steps shown.",
+      "summary": "A river rises at 420 m above sea level and reaches a lake at 180 m after flowing 16 km. Calculate the average gradient in metres per kilometre, showing the steps.",
+      "word_count": 32,
+      "source_sentences": [
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Explain the channel's efficiency",
+      "content": "11. From my answer to item 8, I can tell that the channel is efficient or inefficient because...",
+      "done_when": "you've finished the sentence with a judgement and a reason.",
+      "summary": "Using your answer to item 8, finish the sentence saying whether the channel is efficient or inefficient and why.",
+      "word_count": 18,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Explain urbanisation and lag time",
+      "content": "12. Urbanisation tends to shorten lag time because...",
+      "done_when": "you've finished the sentence with a reason.",
+      "summary": "Finish the sentence explaining why urbanisation tends to shorten lag time.",
+      "word_count": 8,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Explain the flashy hydrograph",
+      "content": "13. A hydrograph for a small upland basin with steep slopes and impermeable rock would look \"flashy\" because...",
+      "done_when": "you've finished the sentence with a reason based on the basin's features.",
+      "summary": "Finish the sentence explaining why a hydrograph for a small upland basin with steep slopes and impermeable rock would look \"flashy\".",
+      "word_count": 18,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Draft the meander paragraph",
+      "content": "14. Write one paragraph of 120 to 150 words explaining how a meander forms and how it migrates across a floodplain over time. Use the terms thalweg, river cliff, slip-off slope and helicoidal flow.",
+      "done_when": "you've written a paragraph within the word range that uses all four terms.",
+      "summary": "- Write one paragraph of 120 to 150 words.\n- Explain how a meander forms and how it migrates across a floodplain over time.\n- Use the terms thalweg, river cliff, slip-off slope and helicoidal flow.",
+      "word_count": 34,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Argue the Ashby Weir option",
+      "content": "15. The town of Ashby Weir sits on the inside of a large meander and flooded in both 2019 and 2023. The council can afford either to raise the existing embankments by one metre or to pay farmers upstream to plant 40 hectares of woodland and restore a section of floodplain. Write a paragraph of about 200 words arguing which option the council should choose.",
+      "done_when": "you've written a paragraph of about 200 words that argues for one option.",
+      "summary": "Ashby Weir, inside a large meander, flooded in 2019 and 2023. Argue in a paragraph of about 200 words which the council should choose:\n\n- Raise embankments by one metre.\n- Pay upstream farmers to plant 40 hectares of woodland and restore some floodplain.",
+      "word_count": 65,
+      "source_sentences": [
+        30,
+        31,
+        32
+      ],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Weigh three flood-option factors",
+      "content": "Consider cost, how quickly each option would work and what happens downstream.",
+      "done_when": "your paragraph covers cost, speed and downstream effects.",
+      "summary": "In your argument, consider cost, how quickly each option would work and what happens downstream.",
+      "word_count": 12,
+      "source_sentences": [
+        33
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Identify the key flood factor",
+      "content": "16. The single most important factor in the flood risk at Ashby Weir is... because...",
+      "done_when": "you've finished the sentence with one factor and a reason.",
+      "summary": "Finish the sentence naming the single most important factor in the flood risk at Ashby Weir and giving the reason.",
+      "word_count": 15,
+      "source_sentences": [
+        34
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

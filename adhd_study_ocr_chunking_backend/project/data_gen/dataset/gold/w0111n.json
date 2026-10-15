@@ -1,0 +1,294 @@
+{
+  "worksheet": "w0111n",
+  "subject": "operating systems",
+  "template": "instruction_then_table",
+  "split": "train",
+  "hard_cases": [
+    "very_long_task",
+    "stated_times"
+  ],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Read the scheduling sections",
+      "content": "1. Pre-reading (10 min)\nRead Sections 5.3 and 5.7 of the course text on the multilevel feedback queue and the Linux Completely Fair Scheduler.",
+      "done_when": "you can explain both schedulers in your own words.",
+      "summary": "Pre-reading (10 min): read Sections 5.3 and 5.7 of the course text on the multilevel feedback queue and the Linux Completely Fair Scheduler.",
+      "word_count": 24,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Study the task tree diagram",
+      "content": "Study the diagram of the red-black tree of runnable tasks ordered by virtual runtime.\nThere is nothing to write for this part.\n2. Choosing a Mechanism (15 min)",
+      "done_when": "you can explain how the tree orders tasks in your own words.",
+      "summary": "- Study the diagram of the red-black tree of runnable tasks ordered by virtual runtime.\n- There is nothing to write for this part.\n- Next is part 2, Choosing a Mechanism (15 min).",
+      "word_count": 28,
+      "source_sentences": [
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Pick mechanism: interrupt handler case",
+      "content": "Each row of the table describes a situation inside a kernel or a server process. Pick exactly one of the offered mechanisms and give your reason in a single sentence. If you think two would work, pick the one with the lower overhead on the common path.\nSituation: An interrupt handler on an 8-core machine must protect a critical section of about five instructions\nOffered mechanisms: spinlock, sleeping mutex, counting semaphore\nYour pick: ____\nOne-sentence reason: ____",
+      "done_when": "you've named one mechanism and written one sentence saying why.",
+      "summary": "Situation: an interrupt handler on an 8-core machine must protect a critical section of about five instructions.\n\n- Pick exactly one of the offered mechanisms: spinlock, sleeping mutex or counting semaphore.\n- Give your reason in a single sentence.\n- If you think two would work, pick the one with the lower overhead on the common path.",
+      "word_count": 77,
+      "source_sentences": [
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Pick mechanism: worker job buffer",
+      "content": "Each row of the table describes a situation inside a kernel or a server process.\nSituation: 64 worker threads take jobs from a bounded buffer that holds at most 8 items\nOffered mechanisms: counting semaphore, spinlock, disabling interrupts\nYour pick: ____\nOne-sentence reason: ____",
+      "done_when": "you've named one mechanism and written one sentence saying why.",
+      "summary": "Situation: 64 worker threads take jobs from a bounded buffer that holds at most 8 items.\n\n- Pick one of the offered mechanisms: counting semaphore, spinlock or disabling interrupts.\n- Give your reason in one sentence.",
+      "word_count": 44,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Pick mechanism: read-heavy routing table",
+      "content": "Each row of the table describes a situation inside a kernel or a server process.\nSituation: A routing table is read about 10,000 times for every update\nOffered mechanisms: read-copy-update, single mutex, test-and-set lock\nYour pick: ____\nOne-sentence reason: ____",
+      "done_when": "you've named one mechanism and written one sentence saying why.",
+      "summary": "Situation: a routing table is read about 10,000 times for every update.\n\n- Pick one of the offered mechanisms: read-copy-update, single mutex or test-and-set lock.\n- Give your reason in one sentence.",
+      "word_count": 40,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Pick mechanism: long queue wait",
+      "content": "Each row of the table describes a situation inside a kernel or a server process.\nSituation: A user-level thread must wait until a queue becomes non-empty and may wait for seconds\nOffered mechanisms: condition variable with mutex, busy-wait loop, spinlock\nYour pick: ____\nOne-sentence reason: ____",
+      "done_when": "you've named one mechanism and written one sentence saying why.",
+      "summary": "Situation: a user-level thread must wait until a queue becomes non-empty and may wait for seconds.\n\n- Pick one of the offered mechanisms: condition variable with mutex, busy-wait loop or spinlock.\n- Give your reason in one sentence.",
+      "word_count": 46,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Pick mechanism: cyclic page access",
+      "content": "Each row of the table describes a situation inside a kernel or a server process.\nSituation: A process touches five pages in a strict repeating cycle and has four frames\nOffered mechanisms: FIFO, LRU, Clock (second chance)\nYour pick: ____\nOne-sentence reason: ____",
+      "done_when": "you've named one mechanism and written one sentence saying why.",
+      "summary": "Situation: a process touches five pages in a strict repeating cycle and has four frames.\n\n- Pick one of the offered mechanisms: FIFO, LRU or Clock (second chance).\n- Give your reason in one sentence.",
+      "word_count": 43,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Review the round robin example",
+      "content": "Compute the average waiting time under round robin with a quantum of 4 ms for three processes that all arrive at t = 0: P1 with a burst of 10 ms, P2 with a burst of 4 ms and P3 with a burst of 6 ms. Ignore context-switch cost.\nGantt order: P1 runs 0 to 4, P2 runs 4 to 8, P3 runs 8 to 12, P1 runs 12 to 16, P3 runs 16 to 18, P1 runs 18 to 20.\nCompletion times: P1 = 20, P2 = 8, P3 = 18.\nWaiting time is completion time minus burst time: P1 = 10, P2 = 4, P3 = 12.\nAverage waiting time = (10 + 4 + 12) / 3 = 8.67 ms.",
+      "done_when": "you can explain each line of the working in your own words.",
+      "summary": "Work through the example: compute the average waiting time under round robin with a quantum of 4 ms for three processes that all arrive at t = 0 (P1 with a burst of 10 ms, P2 with a burst of 4 ms, P3 with a burst of 6 ms), ignoring context-switch cost.\n\nFollow the worked layout in order:\n\n- The Gantt order.\n- The completion times.\n- The waiting times (completion time minus burst time).\n- The average waiting time.",
+      "word_count": 123,
+      "source_sentences": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Note the quiz layout",
+      "content": "Quiz 3 on Friday uses this layout, with the Gantt order first and the arithmetic last.",
+      "done_when": "you can say which layout the quiz uses and when it is.",
+      "summary": "Quiz 3 on Friday uses this layout, with the Gantt order first and the arithmetic last.",
+      "word_count": 16,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Design the feedback queue scheduler",
+      "content": "Nothing from this part is collected.\n- Queue Design (25 min)\n1. Design a multilevel feedback queue for a 4-core server that runs an interactive shell alongside batch compilation jobs: specify the number of queues (at least three), the time quantum for each queue, the rule for demoting a process that uses its whole quantum, the rule for boosting processes so that batch jobs cannot starve, and how a process that blocks for I/O before its quantum expires is treated; your design must fit on half a page, must not rely on knowing burst lengths in advance, and must name one workload on which it performs badly.\nDesign:",
+      "done_when": "your half-page design covers every listed item and names one bad workload.",
+      "summary": "Queue Design (25 min): a multilevel feedback queue for a 4-core server running an interactive shell and batch compilation jobs. Nothing from this part is collected.\n\nSpecify:\n- At least three queues, each with a quantum\n- Demotion rule after a whole quantum\n- Boost rule so batch jobs cannot starve\n- Treatment of I/O blocking before quantum expiry\n\nFit half a page; assume no known burst lengths; name one workload it handles badly.",
+      "word_count": 108,
+      "source_sentences": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Pick the highest queue's quantum",
+      "content": "2. Choose one quantum for the top queue, 2 ms, 10 ms or 100 ms and justify it in one sentence.\nChoice:\nReason:",
+      "done_when": "you've written one quantum and one sentence justifying it.",
+      "summary": "Choose one quantum for the top queue (2 ms, 10 ms or 100 ms) and justify it in one sentence.",
+      "word_count": 23,
+      "source_sentences": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Describe how to cheat demotion",
+      "content": "3. State one way a process could game your demotion rule.\nAnswer:",
+      "done_when": "you've written one way a process could exploit your rule.",
+      "summary": "State one way a process could game your demotion rule.",
+      "word_count": 12,
+      "source_sentences": [
+        24,
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Compare your quanta answer",
+      "content": "Before you hand your design to your neighbour for checking, compare it with the table below. Tick the column that matches your answer for each aspect Rewrite any aspect where you ticked the right-hand column.\nAspect: Quanta\nStrong answer: Short at the top (for example 8 ms) and longer lower down, with numbers given\nWeak answer: Same quantum in every queue, or no numbers",
+      "done_when": "you've ticked one column and rewritten the aspect if it was weak.",
+      "summary": "Before handing your design to your neighbour, compare its quanta with the table and tick the column that matches.\n\n- Strong answer: short at the top (for example 8 ms) and longer lower down, with numbers given.\n- Weak answer: same quantum in every queue, or no numbers.\n\nRewrite this aspect if you ticked the right-hand column.",
+      "word_count": 64,
+      "source_sentences": [
+        26,
+        27
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Compare your demotion answer",
+      "content": "Before you hand your design to your neighbour for checking, compare it with the table below.\nAspect: Demotion\nStrong answer: Based on total CPU time used at a level, so yielding just before the quantum ends does not help\nWeak answer: Based only on whether the last quantum was fully used",
+      "done_when": "you've decided which column matches your demotion rule.",
+      "summary": "Compare the demotion rule in your design with the table.\n\n- Strong answer: based on total CPU time used at a level, so yielding just before the quantum ends does not help.\n- Weak answer: based only on whether the last quantum was fully used.",
+      "word_count": 51,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Compare your starvation answer",
+      "content": "Before you hand your design to your neighbour for checking, compare it with the table below.\nAspect: Starvation\nStrong answer: Periodic priority boost with a stated period, such as every 500 ms\nWeak answer: Says that starvation is unlikely",
+      "done_when": "you've decided which column matches your starvation rule.",
+      "summary": "Compare how your design handles starvation with the table.\n\n- Strong answer: periodic priority boost with a stated period, such as every 500 ms.\n- Weak answer: says that starvation is unlikely.",
+      "word_count": 39,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Compare your blocking-process answer",
+      "content": "Before you hand your design to your neighbour for checking, compare it with the table below.\nAspect: I/O-bound processes\nStrong answer: Stay at their level and keep their accounting when they block early\nWeak answer: Reset to the top queue on every I/O",
+      "done_when": "you've decided which column matches your I/O handling.",
+      "summary": "Compare how your design treats I/O-bound processes with the table.\n\n- Strong answer: they stay at their level and keep their accounting when they block early.\n- Weak answer: they are reset to the top queue on every I/O.",
+      "word_count": 43,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Compare your bad-workload answer",
+      "content": "Before you hand your design to your neighbour for checking, compare it with the table below.\nAspect: Weak spot\nStrong answer: Names a specific workload, such as many CPU-bound jobs arriving just after a boost\nWeak answer: Says the design works for all workloads",
+      "done_when": "you've decided which column matches your weak spot.",
+      "summary": "Compare the weak spot named in your design with the table.\n\n- Strong answer: names a specific workload, such as many CPU-bound jobs arriving just after a boost.\n- Weak answer: says the design works for all workloads.",
+      "word_count": 44,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

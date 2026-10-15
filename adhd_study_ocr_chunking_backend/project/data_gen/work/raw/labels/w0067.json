@@ -1,0 +1,100 @@
+[
+ {
+  "title": "Note the answer key heading",
+  "summary": "This sheet is the answer key for seminar leaders.",
+  "done_when": "you can say who this copy of the sheet is for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the worksheet instructions",
+  "summary": "Running example: the essay question \"Should universities replace final examinations with coursework?\"\n\n- Complete the right-hand column of each table.\n- Rows 1 to 4: define the term in one line in the last column, without using the term itself.\n- Model answers shown; accept any answer making the same point.",
+  "done_when": "you can explain what goes in the last column for rows 1 to 4.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the thesis statement",
+  "summary": "Term: thesis statement, which appears at the end of the introduction. The model answer defines it as a single sentence giving the position the essay will defend and the main grounds for it.",
+  "done_when": "you've written a one-line definition that does not use the term itself.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the topic sentence",
+  "summary": "Term: topic sentence, which appears at the start of each body paragraph. The model answer defines it as the sentence that announces a paragraph's one point and links it to the overall argument.",
+  "done_when": "you've written a one-line definition that does not use the term itself.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define signposting",
+  "summary": "Term: signposting, which appears throughout an essay. The model answer defines it as words and phrases, such as \"by contrast\" or \"a second objection\", that tell the reader where the argument is going.",
+  "done_when": "you've written a one-line definition that does not use the term itself.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define paraphrase",
+  "summary": "Term: paraphrase, which appears wherever a source is used. The model answer defines it as a source's idea restated in your own words and sentence structure, still followed by a citation.",
+  "done_when": "you've written a one-line definition that does not use the term itself.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain strong version: thesis opening",
+  "summary": "For rows 5 to 8, read both versions and write the feature that makes the strong version better; afterwards, check your own draft introduction and first body paragraph against the same four features.\n\nThis row: the weak version only announces that the essay will talk about exams and coursework; the strong version argues that coursework should replace most final examinations and says why. The model answer: it takes a position and gives a reason instead of announcing a topic.",
+  "done_when": "you've written the feature that makes the strong version better.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain strong version: cited evidence",
+  "summary": "Read the weak version, which says exams are stressful and that Smith (2019) says so, and the strong version, which reports Smith's finding with a page number and a percentage. Write the feature that makes the strong version better. The model answer: the evidence is specific, quantified and has a page reference.",
+  "done_when": "you've written the feature that makes the strong version better.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain strong version: counter-argument",
+  "summary": "Read the weak version, which says everyone knows coursework is easier to cheat on, and the strong version, which says critics argue this and then gives a response. Write the feature that makes the strong version better. The model answer: it attributes the objection, avoids overgeneralising and answers the counter-argument.",
+  "done_when": "you've written the feature that makes the strong version better.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain strong version: conclusion",
+  "summary": "Read the weak conclusion, which says there are good points on both sides, and the strong one, which weighs coursework against timed recall. Write the feature that makes the strong version better. The model answer: the conclusion commits to a judgement that follows from the essay's argument.",
+  "done_when": "you've written the feature that makes the strong version better.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose placement: survey statistic",
+  "summary": "For rows 9 to 12, choose one option and justify your choice in one sentence; there is one best answer for each row.\n\nThis row: you have a striking statistic from a national student survey. Choose whether to open the introduction with it or save it for the second body paragraph. The model choice is to save it, because evidence needs space to be explained and the introduction should move quickly to the thesis.",
+  "done_when": "you've chosen one option and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose quotation or paraphrase",
+  "summary": "A source's exact wording is ordinary but its finding matters. Choose whether to quote it directly or paraphrase it, and justify the choice in one sentence. The model choice is to paraphrase, because direct quotation should be kept for wording that is itself distinctive or under analysis.",
+  "done_when": "you've chosen one option and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose handling: strongest objection",
+  "summary": "Your strongest counter-argument is that examinations are fairer to students who work part time. Choose whether to leave it out or state it and respond, and justify the choice in one sentence. The model choice is to state it and respond, because an essay that ignores an obvious objection looks one-sided to the marker.",
+  "done_when": "you've chosen one option and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose paragraph plan: short draft",
+  "summary": "Your 1,500-word draft has six body paragraphs of about 150 words each. Choose whether to keep six short paragraphs or merge them into four developed ones, and justify the choice in one sentence. The model choice is to merge into four, because 150 words is too little to state a point, give evidence and analyse it.",
+  "done_when": "you've chosen one option and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,205 @@
+[
+ {
+  "title": "Read the worksheet heading",
+  "summary": "This is Worksheet 5: getting ready to write up Experiment 5, the titration of vinegar.",
+  "done_when": "you know which experiment this worksheet prepares you for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the reading-only section",
+  "summary": "Read this section. There is nothing to write here.",
+  "done_when": "you know this section is reading only.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the titration report overview",
+  "summary": "In Experiment 5, titrate 25.00 cm^3 portions of ten-fold diluted vinegar against 0.100 mol dm^-3 sodium hydroxide (phenolphthalein indicator) to find its ethanoic acid concentration.\n\n- Report: 8% of your laboratory mark.\n- Due one week after your practical, at the start of your next session, on paper to your demonstrator.\n- This worksheet is unmarked, but your demonstrator checks it is complete before you may begin the titration.",
+  "done_when": "you can explain the experiment in your own words and say when the report is due.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer titre and indicator questions",
+  "summary": "Answer two one-line questions: a definition and a colour change.",
+  "done_when": "both one-line answers are written.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Define concordant titres",
+    "summary": "Define the term \"concordant titres\" in one line.",
+    "done_when": "you've written a one-line definition."
+   },
+   {
+    "title": "State the phenolphthalein colour change",
+    "summary": "State in one line the colour change of phenolphthalein at the end point when sodium hydroxide is run into the acid.",
+    "done_when": "you've written one line giving the colour before and after."
+   }
+  ]
+ },
+ {
+  "title": "Answer equation and precision questions",
+  "summary": "Answer two one-line questions: a balanced equation and a reading precision.",
+  "done_when": "both one-line answers are written.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Write the neutralisation equation",
+    "summary": "Write the balanced equation for the reaction of ethanoic acid with sodium hydroxide.",
+    "done_when": "you've written one balanced equation."
+   },
+   {
+    "title": "State the burette reading precision",
+    "summary": "State in one line the precision, in cm^3, to which a burette reading should be recorded.",
+    "done_when": "you've written a precision with its unit."
+   }
+  ]
+ },
+ {
+  "title": "Define a primary standard",
+  "summary": "Say in one line what is meant by a \"primary standard\". The Q2 questions that follow concern the calculation section of your report.",
+  "done_when": "you've written a one-line meaning of the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer amount and figures questions",
+  "summary": "Answer two one-line questions: an equation and a number of significant figures.",
+  "done_when": "both one-line answers are written.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Give the amount-concentration-volume equation",
+    "summary": "Give in one line the equation that links amount of substance, concentration and volume.",
+    "done_when": "you've written one equation linking the three quantities."
+   },
+   {
+    "title": "State the justified significant figures",
+    "summary": "State in one line how many significant figures are justified in a mean titre of 23.45 cm^3.",
+    "done_when": "you've written a number of significant figures."
+   }
+  ]
+ },
+ {
+  "title": "Answer molar mass and dilution questions",
+  "summary": "Answer two one-line questions: a molar mass and a dilution factor.",
+  "done_when": "both one-line answers are written.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Calculate ethanoic acid's molar mass",
+    "summary": "Give in one line the molar mass of ethanoic acid, CH3COOH, to one decimal place.",
+    "done_when": "you've written the molar mass to one decimal place."
+   },
+   {
+    "title": "State the dilution multiplier",
+    "summary": "Say in one line by what factor the concentration of the diluted vinegar must be multiplied to give the concentration of the original vinegar.",
+    "done_when": "you've written one factor."
+   }
+  ]
+ },
+ {
+  "title": "Choose indicator and titres",
+  "summary": "Make and justify two choices, each in a single sentence: an indicator and which titres to average.",
+  "done_when": "both choices are written with a one-sentence reason each.",
+  "needs_split": true,
+  "split_points": [
+   4
+  ],
+  "parts": [
+   {
+    "title": "Choose the titration indicator",
+    "summary": "Choose either methyl orange or phenolphthalein for titrating a weak acid with a strong base and justify your choice in one sentence.",
+    "done_when": "you've named one indicator and written one sentence justifying it."
+   },
+   {
+    "title": "Decide which titres to average",
+    "summary": "A student records titres of 24.10, 23.40, 23.45 and 23.50 cm^3. Decide which of these to include in the mean and give your reason in one sentence.",
+    "done_when": "you've listed the titres you would include and written one sentence of reasoning."
+   }
+  ]
+ },
+ {
+  "title": "Diagnose the air bubble error",
+  "summary": "An air bubble in the burette tip disappears during the first titration. Say what this does to the recorded titre and how you would prevent it.",
+  "done_when": "you've said how the titre is affected and written one way to prevent it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the report-writing question set",
+  "summary": "Write your answer to the previous question in the space. The Q4 questions that follow concern how the report is written.",
+  "done_when": "the answer space is filled and you know what the next questions are about.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose section, correct Method sentence",
+  "summary": "Choose where an explanation belongs in the report, then correct a draft Method sentence.",
+  "done_when": "you've justified your section choice and corrected the draft sentence.",
+  "needs_split": true,
+  "split_points": [
+   4
+  ],
+  "parts": [
+   {
+    "title": "Choose the section for the explanation",
+    "summary": "Choose either the Results section or the Discussion section as the place to explain why your value differs from the 5% stated on the bottle, and justify your choice in one sentence.",
+    "done_when": "you've named one section and written one sentence justifying it."
+   },
+   {
+    "title": "Correct the draft Method sentence",
+    "summary": "A draft Method section reads \"Add about 25 ml of vinegar to the flask and add NaOH until it goes pink\". Say what is wrong with this sentence and how you would correct it.",
+    "done_when": "you've said what is wrong and written how you would correct it."
+   }
+  ]
+ },
+ {
+  "title": "Identify the burette table section",
+  "summary": "Say in which section of the report the table of burette readings belongs. The Q5 questions that follow need one line each.",
+  "done_when": "you've written the name of one report section.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer glassware and uncertainty questions",
+  "summary": "Answer two one-line questions: a piece of glassware and a reading uncertainty.",
+  "done_when": "both one-line answers are written.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Name the delivery glassware",
+    "summary": "Name the piece of glassware used to deliver exactly 25.00 cm^3 of solution.",
+    "done_when": "you've written the name of one piece of glassware."
+   },
+   {
+    "title": "State the burette reading uncertainty",
+    "summary": "State the uncertainty usually quoted for a single reading of a 50 cm^3 class B burette.",
+    "done_when": "you've written an uncertainty with its unit."
+   }
+  ]
+ },
+ {
+  "title": "Explain the flask rinsing choice",
+  "summary": "Explain why the conical flask is rinsed with deionised water and not with the vinegar solution.",
+  "done_when": "you've written a reason in the answer space.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "title": "Read the drug trial scenario",
+  "summary": "- 120 patients randomly allocated to a blood pressure drug or placebo (60 each), for eight weeks.\n- Drug: mean systolic reduction 12 mmHg, standard deviation 9.\n- Placebo: mean reduction 5 mmHg, standard deviation 8.\n- Eleven drug-group patients dropped out, mostly because of dizziness, with no follow-up data collected.",
+  "done_when": "you can explain the trial design and its results in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the CONSORT guidance",
+  "summary": "Read the CONSORT flow diagram guidance on the module site; no written response is needed.",
+  "done_when": "you can explain what the guidance covers in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate mean difference and error",
+  "summary": "Work out the difference in mean reduction between the groups and the standard error of that difference, showing your steps.",
+  "done_when": "you've written both values with every step of working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick the analysis approach",
+  "summary": "Decide whether to analyse by intention to treat or per protocol and justify your choice in one sentence.",
+  "done_when": "you've named one approach and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose bias: trial dropouts",
+  "summary": "Identify the bias risk from the dropouts and say how to reduce it in one sentence.",
+  "done_when": "you've named the bias and written one sentence on reducing it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the analysis plan response",
+  "summary": "Write a response of at least 80 words that:\n\n- States the null hypothesis.\n- Names the test you would use.\n- Explains how you would check its assumptions.\n- Describes how you would handle the missing outcomes.\n- Reports the effect size you would present alongside the p-value.",
+  "done_when": "you've written at least 80 words covering every point on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,356 @@
+{
+  "worksheet": "w0086",
+  "subject": "chemistry lab reports",
+  "template": "lettered_parts",
+  "split": "test",
+  "hard_cases": [
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the HPLC setup",
+      "content": "The scenario\nEverything on this sheet refers to the following experiment. A final-year student determined the caffeine content of a commercial energy drink by reversed-phase HPLC. A C18 column (150 mm x 4.6 mm, 5 micrometre particles) was used with an isocratic mobile phase of 70:30 water:methanol containing 0.1% formic acid, at a flow rate of 1.0 mL/min, with UV detection at 273 nm.",
+      "done_when": "you can explain the experiment and its conditions in your own words.",
+      "summary": "The sheet's experiment: caffeine in an energy drink measured by reversed-phase HPLC.\n\n- C18 column, 150 mm x 4.6 mm, 5 micrometre particles\n- Isocratic mobile phase, 70:30 water:methanol with 0.1% formic acid\n- Flow rate 1.0 mL/min\n- UV detection at 273 nm",
+      "word_count": 64,
+      "source_sentences": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read the calibration and sample results",
+      "content": "Five caffeine standards at 10, 25, 50, 100 and 200 mg/L were each injected in triplicate and gave a linear calibration with R squared = 0.9991. The drink was degassed by sonication, filtered through a 0.45 micrometre syringe filter and diluted 1:10 with mobile phase. The diluted sample gave a mean concentration of 31.4 mg/L from three injections, with a relative standard deviation of 1.8%. The can label states 320 mg/L.",
+      "done_when": "you can explain how the sample was prepared and what was measured.",
+      "summary": "- Five caffeine standards at 10, 25, 50, 100 and 200 mg/L were each injected in triplicate, giving a linear calibration with R squared = 0.9991.\n- The drink was degassed by sonication, filtered through a 0.45 micrometre syringe filter and diluted 1:10 with mobile phase.\n- The diluted sample gave a mean concentration of 31.4 mg/L from three injections, with a relative standard deviation of 1.8%.\n- The can label states 320 mg/L.",
+      "word_count": 71,
+      "source_sentences": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the guide on reporting",
+      "content": "Q1 Read pages 4 to 6 of the departmental guide \"Reporting Analytical Data\", covering significant figures, uncertainty and figures of merit; nothing is to be written for this question.",
+      "done_when": "you can explain the guide's main points in your own words.",
+      "summary": "Q1: read pages 4 to 6 of the departmental guide \"Reporting Analytical Data\", covering significant figures, uncertainty and figures of merit. Nothing is to be written for this question.",
+      "word_count": 29,
+      "source_sentences": [
+        11,
+        12
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Review the model chromatogram caption",
+      "content": "Q2 Study the example chromatogram caption on page 7 of the guide so that you know what a complete caption contains; no written answer is required.",
+      "done_when": "you can list what a complete caption contains.",
+      "summary": "Q2: study the example chromatogram caption on page 7 of the guide so that you know what a complete caption contains. No written answer is required.",
+      "word_count": 26,
+      "source_sentences": [
+        11,
+        12
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Read the student's weak draft",
+      "content": "The student's draft Results paragraph reads: \"The calibration was really good (R2 = 0.99911234) which proves the method is accurate. The caffeine came out at 31.4 so the drink has loads of caffeine in it, basically the same as the label.\nThe peaks looked fine.\"",
+      "done_when": "you can explain what the draft claims in your own words.",
+      "summary": "Read the student's draft Results paragraph. It calls the calibration \"really good\" and quotes R2 = 0.99911234 as proof of accuracy, gives the caffeine result as 31.4 and says the drink is basically the same as the label, and says the peaks looked fine.",
+      "word_count": 45,
+      "source_sentences": [
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Rewrite the Results paragraph",
+      "content": "Q3 Rewrite this paragraph in an appropriate scientific register and add the dilution-corrected concentration with its unit.",
+      "done_when": "your paragraph is formal and includes the corrected concentration with a unit.",
+      "summary": "Q3: rewrite the draft paragraph in an appropriate scientific register and add the dilution-corrected concentration with its unit.",
+      "word_count": 17,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Explain linearity versus accuracy",
+      "content": "Q4 The draft treats a high R squared as proof of accuracy; explain in two or three sentences why linearity does not establish accuracy.",
+      "done_when": "you've written two or three sentences of explanation.",
+      "summary": "Q4: the draft treats a high R squared as proof of accuracy. Explain in two or three sentences why linearity does not establish accuracy.",
+      "word_count": 24,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Write a full graph caption",
+      "content": "Q5 Rewrite the figure caption \"Graph of results\" as a complete caption.",
+      "done_when": "you've written one complete caption for the figure.",
+      "summary": "Q5: rewrite the figure caption \"Graph of results\" as a complete caption.",
+      "word_count": 12,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Draw the calibration plot axes",
+      "content": "Sketch the axes, with labels and units, that the calibration plot should have.",
+      "done_when": "both axes are drawn with a label and a unit.",
+      "summary": "Sketch the axes, with labels and units, that the calibration plot should have.",
+      "word_count": 13,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "List the missing method details",
+      "content": "Q6 The draft Method section says \"The sample was prepared and run on the HPLC.\" List the details from the scenario that must be added for another analyst to repeat the work.",
+      "done_when": "you've listed the details another analyst would need.",
+      "summary": "Q6: the draft Method section only says the sample was prepared and run on the HPLC. List the details from the scenario that must be added for another analyst to repeat the work.",
+      "word_count": 32,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Check your reported concentration",
+      "content": "Use this table when you revise your own Experiment 5 report; tick each row only when your report matches the strong column.\nReport element: Reported concentration\nStrong: 314 mg/L, stated with RSD (1.8%, n = 3) and corrected for the 1:10 dilution\nWeak: 31.4, with no unit, no dilution correction and no measure of precision",
+      "done_when": "you've ticked the row or noted what to change.",
+      "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: 314 mg/L, stated with RSD (1.8%, n = 3) and corrected for the 1:10 dilution.\n- Weak: 31.4, with no unit, no dilution correction and no measure of precision.",
+      "word_count": 55,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Check your calibration reporting",
+      "content": "Use this table when you revise your own Experiment 5 report; tick each row only when your report matches the strong column.\nReport element: Calibration\nStrong: Equation of the line, R squared to four decimal places, range 10 to 200 mg/L, and a residual plot\nWeak: R squared quoted to eight figures as the only evidence of quality",
+      "done_when": "you've ticked the row or noted what to change.",
+      "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: equation of the line, R squared to four decimal places, range 10 to 200 mg/L, and a residual plot.\n- Weak: R squared quoted to eight figures as the only evidence of quality.",
+      "word_count": 58,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Check your label comparison",
+      "content": "Use this table when you revise your own Experiment 5 report; tick each row only when your report matches the strong column.\nReport element: Comparison with label\nStrong: Difference of 1.9% from the labelled 320 mg/L, discussed against the method's uncertainty\nWeak: \"Basically the same as the label\"",
+      "done_when": "you've ticked the row or noted what to change.",
+      "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: difference of 1.9% from the labelled 320 mg/L, discussed against the method's uncertainty.\n- Weak: \"Basically the same as the label\".",
+      "word_count": 48,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Check your chromatographic conditions",
+      "content": "Use this table when you revise your own Experiment 5 report; tick each row only when your report matches the strong column.\nReport element: Chromatographic conditions\nStrong: Column dimensions, mobile phase composition, flow rate, wavelength and injection volume all given\nWeak: \"Run on the HPLC\"",
+      "done_when": "you've ticked the row or noted what to change.",
+      "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: column dimensions, mobile phase composition, flow rate, wavelength and injection volume all given.\n- Weak: \"Run on the HPLC\".",
+      "word_count": 45,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Check your detection limits",
+      "content": "Use this table when you revise your own Experiment 5 report; tick each row only when your report matches the strong column.\nReport element: Figures of merit\nStrong: Limit of detection and limit of quantitation estimated from the calibration and stated with the method used\nWeak: No mention of detection limits",
+      "done_when": "you've ticked the row or noted what to change.",
+      "summary": "When revising your Experiment 5 report, tick the figures of merit row only when your report matches the strong column.\n\n- Strong: limit of detection and limit of quantitation estimated from the calibration and stated with the method used.\n- Weak: no mention of detection limits.",
+      "word_count": 51,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Check your peak identification",
+      "content": "Use this table when you revise your own Experiment 5 report; tick each row only when your report matches the strong column.\nReport element: Peak identification\nStrong: Retention time matched to the standard and confirmed by spiking the sample\nWeak: \"The peaks looked fine\"",
+      "done_when": "you've ticked the row or noted what to change.",
+      "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: retention time matched to the standard and confirmed by spiking the sample.\n- Weak: \"The peaks looked fine\".",
+      "word_count": 44,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Calculate the difference from label",
+      "content": "Q7 Calculate the percentage difference between the measured and labelled concentrations and state whether you consider the label claim supported.",
+      "done_when": "you've written the percentage difference and a judgement on the claim.",
+      "summary": "Q7: calculate the percentage difference between the measured and labelled concentrations and state whether you consider the label claim supported.",
+      "word_count": 20,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Describe a spiked recovery test",
+      "content": "Q8 The student did not run a spiked recovery; describe how you would carry one out here and state what recovery range you would accept.",
+      "done_when": "you've described the procedure and stated an acceptable range.",
+      "summary": "Q8: the student did not run a spiked recovery. Describe how you would carry one out here and state what recovery range you would accept.",
+      "word_count": 25,
+      "source_sentences": [
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Identify a likely interferent",
+      "content": "Q9 Suggest one likely interferent in an energy drink at 273 nm and say how you would check for co-elution.",
+      "done_when": "you've named one interferent and one way to check for it.",
+      "summary": "Q9: suggest one likely interferent in an energy drink at 273 nm and say how you would check for co-elution.",
+      "word_count": 20,
+      "source_sentences": [
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "title": "Write the experiment's conclusion",
+      "content": "Q10 Write a three-sentence conclusion for this experiment that a marker would place in the strong column.",
+      "done_when": "you've written three sentences of conclusion.",
+      "summary": "Q10: write a three-sentence conclusion for this experiment that a marker would place in the strong column.",
+      "word_count": 17,
+      "source_sentences": [
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "title": "Note what to bring Tuesday",
+      "content": "Bring your answers to Q3 to Q10 to the workshop on Tuesday; Q5 will be peer-reviewed in pairs.",
+      "done_when": "you can say which answers to bring and when.",
+      "summary": "Bring your answers to Q3 to Q10 to the workshop on Tuesday. Q5 will be peer-reviewed in pairs.",
+      "word_count": 18,
+      "source_sentences": [
+        28
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

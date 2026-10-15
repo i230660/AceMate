@@ -1,0 +1,347 @@
+{
+  "worksheet": "w0036",
+  "subject": "statistics",
+  "template": "instruction_then_table",
+  "split": "train",
+  "hard_cases": [
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the tutorial sheet topic",
+      "content": "Tutorial sheet 5: reading the output of a fitted model",
+      "done_when": "you can say what this sheet is about.",
+      "summary": "This is tutorial sheet 5, on reading the output of a fitted model.",
+      "word_count": 10,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Prepare before the tutorial",
+      "content": "Study this section before the tutorial.\nThere is nothing to write here.",
+      "done_when": "you have studied the section through once.",
+      "summary": "Study this section before the tutorial. There is nothing to write here.",
+      "word_count": 12,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the house price setup",
+      "content": "A surveyor recorded the sale price of 84 houses in one postcode district, in thousands of pounds, together with floor area in square metres, age in years and whether the house has a garage (1 = yes, 0 = no). A multiple linear regression of price on the three predictors was fitted by ordinary least squares. The residual standard error is 21.7 on 80 degrees of freedom and the multiple R-squared is 0.71. The two-sided 5 per cent critical value of t on 80 degrees of freedom is 1.990.",
+      "done_when": "you can explain the data and the fitted model in your own words.",
+      "summary": "- 84 houses: sale price (thousands of pounds) regressed by ordinary least squares on floor area (square metres), age (years) and garage (1 = yes, 0 = no).\n- Residual standard error 21.7 on 80 degrees of freedom; multiple R-squared 0.71.\n- Two-sided 5 per cent critical t on 80 degrees of freedom: 1.990.",
+      "word_count": 89,
+      "source_sentences": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Note the intercept row",
+      "content": "The model\nTerm: Intercept\nEstimate: 42.10\nStandard error: 11.32",
+      "done_when": "you can find the intercept's estimate and standard error.",
+      "summary": "In the model, the intercept has an estimate of 42.10 and a standard error of 11.32.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Note the floor area row",
+      "content": "The model\nTerm: Floor area\nEstimate: 2.15\nStandard error: 0.24",
+      "done_when": "you can find the floor area estimate and its standard error.",
+      "summary": "In the model, floor area has an estimate of 2.15 and a standard error of 0.24.",
+      "word_count": 10,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Note the age row",
+      "content": "The model\nTerm: Age\nEstimate: -0.62\nStandard error: 0.31",
+      "done_when": "you can find the age estimate and its standard error.",
+      "summary": "In the model, age has an estimate of -0.62 and a standard error of 0.31.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Note the garage row",
+      "content": "The model\nTerm: Garage\nEstimate: 18.40\nStandard error: 6.90",
+      "done_when": "you can find the garage estimate and its standard error.",
+      "summary": "In the model, garage has an estimate of 18.40 and a standard error of 6.90.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Calculate two t statistics",
+      "content": "The table below lists six quantities that can be read or calculated from Section 1. For each one, write its value in the second column, to three significant figures where rounding is needed. In the third column give an interpretation that fits on one line and uses the units of the data.\nQuantity: t statistic for floor area\nValue: t statistic for age",
+      "done_when": "you've written a value and a one-line interpretation for both t statistics.",
+      "summary": "Two of the six quantities in the table are the t statistic for floor area and the t statistic for age. For each one, write its value in the second column, to three significant figures where rounding is needed, and in the third column give a one-line interpretation that uses the units of the data.",
+      "word_count": 63,
+      "source_sentences": [
+        10,
+        11,
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Calculate garage interval and adjusted R-squared",
+      "content": "The table below lists six quantities that can be read or calculated from Section 1.\nQuantity: 95 per cent confidence interval for the garage coefficient\nValue: Adjusted R-squared",
+      "done_when": "you've written the interval and the adjusted R-squared in the table.",
+      "summary": "From Section 1, work out the 95 per cent confidence interval for the garage coefficient and the adjusted R-squared, and write each in the table.",
+      "word_count": 28,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Calculate F statistic and prediction",
+      "content": "The table below lists six quantities that can be read or calculated from Section 1.\nQuantity: Overall F statistic\nValue: Predicted price of a 100 square metre, 20-year-old house with a garage",
+      "done_when": "you've written the F statistic and the predicted price in the table.",
+      "summary": "From Section 1, work out the overall F statistic and the predicted price of a 100 square metre, 20-year-old house with a garage, and write each in the table.",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Define the heteroscedasticity term",
+      "content": "1. Define heteroscedasticity.",
+      "done_when": "you've written a definition in your own words.",
+      "summary": "Question 1: Define heteroscedasticity.",
+      "word_count": 3,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Write out the F-test hypothesis",
+      "content": "2. State the F-test null hypothesis.",
+      "done_when": "you've written the null hypothesis as one sentence or equation.",
+      "summary": "Question 2: State the null hypothesis of the F-test.",
+      "word_count": 6,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Define leverage briefly",
+      "content": "3. Define leverage in one line.",
+      "done_when": "you've written a one-line definition.",
+      "summary": "Question 3: Define leverage in one line.",
+      "word_count": 6,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "State residual degrees of freedom",
+      "content": "4. Give the residual degrees of freedom.",
+      "done_when": "you've written the number of degrees of freedom.",
+      "summary": "Question 4: Give the residual degrees of freedom.",
+      "word_count": 7,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Explain falling adjusted R-squared",
+      "content": "5. State in one line why adjusted R-squared can fall when a predictor is added.",
+      "done_when": "you've written one line giving the reason.",
+      "summary": "Question 5: State in one line why adjusted R-squared can fall when a predictor is added.",
+      "word_count": 15,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Test the age coefficient's significance",
+      "content": "6. Is the age coefficient significant at the 5 per cent level? Answer yes or no and quote the number you compared.",
+      "done_when": "you've written yes or no and quoted the number you compared.",
+      "summary": "Question 6: Decide whether the age coefficient is significant at the 5 per cent level. Answer yes or no and quote the number you compared.",
+      "word_count": 22,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Read the diagnostic table instructions",
+      "content": "Each row below describes something seen in a diagnostic plot for this model. Write the assumption that is put in doubt and one remedy you would try first.",
+      "done_when": "you can say the two things to write for each row.",
+      "summary": "Each row below describes something seen in a diagnostic plot for this model. For each row, write the assumption that is put in doubt and one remedy you would try first.",
+      "word_count": 28,
+      "source_sentences": [
+        22,
+        23
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Note how plots were made",
+      "content": "Assume the plots were produced from the standardised residuals.",
+      "done_when": "you can say which residuals the plots use.",
+      "summary": "Assume the plots were produced from the standardised residuals.",
+      "word_count": 9,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Diagnose the five plot patterns",
+      "content": "Pattern in the plot\tAssumption in doubt\tFirst remedy\nResiduals against fitted values fan out as fitted price increases Normal Q-Q plot bends away from the line in both tails Residuals against floor area show a clear U shape One house has Cook's distance of 1.3 while all others are below 0.1 Floor area and number of bedrooms (if added) have a correlation of 0.93",
+      "done_when": "every pattern has an assumption and a remedy written beside it.",
+      "summary": "For each, give assumption in doubt and first remedy:\n\n- Residuals fan out against fitted values.\n- Q-Q plot bends in both tails.\n- Residuals against floor area: U shape.\n- One Cook's distance 1.3, others below 0.1.\n- Floor area and bedrooms correlate 0.93.",
+      "word_count": 65,
+      "source_sentences": [
+        25,
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Name the first plot to check",
+      "content": "7. Name the plot you would look at first.",
+      "done_when": "you've written the name of one plot.",
+      "summary": "Question 7: Name the plot you would look at first.",
+      "word_count": 9,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "State a supporting formal test",
+      "content": "8. State one formal test that could back up the first row of the table.",
+      "done_when": "you've named one formal test.",
+      "summary": "Question 8: State one formal test that could back up the first row of the table.",
+      "word_count": 15,
+      "source_sentences": [
+        28
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "title": "Read the assignment heading",
+  "summary": "This is the essay assignment for Computer Science, Year 13, Unit 6: Operating Systems. The essay title is \"How Should a Processor's Time Be Shared?\"",
+  "done_when": "you can say which unit and essay this handout is for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the essay question",
+  "summary": "Essay question: \"For a general-purpose desktop operating system running a mix of interactive programs and long background jobs, which CPU scheduling algorithm gives the best balance between responsiveness and fairness?\"\n\n- Take a clear position.\n- Compare your chosen algorithm with at least one alternative.\n- Deal honestly with its main weakness.\n- Worth 20% of the Unit 6 grade; due Monday 2 March at 9:00 am.",
+  "done_when": "you can explain the question and name the deadline in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete the planning tasks",
+  "summary": "Complete three short tasks and bring them to the planning lesson on Wednesday 18 February. They are not marked, but you cannot get planning feedback without them.\n\n- Choose one algorithm to defend and justify it in one sentence.\n- Rewrite a paragraph that contains three factual errors.\n- Name a problem with shortest job first, explain the risk and describe one technique to reduce it.",
+  "done_when": "you've finished all three tasks and have them ready to bring.",
+  "needs_split": true,
+  "split_points": [
+   5,
+   9
+  ],
+  "parts": [
+   {
+    "title": "Choose an algorithm to defend",
+    "summary": "Choose one algorithm to defend from round robin, shortest job first and multilevel feedback queue, and justify your choice in one sentence. Bring this to the planning lesson on Wednesday 18 February; it is not marked, but you cannot get planning feedback without it.",
+    "done_when": "you've named one algorithm and written one sentence of justification."
+   },
+   {
+    "title": "Rewrite the faulty paragraph",
+    "summary": "The paragraph about round robin, time slices and switching contains three factual errors. Rewrite it so that it is correct.",
+    "done_when": "you've written a corrected version of the whole paragraph."
+   },
+   {
+    "title": "Explain the long-wait problem",
+    "summary": "Shortest job first can leave a long process waiting forever. Name this problem, explain why it is a risk on a busy machine and describe one technique the operating system can use to reduce it.",
+    "done_when": "you've named the problem, explained the risk and described one technique."
+   }
+  ]
+ },
+ {
+  "title": "Note the word limit",
+  "summary": "Write 1,000 to 1,300 words, not counting the reference list or any diagrams.",
+  "done_when": "you can say the word range and what is left out of it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the source requirements",
+  "summary": "- Use at least four sources.\n- At least two must be books or textbook chapters.\n- The class notes do not count as a source.",
+  "done_when": "you can say how many sources you need and of what kind.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the referencing rules",
+  "summary": "- Cite in Harvard style (author, year) in the text.\n- Put an alphabetical reference list at the end.\n\nAlso check for logical paragraphs with one main point each, staying within the word count, and a formal tone.",
+  "done_when": "you can describe how to cite and what the writing check covers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plan the numerical example",
+  "summary": "Include one worked example with real numbers, for instance four processes with burst times of 8, 4, 9 and 5 milliseconds. Show the average waiting time under your chosen algorithm and under the one you compare it with.",
+  "done_when": "your example shows average waiting times for both algorithms.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Use the required vocabulary",
+  "summary": "Use each of these terms correctly at least once: process, burst time, time quantum, context switch, pre-emption and turnaround time.",
+  "done_when": "every listed term appears correctly in your essay.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the style rules",
+  "summary": "- Write in the third person.\n- Diagrams such as Gantt charts are welcome, and must be labelled.",
+  "done_when": "you can state the rule on voice and the rule on diagrams.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check and submit the essay",
+  "summary": "Before handing in, check:\n- The introduction names one algorithm and says why.\n- The worked example shows the working, not only the final averages.\n- Every source in the reference list is cited in the text.\n- The word count is written at the bottom of the last page.\n\n- Save as a PDF named Surname_OSEssay.pdf and upload to the Unit 6 assignment page; emailed essays are not accepted.\n- For an extension, speak to Ms Adeyemi before Friday 27 February.\n- Marked out of 40 on four criteria, 10 marks each, including argument, technical accuracy and use of evidence (four or more sources).",
+  "done_when": "you have checked every item and can say how to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

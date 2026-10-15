@@ -1,0 +1,77 @@
+[
+ {
+  "title": "Read the assignment overview",
+  "summary": "Assignment four of six: motion on an inclined plane with friction (lectures 11 to 13), worth 5% of the course mark.\n\n- Hand in one document of no more than four pages with solutions to parts (a) to (e).\n- You may discuss the problems, but write up on your own; identical working, including identical mistakes, is referred to the course coordinator.\n- Help session: Thursday, room B14, 13:00 to 14:00.\n- Say where any formula not derived in lectures came from.",
+  "done_when": "you can say what to hand in and the rule on working together.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the timing table instructions",
+  "summary": "For each row of the timing table near the end:\n\n- Find the average acceleration from s = (1/2) a t^2, s = 1.50 m.\n- Find the percentage difference from a = g sin(theta), g = 9.81 m/s^2.\n- Add both as two extra table columns.",
+  "done_when": "you can explain what the two extra columns must contain.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Solve the sliding block problem",
+  "summary": "A 2.0 kg wooden block is released from rest at the top of a ramp inclined at 30 degrees; the coefficient of kinetic friction is 0.20 and it slides 1.5 m along the slope.\n\n- Part (a): draw a free-body diagram and resolve the forces.\n- Part (b): find the acceleration down the slope.\n- Part (c): find the speed at the bottom, choosing and justifying a method.\n\nParts (a) to (c) carry 4 marks each. Upload everything to the Assignment 4 link before 23:59 on Sunday 26 October.",
+  "done_when": "you've completed parts (a), (b) and (c) with units.",
+  "needs_split": true,
+  "split_points": [
+   4,
+   5,
+   7
+  ],
+  "parts": [
+   {
+    "title": "Draw the block's force diagram",
+    "summary": "2.0 kg wooden block released from rest on a ramp at 30 degrees to the horizontal; kinetic friction coefficient 0.20; slides 1.5 m to the bottom.\n\nPart (a): draw the block's free-body diagram and resolve forces parallel and perpendicular to the slope.",
+    "done_when": "your diagram shows every force, resolved along and across the slope."
+   },
+   {
+    "title": "Calculate the block's acceleration",
+    "summary": "For part (b), find the acceleration of the block down the slope. Show each step and state the value of the normal force you used.",
+    "done_when": "you've written the acceleration with each step and the normal force stated."
+   },
+   {
+    "title": "Calculate the speed at the bottom",
+    "summary": "For part (c), find the speed of the block at the bottom. You may use either Newton's second law with the kinematic equations or the work-energy theorem: choose one and justify your choice in one sentence before you start the calculation.",
+    "done_when": "you've written one sentence of justification and the speed with working."
+   },
+   {
+    "title": "Note the marks and upload deadline",
+    "summary": "- Parts (a) to (c): 4 marks each, with 1 mark per part for units and significant figures.\n- Upload everything to the Assignment 4 link on the course page before 23:59 on Sunday 26 October; the link closes automatically and 00:01 counts as not submitted.",
+    "done_when": "you can name the deadline and how the marks are shared out."
+   }
+  ]
+ },
+ {
+  "title": "Correct the student's faulty working",
+  "summary": "Part (d): a student's working for the same problem (normal force, friction, the component of weight down the slope, net force and acceleration) contains two separate errors.\n\n- Rewrite the working correctly, line by line.\n- Next to each line you changed, write a short note saying what was wrong with the original.\n- This part is worth 4 marks, 2 for the corrected physics and 2 for the notes.",
+  "done_when": "you've rewritten every line and added a note beside each change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Interpret the trolley results",
+  "summary": "Part (e), worth 4 marks (20 in total), uses week 6 laboratory data: a trolley timed from rest over 1.50 m at three angles.\n\n- Complete the table as instructed earlier on this sheet.\n- Write two or three sentences on whether the difference from the frictionless prediction grows or shrinks as the angle increases, and suggest a physical reason.",
+  "done_when": "the table is complete and you've written two or three sentences with a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the trolley timing data",
+  "summary": "Read the table of measurements, which gives the angle of the track in degrees and the time over 1.50 m in seconds for each run:\n\n- Run 1: 5.0 degrees, 1.96 s.\n- Run 2: 10.0 degrees, 1.36 s.\n- Run 3: 15.0 degrees, 1.11 s.",
+  "done_when": "you can explain what each column of the table shows.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note format, lateness and marking",
+  "summary": "- Submit a single PDF, typed or handwritten and scanned upright and readable; angled photographs are returned unmarked.\n- Name the file with your student number and A4, for example 2291047_A4.pdf.\n- Draw diagrams with a ruler or software; label forces with symbols used consistently in your equations.\n- Use g = 9.81 m/s^2; give final answers to three significant figures.\n- Extensions: only through the faculty's online form, at least 24 hours before the deadline; teaching assistants cannot grant them.\n- Late work without an extension gets zero; written feedback only if sent within one week.\n- Method earns marks: an arithmetic slip normally loses one mark per part; a correct number with no working earns at most one.\n- Marked by your tutorial group's teaching assistant, returned within ten days.",
+  "done_when": "you can say how to name the file and how to ask for an extension.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

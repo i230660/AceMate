@@ -1,0 +1,44 @@
+[
+ {
+  "title": "Read essay question and requirements",
+  "summary": "Essay: critically evaluate the claim “A p-value below 0.05 tells us that a result is important”, with reference to effect sizes, sample size and replication.\n\n- 1,800 to 2,000 words.\n- At least eight sources, including two from the last five years.\n- APA 7th edition citations.",
+  "done_when": "you can state the essay question, the word count and the source rules.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check for a thesis statement",
+  "summary": "Check that your essay states a thesis in the introduction.",
+  "done_when": "you have found the thesis in your introduction.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose your significance wording",
+  "summary": "Choose whether to describe a result as “significant” or “statistically significant” and justify the choice in one sentence.",
+  "done_when": "you've picked one wording and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify your weakest argument point",
+  "summary": "Identify one place where your argument is weakest and say, in a single sentence, how you reduced the weakness.",
+  "done_when": "you've named the weak point and written one sentence on how you reduced it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check sources against reference list",
+  "summary": "Check that every source appears in the reference list.",
+  "done_when": "every source you cite is in the reference list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the essay rubric levels",
+  "summary": "Rubric levels for each criterion:\n\n- Argument: takes and defends a clear position; position present but uneven; no clear position.\n- Use of evidence: combines effect sizes and replication data; uses one type of evidence; cites results without interpretation.\n- Technical accuracy: no errors about p-values or power; minor slips; confuses p-value with probability the hypothesis is true.",
+  "done_when": "you can describe what the best level needs for each criterion.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

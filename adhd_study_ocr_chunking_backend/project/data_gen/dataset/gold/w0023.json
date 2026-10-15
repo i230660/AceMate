@@ -1,0 +1,144 @@
+{
+  "worksheet": "w0023",
+  "subject": "history source analysis",
+  "template": "free_text_prompts",
+  "split": "test",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Define a primary source",
+      "content": "Q1 Complete the sentence: A primary source is...",
+      "done_when": "you've finished the sentence with a definition.",
+      "summary": "Complete the sentence that begins \"A primary source is...\".",
+      "word_count": 8,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "State the Versailles signing year",
+      "content": "Q2 State the year the Treaty of Versailles was signed.",
+      "done_when": "you've written one year.",
+      "summary": "State the year the Treaty of Versailles was signed.",
+      "word_count": 10,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Calculate gap between two sources",
+      "content": "Q3 A diary was written in 1916 and a newspaper article about the same event in 1930. Work out the gap in years and say what it suggests about reliability, showing your steps.",
+      "done_when": "you've written the gap with working and one point about reliability.",
+      "summary": "A diary was written in 1916 and a newspaper article about the same event in 1930. Work out the gap in years and say what it suggests about reliability, showing your steps.",
+      "word_count": 33,
+      "source_sentences": [
+        6,
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Calculate the volunteer percentage",
+      "content": "Q4 A letter written in 1914 says 1,500 men volunteered in a town. If the town’s population was 12,000, work out the percentage, showing your steps.",
+      "done_when": "you've written the percentage with every step of working shown.",
+      "summary": "A letter written in 1914 says 1,500 men volunteered in a town with a population of 12,000. Work out the percentage, showing your steps.",
+      "word_count": 26,
+      "source_sentences": [
+        8,
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Pick source: soldiers' mood",
+      "content": "Q5 Choose between a government report and a personal diary as the better source for the mood of ordinary soldiers, and justify your choice in one sentence.",
+      "done_when": "you've named one source and written one sentence justifying it.",
+      "summary": "Choose whether a government report or a personal diary is the better source for the mood of ordinary soldiers and justify your choice in one sentence.",
+      "word_count": 27,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Explain a newspaper's limitation",
+      "content": "Q6 Complete the sentence: One limitation of a newspaper is...",
+      "done_when": "you've finished the sentence with one limitation.",
+      "summary": "Complete the sentence that begins \"One limitation of a newspaper is...\".",
+      "word_count": 10,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Draft the propaganda paragraph",
+      "content": "Q7 Write a short paragraph on why propaganda is still useful to historians.",
+      "done_when": "you've written a short paragraph giving at least one reason.",
+      "summary": "Write a short paragraph on why propaganda is still useful to historians.",
+      "word_count": 13,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Define the term provenance",
+      "content": "Q8 Complete the sentence: Provenance means...",
+      "done_when": "you've finished the sentence with a meaning.",
+      "summary": "Complete the sentence that begins \"Provenance means...\".",
+      "word_count": 6,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

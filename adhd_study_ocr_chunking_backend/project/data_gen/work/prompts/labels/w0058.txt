@@ -1,0 +1,189 @@
+A worksheet has been cut into small steps for a student with ADHD. Each step is shown alone on a screen with a title, the task text, a "Done when:" line and a timer. Your job is to label every step below. The labels will be used as training data, so follow the format exactly.
+
+Each step's text is split into numbered units. For every step, give a JSON object with these keys:
+
+"title": at most 6 words, starting with an action verb, for example "Rewrite the survey question" or "Pick method: course sections case". Name what is specific to this step, so no two steps of the worksheet share a title. Do not copy a phrase from the step's text and do not end with "...".
+
+"summary": what the step says, shorter. A short step is restated in one sentence. A long step, such as assignment guidelines, is cut down to a few sentences or "- " bullets, one requirement per bullet, with a blank line between separate topics. Keep every requirement, deliverable, deadline, word limit, file format, grading rule, restriction and submission detail, and keep separate requirements separate. Keep it an instruction to the student ("Write ...", never "The student wrote ..."). Do not invent details, do not state any number the step does not state, and do not answer the task.
+
+"done_when": one short line that completes the sentence "Done when: ...", saying what the student will have produced, for example "you've written one sentence naming the method and why". Do not start it with "Done when". Describe the form of the finished work, never its content: the student sees this line before they start, so it must not give the answer or any part of it ("you've written the decimal value", not "you've written the decimal value 11").
+
+"needs_split": true if the step asks for two or more separate outputs, otherwise false. Choosing something and giving its reason is one output. Diagnosing a problem and saying how to reduce it is one output. Showing your working is part of the same output. A step is only worth splitting if each part can be understood on its own screen.
+
+"split_points": if needs_split is true, the numbers of the units where a new step should begin, in ascending order (never 1). If needs_split is false, []. A split can only fall between two numbered units. If the two outputs sit inside one unit, set needs_split to false.
+
+"parts": only when needs_split is true. One object per resulting part, in order, each with its own "title", "summary" and "done_when" written for that part alone. The number of parts is one more than the number of split points.
+
+Every step gets all of these, including an overview, guidelines, a reference table and a final checklist. A step that is only something to read still gets an action title ("Read the lab safety notes") and a "Done when" the student can check ("you can state the three safety rules without looking"); for guidelines, "you can name the deadline and what to hand in"; for a checklist, "you have checked every item on the list".
+
+Examples:
+
+Shared instruction: For each case, pick the best research method and give a one-sentence reason.
+Step:
+[1] Case: How common is difficulty finding available course sections across a cohort?
+ANSWER: {"title": "Pick method: course sections case", "summary": "Pick the research method that best fits this case and give one sentence of reasoning.", "done_when": "you've named one method and written one sentence saying why it fits.", "needs_split": false, "split_points": []}
+
+Shared instruction: For each scenario, name the bias risk and say how you would reduce it.
+Step:
+[1] Scenario: The team interviews only its close friends about their gift-giving habits.
+ANSWER: {"title": "Diagnose bias: friends-only interviews", "summary": "Name the bias risk in this scenario and say how you would reduce it.", "done_when": "you've named the bias and written one way to reduce it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Weak survey item: "How frustrating and time-consuming is course registration?" Rewrite it so that it is neutral and has a clear scale.
+[2] Weak mitigation: "Bias may occur." Rewrite it so that it names the bias and how to reduce it.
+ANSWER: {"title": "Rewrite survey item and mitigation", "summary": "Rewrite a weak survey item and a weak bias mitigation.", "done_when": "you've rewritten both the survey item and the mitigation.", "needs_split": true, "split_points": [2], "parts": [{"title": "Rewrite the survey question", "done_when": "you've written one neutral question with a clear scale.", "summary": "Rewrite the survey item so that it is neutral and has a clear scale."}, {"title": "Rewrite the bias mitigation", "done_when": "you've named the bias and said how you will reduce it.", "summary": "Rewrite the mitigation so that it names the bias and how to reduce it."}]}
+
+Shared instruction: For each scenario, choose the most suitable normal form and justify your choice in one sentence.
+Step:
+[1] Scenario: A table stores each customer's phone numbers as a comma-separated list in one column.
+ANSWER: {"title": "Choose normal form: phone list", "summary": "Choose the normal form that suits this table and justify it in one sentence.", "done_when": "you've named a normal form and given one sentence of justification.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Query: SELECT name FROM students WHERE enrolment_year = 2024 ORDER BY name;
+[2] Pick the best index for this query
+[3] and justify it in one sentence.
+ANSWER: {"title": "Pick index: enrolment year query", "summary": "Pick the best index for the query and justify it in one sentence.", "done_when": "you've named one index and written one sentence justifying it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Draw the state diagram for a process moving between ready, running and blocked.
+[2] Then list two events that move a process from running to blocked.
+ANSWER: {"title": "Draw and explain process states", "summary": "Draw the process state diagram, then list events that block a process.", "done_when": "you've drawn the diagram and listed two events.", "needs_split": true, "split_points": [2], "parts": [{"title": "Draw the process state diagram", "done_when": "you've drawn all three states with arrows between them.", "summary": "Draw the state diagram for a process moving between ready, running and blocked."}, {"title": "List two blocking events", "done_when": "you've written two events that block a running process.", "summary": "List two events that move a process from running to blocked."}]}
+
+Step:
+[1] Q3. Find the derivative of f(x) = 3x^2 sin(x) using the product rule.
+[2] Show each step.
+ANSWER: {"title": "Find derivative: product rule function", "summary": "Differentiate the function with the product rule, showing each step.", "done_when": "you've written the derivative with every step of working shown.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Write one paragraph of about 120 words arguing whether social media has improved political debate.
+[2] Use at least one piece of evidence.
+ANSWER: {"title": "Draft the social media paragraph", "summary": "- Write one paragraph of about 120 words.\n- Argue whether social media has improved political debate.\n- Use at least one piece of evidence.", "done_when": "you've written about 120 words that include one piece of evidence.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Read the safety notes before you start: wear goggles at all times, tie back long hair, and never heat a sealed container.
+ANSWER: {"title": "Read the lab safety notes", "summary": "Read the safety notes before starting:\n\n- Wear goggles at all times.\n- Tie back long hair.\n- Never heat a sealed container.", "done_when": "you can state the three safety rules without looking.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Scenario: The thermometer was read while still touching the bottom of the beaker.
+[2] Identify the source of error
+[3] and suggest how to avoid it.
+ANSWER: {"title": "Diagnose error: thermometer on beaker", "summary": "Identify the source of error in the thermometer reading and suggest how to avoid it.", "done_when": "you've named the error and written one way to avoid it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] State the null hypothesis for this test: does the new fertiliser change mean crop yield?
+ANSWER: {"title": "State the fertiliser null hypothesis", "summary": "State the null hypothesis for the fertiliser and crop yield test.", "done_when": "you've written the null hypothesis as one sentence or equation.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Label the diagram of the plant cell with its six main organelles
+[2] and
+[3] then write two sentences comparing the roles of the chloroplast and the mitochondrion.
+ANSWER: {"title": "Label and compare cell organelles", "summary": "Label the plant cell diagram, then compare two of its organelles.", "done_when": "you've labelled the diagram and written the comparison.", "needs_split": true, "split_points": [2], "parts": [{"title": "Label the plant cell organelles", "done_when": "all six organelles on the diagram have a label.", "summary": "Label the plant cell diagram with its six main organelles."}, {"title": "Compare chloroplast and mitochondrion roles", "done_when": "you've written two sentences comparing the two organelles.", "summary": "Write two sentences comparing the roles of the chloroplast and the mitochondrion."}]}
+
+Step:
+[1] The acceleration of the trolley increased when we added mass to the hanger because…
+ANSWER: {"title": "Explain the trolley's acceleration", "summary": "Finish the sentence explaining why the trolley's acceleration increased.", "done_when": "you've finished the sentence with a reason based on force.", "needs_split": false, "split_points": []}
+
+Shared instruction: Rewrite each snippet so that it follows the style guide.
+Step:
+[1] Snippet: def f(a,b): return a+b
+ANSWER: {"title": "Rewrite snippet: two-argument function", "summary": "Rewrite the snippet so that it follows the style guide.", "done_when": "the function has a clear name, spacing and a docstring.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Your essay must be between 1,400 and 1,600 words, not counting the reference list.
+[2] Use at least six academic sources, of which no more than two may be websites, and cite them in APA 7th style.
+[3] Essays more than 10% over the word limit lose 5 marks.
+[4] Upload one PDF named with your student number to the course page by Friday 14 March at 17:00.
+[5] Late essays lose 10% per day and are not marked after five days.
+[6] Do not include your name anywhere in the file, because marking is anonymous.
+ANSWER: {"title": "Note the essay requirements", "summary": "Length and sources:\n\n- 1,400 to 1,600 words, not counting the reference list.\n- At least six academic sources, no more than two of them websites, in APA 7th style.\n- More than 10% over the word limit loses 5 marks.\n\nHanding in:\n\n- One PDF named with your student number, uploaded to the course page.\n- Due Friday 14 March at 17:00.\n- Late essays lose 10% per day and are not marked after five days.\n- Do not put your name in the file: marking is anonymous.", "done_when": "you can say the word limit, the deadline and how to hand in.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Before you hand in, check that the report is a single PDF, that the filename has your group number, that the raw data table is attached as an appendix, and that every graph has labelled axes with units.
+ANSWER: {"title": "Check the report before submitting", "summary": "Before handing in, check:\n\n- The report is a single PDF.\n- The filename has your group number.\n- The raw data table is attached as an appendix.\n- Every graph has labelled axes with units.", "done_when": "you have checked every item on the list.", "needs_split": false, "split_points": []}
+
+Now label these 14 steps. Return only a JSON array with exactly 14 objects, in the same order as the steps, and nothing before or after it.
+
+STEP 1
+Step:
+[1] ECON3207 Applied Econometrics
+[2] Empirical Project: Did a Regional Minimum Wage Rise Cost Young Workers Their Jobs?
+[3] The project is due at 14:00 on Thursday 3 December and carries 40% of the module mark.
+[4] You may work alone or with one partner; pairs must email the module leader, Dr Lindqvist, with both names by the end of week 6, and after that date everyone not registered as a pair is treated as working alone.
+[5] The expected length of the paper is 3,000 words.
+[6] Overview (5 min read)
+[7] In April 2016 the region of Northmark raised its minimum wage for workers aged 18 to 24 from 7.20 to 8.50 an hour, while the neighbouring region of Eastvale left its rate unchanged.
+[8] The dataset teen_emp_panel.dta on the module page is a quarterly panel of 212 local districts, 104 in Northmark and 108 in Eastvale, from the first quarter of 2012 to the fourth quarter of 2019.
+[9] For each district and quarter it records the employment rate of 18 to 24 year olds, average hourly pay for that age group, the share of jobs in retail and hospitality, and the district unemployment rate for adults over 25.
+[10] The project asks you to estimate the effect of the rise on youth employment using a difference-in-differences design, and to judge how far the result can be trusted.
+[11] The emphasis is on the credibility of the identifying assumption, not on the number of regressions you run.
+[12] Use Stata or R; either is acceptable, but the whole project must be in one of them.
+
+STEP 2
+Step:
+[1] Q1 Read Card and Krueger (1994) and chapter 5 of Angrist and Pischke, Mostly Harmless Econometrics, before you open the data.
+[2] There is nothing to hand in for this.
+
+STEP 3
+Step:
+[1] Q2 Produce a table of summary statistics for the two regions before and after the policy, with means, standard deviations and the number of district-quarters in each cell.
+
+STEP 4
+Step:
+[1] Q3 Estimate the baseline difference-in-differences model with district and quarter fixed effects, and report the coefficient on the interaction term with its standard error.
+
+STEP 5
+Step:
+[1] Q4 The file draft_spec.do was written by a research assistant on an earlier version of this project.
+[2] Identify what is wrong or risky in its specification and say how you would fix each problem.
+[3] Up to 8 of the 30 marks for identification are given for this part, and full marks need at least three distinct problems, each with a fix that you then carry through to your own code; simply listing faults without changing your own specification earns no more than half.
+
+STEP 6
+Step:
+[1] Q5 Produce an event-study plot of the estimated employment gap between the regions for each quarter from eight quarters before the rise to twelve quarters after, with 95% confidence intervals, taking the quarter before the rise as the reference.
+
+STEP 7
+Step:
+[1] Q6 Carry out two robustness checks of your own choosing, such as dropping districts on the regional border or adding region-specific linear trends, and report them in one table alongside the baseline.
+
+STEP 8
+Step:
+[1] Q7 Write the paper: introduction, data, empirical strategy, results, robustness and conclusion, with all tables and figures numbered and placed in the text.
+
+STEP 9
+Step:
+[1] Criterion	Marks	What we look for
+[2] Data description	10	Summary table is correct and is used to motivate the comparison, including any pre-existing difference between the regions
+[3] Identification	30	Parallel trends assumption stated and tested; critique of draft_spec.do is specific; standard errors clustered at the level of treatment variation or a justified alternative
+[4] Estimation and results	25	Baseline model correctly specified; effect interpreted in percentage points and as an elasticity with respect to the wage
+[5] Robustness	15	Checks chosen for a stated reason; changes in the estimate discussed honestly
+[6] Writing and presentation	15	Clear argument; tables readable without the text; within the word limit
+[7] Reproducibility	5	Code runs from the raw data file to every table and figure without manual steps
+[8] The mark for a pair is shared equally.
+[9] Papers more than 10% over 3,000 words lose 5 marks from the writing criterion.
+
+STEP 10
+Step:
+[1] Notes (10 min)
+
+STEP 11
+Step:
+[1] Allow ten minutes to check your files against this section before you upload.
+
+STEP 12
+Step:
+[1] Hand in three things.
+[2] The first is the paper as a PDF, with tables and figures in the text and a word count on the title page; references, tables and the appendix do not count towards the limit.
+[3] The second is a single script, named with your student number or numbers, for example 20417733_project.do, which must produce every result in the paper when run on teen_emp_panel.dta.
+[4] The third is a cover statement of about 150 words saying which software and version you used and, for pairs, who did what.
+[5] The cover statement is not optional and a submission without it is treated as incomplete.
+
+STEP 13
+Step:
+[1] All three files go to the Empirical Project dropbox on the ECON3207 Canvas page.
+[2] Do not email files to the module leader and do not upload the dataset.
+
+STEP 14
+Step:
+[1] Late submissions are capped at the pass mark of 40 if they arrive within 48 hours of the deadline and receive zero after that.
+[2] Extensions are granted only by the Department's student support office, and a technical problem in the final hour is not accepted as grounds.
+[3] Drafts are not read, but you may bring one table or figure to office hours on Tuesdays between 10:00 and 12:00.

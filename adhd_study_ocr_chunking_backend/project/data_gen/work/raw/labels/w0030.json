@@ -1,0 +1,100 @@
+[
+ {
+  "title": "Read the usability deliverable overview",
+  "summary": "Team usability evaluation of a campus app, worth 30%.\n\n- Due Friday 12 December, 17:00; late work loses 10% per day.\n- One PDF, maximum 20 pages, on the course site.\n- Teams of four.\n- Graded on method, findings, recommendations and teamwork.",
+  "done_when": "you can name the deadline, the format and what is graded.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the study plan",
+  "summary": "Hand in a 3-page plan.",
+  "done_when": "you have handed in the plan at the required length.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List the participant tasks",
+  "summary": "List the five tasks that participants will perform.",
+  "done_when": "you've written a list of five tasks.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the results table",
+  "summary": "Hand in a table of task completion and time on task.",
+  "done_when": "you have handed in a table showing both measures.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit your anonymous session notes",
+  "summary": "Hand in the anonymised notes.",
+  "done_when": "you have handed in notes with no names in them.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the ranked change list",
+  "summary": "Hand in a prioritised list of design changes.",
+  "done_when": "you have handed in a list of changes in priority order.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the completion rate formula",
+  "summary": "State the formula for completion rate.",
+  "done_when": "you've written the formula as one line.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the task completion rate",
+  "summary": "Calculate the completion rate when 7 of 10 participants finish a task, showing your steps.",
+  "done_when": "you've written the rate with every step of working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify a satisfaction measure",
+  "summary": "Name one metric of satisfaction.",
+  "done_when": "you've written the name of one metric.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose risk: friends-only testing",
+  "summary": "Identify what is risky about testing with only your friends and say how to reduce it.",
+  "done_when": "you've named the risk and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick method: finding error causes",
+  "summary": "Choose between a think-aloud protocol and a post-test questionnaire for finding the reason for errors, and justify in one sentence.",
+  "done_when": "you've named one method and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose flaw: menu finding",
+  "summary": "Identify what is wrong with the finding that users hated the menu and say how to improve it.",
+  "done_when": "you've named the problem and written one way to improve the finding.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the task time unit",
+  "summary": "Name the unit of time on task.",
+  "done_when": "you've written one unit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the deliverable before submitting",
+  "summary": "Check before handing in:\n\n- All members are named.\n- Anonymised notes are attached.\n- Study plan: tasks reflect real user goals.\n- Test results: numbers and observations are shown together.\n- Recommendations: each is linked to a finding.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

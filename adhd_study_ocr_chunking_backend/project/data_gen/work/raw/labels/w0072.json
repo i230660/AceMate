@@ -1,0 +1,149 @@
+[
+ {
+  "title": "Read the formative sheet note",
+  "summary": "- This tutorial sheet is formative: it is not handed in and carries no marks.\n- Questions of this kind have made up roughly a quarter of the final examination in each of the last three years.",
+  "done_when": "you can explain in your own words why the sheet matters although it carries no marks.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note when to attempt it",
+  "summary": "- Attempt the sheet before the Week 9 tutorial.\n- Worked solutions will be posted on the module page on the Monday after the tutorial.",
+  "done_when": "you can say when to attempt the sheet and when solutions appear.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the equipment needed",
+  "summary": "You will need a calculator; a laptop is not required.",
+  "done_when": "you have a calculator ready.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read about B+-tree fanout",
+  "summary": "B+-tree index:\n\n- Keys sorted across fixed-size pages.\n- Fanout (children per internal page) depends on page size and the width of a key plus a pointer: 8 KB pages with an 8-byte integer key and 8-byte pointer hold roughly 500 entries.\n- High fanout keeps the tree shallow: one page read per level, so ten million rows take three or four reads.\n- Linked leaf pages make range scans cheap inside the index; the expensive part comes afterwards.",
+  "done_when": "you can explain fanout and why a high fanout keeps the tree shallow in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read about unclustered index cost",
+  "summary": "- In an unclustered index each matching entry points to a heap page that may be anywhere on disk, so fetching k matching rows can cost up to k random page reads.\n- A sequential scan reads every heap page exactly once, in order.\n- The optimiser therefore prefers the index only when the predicate is selective enough.",
+  "done_when": "you can explain in your own words when the optimiser prefers the index.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the figures reminder",
+  "summary": "Use the figures that follow in every question.",
+  "done_when": "you know the next figures apply to the whole sheet.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the ORDERS table figures",
+  "summary": "- The table ORDERS holds 10,000,000 rows of 100 bytes each.\n- Treat every page as having 8,000 usable bytes.\n- A leaf entry in the index on order_id is 16 bytes.\n- Leaf pages are kept 80% full.\n- The internal fanout is 500.\n- Show your working for every numerical answer.",
+  "done_when": "you can state the row, page, leaf entry and fanout figures without looking.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate heap page counts",
+  "summary": "Work out how many rows fit on one heap page and how many heap pages ORDERS occupies.",
+  "done_when": "you've written the rows per page and the number of heap pages.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record working for heap pages",
+  "summary": "Write your working and your answer in the spaces provided.",
+  "done_when": "the working and answer spaces are both filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate leaf entries and pages",
+  "summary": "Work out how many index entries a leaf page holds at 80% occupancy and how many leaf pages the index needs.",
+  "done_when": "you've written the entries per leaf page and the number of leaf pages.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record working for leaf pages",
+  "summary": "Write your working and your answer in the spaces provided.",
+  "done_when": "the working and answer spaces are both filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the tree's levels",
+  "summary": "Using the fanout of 500, work out how many levels the B+-tree has, counting the root and the leaf level.",
+  "done_when": "you've written the number of levels with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Count page reads for a lookup",
+  "summary": "Fill in the working and answer for the previous question. Then work out how many page reads a lookup of a single order_id costs, including the read of the heap page, and write the answer.",
+  "done_when": "you've written the number of page reads for one lookup.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find the break-even fraction",
+  "summary": "Assume the index on customer_region is unclustered, the index pages themselves can be ignored, and every matching row costs one page read. Work out what fraction of the rows a predicate must match before the sequential scan becomes the cheaper plan.",
+  "done_when": "you've written the fraction at which the sequential scan becomes cheaper.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record working for break-even fraction",
+  "summary": "Write your working and your answer in the spaces provided.",
+  "done_when": "the working and answer spaces are both filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the costlier random read",
+  "summary": "Now suppose a random page read costs four times as much as a sequential one.",
+  "done_when": "you can state the new cost assumption for random reads.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Redo break-even with new cost",
+  "summary": "Recalculate the break-even fraction from question 5, writing your working and answer.",
+  "done_when": "you've written the new fraction with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the clustered index effect",
+  "summary": "In two sentences, explain why the answer to question 5 would change if the index were clustered.",
+  "done_when": "you've written two sentences explaining the change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in the range query table",
+  "summary": "Fill in the empty cells for a range query on ORDERS using the unclustered index and the assumptions of question 5.",
+  "done_when": "every empty cell in the table has a value.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the selectivity column",
+  "summary": "The first column of the table gives the selectivity of the predicate.",
+  "done_when": "you can say what the first column of the table shows.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete rows for four selectivities",
+  "summary": "For selectivities of 0.01%, 0.1%, 1% and 5%, fill in the rows matched, the index plan cost in page reads, the sequential scan cost in page reads and the cheaper plan.",
+  "done_when": "each of the four rows has all its cells filled in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

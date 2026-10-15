@@ -1,0 +1,135 @@
+[
+ {
+  "title": "Note this is the tutors' key",
+  "summary": "This page is the answer key, the tutors' copy.",
+  "done_when": "you can say what kind of document this is.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the working and rounding rules",
+  "summary": "- Show every step.\n- Give final answers to two decimal places unless told otherwise.",
+  "done_when": "you can state both rules without looking.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the journey time data",
+  "summary": "Read the data for Q1: nine students gave their journey time to campus this morning, in minutes: 22, 25, 19, 31, 28, 24, 27, 20, 29.",
+  "done_when": "you can explain what the data values measure in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the mean journey time",
+  "summary": "Calculate the sample mean of the journey times. The key gives the sum, the sample size and the division as the working to check against.",
+  "done_when": "you've written the mean in minutes with the working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the journey time spread",
+  "summary": "Calculate the sample standard deviation. The key's working lists the deviations from the mean, sums the squared deviations, divides to get the sample variance and takes the square root.",
+  "done_when": "you've written the standard deviation in minutes with every step shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the Q1 confidence limits",
+  "summary": "Construct a 95% confidence interval for the population mean journey time. The key's working finds the standard error, uses the t critical value for 8 degrees of freedom, works out the margin of error and then states the interval in minutes.",
+  "done_when": "you've written the lower and upper limits with working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the cafe claim",
+  "summary": "Read the setup for Q2: a campus cafe claims that 60% of its customers use the loyalty card, and in a random sample of 150 customers, 78 used the card.",
+  "done_when": "you can state the claim and the sample result in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the cafe test hypotheses",
+  "summary": "State the null and alternative hypotheses for a two-sided test, then check them against the key.",
+  "done_when": "you've written both hypotheses in symbols or words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the z statistic",
+  "summary": "Calculate the test statistic. The key's working finds the sample proportion, then the standard error under H0, then z.",
+  "done_when": "you've written the test statistic with its working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find the p-value and conclude",
+  "summary": "Find the p-value and state your conclusion at the 5% significance level.",
+  "done_when": "you've written the p-value and a conclusion in context.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the p-value working",
+  "summary": "Read the key's answer. It finds the tail probability, makes it a two-sided p-value, compares it with the significance level and words the conclusion at the 5% level in context.",
+  "done_when": "you have compared each line of your answer with the key.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the stricter level",
+  "summary": "Decide whether the conclusion would change at the 1% level, comparing the p-value with that level as the key does.",
+  "done_when": "you've written yes or no with a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare wording: interval in Q1(c)",
+  "summary": "Compare your sentence about the 95% confidence interval in Q1(c) with the table row.\n\n- Strong wording: we are 95% confident that the mean journey time for all students lies between 21.83 and 28.17 minutes.\n- Weak wording: 95% of students take between 21.83 and 28.17 minutes.\n- Tutor comment: the interval is about the population mean, not about individual students.",
+  "done_when": "you can say which wording your sentence matches.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare wording: being confident",
+  "summary": "Compare your sentence about the meaning of \"95% confident\" with the table row.\n\n- Strong wording: if the sampling were repeated many times, about 95% of the intervals built this way would contain the true mean.\n- Weak wording: there is a 95% chance the true mean is 25.\n- Comment: the true mean is fixed; the procedure is what has a 95% success rate.",
+  "done_when": "you can say which wording your sentence matches.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare wording: the p-value",
+  "summary": "Check your Q2(c) p-value wording against the table.\n\n- Strong: says how often a result this extreme would occur if the true proportion were 0.60.\n- Weak: says the claim has a 4.6% chance of being true; a p-value assumes H0.",
+  "done_when": "you can say which wording your sentence matches.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare wording: the test conclusion",
+  "summary": "Compare your conclusion in Q2(c) with the table row.\n\n- Strong wording: there is evidence at the 5% level that the proportion differs from 60%.\n- Weak wording: this proves the cafe lied.\n- Tutor comment: a test gives evidence, not proof, and says nothing about motive.",
+  "done_when": "you can say which wording your sentence matches.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare wording: not rejecting",
+  "summary": "Compare your sentence about failing to reject in Q2(d) with the table row.\n\n- Strong wording: at the 1% level the data do not give sufficient evidence against the claim.\n- Weak wording: at the 1% level the claim is true.\n- Tutor comment: not rejecting H0 is different from showing H0 is correct.",
+  "done_when": "you can say which wording your sentence matches.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite one weak sentence",
+  "summary": "For Q3, after checking against the table, rewrite any one of your own sentences that matched the weak column.",
+  "done_when": "you've rewritten one sentence so it reads like the strong column.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the marks per question",
+  "summary": "- For Q3, any rewrite that matches the strong column in meaning earns the mark; different phrasing is not penalised.\n- Q1 is worth 8 marks, Q2 is worth 8 and Q3 is worth 2.",
+  "done_when": "you can say how many marks each question carries.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

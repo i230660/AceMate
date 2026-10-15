@@ -1,0 +1,9 @@
+[
+{"title": "Describe how discharge changes downstream", "summary": "Complete the discharge column using the data sheet, then compare the upstream, midstream and downstream rows and state the downstream trend.", "done_when": "you've filled in the column and written one statement of the trend.", "needs_split": false, "split_points": []},
+{"title": "Answer erosion and unit questions", "summary": "Using the river table, name the main erosion process and give one unit of discharge.", "done_when": "you've named one process and written one unit.", "needs_split": true, "split_points": [2], "parts": [
+{"title": "Identify the river's erosion process", "summary": "Name the main erosion process for the upstream site.", "done_when": "you've written the name of one erosion process."},
+{"title": "State a discharge unit", "summary": "Give one unit of discharge.", "done_when": "you've written one unit."}]},
+{"title": "Draft the flood risk paragraph", "summary": "Write a paragraph of 100 words explaining why flood risk is highest after prolonged rainfall on saturated ground.", "done_when": "you've written a paragraph of about 100 words giving an explanation.", "needs_split": false, "split_points": []},
+{"title": "Rewrite the river width sentence", "summary": "A student wrote that the river got wider because the water went faster at the sides. Rewrite the sentence so that it is geographically correct.", "done_when": "you've written one corrected sentence.", "needs_split": false, "split_points": []},
+{"title": "Diagnose risk: floodplain housing", "summary": "A town plans houses on the floodplain. Identify what is risky about this plan and say how to reduce the risk.", "done_when": "you've named the risk and written one way to reduce it.", "needs_split": false, "split_points": []}
+]

@@ -1,0 +1,473 @@
+{
+  "worksheet": "w0061",
+  "subject": "history source analysis",
+  "template": "numbered_paren",
+  "split": "test",
+  "hard_cases": [
+    "instruction_separated_from_table",
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the worksheet topic",
+      "content": "Source Skills Worksheet: Reactions to the Treaty of Versailles, 1919",
+      "done_when": "you can say what the worksheet is about.",
+      "summary": "This is a source skills worksheet on reactions to the Treaty of Versailles, 1919.",
+      "word_count": 10,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Fill in the source table",
+      "content": "When you have finished question 2, complete the table at the end of this section, one row for each source, using only what the caption and the source itself tell you.",
+      "done_when": "every source has a completed row in the table.",
+      "summary": "When you have finished question 2, complete the table at the end of this section. Use one row for each source, and use only what the caption and the source itself tell you.",
+      "word_count": 31,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the Source A caption",
+      "content": "Source A.\nA cartoon by Will Dyson published in the Daily Herald, a British Labour newspaper, on 17 May 1919. It shows the Allied leaders leaving the peace conference.",
+      "done_when": "you can say who made Source A, where it appeared and when.",
+      "summary": "Source A is a cartoon by Will Dyson published in the Daily Herald, a British Labour newspaper, on 17 May 1919. It shows the Allied leaders leaving the peace conference.",
+      "word_count": 29,
+      "source_sentences": [
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Read Clemenceau's cartoon speech",
+      "content": "Clemenceau, labelled \"The Tiger\", says: \"Curious!",
+      "done_when": "you can say who is speaking in the cartoon and how he is labelled.",
+      "summary": "In the cartoon, Clemenceau, labelled \"The Tiger\", begins to speak: \"Curious!\"",
+      "word_count": 6,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Read the weeping child detail",
+      "content": "I seem to hear a child weeping!\" Behind a pillar a small child, labelled \"1940 class\", is crying.",
+      "done_when": "you can describe the child in the cartoon and its label.",
+      "summary": "Clemenceau goes on: \"I seem to hear a child weeping!\" Behind a pillar a small child, labelled \"1940 class\", is crying.",
+      "word_count": 18,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Read the Source B caption",
+      "content": "Source B.\nFrom John Maynard Keynes, The Economic Consequences of the Peace, published in December 1919. Keynes had resigned from the British Treasury delegation in Paris that June.",
+      "done_when": "you can say who wrote Source B, when, and his link to the conference.",
+      "summary": "Source B is from John Maynard Keynes, The Economic Consequences of the Peace, published in December 1919. Keynes had resigned from the British Treasury delegation in Paris that June.",
+      "word_count": 28,
+      "source_sentences": [
+        9,
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Read the Keynes quotation",
+      "content": "\"The policy of reducing Germany to servitude for a generation, of degrading the lives of millions of human beings, and of depriving a whole nation of happiness should be abhorrent and detestable.\"",
+      "done_when": "you can put Keynes's view of the policy into your own words.",
+      "summary": "Read Source B's words: Keynes calls the policy of reducing Germany to servitude for a generation, degrading the lives of millions and depriving a whole nation of happiness \"abhorrent and detestable\".",
+      "word_count": 32,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Read the Source C caption",
+      "content": "Source C. From Harold Nicolson, Peacemaking 1919, published in 1933. Nicolson was a junior British diplomat at the conference.",
+      "done_when": "you can say who wrote Source C, when it was published and his role.",
+      "summary": "Source C is from Harold Nicolson, Peacemaking 1919, published in 1933. Nicolson was a junior British diplomat at the conference.",
+      "word_count": 19,
+      "source_sentences": [
+        13,
+        14,
+        15
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Read the Nicolson quotation",
+      "content": "\"We came to Paris confident that the new order was about to be established; we left it convinced that the new order had merely fouled the old.\"",
+      "done_when": "you can put Nicolson's view into your own words.",
+      "summary": "Read Source C's words: Nicolson says they came to Paris confident that the new order was about to be established, and left convinced that it had merely fouled the old.",
+      "word_count": 27,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Identify Source A's cartoonist",
+      "content": "1) Name the cartoonist of Source A.",
+      "done_when": "you've written one name.",
+      "summary": "Name the cartoonist of Source A.",
+      "word_count": 7,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Review the Source A cartoon",
+      "content": "2) Look again at Source A.",
+      "done_when": "you have looked at Source A again.",
+      "summary": "Look again at Source A before answering the parts of question 2.",
+      "word_count": 6,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Explain the child's class label",
+      "content": "(a) Explain what the label \"1940 class\" on the child is meant to suggest.",
+      "done_when": "you've written what the label is meant to suggest.",
+      "summary": "Explain what the label \"1940 class\" on the child is meant to suggest.",
+      "word_count": 14,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Identify the man nicknamed Tiger",
+      "content": "(b) State who \"The Tiger\" was.",
+      "done_when": "you've written who the nickname refers to.",
+      "summary": "State who \"The Tiger\" was.",
+      "word_count": 6,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Note the source table columns",
+      "content": "Source\tType of source\tAuthor's link to the conference\tDate produced\tIntended audience",
+      "done_when": "you can name the columns you need to fill in.",
+      "summary": "The table has one row per source, with columns for type of source, author's link to the conference, date produced and intended audience.",
+      "word_count": 13,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Read the error-hunt introduction",
+      "content": "A\n3) A pupil wrote the paragraph below. It contains three factual errors.",
+      "done_when": "you know how many errors to look for in the pupil's paragraph.",
+      "summary": "The table's first row is for Source A. Question 3 then introduces a paragraph written by a pupil, which contains three factual errors.",
+      "word_count": 13,
+      "source_sentences": [
+        22,
+        26,
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "Read the pupil's treaty paragraph",
+      "content": "\"The Treaty of Versailles was signed on 11 November 1918. It limited the German army to 10,000 men, and Article 231, the war guilt clause, fixed reparations at 6.6 million pounds.\"",
+      "done_when": "you have read the paragraph and can list the claims it makes.",
+      "summary": "Read the pupil's paragraph. It says the Treaty of Versailles was signed on 11 November 1918, that it limited the German army to 10,000 men, and that Article 231, the war guilt clause, fixed reparations at 6.6 million pounds.",
+      "word_count": 31,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Underline the paragraph's factual errors",
+      "content": "(a) Underline the three errors.",
+      "done_when": "you've underlined three things in the paragraph.",
+      "summary": "Underline the three errors in the pupil's paragraph.",
+      "word_count": 5,
+      "source_sentences": [
+        30
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Rewrite the paragraph with correct facts",
+      "content": "(b) Rewrite the paragraph so that every fact is correct.",
+      "done_when": "you've written the paragraph out with every fact corrected.",
+      "summary": "Rewrite the paragraph so that every fact is correct.",
+      "word_count": 10,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Rewrite the Keynes source comment",
+      "content": "4) Rewrite this sentence so that it comments on the source instead of only describing it: \"Source B is by Keynes and it says the treaty was bad.\"",
+      "done_when": "you've written one sentence that comments on the source.",
+      "summary": "Rewrite this sentence so that it comments on the source instead of only describing it: \"Source B is by Keynes and it says the treaty was bad.\"",
+      "word_count": 28,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Choose the most useful source",
+      "content": "5) Choose the source, A, B or C, that is most useful to a historian studying British public opinion about the treaty in 1919, and justify your choice in one sentence.",
+      "done_when": "you've named one source and written one sentence justifying it.",
+      "summary": "Choose the source, A, B or C, that is most useful to a historian studying British public opinion about the treaty in 1919, and justify your choice in one sentence.",
+      "word_count": 31,
+      "source_sentences": [
+        34
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Read Source C again",
+      "content": "6) Read Source C once more.",
+      "done_when": "you have read Source C again.",
+      "summary": "Read Source C once more before answering the parts of question 6.",
+      "word_count": 6,
+      "source_sentences": [
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Give Source C's publication date",
+      "content": "(a) Give its publication date.",
+      "done_when": "you've written one date.",
+      "summary": "Give the publication date of Source C.",
+      "word_count": 5,
+      "source_sentences": [
+        36
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 23,
+      "type": "task",
+      "title": "Identify the risk in Source C",
+      "content": "(b) Identify what is risky about using Source C as evidence of how diplomats felt in 1919, and say how a historian could reduce that risk.",
+      "done_when": "you've named the risk and written one way to reduce it.",
+      "summary": "Identify what is risky about using Source C as evidence of how diplomats felt in 1919, and say how a historian could reduce that risk.",
+      "word_count": 26,
+      "source_sentences": [
+        37
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 24,
+      "type": "task",
+      "title": "Identify the proof problem: Source A",
+      "content": "7) Identify one problem with treating Source A as proof that the treaty caused the Second World War, and say how you would word a safer claim.",
+      "done_when": "you've named one problem and written a safer claim.",
+      "summary": "Identify one problem with treating Source A as proof that the treaty caused the Second World War, and say how you would word a safer claim.",
+      "word_count": 27,
+      "source_sentences": [
+        38
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 25,
+      "type": "task",
+      "title": "List Keynes's loaded words",
+      "content": "8) List two loaded words in Source B.",
+      "done_when": "you've written two words taken from Source B.",
+      "summary": "List two loaded words in Source B.",
+      "word_count": 8,
+      "source_sentences": [
+        40
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 26,
+      "type": "concept",
+      "title": "Draft the treaty criticism paragraph",
+      "content": "9) Using Sources A and B and your own knowledge, write one paragraph of about 120 words explaining why some people in Britain criticised the treaty as too harsh as early as 1919.\n10) Swap sheets with a partner.",
+      "done_when": "you've written about 120 words and swapped sheets with a partner.",
+      "summary": "- Using Sources A and B and your own knowledge, write one paragraph of about 120 words.\n- Explain why some people in Britain criticised the treaty as too harsh as early as 1919.\n- Then, for question 10, swap sheets with a partner.",
+      "word_count": 39,
+      "source_sentences": [
+        41,
+        42
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 27,
+      "type": "task",
+      "title": "Tick the partner's supported points",
+      "content": "(a) Tick each point in their paragraph that is supported by a quotation or a detail from a source.",
+      "done_when": "you've checked every point in the paragraph and ticked the supported ones.",
+      "summary": "Tick each point in your partner's paragraph that is supported by a quotation or a detail from a source.",
+      "word_count": 19,
+      "source_sentences": [
+        43
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 28,
+      "type": "task",
+      "title": "Write advice for your partner",
+      "content": "(b) Write one sentence of advice at the bottom of their sheet.",
+      "done_when": "you've written one sentence of advice on their sheet.",
+      "summary": "Write one sentence of advice at the bottom of your partner's sheet.",
+      "word_count": 12,
+      "source_sentences": [
+        44
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

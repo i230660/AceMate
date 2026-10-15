@@ -1,0 +1,8 @@
+[
+{"title": "Read the Milgram study summary", "summary": "Worksheet 4:\n\n- Read the summary of Milgram's obedience study on the class page; no written response is needed.\n- Note that the sample used in the questions that follow came from a class survey.", "done_when": "you can explain the study in your own words.", "needs_split": false, "split_points": []},
+{"title": "Calculate the mean score", "summary": "Work out the mean of the scores 4, 7, 9, 10 and 15, showing your steps.", "done_when": "you've written the mean with every step of working shown.", "needs_split": false, "split_points": []},
+{"title": "Read the stress score table", "summary": "Read the note, then use the table for question 3.\n\n- Scores are out of 20, and higher scores indicate higher stress.\n- Student A: 12.\n- Student B: 8.\n- Student C: 16.", "done_when": "you can say what the scores measure and what a higher score means.", "needs_split": false, "split_points": []},
+{"title": "Calculate stress range and mean", "summary": "Calculate the range and the mean of the stress scores for the three students.", "done_when": "you've written both a range and a mean.", "needs_split": false, "split_points": []},
+{"title": "Rewrite the stress and sleep claim", "summary": "Rewrite the sentence claiming the study proved that stress causes poor sleep so that it is scientifically accurate.", "done_when": "you've written one scientifically accurate version of the sentence.", "needs_split": false, "split_points": []},
+{"title": "Rewrite the biased exam question", "summary": "Rewrite the survey sentence about exams being unfair so that the bias is removed.", "done_when": "you've written one version of the question with no bias.", "needs_split": false, "split_points": []}
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "title": "Note the seminar sheet topic",
+  "summary": "This is seminar sheet 8, on validity in classic memory and attention studies.",
+  "done_when": "you can say what this sheet is about.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the summary beforehand",
+  "summary": "Read this summary before the seminar. Nothing is written in this part.",
+  "done_when": "you have read the summary through once.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Study the kinds of validity",
+  "summary": "Kinds of validity:\n\n- Internal: whether a change in the dependent variable is due to the independent variable; threatened by confounds such as order effects, pre-existing group differences and demand characteristics (cues to the hypothesis).\n- External: whether a finding generalises to other people, settings and times.\n- Ecological: whether the task resembles what people do outside the laboratory.\n- Construct: whether the measure captures the concept it is meant to.\n- Strong on one kind can mean weak on another: tight laboratory control usually gains internal validity at the cost of ecological.",
+  "done_when": "you can explain each kind of validity in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify what Loftus and Palmer varied",
+  "summary": "For Loftus and Palmer (1974), name the independent variable.",
+  "done_when": "you've written the independent variable in one line.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the independent variable answer",
+  "summary": "The answer given: the verb used in the question about speed, which was smashed, collided, bumped, hit or contacted.",
+  "done_when": "you have compared your answer with the one given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the measured variable",
+  "summary": "Name the dependent variable.",
+  "done_when": "you've written the dependent variable in one line.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check answer, then name threat",
+  "summary": "The answer given for the dependent variable: the participant's estimate of the cars' speed in miles per hour.\n\nNext, give the main threat to validity.",
+  "done_when": "you've checked your last answer and written one threat to validity.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the validity threat answer",
+  "summary": "The answer given: low ecological validity, because watching a film clip of a crash lacks the stress and personal stake of witnessing a real one.",
+  "done_when": "you have compared your threat with the one given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Suggest how to reduce the threat",
+  "summary": "State one way the threat could be reduced. The answer given: compare the estimates with those of witnesses to real, recorded collisions.",
+  "done_when": "you've written one way and compared it with the answer given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the agreed layout",
+  "summary": "This is the layout agreed on the board in week 7. It shows the level of detail that is enough for one line.",
+  "done_when": "you can say how much detail one line needs.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in your studies table",
+  "summary": "Your studies: the table columns are study, independent variable, dependent variable and main threat to validity. For each study below, fill in the three empty cells; one line per cell is enough.",
+  "done_when": "every study has its three cells filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the five studies listed",
+  "summary": "The studies in the table are:\n\n- Stroop (1935), naming the ink colour of colour words.\n- Peterson and Peterson (1959), recall of consonant trigrams after counting backwards.\n- Baddeley (1966), recall of acoustically or semantically similar word lists.\n- Godden and Baddeley (1975), divers learning word lists on land or underwater.\n- Craik and Tulving (1975), structural, phonemic or semantic questions about words.",
+  "done_when": "you can say what the task was in each study.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define counterbalancing briefly",
+  "summary": "Define counterbalancing in one line.",
+  "done_when": "you've written a one-line definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the double-blind procedure's purpose",
+  "summary": "State what a double-blind procedure controls for.",
+  "done_when": "you've written what the procedure controls for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the term confounding variable",
+  "summary": "Define a confounding variable in one line.",
+  "done_when": "you've written one line defining the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick the most everyday task",
+  "summary": "Name the study in the table whose task is closest to an everyday activity.",
+  "done_when": "you've named one study from the table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare the two experimental designs",
+  "summary": "State the difference between a repeated measures design and an independent groups design.",
+  "done_when": "you've written how the two designs differ.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Recall the Peterson retention interval",
+  "summary": "Give the retention interval at which recall fell to about 10 per cent in Peterson and Peterson.",
+  "done_when": "you've written one retention interval with its unit.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

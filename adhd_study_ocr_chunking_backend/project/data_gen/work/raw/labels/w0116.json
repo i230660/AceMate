@@ -1,0 +1,240 @@
+[
+ {
+  "title": "Read the team report brief",
+  "summary": "Team Report 2: HPLC-UV determination of caffeine in energy drinks, worth 30% of the laboratory mark.\n\n- Due Friday 6 March, 12:00 noon.\n- One team report as a single PDF, maximum 3,000 words, with the data workbook attached.\n- Teams of three.\n- Graded on calibration quality, treatment of uncertainty, discussion, safety and data integrity.\n- Lab sessions: Weeks 5 to 7, Thursdays 13:00 to 17:00, Laboratory B204.\n- Instrument: reversed-phase HPLC, C18 column (150 mm x 4.6 mm, 5 micrometre particles), UV detection at 273 nm.\n- Quantify caffeine in three commercial drinks and state, with evidence, how far each result can be trusted.",
+  "done_when": "you can name the deadline, the format and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the calibration deliverables",
+  "summary": "Produce:\n\n- A five-point calibration plot with regression equation and coefficient of determination.\n- A table giving the limit of detection and limit of quantification.\n\nThe limits must be calculated from the residual standard deviation of the regression, not estimated by eye from baseline noise.",
+  "done_when": "you can list the two items and how the limits must be calculated.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the caffeine result format",
+  "summary": "Report the caffeine content of each drink in mg per 250 mL can, with expanded uncertainty (k = 2).",
+  "done_when": "you can say the units and the uncertainty each result needs.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the chromatogram appendix",
+  "summary": "Include the raw chromatograms as an appendix.",
+  "done_when": "you can say where the raw chromatograms go.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the discussion word limit",
+  "summary": "Write a discussion of no more than 800 words comparing each result with the label claim.",
+  "done_when": "you can state the word limit and what the discussion compares.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review safety items and examples",
+  "summary": "Include:\n\n- A COSHH summary for methanol and the mobile phase.\n- Signed statement from all three members that no data point was removed without a recorded reason.\n\nStrong reports:\n\n- Calibration and Validation: residual plot, standards bracketing the samples, limits as 3.3 s/m and 10 s/m.\n- Sample Results: traceable dilution factors; uncertainty from calibration, volumetric and repeatability terms.\n- Discussion: differences from the label explained using uncertainty and named bias sources.\n- Safety and Data Integrity: methanol-specific hazards and controls at the volumes used.",
+  "done_when": "you can explain what makes each component strong in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the calibration section heading",
+  "summary": "Section 1 (5 min read) lists what the Calibration and Validation component includes.",
+  "done_when": "you can say which component this section describes.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the standards preparation item",
+  "summary": "Include the concentrations of the five standards in mg/L and how each was prepared from the 1,000 mg/L stock.",
+  "done_when": "you can say what to record about the standards.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the peak area item",
+  "summary": "Include the mean peak area for each standard from triplicate injections.",
+  "done_when": "you can say what to record for each standard.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the fitted-line item",
+  "summary": "Include the regression equation with slope and intercept and their standard errors.",
+  "done_when": "you can list what must be given with the equation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the residuals item",
+  "summary": "Include a residual plot.",
+  "done_when": "you can say which plot must be included.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the calibration procedure",
+  "summary": "- Step 1: prepare standards at 10, 25, 50, 75 and 100 mg/L by dilution of the stock in mobile phase.\n- Step 2: inject each standard three times and record the peak area at the caffeine retention time.\n- Step 3: plot mean peak area against concentration and fit a straight line by least squares.\n- Step 4: plot the residuals and look for curvature.",
+  "done_when": "you can explain the four steps in order in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate both calibration limits",
+  "summary": "- Include the limit of detection and limit of quantification with the formula used.\n- Step 5: calculate the limit of detection as 3.3 s/m and the limit of quantification as 10 s/m, where s is the residual standard deviation and m is the slope.",
+  "done_when": "you've written both limits with the formula used.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the drink dilution rule",
+  "summary": "Step 6: dilute each drink so that its peak area falls between the second and fourth standards.",
+  "done_when": "you can say where each drink's peak area must fall.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the weak example sentence",
+  "summary": "Read the Before example: \"The calibration was linear (R squared = 0.99) and the sample had 80 mg of caffeine.\"",
+  "done_when": "you can explain what the sentence reports in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read example, calculate can caffeine",
+  "summary": "Read the After example sentence, then start the Marked Tasks (30 min) with task 1: calculate the caffeine in the undiluted drink and in a can.",
+  "done_when": "you've read the example and written the concentration and the mass.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Read the improved example sentence",
+    "summary": "Read the After example: the calibration was linear from 10 to 100 mg/L (y = 41.2x + 3.1, R squared = 0.9994, residuals random). The sample, diluted 1:10, gave 32.0 mg/L, equivalent to 80.0 plus or minus 2.4 mg per 250 mL can (k = 2).",
+    "done_when": "you can explain what the After sentence adds in your own words."
+   },
+   {
+    "title": "Calculate caffeine per can",
+    "summary": "Section 4, Marked Tasks (30 min), task 1: a team's calibration is y = 41.2x + 3.1, with y in mAU s and x in mg/L. A drink diluted 1:10 gives a peak area of 1,322. Calculate the caffeine concentration in the undiluted drink and state the mass of caffeine in a 250 mL can.",
+    "done_when": "you've written the undiluted concentration and the mass per can with units."
+   }
+  ]
+ },
+ {
+  "title": "Check task 1, diagnose deletion",
+  "summary": "Compare your task 1 working with the model answer, then for task 2 say what is risky about deleting a standard without comment and how to fix it.",
+  "done_when": "you've checked task 1 and written the risk and a fix for task 2.",
+  "needs_split": true,
+  "split_points": [
+   4
+  ],
+  "parts": [
+   {
+    "title": "Check the caffeine calculation",
+    "summary": "Compare your task 1 working with the model answer: the concentration in the diluted solution, the undiluted concentration, then the mass per can.",
+    "done_when": "you've compared every line of your working with the model answer."
+   },
+   {
+    "title": "Diagnose risk: deleted top standard",
+    "summary": "Task 2: a team found that the 100 mg/L standard fell below the line and deleted it without comment. Identify what is risky about this and say how to fix it.",
+    "done_when": "you've named the risk and written one way to fix it."
+   }
+  ]
+ },
+ {
+  "title": "Check task 2, diagnose methanol",
+  "summary": "Compare your task 2 answer with the model answer, then for task 3 identify the hazard of pouring methanol beside a hotplate and state a control.",
+  "done_when": "you've checked task 2 and written the hazard and a control for task 3.",
+  "needs_split": true,
+  "split_points": [
+   4
+  ],
+  "parts": [
+   {
+    "title": "Check the deleted-point answer",
+    "summary": "Compare your task 2 answer with the model answer, which covers why removing the point is a problem and what to do with the point, the residual plot, the range (10 to 75 mg/L) and the sample dilutions.",
+    "done_when": "you've compared your risk and your fix with the model answer."
+   },
+   {
+    "title": "Diagnose hazard: methanol near hotplate",
+    "summary": "Task 3: methanol for the mobile phase was poured on the open bench beside a hotplate. Identify the hazard and state one control.",
+    "done_when": "you've named the hazard and written one control."
+   }
+  ]
+ },
+ {
+  "title": "Check task 3, draft label paragraph",
+  "summary": "Compare your task 3 answer with the model answer, then for task 4 write a paragraph on why a measured caffeine value may differ from the label claim.",
+  "done_when": "you've checked task 3 and written the paragraph for task 4.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Check the methanol hazard answer",
+    "summary": "Compare your task 3 answer with the model answer, which covers why methanol near a hot surface is a risk (its flash point is about 11 degrees C) and where to measure and mix it.",
+    "done_when": "you've compared your hazard and your control with the model answer."
+   },
+   {
+    "title": "Draft the label-difference paragraph",
+    "summary": "Task 4: write a paragraph of 100 to 120 words explaining why a measured caffeine value may differ from the label claim.",
+    "done_when": "you've written a paragraph of 100 to 120 words."
+   }
+  ]
+ },
+ {
+  "title": "Check task 4, rewrite example",
+  "summary": "Compare your task 4 paragraph with the model answer, then for task 5 rewrite the Before sentence for a new drink and list what else a reader needs.",
+  "done_when": "you've checked task 4 and written the sentence and the list for task 5.",
+  "needs_split": true,
+  "split_points": [
+   6
+  ],
+  "parts": [
+   {
+    "title": "Check the label paragraph",
+    "summary": "Compare your task 4 paragraph with the model answer, which gives reasons on both the manufacturer's side and the analytical side and says when a difference from the label is meaningful.",
+    "done_when": "you've compared your paragraph with the model answer point by point."
+   },
+   {
+    "title": "Rewrite the weak sentence",
+    "summary": "Task 5: rewrite the Before sentence in Section 3 for a drink that gave 27.5 mg/L after 1:10 dilution, and list the two extra pieces of information a reader would need to trust it.",
+    "done_when": "you've written the new sentence and listed two extra pieces of information."
+   }
+  ]
+ },
+ {
+  "title": "Check task 5, run self-check",
+  "summary": "Compare your task 5 answer with the model answer, then work through the self-check questions.",
+  "done_when": "you've checked task 5 and answered every self-check question.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Check the rewritten sentence",
+    "summary": "Compare your task 5 answer with the model answer, which gives the rewritten sentence and the two extra things the reader needs.",
+    "done_when": "you've compared your sentence and your list with the model answer."
+   },
+   {
+    "title": "Review the self-check questions",
+    "summary": "Section 5, Self-Check (5 min):\n\n- Do all sample peak areas fall inside the calibration range?\n- Is every deleted or repeated injection explained in the workbook?\n- Are the limits calculated from the regression, with the formula shown?\n- Does each result carry units and an uncertainty?",
+    "done_when": "you have checked every item on the list."
+   }
+  ]
+ },
+ {
+  "title": "Check the submission file details",
+  "summary": "Before uploading, check:\n\n- The file is named CHEM4310_TR2_GroupLetter.pdf.\n- The workbook is attached as .xlsx with one sheet per session.\n- The word count is stated on the title page.\n- The signed data integrity statement is scanned into the PDF.\n- One member uploads it to the Team Report 2 link on the course site.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

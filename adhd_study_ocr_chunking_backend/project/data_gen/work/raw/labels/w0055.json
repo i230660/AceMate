@@ -1,0 +1,135 @@
+[
+ {
+  "title": "Note the seminar checklist topic",
+  "summary": "This is the Seminar 6 checklist on two accounts of Smithfield, June 1381. It is the tutor copy with model answers.",
+  "done_when": "you can say which seminar and topic this checklist covers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Tick off steps in sequence",
+  "summary": "Work down the list in order and tick each step when it is done.",
+  "done_when": "you know to tick each step as you finish it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note which steps need writing",
+  "summary": "Steps without a model answer need nothing written.",
+  "done_when": "you can tell which steps need a written answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the Anonimalle Chronicle pages",
+  "summary": "Read the extract from the Anonimalle Chronicle in the course reader, pages 112 to 115. It covers the meeting between Richard II and the rebels at Smithfield.",
+  "done_when": "you can describe this account of the meeting in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read Froissart's Smithfield account",
+  "summary": "Read the extract from Froissart's Chronicles, Book II, in the reader, pages 116 to 119. It describes the same meeting.",
+  "done_when": "you can describe this account of the meeting in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Print the line-numbered extracts",
+  "summary": "Print both extracts with line numbers and bring them with you, because passages will be referred to by line.",
+  "done_when": "you have both extracts printed with line numbers, ready to bring.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State who killed Wat Tyler",
+  "summary": "State in one line who struck down Wat Tyler, and on what date. A model answer follows.",
+  "done_when": "you've written one line with a name and a date.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the term provenance",
+  "summary": "Define \"provenance\" in one line. A model answer follows.",
+  "done_when": "you've written a one-line definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare the agree-differ list",
+  "summary": "Prepare a two-column list of the points on which the two accounts agree and the points on which they differ. Bring it to the seminar.",
+  "done_when": "you have a two-column list ready to bring to the seminar.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your list against model",
+  "summary": "Compare your list with the model answer (the minimum expected):\n- Agreements: how Tyler approached the king, who wounded him, and what the king did next.\n- Differences: Tyler's manner in each account, and what the rebels were demanding.",
+  "done_when": "you have compared your list with every point in the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the rising's tax trigger",
+  "summary": "State in one line the tax that set off the rising. A model answer follows.",
+  "done_when": "you've written one line naming the tax.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the Froissart essay claim",
+  "summary": "Rewrite this sentence from a past essay so that it makes a claim the evidence can support: \"Froissart was there, so his account is the truth about what the rebels wanted.\" A model answer follows.",
+  "done_when": "you've written one sentence whose claim the evidence can support.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Correct the chronicle footnote",
+  "summary": "Correct this footnote: \"Anonimalle Chronicle, written by Froissart at York in 1381.\" A model answer and the start of a correct note follow.",
+  "done_when": "you've written a corrected footnote.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the edition citation ending",
+  "summary": "This is the end of the correct footnote: V. H. Galbraith (Manchester, 1927), followed by the page number.",
+  "done_when": "you can say what details the correct note ends with.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify risk in rebel numbers",
+  "summary": "Identify what is risky about quoting the chroniclers' figure of 60,000 rebels as a fact, and say how you would reduce that risk in an essay. A model answer follows.",
+  "done_when": "you've named the risk and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the translation quoting problem",
+  "summary": "Identify what is wrong with quoting the reader's modern English text as though it were the chronicler's own words, and say how to fix it. A model answer follows.",
+  "done_when": "you've named the problem and written one way to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare the writers' tone",
+  "summary": "- Write three sentences comparing the tone each writer takes towards Tyler.\n- Quote one phrase from each extract with its line number.\n\nThe start of an indicative model answer follows.",
+  "done_when": "you've written three sentences with one quoted phrase and line number from each extract.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review model answer on tone",
+  "summary": "Rest of the indicative model answer on tone:\n\n- Froissart presents Tyler as a low-born troublemaker whose death restores proper order.\n- The difference reflects their audiences: a monastic compiler using a well-informed report, and a court writer whose patrons were the people the rebels threatened.",
+  "done_when": "you have compared your sentences with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read tutor comments on list",
+  "summary": "Read the tutor's comments on your list from step 6 before you leave. Keep the list for the source commentary due in week 9.",
+  "done_when": "you've read the comments and put the list somewhere safe.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

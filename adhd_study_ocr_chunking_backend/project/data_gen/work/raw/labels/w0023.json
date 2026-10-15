@@ -1,0 +1,11 @@
+[
+{"title": "Answer two source basics questions", "summary": "Complete the sentence about what a primary source is, then state the year the Treaty of Versailles was signed.", "done_when": "you've finished the sentence and written one year.", "needs_split": true, "split_points": [2], "parts": [
+{"title": "Define a primary source", "summary": "Complete the sentence that begins \"A primary source is...\".", "done_when": "you've finished the sentence with a definition."},
+{"title": "State the Versailles signing year", "summary": "State the year the Treaty of Versailles was signed.", "done_when": "you've written one year."}]},
+{"title": "Calculate gap between two sources", "summary": "A diary was written in 1916 and a newspaper article about the same event in 1930. Work out the gap in years and say what it suggests about reliability, showing your steps.", "done_when": "you've written the gap with working and one point about reliability.", "needs_split": false, "split_points": []},
+{"title": "Calculate the volunteer percentage", "summary": "A letter written in 1914 says 1,500 men volunteered in a town with a population of 12,000. Work out the percentage, showing your steps.", "done_when": "you've written the percentage with every step of working shown.", "needs_split": false, "split_points": []},
+{"title": "Pick source: soldiers' mood", "summary": "Choose whether a government report or a personal diary is the better source for the mood of ordinary soldiers and justify your choice in one sentence.", "done_when": "you've named one source and written one sentence justifying it.", "needs_split": false, "split_points": []},
+{"title": "Explain a newspaper's limitation", "summary": "Complete the sentence that begins \"One limitation of a newspaper is...\".", "done_when": "you've finished the sentence with one limitation.", "needs_split": false, "split_points": []},
+{"title": "Draft the propaganda paragraph", "summary": "Write a short paragraph on why propaganda is still useful to historians.", "done_when": "you've written a short paragraph giving at least one reason.", "needs_split": false, "split_points": []},
+{"title": "Define the term provenance", "summary": "Complete the sentence that begins \"Provenance means...\".", "done_when": "you've finished the sentence with a meaning.", "needs_split": false, "split_points": []}
+]

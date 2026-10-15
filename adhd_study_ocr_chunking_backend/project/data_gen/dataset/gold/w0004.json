@@ -1,0 +1,118 @@
+{
+  "worksheet": "w0004",
+  "subject": "history source analysis",
+  "template": "numbered_dot",
+  "split": "test",
+  "hard_cases": [],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the workshop overview",
+      "content": "This workshop uses a British recruitment poster from 1915 showing a woman at a window watching soldiers march by, with the printed message urging women of the household to encourage their men to enlist. It is worth 10% of the module, is completed in class in 60 minutes and exists to practise the OPCVL method: origin, purpose, content, value and limitations.",
+      "done_when": "you can describe the poster and name the parts of the OPCVL method.",
+      "summary": "In-class workshop, 60 minutes, worth 10% of the module.\n\n- Source: a British recruitment poster from 1915 urging women to encourage their men to enlist.\n- Practise the OPCVL method: origin, purpose, content, value and limitations.",
+      "word_count": 61,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Check answers against the table",
+      "content": "Use the table below to check your answers against before handing in.",
+      "done_when": "you have checked each answer against the table.",
+      "summary": "Before handing in, check your answers against the table below.",
+      "word_count": 12,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Review strong and weak analysis",
+      "content": "Feature Strong analysis Weak analysis Origin Names author, date and audience (Parliamentary Recruiting Committee, 1915, civilian women) States only “a poster from the war” Purpose Explains the aim of persuading women to pressure men to enlist Says the poster “shows what people thought” Limitations Notes that propaganda reveals official aims, not public opinion Says the source is “biased” with no explanation",
+      "done_when": "you have checked every item on the list.",
+      "summary": "Compare your analysis with the table:\n- Origin: name author, date and audience, not just \"a poster from the war\".\n- Purpose: explain the aim of the persuasion.\n- Limitations: say what propaganda does and does not reveal, not just \"biased\".",
+      "word_count": 61,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Name the poster's committee",
+      "content": "Q1 Name the committee that produced the poster.\nModel answer: The Parliamentary Recruiting Committee.",
+      "done_when": "you've written the committee's name and checked it against the model answer.",
+      "summary": "Name the committee that produced the poster, then compare your answer with the model answer.",
+      "word_count": 14,
+      "source_sentences": [
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Explain the poster's purpose",
+      "content": "Q2 In a paragraph of about 120 words, explain the purpose of the poster.\nModel answer: The poster was produced to increase voluntary enlistment during 1915, before conscription began in 1916. It does not address men directly. Instead it targets women, appealing to their sense of duty and implying social shame if their relatives stayed at home. This indirect approach shows that the committee understood family pressure to be a powerful motivator. The poster therefore reveals the intentions of the government and its attitude to gender roles, rather than the real feelings of women, many of whom were either supportive or opposed to the war.",
+      "done_when": "you've written about 120 words and compared them with the model answer.",
+      "summary": "- Write a paragraph of about 120 words explaining the purpose of the poster.\n- Then compare your paragraph with the model answer.",
+      "word_count": 105,
+      "source_sentences": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Assess a limitation of the poster",
+      "content": "Q3 In a paragraph of about 100 words, assess one limitation of the poster as evidence of public opinion.\nModel answer: The poster is propaganda, so it tells us what the authorities wanted people to think, not what they did think. Its message was designed to persuade, which means that evidence of disagreement is excluded. To judge public opinion historians must compare it with sources such as diaries, letters and local newspaper reports, as well as enlistment figures, which show that recruitment varied by region and occupation.",
+      "done_when": "you've written about 100 words and compared them with the model answer.",
+      "summary": "- Write a paragraph of about 100 words assessing one limitation of the poster as evidence of public opinion.\n- Then compare your paragraph with the model answer.",
+      "word_count": 87,
+      "source_sentences": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

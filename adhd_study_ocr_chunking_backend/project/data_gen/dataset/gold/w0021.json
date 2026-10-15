@@ -1,0 +1,148 @@
+{
+  "worksheet": "w0021",
+  "subject": "essay writing",
+  "template": "checklist_bullets",
+  "split": "val",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Read the paragraph structure guidance",
+      "content": "Read the departmental style guide section on paragraph structure; no written response is needed.",
+      "done_when": "you can explain the guidance on paragraphs in your own words.",
+      "summary": "Read the departmental style guide section on paragraph structure; no written response is needed.",
+      "word_count": 14,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Note how articles open arguments",
+      "content": "Read two peer-reviewed articles in your field and note how each introduces its argument.",
+      "done_when": "you've written one note for each of the two articles.",
+      "summary": "Read two peer-reviewed articles in your field and note how each introduces its argument.",
+      "word_count": 14,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Identify topic sentences in draft",
+      "content": "Print your draft chapter and highlight every topic sentence.",
+      "done_when": "every topic sentence on the printed draft is highlighted.",
+      "summary": "Print your draft chapter and highlight every topic sentence.",
+      "word_count": 9,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Collect your references together",
+      "content": "Gather your reference list in one file.",
+      "done_when": "all of your references are saved in one file.",
+      "summary": "Gather your reference list in one file.",
+      "word_count": 7,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Rewrite two weak sentences",
+      "content": "Rewrite this sentence so it is formal and precise: “A lot of studies kinda show that social media is bad for teens.” Rewrite this sentence in the active voice: “It was found by the researchers that attention declined.”",
+      "done_when": "you've written a new version of both sentences.",
+      "summary": "- Rewrite the sentence about studies on social media and teens so it is formal and precise.\n- Rewrite the sentence about the researchers' finding on attention in the active voice.",
+      "word_count": 38,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Diagnose risk: heavy quoting",
+      "content": "Identify what is risky about quoting 200 words from one source in a 2,000-word chapter and say how to fix it.",
+      "done_when": "you've named the risk and written one way to fix it.",
+      "summary": "Identify what is risky about quoting 200 words from one source in a 2,000-word chapter and say how to fix it.",
+      "word_count": 21,
+      "source_sentences": [
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Diagnose flaw: Smith citation",
+      "content": "Identify what is wrong with the citation “Smith says so (2019)” and say how to fix it.",
+      "done_when": "you've named the problem and written how to fix it.",
+      "summary": "Identify what is wrong with the citation \"Smith says so (2019)\" and say how to fix it.",
+      "word_count": 17,
+      "source_sentences": [
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Read your last paragraph aloud",
+      "content": "Read the paragraph you wrote last, aloud, and mark any sentence you stumble over.",
+      "done_when": "you've read the whole paragraph aloud and marked each sentence you stumbled on.",
+      "summary": "Read aloud the paragraph you wrote last and mark any sentence you stumble over.",
+      "word_count": 14,
+      "source_sentences": [
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

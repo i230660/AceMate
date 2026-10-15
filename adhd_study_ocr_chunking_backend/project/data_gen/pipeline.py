@@ -127,6 +127,8 @@ TASK_TYPES = {
     "calculate": "work out a numerical or symbolic answer, showing the steps",
     "short_answer": "a one-line factual answer or definition",
     "overview": "background and logistics with nothing to do but read (only in a brief: deadline, weight, why it exists)",
+    "long_guidelines": "assignment guidelines of 80 words or more in one block: requirements, a deadline, a word limit, a file format, grading and a restriction",
+    "checklist": "a list of things to check before handing in (file format, filename, attachments, deadline)",
     "reference_table": "a table of strong versus weak examples or criteria that the student checks their work against",
 }
 
@@ -314,15 +316,6 @@ def role_example(text: str, answer: str) -> tuple:
     return prompt, json.dumps({"doc_type": doc_type, "roles": roles}), []
 
 
-def _to_label(chunks: List[Chunk]) -> List[Chunk]:
-    """
-    The chunks the model is asked about. A chunk the rules already completed
-    (a brief's overview and final check) never reaches the model, so it is
-    neither labelled nor trained on.
-    """
-    return [c for c in chunks if not c.done_when]
-
-
 def _step_block(chunk: Chunk) -> str:
     """A chunk as the model sees it, without the instructions above it."""
     return build_prompt(split_units(chunk_body(chunk)), chunk.shared_instruction)[len(INSTRUCTIONS):].strip()
@@ -422,7 +415,7 @@ def cmd_label_prompts(args: argparse.Namespace) -> None:
         path = _worksheet_path(spec)
         if not path.exists():
             continue
-        chunks = _to_label(chunk_worksheet(path.read_text(encoding="utf-8"), load_roles_answer(spec)))
+        chunks = chunk_worksheet(path.read_text(encoding="utf-8"), load_roles_answer(spec))
         if not chunks:
             continue
         steps = "\n\n".join(f"STEP {n}\n{_step_block(c)}" for n, c in enumerate(chunks, start=1))
@@ -446,10 +439,11 @@ def load_labels(path: Path) -> List[dict]:
 
 def _answers(label: dict) -> Iterator[str]:
     """The model answers one label stands for: the whole step, then each part."""
-    yield json.dumps({k: label.get(k) for k in ("title", "done_when", "needs_split", "split_points")},
+    yield json.dumps({k: label.get(k) for k in ("title", "summary", "done_when", "needs_split", "split_points")},
                      ensure_ascii=False)
     for part in label.get("parts") or []:
-        yield json.dumps({"title": part.get("title"), "done_when": part.get("done_when"),
+        yield json.dumps({"title": part.get("title"), "summary": part.get("summary"),
+                          "done_when": part.get("done_when"),
                           "needs_split": False, "split_points": []}, ensure_ascii=False)
 
 
@@ -612,7 +606,7 @@ def cmd_assemble(args: argparse.Namespace) -> None:
         if not label_path.exists():
             skipped["chunks not labelled yet"] += 1
             continue
-        chunks = _to_label(chunk_worksheet(text, roles_answer))
+        chunks = chunk_worksheet(text, roles_answer)
         try:
             labels = load_labels(label_path)
         except ValueError as exc:

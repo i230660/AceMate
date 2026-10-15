@@ -1,0 +1,151 @@
+{
+  "worksheet": "w0031",
+  "subject": "databases",
+  "template": "free_text_prompts",
+  "split": "train",
+  "hard_cases": [
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note the sheet rules and reading",
+      "content": "This sheet is worth 5% of the module, is due on Friday 21 November at 17:00 and is completed individually. It exists to check that you can reason about table design before the lab on normalisation. Read chapter 3 of the course text first; no written response is needed.",
+      "done_when": "you can name the deadline, the weighting and what to read first.",
+      "summary": "Key facts:\n\n- This sheet is worth 5% of the module.\n- Due on Friday 21 November at 17:00.\n- Completed individually.\n- It checks that you can reason about table design before the lab on normalisation.\n\nRead chapter 3 of the course text first; no written response is needed.",
+      "word_count": 49,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Define the primary key term",
+      "content": "Complete the sentence: A primary key is...",
+      "done_when": "you've finished the sentence with a definition.",
+      "summary": "Complete the sentence that begins \"A primary key is...\".",
+      "word_count": 7,
+      "source_sentences": [
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Explain the foreign key's purpose",
+      "content": "Complete the sentence: A foreign key is used to...",
+      "done_when": "you've finished the sentence with a purpose.",
+      "summary": "Complete the sentence that begins \"A foreign key is used to...\".",
+      "word_count": 9,
+      "source_sentences": [
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "State what normalisation reduces",
+      "content": "Complete the sentence: Normalisation reduces...",
+      "done_when": "you've finished the sentence.",
+      "summary": "Complete the sentence that begins \"Normalisation reduces...\".",
+      "word_count": 5,
+      "source_sentences": [
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Calculate storage for customer table",
+      "content": "4. A table stores 40,000 customer rows and each row takes 120 bytes. Work out the table size in megabytes (1 MB = 1,000,000 bytes), showing your steps.",
+      "done_when": "you've written the size in megabytes with every step of working shown.",
+      "summary": "A table stores 40,000 customer rows and each row takes 120 bytes. Work out the table size in megabytes (1 MB = 1,000,000 bytes), showing your steps.",
+      "word_count": 28,
+      "source_sentences": [
+        11,
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Write the Karachi customers query",
+      "content": "5. Write the SQL to return all customers in Karachi and explain what the query does.",
+      "done_when": "you've written one query and an explanation of it.",
+      "summary": "Write the SQL to return all customers in Karachi and explain what the query does.",
+      "word_count": 16,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Pick key: Orders table",
+      "content": "6. Choose a primary key for an Orders table and state why in a short paragraph.",
+      "done_when": "you've named one key and written a short paragraph of reasoning.",
+      "summary": "Choose a primary key for an Orders table and state why in a short paragraph.",
+      "word_count": 16,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Rewrite the customer column name",
+      "content": "7. Rewrite the column name “Cust Name 1” and describe the naming convention you used.",
+      "done_when": "you've written a new column name and described your convention.",
+      "summary": "Rewrite the column name \"Cust Name 1\" and describe the naming convention you used.",
+      "word_count": 15,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

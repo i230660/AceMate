@@ -1,0 +1,100 @@
+[
+ {
+  "title": "Read the minimum wage project overview",
+  "summary": "Empirical project, 40% of the module mark.\n\n- Due 14:00 on Thursday 3 December; expected length 3,000 words.\n- Work alone or with one partner; pairs must email the module leader, Dr Lindqvist, both names by the end of week 6, or count as working alone.\n- Use Stata or R, the whole project in one.\n\n- In April 2016 Northmark raised its minimum wage for workers aged 18 to 24 from 7.20 to 8.50 an hour; neighbouring Eastvale did not.\n- Data: teen_emp_panel.dta (module page), a quarterly panel of 212 local districts (104 in Northmark, 108 in Eastvale) from the first quarter of 2012 to the fourth quarter of 2019.\n- Variables: employment rate of 18 to 24 year olds, their average hourly pay, share of jobs in retail and hospitality, unemployment rate of adults over 25.\n- Estimate the effect of the rise on youth employment with a difference-in-differences design and judge how far the result can be trusted; credibility of the identifying assumption matters more than the number of regressions.",
+  "done_when": "you can name the deadline, the weighting and what the project asks you to estimate.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the two background texts",
+  "summary": "Read Card and Krueger (1994) and chapter 5 of Angrist and Pischke, Mostly Harmless Econometrics, before you open the data. There is nothing to hand in for this.",
+  "done_when": "you can explain the main idea of each reading in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Create the summary statistics table",
+  "summary": "Produce a table of summary statistics for the two regions before and after the policy. Include means, standard deviations and the number of district-quarters in each cell.",
+  "done_when": "your table shows means, standard deviations and counts for each region and period.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Estimate the baseline DiD model",
+  "summary": "Estimate the baseline difference-in-differences model with district and quarter fixed effects. Report the coefficient on the interaction term with its standard error.",
+  "done_when": "you've reported the interaction coefficient with its standard error.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Critique the draft specification file",
+  "summary": "Q4: say what is wrong or risky in the draft_spec.do specification and how you would fix each problem.\n\n- Up to 8 of the 30 identification marks.\n- Full marks: at least three distinct problems, each fix carried into your own code.\n- Listing faults without changing your specification earns at most half.",
+  "done_when": "you've listed at least three problems, each with a fix carried into your own code.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot the event-study employment gap",
+  "summary": "Produce an event-study plot of the estimated employment gap between the regions:\n\n- Cover each quarter from eight quarters before the rise to twelve quarters after.\n- Show 95% confidence intervals.\n- Take the quarter before the rise as the reference.",
+  "done_when": "you have a plot covering every quarter in the window with confidence intervals.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run two robustness checks",
+  "summary": "Carry out two robustness checks of your own choosing, such as dropping districts on the regional border or adding region-specific linear trends. Report them in one table alongside the baseline.",
+  "done_when": "you have one table showing the baseline and both checks.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the full paper",
+  "summary": "Write the paper with these sections: introduction, data, empirical strategy, results, robustness and conclusion. Number all tables and figures and place them in the text.",
+  "done_when": "your paper has every section, with numbered tables and figures in the text.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the marking criteria table",
+  "summary": "Marks:\n- Data description 10: correct summary table motivating the comparison\n- Identification 30: parallel trends stated and tested; specific critique of draft_spec.do; clustered standard errors\n- Estimation and results 25: correct baseline model; effect in percentage points and as an elasticity\n- Robustness 15: checks with stated reasons\n- Writing and presentation 15: clear argument, readable tables, word limit\n- Reproducibility 5: code runs from raw data to every table and figure without manual steps\n\n- A pair shares the mark equally.\n- Papers more than 10% over 3,000 words lose 5 marks from the writing criterion.",
+  "done_when": "you can name each criterion and the penalty for going over length.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the checking section",
+  "summary": "This heading opens the Notes section, which is given 10 min.",
+  "done_when": "you know the hand-in notes come next and how long they get.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check files before uploading",
+  "summary": "Allow ten minutes to check your files against this section before you upload.",
+  "done_when": "you have set aside time to check your files before uploading.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare the three hand-in files",
+  "summary": "Hand in three things:\n\n- The paper as a PDF: tables and figures in the text, word count on the title page (references, tables and appendix excluded).\n- A single script named with your student number or numbers (for example 20417733_project.do) that produces every result when run on teen_emp_panel.dta.\n- A cover statement, about 150 words: software and version and, for pairs, who did what; without it, submission is incomplete.",
+  "done_when": "you can name all three things to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit files to Canvas dropbox",
+  "summary": "- Put all three files in the Empirical Project dropbox on the ECON3207 Canvas page.\n- Do not email files to the module leader.\n- Do not upload the dataset.",
+  "done_when": "you can say where the files go and what must not be sent.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note late and extension rules",
+  "summary": "- Late within 48 hours: capped at 40, the pass mark; later: zero.\n- Extensions only from the Department's student support office; last-hour technical problems do not count.\n- No drafts read; bring one table or figure to office hours, Tuesdays 10:00 to 12:00.",
+  "done_when": "you can state the late cap and who grants extensions.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,356 @@
+{
+  "worksheet": "w0039n",
+  "subject": "operating systems",
+  "template": "instruction_inside_table",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the tutorial overview",
+      "content": "Tutorial 6: CPU scheduling\nAbout this tutorial\nTutorials 5 to 8 together make up the 10 per cent participation component of CS 1204, and each sheet is checked for a genuine attempt rather than marked for correctness. This sheet follows lectures 11 and 12 on short-term scheduling. It is here because scheduling questions have appeared on every final paper for the last four years and are usually answered badly, mostly through arithmetic slips in waiting-time calculations. You will need grid paper and a ruler.",
+      "done_when": "you can explain how the sheet counts and what to bring, in your own words.",
+      "summary": "Tutorial 6 on CPU scheduling follows lectures 11 and 12 on short-term scheduling.\n\n- Tutorials 5 to 8 together make up the 10 per cent participation component; each sheet is checked for a genuine attempt, not marked for correctness.\n- Bring grid paper and a ruler.",
+      "word_count": 84,
+      "source_sentences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Review the algorithm names",
+      "content": "The algorithms referred to are first come first served (FCFS), shortest job first (SJF), shortest remaining time first (SRTF), round robin (RR), preemptive priority and the multilevel feedback queue.",
+      "done_when": "you can say what each abbreviation stands for.",
+      "summary": "The algorithms referred to are:\n\n- First come first served (FCFS).\n- Shortest job first (SJF).\n- Shortest remaining time first (SRTF).\n- Round robin (RR).\n- Preemptive priority.\n- The multilevel feedback queue.",
+      "word_count": 29,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Read the workload choice task",
+      "content": "Throughout, assume a context switch costs nothing unless a task says otherwise.\nScheduling tasks\nWorkload Candidate algorithms Your choice One-sentence justification\nFor each workload below, choose ONE of the candidate algorithms and justify the choice in a single sentence.",
+      "done_when": "you can say the assumption and what to write for each workload.",
+      "summary": "Throughout, assume a context switch costs nothing unless a task says otherwise.\n\nScheduling tasks:\n\n- For each workload below, choose ONE of the candidate algorithms.\n- Justify the choice in a single sentence.\n- The table columns are workload, candidate algorithms, your choice and one-sentence justification.",
+      "word_count": 39,
+      "source_sentences": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Choose algorithm: payroll batch run",
+      "content": "CS 1204 Operating Systems\nOvernight payroll run of 400 batch jobs with known run times and no interactive users\nFCFS, SJF, RR",
+      "done_when": "you've named one algorithm and written one sentence justifying it.",
+      "summary": "Workload: an overnight payroll run of 400 batch jobs with known run times and no interactive users. Choose one of FCFS, SJF or RR and justify it in one sentence.",
+      "word_count": 22,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Choose algorithm: student terminals",
+      "content": "CS 1204 Operating Systems\nShared teaching server with 60 students typing commands in terminals\nFCFS, SJF, RR with a 20 ms quantum",
+      "done_when": "you've picked an algorithm for the server and justified it in one sentence.",
+      "summary": "Workload: a shared teaching server with 60 students typing commands in terminals. Choose one of FCFS, SJF or RR with a 20 ms quantum and justify it in one sentence.",
+      "word_count": 22,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Choose algorithm: engine ignition task",
+      "content": "CS 1204 Operating Systems\nEngine control unit in which the ignition task must run every 5 ms\nRR, preemptive priority, FCFS",
+      "done_when": "you've picked an algorithm for the engine unit and justified it in one sentence.",
+      "summary": "Workload: an engine control unit in which the ignition task must run every 5 ms. Choose one of RR, preemptive priority or FCFS and justify it in one sentence.",
+      "word_count": 21,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Choose algorithm: video plus compile",
+      "content": "CS 1204 Operating Systems\nLaptop playing a video while a large compile runs in the background\nMultilevel feedback queue, FCFS, non-preemptive SJF",
+      "done_when": "you've picked an algorithm for the laptop and justified it in one sentence.",
+      "summary": "Workload: a laptop playing a video while a large compile runs in the background. Choose one of multilevel feedback queue, FCFS or non-preemptive SJF and justify it in one sentence.",
+      "word_count": 22,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Choose algorithm: printer queue",
+      "content": "CS 1204 Operating Systems\nPrint spooler feeding a single printer\nFCFS, RR, SRTF",
+      "done_when": "you've picked an algorithm for the spooler and justified it in one sentence.",
+      "summary": "Workload: a print spooler feeding a single printer. Choose one of FCFS, RR or SRTF and justify it in one sentence.",
+      "word_count": 13,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Note process P1 timings",
+      "content": "The remaining tasks use this set of processes, all of which are CPU-bound.\nProcess: P1\nArrival time (ms): 0\nBurst time (ms): 8",
+      "done_when": "you can state P1's arrival and burst times.",
+      "summary": "Process P1 has an arrival time of 0 ms and a burst time of 8 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+      "word_count": 23,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Note process P2 timings",
+      "content": "The remaining tasks use this set of processes, all of which are CPU-bound.\nProcess: P2\nArrival time (ms): 1\nBurst time (ms): 4",
+      "done_when": "you can state P2's arrival and burst times.",
+      "summary": "Process P2 has an arrival time of 1 ms and a burst time of 4 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+      "word_count": 23,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Note process P3 timings",
+      "content": "The remaining tasks use this set of processes, all of which are CPU-bound.\nProcess: P3\nArrival time (ms): 2\nBurst time (ms): 9",
+      "done_when": "you can state P3's arrival and burst times.",
+      "summary": "Process P3 has an arrival time of 2 ms and a burst time of 9 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+      "word_count": 23,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Note process P4 timings",
+      "content": "The remaining tasks use this set of processes, all of which are CPU-bound.\nProcess: P4\nArrival time (ms): 3\nBurst time (ms): 5",
+      "done_when": "you can state P4's arrival and burst times.",
+      "summary": "Process P4 has an arrival time of 3 ms and a burst time of 5 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+      "word_count": 23,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Sketch the FCFS Gantt chart",
+      "content": "Draw the Gantt chart for FCFS.",
+      "done_when": "you've drawn a chart showing every process in order.",
+      "summary": "Draw the Gantt chart for FCFS.",
+      "word_count": 6,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Calculate FCFS waiting times",
+      "content": "Calculate the waiting time of each process.",
+      "done_when": "you've written one waiting time for each process.",
+      "summary": "Calculate the waiting time of each process under FCFS.",
+      "word_count": 7,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Calculate FCFS average turnaround",
+      "content": "Calculate the average turnaround time under FCFS.",
+      "done_when": "you've written the average turnaround time with its units.",
+      "summary": "Calculate the average turnaround time under FCFS.",
+      "word_count": 7,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Draw SRTF chart and average wait",
+      "content": "Draw the Gantt chart for SRTF and calculate the average waiting time.",
+      "done_when": "you've drawn the chart and written the average waiting time.",
+      "summary": "Draw the Gantt chart for SRTF and calculate the average waiting time.",
+      "word_count": 12,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Sketch the round robin chart",
+      "content": "Draw the Gantt chart for round robin with a quantum of 3 ms.",
+      "done_when": "you've drawn a chart showing every time slice.",
+      "summary": "Draw the Gantt chart for round robin with a quantum of 3 ms.",
+      "word_count": 13,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Calculate round robin wait, then submit",
+      "content": "Calculate the average waiting time; the completed sheet goes in the grey box outside room B214 before 10:00 on Thursday 5 November, and charts drawn freehand will not be checked, so use the grid paper and mark every context switch with a vertical line.",
+      "done_when": "you've written the average waiting time and can name the deadline and where to hand in.",
+      "summary": "Calculate the average waiting time for round robin.\n\nHanding in:\n\n- Put the completed sheet in the grey box outside room B214 before 10:00 on Thursday 5 November.\n- Charts drawn freehand will not be checked, so use the grid paper.\n- Mark every context switch with a vertical line.",
+      "word_count": 44,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Explain why SRTF waits less",
+      "content": "Explain in two sentences why SRTF gives a lower average waiting time than FCFS for this set of processes.",
+      "done_when": "you've written two sentences giving the reason.",
+      "summary": "Explain in two sentences why SRTF gives a lower average waiting time than FCFS for this set of processes.",
+      "word_count": 19,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Describe round robin's large-quantum behaviour",
+      "content": "State what happens to round robin as the quantum becomes very large.",
+      "done_when": "you've written what round robin turns into or behaves like.",
+      "summary": "State what happens to round robin as the quantum becomes very large.",
+      "word_count": 12,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "title": "Redo round robin with switch cost",
+      "content": "Repeat the round robin average waiting time calculation assuming each context switch now costs 1 ms.",
+      "done_when": "you've written the new average waiting time with your working.",
+      "summary": "Repeat the round robin average waiting time calculation, assuming each context switch now costs 1 ms.",
+      "word_count": 16,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Choose the teaching server quantum",
+      "content": "Choose the quantum, 1 ms or 10 ms, that you would use on the teaching server in the table and justify it in one sentence.",
+      "done_when": "you've picked one quantum and written one sentence justifying it.",
+      "summary": "Choose the quantum, 1 ms or 10 ms, that you would use on the teaching server in the table, and justify it in one sentence.",
+      "word_count": 25,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

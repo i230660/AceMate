@@ -1,0 +1,107 @@
+[
+ {
+  "title": "Read the essay's purpose",
+  "summary": "Expository essay: it tests whether you can explain, not just compute.\n\n- Carries 10% of the course mark.\n- Marked by your tutorial leader and moderated by Dr Lindqvist.",
+  "done_when": "you can explain why the essay is set and what it is worth.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the essay question",
+  "summary": "Background: students usually meet the Fundamental Theorem of Calculus as a rule for evaluating definite integrals, but mathematicians see it as saying that finding slope and finding area are inverse problems.\n\nAnswer the question: \"Why does the Fundamental Theorem of Calculus deserve the word 'fundamental'?\"\n\n- Explain both parts of the theorem in your own words.\n- Give a convincing account of why the result is surprising.\n- Illustrate it with one worked example of your own choosing.\n- Write for a reader who has finished school mathematics but has not yet taken this course.",
+  "done_when": "you can explain the question and its requirements in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the rubric before week 9",
+  "summary": "- When you reach the rubric, read each row from left to right.\n- In the \"Excellent\" column, underline the phrase you think will be hardest for you to achieve.\n- Bring the underlined copy to your week 9 tutorial.\n- Nothing needs to be written in the table itself.",
+  "done_when": "each row has one phrase underlined and the copy is ready to bring.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the textbook sections",
+  "summary": "Read Chapter 5, Sections 5.3 and 5.4, of the course textbook before you begin. There is nothing to hand in for this reading.",
+  "done_when": "you can explain the main idea of both sections in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the history note",
+  "summary": "Read the two-page historical note on Barrow, Newton and Leibniz posted in the week 7 folder. There is nothing to write.",
+  "done_when": "you can explain the note's main points in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the derivative",
+  "summary": "On the cover sheet, state in one line the definition of the derivative of f at a point a as a limit.",
+  "done_when": "the cover sheet has a one-line limit definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define an antiderivative",
+  "summary": "On the cover sheet, state in one line what it means for F to be an antiderivative of f on an interval.",
+  "done_when": "the cover sheet has a one-line statement of the meaning.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the length limit",
+  "summary": "Write 1,200 to 1,500 words. This excludes equations set on their own line, the reference list and the cover sheet.",
+  "done_when": "you can say the word range and what is excluded.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the source requirements",
+  "summary": "- Use at least three sources.\n- Include the course textbook and at least one source on the history of the theorem.\n- Lecture slides may be cited but do not count towards the three.\n\nCheck that three or more sources are used to support specific claims and that the history is accurate.",
+  "done_when": "you can say how many sources you need and which kinds.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the referencing format",
+  "summary": "Use APA 7th edition, with in-text citations and a reference list.",
+  "done_when": "you can name the style and both things it requires.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose an original example",
+  "summary": "- Your worked example must not be one that appears in the textbook or the lectures.\n- A good choice is an accumulation function such as A(x), the integral from 0 to x of a simple function f(t).\n- For it you can compute A'(x) directly and compare it with f(x).",
+  "done_when": "you've picked an example that is not in the textbook or lectures.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the theorem precisely",
+  "summary": "State both parts of the theorem precisely, including the hypothesis that f is continuous on the closed interval [a, b].",
+  "done_when": "both parts are written with the continuity hypothesis included.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the typesetting rule",
+  "summary": "Typeset all mathematics. Handwritten formulas pasted in as images will not be marked.",
+  "done_when": "you can state how mathematics must be presented.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the submission rules",
+  "summary": "- Deadline: Friday of week 10, 17:00.\n- Upload one PDF to the Essay dropbox on the course site.\n- Late work loses 5 percentage points per calendar day, up to five days; after that the essay receives zero.",
+  "done_when": "you can name the deadline and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the essay before uploading",
+  "summary": "Check before handing in:\n- First paragraph has a one-sentence answer to the essay question.\n- Continuity hypothesis stated each time you state the theorem.\n- Worked example differs from every example in Chapter 5.\n- Every in-text citation matches a reference list entry.\n- Cover sheet shows the word count and your two one-line definitions.\n- One PDF named with your student number followed by _FTC, for example 20417733_FTC.pdf.\n\nMarks: mathematical accuracy 35%, quality of explanation 30%, structure and writing 20%.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

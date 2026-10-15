@@ -1,0 +1,79 @@
+[
+ {
+  "title": "Read the ramp investigation brief",
+  "summary": "Trolley on a ramp investigation, worth 20% of your Mechanics unit grade.\n\n- Report due 3:30 pm on Friday 27 November.\n- Work in pairs; a group of three only if the class has an odd number, decided by Ms Tavener.\n- Collect data in the double lessons on 10 and 17 November in Lab 3; write up in your own time.\n\nTask:\n- Measure the trolley's acceleration at five different ramp heights using a single light gate and a 10 cm interrupt card.\n- Compare each measurement with the theoretical value, g sin(theta), where theta is the ramp's angle to the horizontal.\n- Estimate the size of the resistive force.\n- Data: ramp 1.20 m long, trolley mass 0.80 kg, g = 9.81 metres per second squared.",
+  "done_when": "you can name the deadline and explain what you have to measure.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note what the report contains",
+  "summary": "Report items:\n\n- Labelled apparatus diagram: ramp, light gate, interrupt card, release point.\n- Results table for all five heights: ramp height, sin(theta), three repeat velocity readings, mean velocity, calculated acceleration.\n- Graph of measured acceleration against sin(theta), with best-fit line and gradient.\n- Worked theoretical acceleration for ramp height 0.15 m, every step shown.\n- Estimate of the trolley's resistive force at that height, from theoretical minus measured acceleration.\n- Paragraph of about 150 words on the main sources of uncertainty and which matters most.",
+  "done_when": "you can list every item the report must contain.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the acceleration term",
+  "summary": "- Answer the questions on this sheet.\n- Show them to your teacher before you collect any equipment.\n- Question 1: define acceleration in one line.",
+  "done_when": "you've written a one-line definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the force-motion law",
+  "summary": "Write your answer to the previous question, then for question 2 state Newton's second law.",
+  "done_when": "you've written the law as one sentence or equation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate acceleration from gate speed",
+  "summary": "Write your answer to the previous question. Then for question 3: a trolley starts from rest and passes a light gate 0.90 m down the ramp at 1.4 m/s. Calculate its acceleration, showing each step.",
+  "done_when": "you've written the acceleration with every step of working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate slope weight and resistance",
+  "summary": "Write your working for the previous question. Then for question 4: the ramp in question 3 is 1.20 m long and raised 0.15 m at one end. Calculate the component of the trolley's weight acting down the slope, then the resistive force.",
+  "done_when": "you've written both forces with units and your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose method: push and stopwatch",
+  "summary": "Write your working for the previous question. Then for question 5: a pair start their trolley with a gentle push and time it with a phone stopwatch. Identify two things that are wrong with this method and say how to fix each one.",
+  "done_when": "you've named two faults and written a fix for each.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain what systematic error means",
+  "summary": "Write your answer to the previous question, then for question 6 say what is meant by a systematic error.",
+  "done_when": "you've written one sentence saying what the term means.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your error definition",
+  "summary": "Write your answer in the space provided.",
+  "done_when": "your answer is written in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note reading and extra hand-ins",
+  "summary": "Reading: Chapter 4, sections 4.3 to 4.5.\n\nEach pair also hands in:\n\n- Risk assessment form, signed by both partners before the first practical lesson.\n- One-page lab diary (date, what was done, discarded readings and why); without it the report is capped at 30 out of 40.",
+  "done_when": "you can name the two extra items to hand in and the diary rule.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and criteria",
+  "summary": "- Submit one report per pair as a single PDF, uploaded by either partner to the Mechanics Investigation folder on the school learning platform.\n- Name the file with both surnames, for example Hadley_Osei_Ramp.pdf.\n- Graphs may be hand-drawn on graph paper or made in a spreadsheet; scan hand-drawn graphs flat, not photographed at an angle.\n- Hand in the signed risk assessment form on paper.\n- Late work loses 10% of the available marks per school day; nothing is accepted after Wednesday 2 December.\n- If absent on the due date, your partner submits and you email Ms Tavener to confirm your contribution.\n\nGraded on apparatus and method, results table, graph, calculations (gradient compared with 9.81), and uncertainty and evaluation.",
+  "done_when": "you can name the file format, the late penalty and how to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

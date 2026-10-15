@@ -1,0 +1,111 @@
+[
+ {
+  "title": "Read the coverage lab overview",
+  "summary": "Lab 4 (Week 7 computing session): individual report, 15% of the module mark, due 12:00 noon on Thursday 12 November.\n\n- Estimate by simulation the coverage of three nominal 95% confidence intervals (classical t, bootstrap percentile, bootstrap BCa) for a population mean with skewed data, at three sample sizes.\n- Report it so another statistician could reproduce it exactly.\n- Use R version 4.2 or later (lab workstation or your own laptop) with the boot package from CRAN.\n- Get lab4_starter.R from the module page; complete its empty function coverage_sim().\n- Your student ID number: the last four digits are your random seed.",
+  "done_when": "you can name the deadline, the weighting, the aims and what you need to bring.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the report introduction",
+  "summary": "Write an introduction of 150 to 200 words stating the question the simulation answers and why skewness might cause a nominal 95% interval to undercover.",
+  "done_when": "you've written an introduction within the word range that covers both points.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Describe the simulation methods",
+  "summary": "Write a methods section giving:\n\n- The data-generating distribution.\n- Sample sizes.\n- Number of replications.\n- Number of bootstrap resamples.\n- Software version.\n- Seed.",
+  "done_when": "your methods section states all six details.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Create coverage table and figure",
+  "summary": "- Make one table of the nine estimated coverages with their Monte Carlo standard errors.\n- Make one figure showing coverage against n for the three methods, with a horizontal reference line at 0.95.",
+  "done_when": "you have one table with standard errors and one figure with the reference line.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Make the interval width table",
+  "summary": "Produce one table of mean interval widths.",
+  "done_when": "you have one table showing the mean width of each interval.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the discussion paragraph",
+  "summary": "- Write a discussion paragraph of 250 to 300 words interpreting the results.\n- It must say which differences from 0.95 are larger than simulation noise and which are not.",
+  "done_when": "you've written a paragraph within the word range that sorts the differences into real and noise.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the limitations paragraph",
+  "summary": "Write a limitations paragraph of about 100 words naming at least two things the study did not vary.",
+  "done_when": "you've written about 100 words naming at least two things not varied.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Add the R code appendix",
+  "summary": "Include an appendix containing your complete, commented R code.",
+  "done_when": "your report ends with an appendix holding all your commented code.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare results with example reports",
+  "summary": "Compare your draft results section with the strong examples before writing:\n\n- Coverage figures: exact percentage with n and MC s.e., not \"got 0.9\".\n- Comparison with nominal level: say whether each estimate is within two standard errors of 0.95.\n- Figure: labelled axes, line at 0.95, legend naming all three methods.\n- Explanation: link undercoverage to the lognormal's right skew and short upper limits.\n- Reproducibility: give seed, R version, boot version, R and B.",
+  "done_when": "you have checked your draft results against every row of the examples.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run the coverage simulation",
+  "summary": "Set the seed, code one sample's intervals, run the full simulation, compute standard errors and save the results.",
+  "done_when": "you've run the simulation and saved the results to a checked file.",
+  "needs_split": true,
+  "split_points": [
+   3,
+   7,
+   11,
+   13
+  ],
+  "parts": [
+   {
+    "title": "Set the random seed",
+    "summary": "Open lab4_starter.R and set the seed with set.seed() using the last four digits of your student ID.",
+    "done_when": "the starter script is open and the seed line is written."
+   },
+   {
+    "title": "Code one sample's intervals",
+    "summary": "- Code a sample of n = 20 from a lognormal with meanlog 0, sdlog 1 (true mean exp(0.5), about 1.6487).\n- Compute the 95% t interval for the mean, plus percentile and BCa bootstrap intervals, B = 999.\n- Record for each of the three whether it contains the true mean, and its width.",
+    "done_when": "your code prints, for one sample, whether each interval contains the true mean and its width."
+   },
+   {
+    "title": "Run all samples and sizes",
+    "summary": "- Wrap steps 2 to 4 in coverage_sim() and repeat them for R = 2,000 independent samples. The proportion of intervals containing the true mean is your estimated coverage.\n- Repeat step 5 for n = 50 and n = 200.\n- Expect the full run to take 10 to 15 minutes on a lab machine; test with R = 50 first.",
+    "done_when": "you have an estimated coverage for every method at all three sample sizes."
+   },
+   {
+    "title": "Compute Monte Carlo standard errors",
+    "summary": "For every estimated coverage, compute the Monte Carlo standard error, sqrt(p(1 - p) / R). At p = 0.95 and R = 2,000 this is about 0.005.",
+    "done_when": "every estimated coverage has a standard error beside it."
+   },
+   {
+    "title": "Record results in a CSV",
+    "summary": "Save your nine coverage estimates and nine mean widths to a CSV file before you leave the lab, and have a demonstrator check that the file opens.",
+    "done_when": "the file is saved and a demonstrator has checked that it opens."
+   }
+  ]
+ },
+ {
+  "title": "Note submission rules and bands",
+  "summary": "- Maximum four A4 pages excluding the code appendix, 11 point type, margins of at least 2 cm; tables and figures numbered and captioned.\n- Submit one PDF through the Lab 4 submission link on the module page, named STAT3306_Lab4_ followed by your student ID, for example STAT3306_Lab4_20417733.pdf.\n- Submit your .R script as a second file through the same link.\n- Marking is anonymous: no name anywhere in the document.\n- Late reports lose five percentage points per working day or part of a day, up to five days, then score zero.\n- Extension requests go to the School office, not the lab demonstrators.\n- You may discuss the lab, but code and writing must be your own; identical tables are treated as evidence of copying.\n\nAn excellent report (70 and above):\n- States the simulation design completely.\n- Reports every coverage estimate with its Monte Carlo standard error and uses those errors when drawing conclusions.\n- Explains why the intervals behave as they do, and acknowledges that results for one skewed distribution do not generalise.\n- Has code that runs from a clean session unchanged and reproduces the reported numbers.\n\nAdequate (50 to 69): correct code and tables, but ignores simulation error, omits details such as the seed or the value of B, and explains little.\n\nWeak (below 50): pasted console output, no standard errors, unsupported conclusions, or code that does not run or uses a different design.",
+  "done_when": "you can name the page limit, the two files to submit and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

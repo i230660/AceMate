@@ -1,0 +1,198 @@
+[
+ {
+  "title": "Read the investigation brief",
+  "summary": "Team biodiversity survey report for the school meadow, worth 15% of the Unit 4 grade.\n\n- Due Monday 8 June, 08:45 (start of period 1).\n- One printed report per team, maximum 8 pages, with the raw data sheet stapled to the back.\n- Teams of four.\n- Graded on sampling method, data handling, risk assessment and evaluation.\n- Fieldwork: Tuesday 19 May and Tuesday 26 May, periods 3 and 4.\n- Provided: 0.25 square metre frame quadrats, 30 m tapes, random number tables, a wildflower identification key.\n\n- Compare the two meadow areas: one side mown every three weeks, the other uncut until August.\n- You must carry out random sampling and calculate an index of diversity from your own data.",
+  "done_when": "you can name the deadline, the format and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the sampling plan contents",
+  "summary": "This component needs:\n\n- A labelled sketch map of the meadow showing both sample areas.\n- A written method for placing ten quadrats in each area.\n- The method must use random coordinates, not thrown quadrats.",
+  "done_when": "you can list what the map and the method must include.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the remaining report components",
+  "summary": "Results: the completed raw data sheet and a Simpson's index of diversity for each area, with full working for at least one area.\n\n- Component 3, Risk Assessment: a table of at least four hazards with the precaution for each.\n- Component 4, Evaluation: one page of limitations and improvements, each improvement matched to a named limitation.\n\nStrong submissions:\n\n- Sampling Plan: random-number-table coordinates listed for all twenty quadrats.\n- Results: index to two decimal places, every step visible.\n- Risk Assessment: site-specific hazards (pond margin, nettles).\n- Evaluation: each limitation paired with a realistic change.",
+  "done_when": "you can explain what each component needs in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose thrown quadrats, total species",
+  "summary": "For Q4, identify what is wrong with choosing quadrat positions by throwing the frame over the shoulder and say how to fix it. Then note step 1 of the index method: add up the individuals of each species across all ten quadrats to get n.",
+  "done_when": "you've named the fault with a fix and can state the first step of the method.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find N and divide",
+  "summary": "- Step 2: add all the n values to get N.\n- Step 3: divide each n by N.",
+  "done_when": "you have N and one divided value for each species.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the results component contents",
+  "summary": "The Results component includes:\n\n- A tally of individuals of each species in each quadrat.\n- A totals row for each area.\n- Simpson's index of diversity for the mown area and the uncut area.\n- A bar chart of the five most common species in each area.\n- One sentence comparing the two index values.\n\nNext step of the index method:\n\n- Step 4: square each result.",
+  "done_when": "you can list everything that goes in the results and state step 4.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish the index calculation",
+  "summary": "- Step 5: add the squares together.\n- Step 6: subtract the total from 1.",
+  "done_when": "you've written the final index value from your own figures.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the individual preparation rule",
+  "summary": "Complete these questions individually before the first fieldwork date and bring them with you.",
+  "done_when": "you can say when the questions are due and who completes them.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the mown-sample diversity index",
+  "summary": "For Q1, a mown-area sample contains 12 daisies, 6 dandelions and 2 white clover plants. Calculate Simpson's index of diversity, showing each step.",
+  "done_when": "you've written the index with every step of working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Show your index working",
+  "summary": "Write your working in the space provided.",
+  "done_when": "your working is written out in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the richness term",
+  "summary": "For Q2, define species richness.",
+  "done_when": "you've written a one-sentence definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your richness definition",
+  "summary": "Write your answer in the space provided.",
+  "done_when": "your answer is written in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List two non-living factors",
+  "summary": "For Q3, name two abiotic factors.",
+  "done_when": "you've written two factors.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your two factors",
+  "summary": "Write your answer in the space provided.",
+  "done_when": "your answer is written in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in the next answer",
+  "summary": "Write your answer in the space provided.",
+  "done_when": "your answer is written in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate clover cover percentage",
+  "summary": "For Q5, a quadrat is divided into 25 equal squares and clover fills 9 of them. Calculate the percentage cover of clover.",
+  "done_when": "you've written the percentage with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Show your cover working",
+  "summary": "Write your working in the space provided.",
+  "done_when": "your working is written out in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the quadrat's size",
+  "summary": "For Q6, state the area of one quadrat.",
+  "done_when": "you've written the area with its unit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the quadrat area answer",
+  "summary": "Write your answer in the space provided.",
+  "done_when": "your answer is written in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose hazard: pond margin sampling",
+  "summary": "For Q7, identify one hazard of sampling within two metres of the pond margin and state how you would reduce it.",
+  "done_when": "you've named one hazard and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your hazard answer",
+  "summary": "Write your answer in the space provided.",
+  "done_when": "your answer is written in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw map and add coordinates",
+  "summary": "For Q8, draw the sketch map of your two areas, then write the random coordinates of each quadrat beside it.",
+  "done_when": "you've drawn the map and written the coordinates beside it.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Draw the two-area map",
+    "summary": "For Q8, draw the sketch map of your two areas.",
+    "done_when": "your sketch shows both areas with labels."
+   },
+   {
+    "title": "List the quadrat coordinates",
+    "summary": "Write the random coordinates of each quadrat beside your sketch map.",
+    "done_when": "every quadrat has its coordinates written beside the map."
+   }
+  ]
+ },
+ {
+  "title": "Rewrite sentence and chart species",
+  "summary": "For Q9, rewrite the Before sentence from Section 3 using the data in Q1, then add a bar chart of the three species.",
+  "done_when": "you've rewritten the sentence and drawn the bar chart.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Rewrite the Section 3 example",
+    "summary": "For Q9, rewrite the Before sentence from Section 3 using the data in Q1.",
+    "done_when": "you've written one new sentence that uses the Q1 data."
+   },
+   {
+    "title": "Draw the species bar chart",
+    "summary": "Add a bar chart of the three species.",
+    "done_when": "your chart has one labelled bar for each of the three species."
+   }
+  ]
+ },
+ {
+  "title": "Check the report before submitting",
+  "summary": "Before handing in, check:\n- Front page: all four names and teaching group\n- Sketch map: scale, north arrow\n- Original raw data sheet, not a neat copy\n- Index for both areas, each between 0 and 1\n- n values add up to N\n- Same quadrat size in both areas\n- Every hazard has a precaution\n- Hand the report to Mr Okonkwo-Reyes in person",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

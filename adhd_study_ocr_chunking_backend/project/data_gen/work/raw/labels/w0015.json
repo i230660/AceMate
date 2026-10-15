@@ -1,0 +1,37 @@
+[
+ {
+  "title": "Read the chromatography essay brief",
+  "summary": "Essay: discuss \"Method validation matters more than instrument sensitivity when reporting trace analytes\", with reference to calibration, limits of detection and matrix effects.\n\n- 2,000 words (plus or minus 10%).\n- At least ten sources, including four primary research papers.\n- ACS citation style.\n- The example thesis statement is for reference only; no response needed.",
+  "done_when": "you can state the essay question, the word count and the source rules.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft your introduction paragraph",
+  "summary": "Write a paragraph of 150 words for your introduction that states your position and outlines your three main points.",
+  "done_when": "you've written about 150 words with a position and three points.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the ACS citations",
+  "summary": "Check that every source is cited in ACS style.",
+  "done_when": "every source in your essay has an ACS-style citation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Verify the essay length",
+  "summary": "Confirm your word count is within the limit.",
+  "done_when": "you have compared your word count with the limit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the essay rubric levels",
+  "summary": "Rubric levels for each criterion:\n\n- Argument: takes a clear, defended position; position stated but inconsistent; no position.\n- Technical depth: explains calibration, LOD and matrix effects accurately; covers two of the three; mentions terms without explanation.\n- Evidence: uses primary literature critically; uses reviews only; uses websites.",
+  "done_when": "you can describe what the best level needs for each criterion.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

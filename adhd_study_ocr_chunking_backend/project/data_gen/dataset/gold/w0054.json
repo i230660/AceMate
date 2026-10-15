@@ -1,0 +1,320 @@
+{
+  "worksheet": "w0054",
+  "subject": "statistics",
+  "template": "instruction_inside_table",
+  "split": "train",
+  "hard_cases": [
+    "tempting_non_split",
+    "very_short_tasks"
+  ],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "question",
+      "title": "Note Section 1: choosing averages",
+      "content": "Teacher copy with model answers\nSection 1: Which average?",
+      "done_when": "you know which section you are starting and that answers are included.",
+      "summary": "This is the teacher copy with model answers. Section 1 is titled \"Which average?\".",
+      "word_count": 9,
+      "source_sentences": [
+        1,
+        2
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the averages notes first",
+      "content": "Read the notes below before starting.\nThere is nothing to write for the notes.",
+      "done_when": "you have read the notes and are ready to start.",
+      "summary": "Read the notes that follow before starting. There is nothing to write for the notes.",
+      "word_count": 14,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Study the averages and spread notes",
+      "content": "The mean uses every value, so one extreme value can pull it a long way.\nThe median is the middle value when the data are in order, and is not affected by how extreme the end values are.\nThe mode is the most common value, and is the only average that makes sense for categories or sizes.\nThe range uses only the two end values; the interquartile range uses the middle half of the data.\nData set Values Best average One-sentence reason",
+      "done_when": "you can explain the mean, median, mode and both spread measures in your own words.",
+      "summary": "- Mean: uses every value, so an extreme value pulls it.\n- Median: middle value in order; unaffected by extremes.\n- Mode: most common value; the only average for categories or sizes.\n- Range: the two end values. Interquartile range: the middle half.\n\nFor each data set, give the best average and a one-sentence reason.",
+      "word_count": 82,
+      "source_sentences": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Choose an average per data set",
+      "content": "For each data set below, choose the mean, the median or the mode as the best average and justify the choice in one sentence.",
+      "done_when": "every data set has one average named and one sentence of justification.",
+      "summary": "For each data set that follows, choose the mean, the median or the mode as the best average and justify the choice in one sentence.",
+      "word_count": 24,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Pick average: street house prices",
+      "content": "Statistics: Choosing an Average and Describing Spread\nHouse prices on one street (thousands of pounds)\n185, 190, 192, 198, 205, 950\nMedian, 195\nThe 950 house is an outlier that pulls the mean up to 320, which is more than five of the six houses cost.",
+      "done_when": "you've named one average and written one sentence saying why it fits.",
+      "summary": "Data set: house prices on one street, in thousands of pounds: 185, 190, 192, 198, 205, 950. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+      "word_count": 46,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Pick average: Saturday shoe sizes",
+      "content": "Statistics: Choosing an Average and Describing Spread\nShoe sizes sold by a shop on Saturday\n5, 6, 6, 7, 7, 7, 7, 8, 9\nMode, 7\nThe shop needs to know which size to stock most of, and a mean size such as 6.9 cannot be ordered.",
+      "done_when": "you've named one average and written one sentence saying why it fits.",
+      "summary": "Data set: shoe sizes sold by a shop on Saturday: 5, 6, 6, 7, 7, 7, 7, 8, 9. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+      "word_count": 47,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Pick average: sprint heat times",
+      "content": "Statistics: Choosing an Average and Describing Spread\nTimes in a 100 m heat (seconds)\n12.1, 12.4, 12.4, 12.6, 12.8, 13.0\nMean, 12.55\nThere are no extreme values, so the mean fairly represents all six runners and uses every time.",
+      "done_when": "you've named one average and written one sentence saying why it fits.",
+      "summary": "Data set: times in a 100 m heat, in seconds: 12.1, 12.4, 12.4, 12.6, 12.8, 13.0. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+      "word_count": 39,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Pick average: class pocket money",
+      "content": "Statistics: Choosing an Average and Describing Spread\nWeekly pocket money in a class (pounds)\n0, 5, 5, 8, 10, 10, 12, 60\nMedian, 9\nThe value of 60 is far from the rest and lifts the mean to 13.75, above seven of the eight pupils.",
+      "done_when": "you've named one average and written one sentence saying why it fits.",
+      "summary": "Data set: weekly pocket money in a class, in pounds: 0, 5, 5, 8, 10, 10, 12, 60. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+      "word_count": 45,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Give the shoe-size mode",
+      "content": "State the modal shoe size.\nModel answer: 7.",
+      "done_when": "you've written one shoe size.",
+      "summary": "State the modal shoe size. A model answer follows.",
+      "word_count": 8,
+      "source_sentences": [
+        11,
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Work out the house-price spread",
+      "content": "Find the house-price range.\nModel answer: 950 - 185 = 765, that is 765 thousand pounds.",
+      "done_when": "you've written the range with its units.",
+      "summary": "Find the range of the house prices. A model answer follows.",
+      "word_count": 16,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Compute the pocket money mean",
+      "content": "Calculate the mean pocket money.\nModel answer: (0 + 5 + 5 + 8 + 10 + 10 + 12 + 60) / 8 = 110 / 8 = 13.75 pounds.",
+      "done_when": "you've written the mean in pounds with your working.",
+      "summary": "Calculate the mean of the pocket money data. A model answer follows.",
+      "word_count": 31,
+      "source_sentences": [
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Work out the pocket-money IQR",
+      "content": "Find the pocket-money interquartile range.\nModel answer: Lower half is 0, 5, 5, 8, so Q1 = 5. Upper half is 10, 10, 12, 60, so Q3 = 11. IQR = 11 - 5 = 6 pounds.",
+      "done_when": "you've written both quartiles and the interquartile range.",
+      "summary": "Find the interquartile range of the pocket money data. A model answer follows.",
+      "word_count": 37,
+      "source_sentences": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Choose spread measure: pocket money",
+      "content": "Choose the range or the interquartile range to describe the spread of the pocket money data, and justify your choice in one sentence.\nModel answer: The interquartile range, because the range of 60 is produced almost entirely by one pupil and says nothing about how spread out the other seven are.",
+      "done_when": "you've named one measure and written one sentence justifying it.",
+      "summary": "Choose the range or the interquartile range to describe the spread of the pocket money data, and justify your choice in one sentence. A model answer follows.",
+      "word_count": 51,
+      "source_sentences": [
+        21,
+        22
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Explain the misleading leaflet claim",
+      "content": "An estate agent's leaflet says \"the average house on this street costs 320 thousand pounds\"; explain what is misleading about the claim and say how it should be reworded.\nModel answer: The figure is the mean, inflated by a single 950 house, so it suggests a typical price that five of the six houses are well below; it should say \"the median price is 195 thousand pounds\" or state that one house is excluded.",
+      "done_when": "you've written what is misleading and one reworded claim.",
+      "summary": "An estate agent's leaflet says \"the average house on this street costs 320 thousand pounds\". Explain what is misleading about the claim and say how it should be reworded. A model answer follows.",
+      "word_count": 74,
+      "source_sentences": [
+        23,
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Compare reasons: refers to data",
+      "content": "Compare each one-sentence reason you wrote in the table with the examples below, and improve any that match the weak column.\nFeature: Refers to the data\nStrong justification: Names the value or pattern that matters, for example \"the 950 is an outlier\"\nWeak justification: Could apply to any data set, for example \"it is the most accurate\"",
+      "done_when": "you've checked every reason against this feature and improved any weak ones.",
+      "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: refers to the data.\n- Strong: names the value or pattern that matters, for example \"the 950 is an outlier\".\n- Weak: could apply to any data set, for example \"it is the most accurate\".",
+      "word_count": 57,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Compare reasons: effect on mean",
+      "content": "Compare each one-sentence reason you wrote in the table with the examples below, and improve any that match the weak column.\nFeature: Names the effect\nStrong justification: Says what the outlier does to the mean, with the figure\nWeak justification: Says only \"the mean is wrong\"",
+      "done_when": "you've checked every reason against this feature and improved any weak ones.",
+      "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: names the effect.\n- Strong: says what the outlier does to the mean, with the figure.\n- Weak: says only \"the mean is wrong\".",
+      "word_count": 46,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Compare reasons: purpose of average",
+      "content": "Compare each one-sentence reason you wrote in the table with the examples below, and improve any that match the weak column.\nFeature: Fits the purpose\nStrong justification: Links the average to what it will be used for, such as ordering stock\nWeak justification: Ignores who needs the number",
+      "done_when": "you've checked every reason against this feature and improved any weak ones.",
+      "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: fits the purpose.\n- Strong: links the average to what it will be used for, such as ordering stock.\n- Weak: ignores who needs the number.",
+      "word_count": 48,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Compare reasons: statistical vocabulary",
+      "content": "Compare each one-sentence reason you wrote in the table with the examples below, and improve any that match the weak column.\nFeature: Uses correct terms\nStrong justification: Uses outlier, skewed, typical value\nWeak justification: Uses \"average\" without saying which one",
+      "done_when": "you've checked every reason against this feature and improved any weak ones.",
+      "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: uses correct terms.\n- Strong: uses outlier, skewed, typical value.\n- Weak: uses \"average\" without saying which one.",
+      "word_count": 40,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Improve the pupil's weak reason",
+      "content": "A pupil wrote \"I chose the mean for house prices because the mean is always best\"; say what is wrong with this reason and how to improve it.\nModel answer: It does not look at the data, where one house costs nearly five times the others; a better reason picks the median and points to the 950 outlier and its effect on the mean.",
+      "done_when": "you've written what is wrong and one way to improve the reason.",
+      "summary": "A pupil wrote \"I chose the mean for house prices because the mean is always best\". Say what is wrong with this reason and how to improve it. A model answer follows.",
+      "word_count": 64,
+      "source_sentences": [
+        27,
+        28
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

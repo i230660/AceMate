@@ -2,22 +2,24 @@
 The narrow model task: polish ONE chunk that the rules have already cut.
 
 The rule-based chunker does all segmentation. A small self-hosted model is
-then asked, one chunk at a time, for the three things rules cannot write:
+then asked, one chunk at a time, for the four things rules cannot write:
 
     title         short, verb-first, specific to this chunk
+    summary       a shorter restatement that keeps every requirement
     done_when     the one-line finish condition
     needs_split / split_points
                   whether the chunk asks for two outputs, and where to cut
 
-The model never rewrites the task text. It sees the chunk as numbered units
-and answers with unit numbers, so a split only ever re-groups text the rules
-produced.
+The model never replaces the task text: the summary is stored beside it
+(`Chunk.summary`), and `content` stays what the rules produced. It sees the
+chunk as numbered units and answers with unit numbers, so a split only ever
+re-groups text the rules produced.
 
 Nothing in this module runs a model. `refine_chunks` takes a `generate`
 function (prompt in, raw text out), so the same code serves the few-shot
 baseline, a fine-tuned model, and the tests. The model's answer is parsed
 strictly; any chunk whose answer is malformed or breaks a chunk rule keeps
-its rule-based result.
+its rule-based title and text, with a generic "Done when" line.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ from app.chunking.validator import (
     MAX_TITLE_WORDS,
     MIN_DONE_WHEN_WORDS,
     is_too_short,
+    summary_reasons,
     title_reasons,
 )
 from app.chunking.worksheet import Draft, base_minutes
@@ -47,11 +50,12 @@ REFINEMENT_SCHEMA = {
     "type": "object",
     "properties": {
         "title": {"type": "string"},
+        "summary": {"type": "string"},
         "done_when": {"type": "string"},
         "needs_split": {"type": "boolean"},
         "split_points": {"type": "array", "items": {"type": "integer"}},
     },
-    "required": ["title", "done_when", "needs_split", "split_points"],
+    "required": ["title", "summary", "done_when", "needs_split", "split_points"],
     "additionalProperties": False,
 }
 
@@ -65,13 +69,25 @@ object with exactly these keys:
 
 "title": at most {MAX_TITLE_WORDS} words, starting with an action verb, for \
 example "Rewrite the survey question" or "Pick method: course sections case". \
-Name what is specific to this step, so it differs from the other steps of the \
-worksheet. Do not copy a phrase from the text and do not end with "...".
+It must be a short title in plain text (no Markdown), not a sentence copied \
+from the step. Name what is specific to this step, so it differs from the \
+other steps of the worksheet. Do not copy a phrase from the text and do not \
+end with "...".
+
+"summary": what the step says, shorter. A short step is restated in one \
+sentence. A long step, such as assignment guidelines, is cut down to a few \
+sentences or "- " bullets, one requirement per bullet, with a blank line \
+between separate topics. Keep every requirement, deliverable, deadline, word \
+limit, file format, grading rule, restriction and submission detail, and \
+keep separate requirements separate. Keep it an instruction to the student: \
+do not invent details and do not answer the task.
 
 "done_when": one short line that completes the sentence "Done when: ...", \
 saying what the student will have produced, for example "you've written one \
 sentence naming the method and why". Describe the form of the finished work, \
-never its content: do not give the answer or any part of it.
+never its content: do not give the answer or any part of it. A step that is \
+only something to read gets one the student can check, for example "you can \
+explain the main idea in your own words".
 
 "needs_split": true if the step asks for two or more separate outputs, \
 otherwise false. Choosing something and giving its reason is one output. \
@@ -113,6 +129,7 @@ OnError = Callable[[Chunk, RefinementError], None]
 @dataclass
 class Refinement:
     title: str
+    summary: str
     done_when: str
     needs_split: bool
     split_points: List[int]
@@ -235,7 +252,7 @@ def parse_refinement(raw: str, unit_count: int) -> Refinement:
     Parse the model's raw answer, or raise RefinementError.
 
     Strict on purpose: the whole answer must be one JSON object with exactly
-    the four keys and the right types. Text around the JSON, a code fence, a
+    the five keys and the right types. Text around the JSON, a code fence, a
     missing or extra key, or 0/1 for a boolean are all rejected, so a model
     that drifts from the format is measured as failing rather than quietly
     repaired.
@@ -251,11 +268,13 @@ def parse_refinement(raw: str, unit_count: int) -> Refinement:
     if set(data) != expected:
         raise RefinementError(f"keys must be exactly {sorted(expected)}, got {sorted(data)}")
 
-    title, done_when = data["title"], data["done_when"]
+    title, summary, done_when = data["title"], data["summary"], data["done_when"]
     needs_split, split_points = data["needs_split"], data["split_points"]
 
     if not isinstance(title, str) or not title.strip():
         raise RefinementError("title must be a non-empty string")
+    if not isinstance(summary, str):
+        raise RefinementError("summary must be a string")
     if not isinstance(done_when, str):
         raise RefinementError("done_when must be a string")
     if not isinstance(needs_split, bool):
@@ -275,6 +294,7 @@ def parse_refinement(raw: str, unit_count: int) -> Refinement:
 
     return Refinement(
         title=title.strip(),
+        summary=summary.strip(),
         done_when=done_when,
         needs_split=needs_split,
         split_points=split_points,
@@ -297,12 +317,21 @@ def _ask(
         # The title of a chunk about to be split is never used.
         return refinement
 
-    reasons = title_reasons(refinement.title, body)
+    reasons = title_reasons(refinement.title, body) + summary_reasons(refinement.summary, chunk.content)
     if refinement.title.lower() in {t.lower() for t in used_titles}:
         reasons.append("duplicate_title")
     if reasons:
-        raise RefinementError(f"title breaks the rules: {', '.join(reasons)}", reasons)
+        raise RefinementError(f"answer breaks the rules: {', '.join(reasons)}", reasons)
     return refinement
+
+
+def _fallback_done_when(chunk: Chunk) -> str:
+    """Provide a useful completion condition when the model answer is unusable."""
+    if chunk.type in {"task", "question"}:
+        return "you have completed the required work and checked it"
+    if chunk.type in {"concept", "definition", "example"}:
+        return "you can explain the main idea in your own words"
+    return "you have reviewed this section and identified its key points"
 
 
 def _split_parts(units: Sequence[Unit], split_points: Sequence[int]) -> List[List[Unit]]:
@@ -317,8 +346,8 @@ def _refine_one(
     chunk: Chunk, generate: Generate, used_titles: List[str], on_error: Optional[OnError]
 ) -> List[Chunk]:
     """
-    The chunk(s) that replace `chunk`: itself with a model title and
-    "Done when", or its parts if the model split it. Raises RefinementError
+    The chunk(s) that replace `chunk`: itself with a model title, summary
+    and "Done when", or its parts if the model split it. Raises RefinementError
     when the model's answer for the chunk cannot be used.
     """
     body = chunk_body(chunk)
@@ -327,7 +356,9 @@ def _refine_one(
 
     if not refinement.needs_split:
         used_titles.append(refinement.title)
-        return [replace(chunk, title=refinement.title, done_when=refinement.done_when)]
+        return [
+            replace(chunk, title=refinement.title, summary=refinement.summary, done_when=refinement.done_when)
+        ]
 
     is_task = chunk.type in {"task", "question"}
     pieces: List[Chunk] = []
@@ -338,6 +369,7 @@ def _refine_one(
             chunk,
             title=generate_title(text),
             done_when="",
+            summary="",
             content=content,
             word_count=len(content.split()),
             # ponytail: a part is timed on its own, so a section's stated
@@ -345,16 +377,19 @@ def _refine_one(
             # here if that starts to matter.
             estimated_minutes=float(base_minutes(Draft(content=content, type=chunk.type, is_task=is_task))),
         )
-        # Each part is now a single step, so it gets its own title and
-        # "Done when". A part the model cannot title keeps the rule title.
+        # Each part is now a single step, so it gets its own title, summary
+        # and "Done when". A part the model cannot title keeps the rule title.
         try:
             polished = _ask(generate, part, text, piece, used_titles)
             if not polished.needs_split:
-                piece = replace(piece, title=polished.title, done_when=polished.done_when)
+                piece = replace(
+                    piece, title=polished.title, summary=polished.summary, done_when=polished.done_when
+                )
                 used_titles.append(polished.title)
         except RefinementError as exc:
             if on_error:
                 on_error(piece, exc)
+            piece = replace(piece, done_when=piece.done_when or _fallback_done_when(piece))
         pieces.append(piece)
     return pieces
 
@@ -365,26 +400,28 @@ def refine_chunks(
     """
     Run the model over each chunk in turn and return the refined list.
 
-    A chunk whose model answer is malformed or breaks a rule is kept exactly
-    as the rules produced it. Ids are renumbered after any splits, and
+    Every chunk is sent, including the ones the rules already gave a "Done
+    when" (a brief's overview and final check), because those need a summary
+    too. A chunk whose model answer is malformed or breaks a rule keeps its
+    rule-based title and text and gets a generic "Done when", so no step is
+    ever shown without one. Ids are renumbered after any splits, and
     `depends_on` follows the chunks it pointed at. `on_error`, if given, is
     told about every refused answer, which is how an evaluation counts them.
     """
     used_titles: List[str] = []
     groups: List[List[Chunk]] = []
     for chunk in chunks:
-        if chunk.done_when:
-            # Already complete (a brief's overview and final check are titled
-            # by the rules); its title is still one the model must not reuse.
-            used_titles.append(chunk.title)
-            groups.append([chunk])
-            continue
         try:
             groups.append(_refine_one(chunk, generate, used_titles, on_error))
         except RefinementError as exc:
             if on_error:
                 on_error(chunk, exc)
-            groups.append([chunk])
+            groups.append([
+                replace(
+                    chunk,
+                    done_when=chunk.done_when or _fallback_done_when(chunk),
+                )
+            ])
 
     new_id: Dict[int, int] = {}
     next_id = 1
@@ -405,7 +442,7 @@ def refine_chunks(
     return refined
 
 
-def make_generate(model, tokenizer, max_new_tokens: int = 400) -> Generate:
+def make_generate(model, tokenizer, max_new_tokens: int = 700) -> Generate:
     """
     Wrap a loaded Hugging Face model as a `generate` function. Used by the
     serving code and the training notebook, so the model is always prompted

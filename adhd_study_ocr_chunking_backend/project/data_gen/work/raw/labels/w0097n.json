@@ -1,0 +1,170 @@
+[
+ {
+  "title": "Read the tuning deliverable overview",
+  "summary": "Team Deliverable 2: physical design and tuning report for the RideLoop schema, worth 25% of the course grade.\n\n- Due Friday 20 November 2026, 23:59; late work loses 10% of the available marks per day, for up to 3 days.\n- One PDF report of at most 12 pages, plus one .sql script.\n- Teams of 3 or 4, as registered in Week 6.\n- Graded on correctness of measurements, quality of justification and reproducibility.\n- Runs four weeks (Weeks 7 to 10).\n- Measure a real workload on PostgreSQL 16 for RideLoop (about 48 million trip records), decide where indexes pay for themselves and prove the gain with numbers.",
+  "done_when": "you can name the deadline, what to hand in and what the deliverable asks you to prove.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build query table, select queries",
+  "summary": "Build the table of the most expensive queries, then take the slowest ones forward for tuning.",
+  "done_when": "you have the query table and your slowest queries picked out.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Build the expensive-queries table",
+    "summary": "- Produce a table of the ten most expensive queries, with execution count and mean latency for each.\n- The figures must come from pg_stat_statements on the course server, not from estimates.",
+    "done_when": "your table lists ten queries, each with a count and a mean latency from the server."
+   },
+   {
+    "title": "Select the slowest queries",
+    "summary": "Take the three slowest queries from your Workload Profile.",
+    "done_when": "you have three queries picked out for tuning."
+   }
+  ]
+ },
+ {
+  "title": "Identify scans and note predicates",
+  "summary": "Mark the large sequential scans in each plan, then record the predicate details for each one.",
+  "done_when": "every large scan is marked and has its predicate details written down.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Identify the large sequential scans",
+    "summary": "Read each plan and mark every sequential scan on a table of more than 1 million rows.",
+    "done_when": "every plan has been read and each qualifying scan is marked."
+   },
+   {
+    "title": "Record predicate columns and selectivity",
+    "summary": "For each marked scan, write down the predicate columns and their selectivity.",
+    "done_when": "each marked scan has its columns and selectivity written beside it."
+   }
+  ]
+ },
+ {
+  "title": "Propose the candidate indexes",
+  "summary": "- Propose a candidate index, putting equality columns before range columns.\n- Hand in a list of proposed indexes, with the CREATE INDEX statement for each.",
+  "done_when": "each proposed index is listed with its statement and its columns in the required order.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Estimate the candidate index size",
+  "summary": "Estimate its size using the method in section 3.\n\n- Follow the worked example: entries per page, leaf pages, size, then levels.\n- The example: 32-byte entries, 8,192-byte page at 90% fill, 230 entries per page, about 1.6 GB, 4 levels deep.",
+  "done_when": "you've written a size estimate for your index with each stage of the method shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Justify cost and re-measure",
+  "summary": "Defend any large index in a sentence, then create the index and measure again.",
+  "done_when": "large indexes are defended and the measurement has been repeated.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Justify each large index",
+    "summary": "For any index estimated above 500 MB, write one sentence defending its cost.",
+    "done_when": "every index over the size threshold has one sentence defending it."
+   },
+   {
+    "title": "Create the index and re-measure",
+    "summary": "Create the index on the course server and repeat the measurement.",
+    "done_when": "the index exists on the server and you have a new measurement."
+   }
+  ]
+ },
+ {
+  "title": "Decide whether the index stays",
+  "summary": "Keep the index only if median latency falls by at least 30%.",
+  "done_when": "you've compared the two medians and decided to keep or drop the index.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write up each storage estimate",
+  "summary": "Give a storage estimate for each index, with the working shown.",
+  "done_when": "every index has a storage estimate with its working written out.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record before-and-after EXPLAIN output",
+  "summary": "- Include EXPLAIN (ANALYZE, BUFFERS) output for each tuned query, before and after your changes.\n- Each measurement must be the median of five runs with a warm cache.",
+  "done_when": "each tuned query has before and after output based on the required number of runs.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List risks and read standards",
+  "summary": "List the schema risks with fixes, then read what separates strong from weak submissions.",
+  "done_when": "your risk list is written and you have read the comparison table.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "List the schema risks",
+    "summary": "Write a list of at least three things that are wrong or risky in the supplied schema, each with a fix or a way to reduce the risk.",
+    "done_when": "your list has the required number of risks, each paired with a fix or mitigation."
+   },
+   {
+    "title": "Compare strong and weak submissions",
+    "summary": "Strong submissions, by component:\n\n- Workload Profile: queries ranked by total time, capture method stated (not guessed).\n- Index Proposal: each index tied to a named query, with size and write cost estimated.\n- Before and After Measurements: medians of five runs, buffer counts, regressions admitted.\n- Risk Review: specific risks, each with a tested fix.",
+    "done_when": "you can explain what makes each component strong in your own words."
+   }
+  ]
+ },
+ {
+  "title": "Check each index proposal's contents",
+  "summary": "For each index, the proposal must include:\n\n- The query or queries from the Workload Profile that it serves.\n- The column order and the reason for that order.\n- The estimated number of leaf pages and the total size.\n- The expected cost to INSERT performance on the affected table.\n- A statement of whether the index allows an index-only scan.",
+  "done_when": "you have checked every item on the list for each index.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the before example",
+  "summary": "Before: the query SELECT * FROM trip WHERE rider_id = 90417 AND started_at >= '2026-01-01' runs a sequential scan over all 48,000,000 rows, with a median time of 6.4 s.",
+  "done_when": "you can explain in your own words why this query is slow.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the after example",
+  "summary": "After: with CREATE INDEX trip_rider_start ON trip (rider_id, started_at) the plan becomes an index scan, with a median time of 3 ms.",
+  "done_when": "you can explain in your own words what the index changed.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the station index size",
+  "summary": "Carry out the same size calculation for an index on trip (station_id), where each entry is about 24 bytes, and show every step in your report.",
+  "done_when": "your report shows the size of this index with every step of working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the report before uploading",
+  "summary": "Self-check:\n\n- Does every index name a query it serves?\n- Is every size estimate accompanied by its working?\n- Have you reported at least one index you tried and rejected?\n- Does the script drop and recreate its indexes so that it can be run twice?",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the report and script",
+  "summary": "Hand in:\n\n- The report PDF named COMP4107_D2_teamNN.pdf.\n- The script named COMP4107_D2_teamNN.sql, which must run without error on a fresh copy of the schema.\n- A contribution statement signed by every team member.\n- Both files uploaded to the Deliverable 2 dropbox by one team member only.",
+  "done_when": "you can name every item to hand in and who uploads it.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,117 @@
+{
+  "worksheet": "w0007",
+  "subject": "biology",
+  "template": "free_text_prompts",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Correct the onion cell conclusion",
+      "content": "A student placed red onion cells in distilled water and wrote: “The cells shrank because water left by osmosis.” Identify what is wrong with this conclusion and say how to correct it.",
+      "done_when": "you've named the mistake and written a corrected conclusion.",
+      "summary": "A student placed red onion cells in distilled water and wrote: “The cells shrank because water left by osmosis.” Identify what is wrong with this conclusion and say how to correct it.",
+      "word_count": 32,
+      "source_sentences": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Diagnose the potato cylinder design",
+      "content": "A student ran a potato cylinder experiment using cylinders of different lengths and measured only the final mass. Identify what is risky about this design and say how to reduce the risk.",
+      "done_when": "you've named the risk and written one way to reduce it.",
+      "summary": "A student ran a potato cylinder experiment using cylinders of different lengths and measured only the final mass. Identify what is risky about this design and say how to reduce the risk.",
+      "word_count": 32,
+      "source_sentences": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Complete the water potential sentence",
+      "content": "Complete the sentence: A solution with a lower water potential than the cell is called...",
+      "done_when": "you've finished the sentence with one term.",
+      "summary": "Complete the sentence that begins “A solution with a lower water potential than the cell is called...”.",
+      "word_count": 15,
+      "source_sentences": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Explain bursting red blood cells",
+      "content": "4. Write a paragraph of about 120 words explaining why red blood cells burst when placed in pure water but plant cells do not.",
+      "done_when": "you've written about 120 words covering both kinds of cell.",
+      "summary": "Write a paragraph of about 120 words explaining why red blood cells burst when placed in pure water but plant cells do not.",
+      "word_count": 24,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Complete the active transport sentence",
+      "content": "5. Complete the sentence: Active transport differs from facilitated diffusion because it...",
+      "done_when": "you've finished the sentence with one difference.",
+      "summary": "Complete the sentence that begins “Active transport differs from facilitated diffusion because it...”.",
+      "word_count": 12,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Describe the sucrose fair test",
+      "content": "6. Write a paragraph of 80 to 100 words describing how you would set up a fair test to find the isotonic concentration of sucrose for potato tissue.",
+      "done_when": "you've written 80 to 100 words describing your set-up.",
+      "summary": "Write a paragraph of 80 to 100 words describing how you would set up a fair test to find the isotonic concentration of sucrose for potato tissue.",
+      "word_count": 28,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

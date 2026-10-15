@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Read the lab report aims",
+  "summary": "Writing Lab 3: diagnosing and rebuilding a paragraph.\n\n- Aim: separate a paragraph into claim, evidence and analysis, name what is wrong with each part, and rebuild it to first-year essay standard.\n- The follow-up report counts for 10 per cent of the module.\n- It feeds into Essay 1, where paragraph structure carries a quarter of the marks.",
+  "done_when": "you can explain the aims of the lab and how the report counts, in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the aim section",
+  "summary": "Aim: write one or two sentences in your own words.",
+  "done_when": "you've written one or two sentences stating the aim.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the method section",
+  "summary": "Method: say what you did at each step, in the past tense, in no more than 100 words.",
+  "done_when": "you've written no more than 100 words in the past tense covering each step.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare the results section",
+  "summary": "Section (c), Results: include the annotated sample paragraph and your three weaknesses with their fixes.",
+  "done_when": "the section has the annotated paragraph and three weaknesses, each with a fix.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Add the rewrite section",
+  "summary": "Section (d), Rewrite: give the original paragraph followed by your version, with its word count.",
+  "done_when": "the section shows the original, your version and a word count.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the reflection paragraph",
+  "summary": "Section e), Reflection: write one paragraph of about 100 words on one change you will now make to your own Essay 1 introduction.",
+  "done_when": "you've written about 100 words on one change to your introduction.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Swap rewrites and note feedback",
+  "summary": "Swap rewrites with your partner and record one specific comment they make.",
+  "done_when": "you've written down one specific comment from your partner.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note format, deadline and grading",
+  "summary": "- Use 12-point type, double line spacing and 2.5 cm margins.\n- Header: student number, not name.\n- Length: 600 to 800 words, excluding the two paragraphs in section (d).\n- Submit one PDF through the Lab 3 link on the module site by 17:00, Friday 6 November 2026.\n- Late reports lose 10 marks per day and are not accepted after 72 hours.\n\nAn excellent report:\n- Identifies weaknesses precisely (terms such as hedging, unity and anecdotal evidence), with fixes someone else could carry out.\n- Rewrites with a narrowed claim, properly cited evidence and at least one sentence of real analysis.\n- Reflects on a particular sentence in your own draft.\n\nWeaker reports describe weaknesses loosely or list only surface errors, barely change the original, or reflect only in general terms.",
+  "done_when": "you can name the deadline, what to hand in and what an excellent report does.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

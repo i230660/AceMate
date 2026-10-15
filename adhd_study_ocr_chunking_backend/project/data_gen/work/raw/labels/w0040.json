@@ -1,0 +1,142 @@
+[
+ {
+  "title": "Note the lab checklist topic",
+  "summary": "This is the week 9 lab checklist, covering performance, profiling and concurrency.",
+  "done_when": "you can say what this lab is about.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the lab arrangements",
+  "summary": "- Formative lab: no marks, nothing submitted.\n- Prepares you for Question 3 of the January exam: diagnosing a slow or unsafe program.\n- Room 2.14, Tuesday 14:00 to 16:00, with demonstrators throughout.\n- Lab machines have Python 3.12; the starter file sensor_log.py is in the week 9 folder.",
+  "done_when": "you can say where and when the lab runs and where the starter file is.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read profiling docs and slides",
+  "summary": "Read sections 1 to 3 of the cProfile documentation and the lecture 17 slides on the global interpreter lock.",
+  "done_when": "you have read both the documentation sections and the slides.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read through the starter file",
+  "summary": "Read the starter file sensor_log.py from top to bottom without running it.",
+  "done_when": "you have read the whole file and not run it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare the Python environment",
+  "summary": "Prepare a virtual environment and install line_profiler and pytest into it.",
+  "done_when": "both packages are installed in your virtual environment.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare the synthetic readings file",
+  "summary": "Use the generator script provided to prepare a CSV of 20,000 synthetic sensor readings, and note the random seed you used.",
+  "done_when": "you have the CSV and the seed written down.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate duplicate search comparisons",
+  "summary": "The function find_duplicates compares every pair of the n = 20,000 records exactly once. Work out the number of comparisons, n(n - 1)/2, and estimate the run time at 50 nanoseconds per comparison, showing each step.",
+  "done_when": "you've written the number of comparisons and a run time, with each step shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate binary search worst case",
+  "summary": "Work out the worst-case number of comparisons for a binary search over 1,000,000 sorted readings, showing how you obtain it.",
+  "done_when": "you've written the number of comparisons and how you got it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Estimate float list memory",
+  "summary": "A list of 20,000 Python floats stores an 8-byte pointer per element, and each float object occupies 24 bytes. Work out the approximate memory used in kilobytes and compare it with an array of 8-byte doubles.",
+  "done_when": "you've written the memory in kilobytes and a comparison with the array.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Estimate the set speed-up",
+  "summary": "Rewriting find_duplicates to use a set makes it O(n). Estimate the speed-up factor for n = 20,000, stating the assumption you make about the cost of one set lookup.",
+  "done_when": "you've written a speed-up factor and the assumption behind it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note where the lines come from",
+  "summary": "Each of the following lines appears in sensor_log.py.",
+  "done_when": "you know which file the lines are from.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose four risky code lines",
+  "summary": "For each line, say what is wrong or risky and how you would fix or reduce it:\n\n- 9. def add_reading(value, log=[]):\n- 10. if 0.1 + 0.2 == 0.3:\n- 11. except: pass\n- 12. threshold = eval(input(\"Threshold: \"))",
+  "done_when": "you've written a problem and a fix for each of the four lines.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose two threading cases",
+  "summary": "For each threading case, say what is wrong or risky and how you would fix or reduce it.",
+  "done_when": "you've written a problem and a fix for both cases.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Diagnose the unlocked counter",
+    "summary": "Item 13: counter += 1 is executed in eight threads with no lock. Say what is wrong or risky and how you would fix or reduce it.",
+    "done_when": "you've named the risk and written one way to fix it."
+   },
+   {
+    "title": "Diagnose the threaded checksum loop",
+    "summary": "Item 14: Four threading.Thread workers are started to speed up a pure-Python checksum loop. Say what is wrong or risky and how you would fix or reduce it.",
+    "done_when": "you've said what is wrong with the workers and how to fix it."
+   }
+  ]
+ },
+ {
+  "title": "Record the slowest three functions",
+  "summary": "Profile the original program with cProfile and record the three functions with the highest cumulative time.",
+  "done_when": "you've written down three function names from the profile.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write a test and paragraph",
+  "summary": "Write a pytest test for add_reading, then a short paragraph on multiprocessing and threading.",
+  "done_when": "you've written the test and the paragraph.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Write the add_reading test",
+    "summary": "Write a pytest test that fails on the original add_reading and passes on your corrected version.",
+    "done_when": "your test fails on the original and passes on your corrected version."
+   },
+   {
+    "title": "Draft the multiprocessing paragraph",
+    "summary": "- Write a short paragraph, about 100 words.\n- Explain why multiprocessing helps item 14 but threading does not.",
+    "done_when": "you've written about 100 words giving the reason."
+   }
+  ]
+ },
+ {
+  "title": "Note the exam sheet allowance",
+  "summary": "Keep your notes: the exam allows one handwritten A4 sheet.",
+  "done_when": "your notes are stored where you can find them for the exam.",
+  "needs_split": false,
+  "split_points": []
+ }
+]
