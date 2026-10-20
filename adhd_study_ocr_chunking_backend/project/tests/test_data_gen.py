@@ -1,7 +1,4 @@
-"""
-Tests for the offline dataset tooling in data_gen/ (not shipped), plus the
-guard on the project's hard rule: no code here calls a hosted model API.
-"""
+# Tests for the offline data tooling, plus the guard that no code calls a hosted model API
 
 from __future__ import annotations
 

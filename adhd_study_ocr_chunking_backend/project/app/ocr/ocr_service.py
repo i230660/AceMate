@@ -1,27 +1,4 @@
-"""
-OCR service built on PaddleOCR's PP-OCRv5 pipeline.
-
-Conceptually:
-    image -> OCR -> detected regions (text + confidence + box) -> ordered text
-
-This module is deliberately self-contained and reusable independently of the
-chunking system: it only knows about images and text regions, nothing about
-chunks or embeddings.
-
-Notes on the API used
-----------------------
-PaddleOCR's modern (3.x) Python API exposes a single `PaddleOCR` pipeline
-object with a `.predict(...)` method (the older `.ocr(img, cls=True)` call
-is deprecated). `.predict()` returns a list of dict-like results per image,
-each containing (among other things):
-    - "rec_texts":  list[str]           recognized text per region
-    - "rec_scores": list[float]         confidence per region
-    - "rec_polys" / "rec_boxes": the detected quadrilateral / box per region
-
-By default PaddleOCR 3.x already ships PP-OCRv5 as its detection+recognition
-models; we pass the model names explicitly so the pipeline is unambiguous
-about which generation of models it is using, per the project spec.
-"""
+# OCR with PaddleOCR PP-OCRv5: image in, ordered text regions out
 
 from __future__ import annotations
 
@@ -34,17 +11,9 @@ from app.models.schemas import OCRResult, TextRegion
 ImageInput = Union[str, "Path", "np.ndarray"]  # noqa: F821 (np only needed for typing)
 
 
+# Build the PaddleOCR engine once, on first use
 @lru_cache(maxsize=1)
 def _get_engine():
-    """
-    Lazily construct and cache the PaddleOCR pipeline.
-
-    Lazy + cached because loading PP-OCRv5's detection/recognition/
-    orientation models is relatively expensive (multi-second) and should
-    only happen once per process, and only when OCR is actually used (so
-    importing this module doesn't require paddleocr to be installed for
-    code paths, like tests, that don't touch OCR).
-    """
     from paddleocr import PaddleOCR
 
     return PaddleOCR(
@@ -57,21 +26,12 @@ def _get_engine():
     )
 
 
+# Sort regions top-to-bottom, then left-to-right within a line
 def _order_regions(regions: List[TextRegion]) -> List[TextRegion]:
-    """
-    Sort detected regions into a reasonable reading order: top-to-bottom,
-    then left-to-right within lines that sit roughly at the same height.
-
-    PaddleOCR's own detection order is usually close to reading order
-    already, but worksheets with multi-column layouts or slightly rotated
-    scans can come back out of order, so we re-sort defensively using the
-    boxes' coordinates.
-    """
     if not regions:
         return regions
 
-    # Group into rows using a tolerance based on the median region height,
-    # then sort each row left-to-right.
+    # Group regions into rows by height, then sort each row left to right
     heights = [r.height for r in regions if r.height > 0]
     row_tolerance = (sorted(heights)[len(heights) // 2] * 0.6) if heights else 10.0
     row_tolerance = max(row_tolerance, 5.0)
@@ -92,8 +52,8 @@ def _order_regions(regions: List[TextRegion]) -> List[TextRegion]:
     return ordered
 
 
+# Turn PaddleOCR's raw output into TextRegion objects
 def _parse_predict_result(raw_result) -> List[TextRegion]:
-    """Turn PaddleOCR's raw `.predict()` output into a list of TextRegion."""
     regions: List[TextRegion] = []
 
     for page in raw_result:
@@ -120,22 +80,8 @@ def _parse_predict_result(raw_result) -> List[TextRegion]:
     return regions
 
 
+# Run OCR on an image path or array and return regions plus joined text
 def run_ocr(image: ImageInput) -> OCRResult:
-    """
-    Run OCR on an image file path (str/Path) or an in-memory numpy array.
-
-    Returns
-    -------
-    OCRResult with each detected region (text, confidence, box) plus the
-    regions joined into reading-order text (`raw_text`), ready to be handed
-    to the text-cleaning module.
-
-    Raises
-    ------
-    FileNotFoundError: if `image` is a path that does not exist.
-    ValueError: if OCR could not be run on the given input (e.g. an empty
-        or corrupt image).
-    """
     if isinstance(image, (str, Path)):
         path = Path(image)
         if not path.exists():

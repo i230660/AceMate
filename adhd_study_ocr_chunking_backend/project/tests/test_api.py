@@ -15,8 +15,7 @@ client = TestClient(app)
 
 
 def _fake_embed(sentences):
-    # Simple deterministic stand-in so /process doesn't need to download
-    # the real MiniLM model during tests.
+    # Fake embeddings so tests don't download MiniLM
     vectors = np.zeros((len(sentences), 8), dtype=np.float32)
     for i in range(len(sentences)):
         vectors[i, i % 8] = 1.0

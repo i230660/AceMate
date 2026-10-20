@@ -1,22 +1,4 @@
-"""
-OFFLINE DATASET GENERATION - NOT PART OF THE SHIPPED SYSTEM.
-
-Builds the training/evaluation dataset for the chunk-refinement model. This
-script only reads and writes local files. It never calls a model: the two
-steps that need a "teacher" LLM are done by you, by running the prompt files
-it writes through any LLM (hosted or local) and saving the answers.
-
-    python -m data_gen.pipeline plan            write the plan + worksheet prompts
-        -> you: run work/prompts/worksheets/*.txt, save each answer as
-                work/raw/worksheets/<same name>
-    python -m data_gen.pipeline noise           add noisy copies of some worksheets
-    python -m data_gen.pipeline label-prompts   chunk the worksheets, write label prompts
-        -> you: run work/prompts/labels/*.txt, save each answer as
-                work/raw/labels/<id>.json
-    python -m data_gen.pipeline assemble        validate, split, write dataset/
-
-Run from the project directory. See data_gen/README.md for the full spec.
-"""
+# OFFLINE DATASET GENERATION - NOT PART OF THE SHIPPED SYSTEM. Builds the training data from local files only; never calls a model API
 
 from __future__ import annotations
 
@@ -60,8 +42,7 @@ SUBJECTS = [
     "economics", "history source analysis", "psychology",
 ]
 
-# Briefs come in many layouts on purpose: the section-role model has to judge
-# sections by what they say, not by one course's headings.
+# Brief layouts vary so the role model judges sections by content, not headings
 BRIEF_TEMPLATES = {
     "brief_prose_deadline": (
         "An assignment brief with no metadata block: the deadline, weighting and team size are stated in "
@@ -147,14 +128,14 @@ LEVELS = ["upper secondary school", "first-year university", "final-year univers
 HARD_CASE_RATE = 0.6  # hard cases are deliberately over-represented
 WORKED_RATE = 0.15    # share of worksheets that arrive with the answers filled in
 
-# Held out by subject AND by layout, so nothing the model is tested on shares
-# a subject or a layout with what it was trained on.
+# Test and validation hold out whole subjects and layouts
 TEST_SUBJECTS = {"economics", "history source analysis"}
 TEST_TEMPLATES = {"lettered_parts", "brief_lab_report"}
 VAL_SUBJECTS = {"psychology"}
 VAL_TEMPLATES = {"checklist_bullets", "brief_essay_rubric"}
 
 
+# Which split (train/val/test) a subject and layout belong to
 def split_for(subject: str, template: str) -> str:
     if subject in TEST_SUBJECTS or template in TEST_TEMPLATES:
         return "test"
@@ -163,8 +144,8 @@ def split_for(subject: str, template: str) -> str:
     return "train"
 
 
+# One spec per document, cycling through every subject and layout
 def make_plan(count: int, seed: int) -> List[dict]:
-    """One spec per worksheet, cycling through every subject x layout pair."""
     rng = random.Random(seed)
     combos = [(s, t) for s in SUBJECTS for t in TEMPLATES]
     rng.shuffle(combos)
@@ -191,6 +172,7 @@ def make_plan(count: int, seed: int) -> List[dict]:
 
 # --- Files ------------------------------------------------------------------------
 
+# Read the saved plan
 def _read_plan(required: bool = True) -> List[dict]:
     path = WORK / "plan.jsonl"
     if not path.exists():
@@ -200,11 +182,13 @@ def _read_plan(required: bool = True) -> List[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+# Write rows as JSON lines
 def _write_jsonl(path: Path, rows: List[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
 
 
+# Fill a prompt template's {{placeholders}}
 def _render(template_name: str, values: Dict[str, str]) -> str:
     text = (HERE / "templates" / template_name).read_text(encoding="utf-8")
     for key, value in values.items():
@@ -212,10 +196,12 @@ def _render(template_name: str, values: Dict[str, str]) -> str:
     return text
 
 
+# Where a document's text is saved
 def _worksheet_path(spec: dict) -> Path:
     return WORK / "raw" / "worksheets" / f"{spec['id']}.txt"
 
 
+# Load the hand-written seed examples
 def load_seeds() -> List[dict]:
     lines = (HERE / "seeds.jsonl").read_text(encoding="utf-8").splitlines()
     return [json.loads(line) for line in lines if line.strip()]
@@ -223,11 +209,8 @@ def load_seeds() -> List[dict]:
 
 # --- Seeds ------------------------------------------------------------------------
 
+# Stop if a seed example breaks the rules it is meant to teach
 def check_seeds(seeds: List[dict]) -> None:
-    """
-    Fail loudly if a hand-written seed breaks the rules the dataset is held
-    to. Seeds are the few-shot examples, so a bad one teaches the teacher.
-    """
     titles = Counter()
     for number, seed in enumerate(seeds, start=1):
         where = f"seed {number} ({seed['answer']['title']!r})"
@@ -258,10 +241,11 @@ def check_seeds(seeds: List[dict]) -> None:
 
 # --- Chunking ---------------------------------------------------------------------
 
+# Dry runs only: skip MiniLM so splits come from the rules alone
 def _use_stub_embeddings() -> None:
-    """Dry runs only: skip loading MiniLM, so splits come from the rules alone."""
     import numpy as np
 
+    # Fake embeddings: every sentence the same
     def identical(sentences):
         vectors = np.zeros((len(sentences), 4), dtype=np.float32)
         vectors[:, 0] = 1.0
@@ -270,20 +254,18 @@ def _use_stub_embeddings() -> None:
     chunker.embed_sentences = identical
 
 
+# Chunk a document exactly as the shipped system does before the model
 def chunk_worksheet(text: str, roles_answer: Optional[str] = None) -> List[Chunk]:
-    """
-    Exactly what the shipped system does to a document before the chunk
-    model. With a labelled role answer, the document is cut the way the
-    system cuts it when the role model gives that answer.
-    """
     role_model = (lambda prompt: roles_answer) if roles_answer else None
     return chunker.generate_chunks(clean_text(text), role_model=role_model).chunks
 
 
+# Where a document's role label is saved
 def _roles_path(spec: dict) -> Path:
     return WORK / "raw" / "roles" / f"{spec['id']}.json"
 
 
+# Remove a code fence around a saved answer
 def _strip_fence(text: str) -> str:
     text = text.strip()
     if text.startswith("```"):
@@ -291,18 +273,14 @@ def _strip_fence(text: str) -> str:
     return text.strip()
 
 
+# A document's saved role label, if any
 def load_roles_answer(spec: dict) -> Optional[str]:
-    """The teacher's role answer for a document, if it has been saved."""
     path = _roles_path(spec)
     return _strip_fence(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+# Turn a role label into a training row, or rejection reasons
 def role_example(text: str, answer: str) -> tuple:
-    """
-    (prompt, canonical answer, reasons) for one document's role label. The
-    answer must pass the shipped role parser, and a brief must have at least
-    one deliverable.
-    """
     cleaned = clean_text(text)
     front, sections = brief.sections(cleaned)
     count = len(labelled(sections))
@@ -316,13 +294,14 @@ def role_example(text: str, answer: str) -> tuple:
     return prompt, json.dumps({"doc_type": doc_type, "roles": roles}), []
 
 
+# A chunk as the model sees it, without the instructions
 def _step_block(chunk: Chunk) -> str:
-    """A chunk as the model sees it, without the instructions above it."""
     return build_prompt(split_units(chunk_body(chunk)), chunk.shared_instruction)[len(INSTRUCTIONS):].strip()
 
 
 # --- Commands ---------------------------------------------------------------------
 
+# Command: plan the documents and write their generation prompts
 def cmd_plan(args: argparse.Namespace) -> None:
     plan = make_plan(args.count, args.seed)
     _write_jsonl(WORK / "plan.jsonl", plan)
@@ -354,6 +333,7 @@ def cmd_plan(args: argparse.Namespace) -> None:
     print(f"Run each prompt through your LLM and save the answer as {WORK / 'raw' / 'worksheets'}/<same name>")
 
 
+# Command: make noisy copies of some documents
 def cmd_noise(args: argparse.Namespace) -> None:
     plan = _read_plan()
     have = {spec["id"] for spec in plan}
@@ -376,6 +356,7 @@ def cmd_noise(args: argparse.Namespace) -> None:
     print(f"{added} noisy worksheets added")
 
 
+# Command: write the section-role labelling prompts
 def cmd_role_prompts(args: argparse.Namespace) -> None:
     out = WORK / "prompts" / "roles"
     out.mkdir(parents=True, exist_ok=True)
@@ -397,6 +378,7 @@ def cmd_role_prompts(args: argparse.Namespace) -> None:
     print("Then run label-prompts: documents are cut using these role labels.")
 
 
+# Command: write the chunk labelling prompts
 def cmd_label_prompts(args: argparse.Namespace) -> None:
     seeds = load_seeds()
     check_seeds(seeds)
@@ -426,8 +408,8 @@ def cmd_label_prompts(args: argparse.Namespace) -> None:
     print(f"Run each prompt through your LLM and save the answer as {WORK / 'raw' / 'labels'}/<id>.json")
 
 
+# Read a saved label file (a JSON array, maybe in a code fence)
 def load_labels(path: Path) -> List[dict]:
-    """A teacher answer file: a JSON array, optionally inside a code fence."""
     text = path.read_text(encoding="utf-8").strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
@@ -437,8 +419,8 @@ def load_labels(path: Path) -> List[dict]:
     return labels
 
 
+# The model answers one label stands for: the step, then each part
 def _answers(label: dict) -> Iterator[str]:
-    """The model answers one label stands for: the whole step, then each part."""
     yield json.dumps({k: label.get(k) for k in ("title", "summary", "done_when", "needs_split", "split_points")},
                      ensure_ascii=False)
     for part in label.get("parts") or []:
@@ -447,16 +429,8 @@ def _answers(label: dict) -> Iterator[str]:
                           "needs_split": False, "split_points": []}, ensure_ascii=False)
 
 
+# Run labels through the shipped refinement code, so only valid ones are kept
 def label_worksheet(chunks: List[Chunk], labels: List[dict]) -> tuple[List[Chunk], List[dict]]:
-    """
-    Apply teacher labels to rule chunks through the shipped refinement code,
-    so a label is only ever accepted in the form the real system would
-    accept from the model.
-
-    Returns the gold chunk list and, per source chunk, the (prompt, answer)
-    pairs it produced and whether every chunk it turned into passes the
-    validator.
-    """
     gold: List[Chunk] = []
     sources: List[dict] = []
     for chunk, label in zip(chunks, labels):
@@ -464,6 +438,7 @@ def label_worksheet(chunks: List[Chunk], labels: List[dict]) -> tuple[List[Chunk
         pairs: List[tuple] = []
         refused: List[str] = []
 
+        # Hand back the label's answers in order, as if from a model
         def generate(prompt: str) -> str:
             answer = queue.pop(0) if queue else ""
             pairs.append((prompt, answer))
@@ -478,9 +453,7 @@ def label_worksheet(chunks: List[Chunk], labels: List[dict]) -> tuple[List[Chunk
     for source in sources:
         start, end = source.pop("span")
         failed = [r for r in report.chunks[start:end] if not r.passed]
-        # A refused label leaves the rule-made chunk in place, whose own
-        # failings (no "Done when", a truncated title) say nothing about the
-        # label. Report why the label was refused instead.
+        # For a refused label, report why it was refused
         refused = source.pop("refused")
         source["reasons"] = sorted(set(refused) or {reason for r in failed for reason in r.reasons})
     return gold, sources
@@ -488,16 +461,13 @@ def label_worksheet(chunks: List[Chunk], labels: List[dict]) -> tuple[List[Chunk
 
 # --- Directly written examples -----------------------------------------------------
 
+# Opening words of each unit a split starts at
 def _split_before(units, points: List[int]) -> List[str]:
-    """The opening words of each unit a split starts at."""
     return [" ".join(units[p - 1].text.split()[:5]) for p in points]
 
 
+# Turn split anchors (opening words) into unit numbers
 def _anchor_points(units, anchors: List[str]) -> Optional[List[int]]:
-    """
-    Turn "split_before" anchors (the opening words of each new part) into
-    unit numbers, or None if an anchor is not where a unit begins.
-    """
     points = []
     for anchor in anchors:
         wanted = " ".join(str(anchor).lower().split())
@@ -511,8 +481,8 @@ def _anchor_points(units, anchors: List[str]) -> Optional[List[int]]:
     return points if points == sorted(set(points)) else None
 
 
+# Every directly written example, or None for unreadable lines
 def read_examples() -> Iterator[tuple]:
-    """(id, example or None) for every line of work/raw/examples/*.jsonl."""
     for path in sorted((WORK / "raw" / "examples").glob("*.jsonl")):
         lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         for number, line in enumerate(lines, start=1):
@@ -526,13 +496,8 @@ def read_examples() -> Iterator[tuple]:
             yield f"{path.stem}-{number:03d}", example if isinstance(example, dict) else None
 
 
+# Training rows and rejection reasons for one directly written example
 def label_example(example: dict) -> tuple:
-    """
-    (prompt, answer) pairs and rejection reasons for one directly written
-    example. The body must be something the rule chunker would hand the
-    model as a single chunk; a body the rules would cut up never reaches the
-    model in the real system, so it is not training data for it.
-    """
     chunks = chunk_worksheet(str(example.get("body") or ""))
     if len(chunks) != 1:
         return [], ["rules_would_split" if chunks else "empty"]
@@ -552,6 +517,7 @@ def label_example(example: dict) -> tuple:
     return sources[0]["pairs"], sources[0]["reasons"]
 
 
+# Command: write the prompts for directly written examples
 def cmd_example_prompts(args: argparse.Namespace) -> None:
     seeds = load_seeds()
     check_seeds(seeds)
@@ -576,6 +542,7 @@ def cmd_example_prompts(args: argparse.Namespace) -> None:
     print(f"Save each answer as a .jsonl file in {WORK / 'raw' / 'examples'}, then run: assemble")
 
 
+# Command: build train/val/test files from every saved label
 def cmd_assemble(args: argparse.Namespace) -> None:
     check_seeds(load_seeds())
 
@@ -699,11 +666,8 @@ BATCH_KINDS = {
 _ANSWER_MARK = re.compile(r"^\s*=====\s*(\S+?)\s*=====\s*$", re.MULTILINE)
 
 
+# Command: bundle waiting prompts into fewer, larger files
 def cmd_batch(args: argparse.Namespace) -> None:
-    """
-    Bundle the prompts still waiting for an answer into files of several
-    prompts each, so one paste into a chat window covers a whole batch.
-    """
     prompts, answers, extension, default_size = BATCH_KINDS[args.kind]
     size = args.size or default_size
     waiting = [
@@ -733,8 +697,8 @@ def cmd_batch(args: argparse.Namespace) -> None:
     print(f"Then run: unbatch {args.kind}")
 
 
+# Command: split batch replies back into one file per prompt
 def cmd_unbatch(args: argparse.Namespace) -> None:
-    """Split saved batch replies back into one answer file per prompt."""
     prompts, answers, extension, _ = BATCH_KINDS[args.kind]
     expected = {path.stem for path in (WORK / "prompts" / prompts).glob("*.txt")}
     target = WORK / "raw" / answers
@@ -758,6 +722,7 @@ def cmd_unbatch(args: argparse.Namespace) -> None:
               f"{', '.join(missing[:8])}{' ...' if len(missing) > 8 else ''}")
 
 
+# Command-line entry point
 def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stub-embeddings", action="store_true",

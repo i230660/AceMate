@@ -1,22 +1,4 @@
-"""
-OFFLINE EVALUATION - NOT PART OF THE SHIPPED SYSTEM.
-
-Compares the rule-only chunker with a model-assisted system on two sets:
-the simulated test set (data_gen/dataset/test.jsonl) and your real
-worksheets (evaluation/real_test/). Only reads and writes local files; the
-model itself runs in the Colab notebook, on open weights, with no API.
-
-    python -m evaluation.run prepare
-        -> writes evaluation/work/bundle.zip
-        -> you: open baseline_runner.ipynb in Colab, upload bundle.zip, run
-                all cells, save the downloaded file as
-                evaluation/work/responses_baseline.jsonl
-    python -m evaluation.run report --name baseline
-        -> prints the comparison, writes report_baseline.json and
-           review_baseline.md into evaluation/work/
-
-Run from the project directory. See evaluation/README.md.
-"""
+# OFFLINE EVALUATION - NOT PART OF THE SHIPPED SYSTEM. prepare: build bundle.zip for Colab; report: score saved answers against the rules-only system
 
 from __future__ import annotations
 
@@ -40,13 +22,13 @@ REAL = HERE / "real_test"
 TEST_SET = PROJECT / "data_gen" / "dataset" / "test.jsonl"
 SEEDS = PROJECT / "data_gen" / "seeds.jsonl"
 
-# Which seed examples go in the prompt (line numbers in seeds.jsonl, from 1):
-# eight of the fourteen, covering every task type, two of them splits.
+# Seed examples used in the few-shot prompt (line numbers in seeds.jsonl)
 FEW_SHOT_SEEDS = [1, 2, 3, 5, 7, 8, 9, 12]
 
 _IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".bmp", ".tiff", ".webp"}
 
 
+# The few-shot examples block
 def few_shot_examples() -> str:
     seeds = [json.loads(line) for line in SEEDS.read_text(encoding="utf-8").splitlines() if line.strip()]
     blocks = []
@@ -57,6 +39,7 @@ def few_shot_examples() -> str:
     return "\n\n".join(blocks)
 
 
+# Read one real document, cleaned
 def _read_real(path: Path) -> str:
     if path.suffix.lower() in _IMAGE_SUFFIXES:
         from app.ocr.ocr_service import run_ocr  # heavy; only when a photo is present
@@ -65,13 +48,12 @@ def _read_real(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+# Everything the systems are tested on, as plain data
 def build_inputs(real_dir: Path = None) -> dict:
-    """Everything a system is evaluated on, as plain data."""
     simulated = []
     if TEST_SET.exists():
         rows = [json.loads(line) for line in TEST_SET.read_text(encoding="utf-8").splitlines() if line.strip()]
-        # Rows ending ".0" are whole steps; the others are the gold parts of a
-        # split, which the evaluation reaches by splitting, not as inputs.
+        # Rows ending ".0" are whole steps; the rest are gold parts of splits
         simulated = [r for r in rows if r.get("task", "refine") == "refine" and r["id"].endswith(".0")]
         roles = [r for r in rows if r.get("task") == "roles"]
     else:
@@ -82,14 +64,14 @@ def build_inputs(real_dir: Path = None) -> dict:
     real_dir.mkdir(parents=True, exist_ok=True)
     for path in sorted(p for p in real_dir.iterdir() if p.suffix.lower() in _IMAGE_SUFFIXES | {".txt"}):
         cleaned = clean_text(_read_real(path))
-        # The worksheet path needs the embedding model, so it is run here; the
-        # brief path is run at scoring time, from whatever roles are decided.
+        # Worksheet chunks need MiniLM, so they are computed here
         worksheet = chunker.worksheet_chunks(cleaned).chunks
         real.append({"id": path.name, "cleaned": cleaned, "worksheet_chunks": [asdict(c) for c in worksheet]})
 
     return {"examples": few_shot_examples(), "simulated": simulated, "real": real, "roles": roles}
 
 
+# Command: build eval_input.json and bundle.zip
 def cmd_prepare(args: argparse.Namespace) -> None:
     inputs = build_inputs(Path(args.real_dir) if args.real_dir else None)
     WORK.mkdir(parents=True, exist_ok=True)
@@ -125,10 +107,12 @@ _ROWS = [
 ]
 
 
+# Format a score for the table
 def _cell(value: Optional[float]) -> str:
     return "   n/a" if value is None else f"{value:6.1%}"
 
 
+# Side-by-side table of rules vs model scores
 def comparison_table(rules: dict, model: Optional[dict], name: str) -> str:
     columns = [("rules", rules)] + ([(name, model)] if model else [])
     header = f"{'':38}" + "".join(f"{label + ' sim':>14}{label + ' real':>14}" for label, _ in columns)
@@ -153,6 +137,7 @@ def comparison_table(rules: dict, model: Optional[dict], name: str) -> str:
     return "\n".join(lines)
 
 
+# Markdown sheet of sample outputs for manual review
 def review_sheet(result: dict, name: str, limit: int) -> str:
     lines = [f"# Review: {name}", "",
              "Score each title and Done when: 2 = good, 1 = usable, 0 = wrong or misleading.", ""]
@@ -172,6 +157,7 @@ def review_sheet(result: dict, name: str, limit: int) -> str:
     return "\n".join(lines)
 
 
+# Command: score saved answers and write the report
 def cmd_report(args: argparse.Namespace) -> None:
     input_path = WORK / "eval_input.json"
     if not input_path.exists():
@@ -188,6 +174,7 @@ def cmd_report(args: argparse.Namespace) -> None:
         cache = load_cache(responses)
         missing: List[str] = []
 
+        # Model stand-in that replays saved answers
         def generate(prompt: str) -> str:
             if prompt not in cache:
                 missing.append(prompt)
@@ -219,10 +206,11 @@ def cmd_report(args: argparse.Namespace) -> None:
         print(f"\nReview sheet for manual scoring: {WORK / f'review_{args.name}.md'}")
 
 
+# Dry runs only: skip MiniLM
 def _use_stub_embeddings() -> None:
-    """Dry runs only: chunk real worksheets without loading MiniLM."""
     import numpy as np
 
+    # Fake embeddings: every sentence the same
     def identical(sentences):
         vectors = np.zeros((len(sentences), 4), dtype=np.float32)
         vectors[:, 0] = 1.0
@@ -231,6 +219,7 @@ def _use_stub_embeddings() -> None:
     chunker.embed_sentences = identical
 
 
+# Command-line entry point
 def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stub-embeddings", action="store_true",

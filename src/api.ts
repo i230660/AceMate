@@ -2,11 +2,10 @@ import { Platform } from 'react-native';
 import { File } from 'expo-file-system';
 import type { Upload } from './state';
 
-// Backend address, e.g. https://<user>-<space>.hf.space (set in .env or on the command line)
+// Backend URL (EXPO_PUBLIC_API_URL in .env)
 const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '');
 
-// One study chunk returned by the backend
-// (done_when is empty when the backend served rule-based chunks only)
+// One study chunk from the backend (done_when is empty when no model ran)
 export type Chunk = {
   id: number; type: string; title: string; content: string; estimated_minutes: number; done_when?: string;
   // summary: the model's shorter version of content (content stays the original text)

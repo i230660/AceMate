@@ -3,13 +3,9 @@ import { colors } from './theme';
 
 // A white-noise sound option
 export type Sound = { id: string; name: string; sub: string; icon: any; tint: string };
-// An uploaded file or pasted note
-// (a photo keeps its file uri, pasted notes keep their full text)
+// An uploaded photo (uri) or pasted note (text)
 export type Upload = { name: string; kind: 'Photo' | 'PDF' | 'Paste Text'; due?: string; uri?: string; text?: string };
-// One step of the focus journey (content is the chunk's full text from the backend,
-// doneWhen what the student will have finished, when the backend provides it)
-// summary: shorter version shown first, with content behind "See full text"
-// external: done away from the app, so no timer; example: shown behind "See example"
+// One journey step: content is the full text, summary the short version, external means no timer
 export type Level = {
   n: number; title: string; minutes: number; content?: string; doneWhen?: string;
   summary?: string; external?: boolean; example?: string;
@@ -46,7 +42,10 @@ type App = {
   levels: Level[];
   startJourney: (levels: Level[]) => void;
   bumpMinutes: (index: number, by: number) => void;
-  completed: number; completeLevel: () => void; resetJourney: () => void;
+  // completeLevel only counts the current level, so finishing an earlier one twice can't skip ahead
+  completed: number; completeLevel: (index: number) => void; resetJourney: () => void;
+  // seconds left on a level the student left with "save progress" (by level index)
+  saved: Record<number, number>; saveProgress: (index: number, secondsLeft: number | null) => void;
   // Break It Down uploads
   items: Upload[];
   addItem: (i: Upload) => void;
@@ -65,6 +64,7 @@ export function AppState({ children }: { children: React.ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [favourites, setFavourites] = useState<string[]>([]);
   const [completed, setCompleted] = useState(0);
+  const [saved, setSaved] = useState<Record<number, number>>({});
   const [levels, setLevels] = useState(LEVELS);
   const [items, setItems] = useState<App['items']>([]);
 
@@ -79,15 +79,21 @@ export function AppState({ children }: { children: React.ReactNode }) {
     favourite: (id) => setFavourites((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id])),
     levels,
     // new homework: replace the levels, restart progress and clear the upload list
-    startJourney: (ls) => { setLevels(ls); setCompleted(0); setItems([]); },
+    startJourney: (ls) => { setLevels(ls); setCompleted(0); setSaved({}); setItems([]); },
     bumpMinutes: (index, by) => setLevels((ls) => ls.map((l, i) => (i === index ? { ...l, minutes: Math.max(1, l.minutes + by) } : l))),
     completed,
-    completeLevel: () => setCompleted((c) => Math.min(levels.length, c + 1)),
-    resetJourney: () => setCompleted(0),
+    completeLevel: (index) => {
+      setCompleted((c) => (index === c ? Math.min(levels.length, c + 1) : c));
+      setSaved(({ [index]: _, ...rest }) => rest);
+    },
+    resetJourney: () => { setCompleted(0); setSaved({}); },
+    saved,
+    saveProgress: (index, secondsLeft) => setSaved(({ [index]: _, ...rest }) => (
+      secondsLeft === null ? rest : { ...rest, [index]: secondsLeft })),
     items,
     addItem: (i) => setItems((xs) => [...xs, i]),
     setDue: (index, due) => setItems((xs) => xs.map((x, i) => (i === index ? { ...x, due } : x))),
-  }), [name, interests, sound, playing, favourites, completed, items, levels]);
+  }), [name, interests, sound, playing, favourites, completed, saved, items, levels]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

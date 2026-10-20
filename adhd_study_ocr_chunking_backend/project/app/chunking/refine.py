@@ -1,26 +1,4 @@
-"""
-The narrow model task: polish ONE chunk that the rules have already cut.
-
-The rule-based chunker does all segmentation. A small self-hosted model is
-then asked, one chunk at a time, for the four things rules cannot write:
-
-    title         short, verb-first, specific to this chunk
-    summary       a shorter restatement that keeps every requirement
-    done_when     the one-line finish condition
-    needs_split / split_points
-                  whether the chunk asks for two outputs, and where to cut
-
-The model never replaces the task text: the summary is stored beside it
-(`Chunk.summary`), and `content` stays what the rules produced. It sees the
-chunk as numbered units and answers with unit numbers, so a split only ever
-re-groups text the rules produced.
-
-Nothing in this module runs a model. `refine_chunks` takes a `generate`
-function (prompt in, raw text out), so the same code serves the few-shot
-baseline, a fine-tuned model, and the tests. The model's answer is parsed
-strictly; any chunk whose answer is malformed or breaks a chunk rule keeps
-its rule-based title and text, with a generic "Done when" line.
-"""
+# Model task 1: give one rule-made chunk a title, summary and "Done when", and say where to split it
 
 from __future__ import annotations
 
@@ -44,8 +22,7 @@ from app.models.schemas import Chunk
 # Prompt in, the model's raw text out.
 Generate = Callable[[str], str]
 
-# The exact shape the model must return. Also usable as-is for
-# schema-constrained decoding when the model is served.
+# JSON shape the model must return
 REFINEMENT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -101,21 +78,15 @@ from all of them.
 
 Return only the JSON object."""
 
-# How a served model's answer is started. The generation code appends this to
-# the prompt and puts it back in front of the model's continuation, so the
-# answer can only be a bare JSON object: no preamble, no code fence.
+# The answer is started with "{" so the model can only reply with bare JSON
 ANSWER_PREFILL = "{"
 
 # How many earlier titles to show the model, newest last.
 _MAX_TITLES_SHOWN = 15
 
 
+# Raised when the model's answer is unusable; reasons are short codes for counting
 class RefinementError(ValueError):
-    """
-    The model's answer is malformed or breaks a chunk rule. `reasons` holds
-    short codes for counting failures: "bad_format" for anything the strict
-    parser refuses, otherwise the rule that was broken.
-    """
 
     def __init__(self, message: str, reasons: Sequence[str] = ("bad_format",)):
         super().__init__(message)
@@ -126,6 +97,7 @@ class RefinementError(ValueError):
 OnError = Callable[[Chunk, RefinementError], None]
 
 
+# One parsed model answer
 @dataclass
 class Refinement:
     title: str
@@ -135,9 +107,9 @@ class Refinement:
     split_points: List[int]
 
 
+# One numbered piece of a chunk's text and the line it sits on
 @dataclass
 class Unit:
-    """One numbered piece of a chunk's text, and the line it sits on."""
 
     text: str
     line: int
@@ -153,19 +125,16 @@ _CLAUSE_BREAK_RE = re.compile(
 _LEADING_CONJUNCTION_RE = re.compile(r"^(?:and|then|also)\s+(?:then\s+)?", re.IGNORECASE)
 
 
+# Chunk text without the shared instruction above it
 def chunk_body(chunk: Chunk) -> str:
-    """The chunk's own text, without the shared instruction shown above it."""
     shared = chunk.shared_instruction
     if shared and chunk.content.startswith(shared):
         return chunk.content[len(shared):].lstrip("\n")
     return chunk.content
 
 
+# Cut text into the pieces a split may fall between: lines, sentences, chained instructions
 def split_units(body: str) -> List[Unit]:
-    """
-    Cut a chunk's text into the smallest pieces a split may fall between:
-    lines, then sentences, then instructions chained with "and" / "then".
-    """
     units: List[Unit] = []
     for line_number, line in enumerate(body.split("\n")):
         for sentence in _split_line_into_sentences(line):
@@ -177,15 +146,14 @@ def split_units(body: str) -> List[Unit]:
     return units
 
 
+# Rejoin units into text, keeping line breaks
 def _join_units(units: Sequence[Unit]) -> str:
-    """Rebuild text from consecutive units, keeping the original line breaks."""
     text = ""
     for position, unit in enumerate(units):
         if position:
             text += " " if unit.line == units[position - 1].line else "\n"
         text += unit.text
-    # A part cut out of the middle of a sentence is tidied into a sentence
-    # of its own: no dangling "and" in front, no dangling comma behind.
+    # Tidy a piece cut mid-sentence: no leading "and", no trailing comma
     text = _LEADING_CONJUNCTION_RE.sub("", text).rstrip(",; ")
     if text and text[-1] not in ".!?:\"')…":
         text += "."
@@ -194,10 +162,10 @@ def _join_units(units: Sequence[Unit]) -> str:
 
 # --- Prompt -----------------------------------------------------------------------
 
+# Build the model prompt for one chunk
 def build_prompt(
     units: Sequence[Unit], shared_instruction: str = "", used_titles: Sequence[str] = ()
 ) -> str:
-    """The full model input for one chunk."""
     lines = [INSTRUCTIONS, ""]
     if used_titles:
         lines.append(f"Titles already used: {'; '.join(used_titles[-_MAX_TITLES_SHOWN:])}")
@@ -208,16 +176,8 @@ def build_prompt(
     return "\n".join(lines)
 
 
+# Cut text right after its first complete JSON object (stop rule)
 def first_json_object(text: str) -> str:
-    """
-    `text` cut just after its first complete top-level JSON object.
-
-    Used by the generation code as a stop rule: with greedy decoding, cutting
-    the output here gives exactly what stopping generation here would have,
-    so anything the model adds after closing the object is never part of the
-    answer. Text *before* the object is left in place, for the strict parser
-    to refuse.
-    """
     start = text.find("{")
     if start < 0:
         return text
@@ -247,16 +207,8 @@ def first_json_object(text: str) -> str:
 _DONE_WHEN_PREFIX_RE = re.compile(r"^done when\s*:?\s*", re.IGNORECASE)
 
 
+# Parse the model's answer strictly, or raise RefinementError
 def parse_refinement(raw: str, unit_count: int) -> Refinement:
-    """
-    Parse the model's raw answer, or raise RefinementError.
-
-    Strict on purpose: the whole answer must be one JSON object with exactly
-    the five keys and the right types. Text around the JSON, a code fence, a
-    missing or extra key, or 0/1 for a boolean are all rejected, so a model
-    that drifts from the format is measured as failing rather than quietly
-    repaired.
-    """
     try:
         data = json.loads(raw)
     except (TypeError, ValueError) as exc:
@@ -303,6 +255,7 @@ def parse_refinement(raw: str, unit_count: int) -> Refinement:
 
 # --- Applying the model's answer ----------------------------------------------------
 
+# One model call for one chunk; raises unless the answer passes the rules
 def _ask(
     generate: Generate,
     units: Sequence[Unit],
@@ -310,7 +263,6 @@ def _ask(
     chunk: Chunk,
     used_titles: List[str],
 ) -> Refinement:
-    """One model call for one chunk; raises RefinementError unless usable."""
     prompt = build_prompt(units, chunk.shared_instruction, used_titles)
     refinement = parse_refinement(generate(prompt), len(units))
     if refinement.needs_split:
@@ -325,8 +277,8 @@ def _ask(
     return refinement
 
 
+# Generic "Done when" for a chunk the model couldn't handle
 def _fallback_done_when(chunk: Chunk) -> str:
-    """Provide a useful completion condition when the model answer is unusable."""
     if chunk.type in {"task", "question"}:
         return "you have completed the required work and checked it"
     if chunk.type in {"concept", "definition", "example"}:
@@ -334,6 +286,7 @@ def _fallback_done_when(chunk: Chunk) -> str:
     return "you have reviewed this section and identified its key points"
 
 
+# Split units at the given points; refuse if a part is too short
 def _split_parts(units: Sequence[Unit], split_points: Sequence[int]) -> List[List[Unit]]:
     starts = [1, *split_points, len(units) + 1]
     parts = [list(units[a - 1 : b - 1]) for a, b in zip(starts, starts[1:])]
@@ -342,14 +295,10 @@ def _split_parts(units: Sequence[Unit], split_points: Sequence[int]) -> List[Lis
     return parts
 
 
+# Apply the model's answer to one chunk: retitle it or split it
 def _refine_one(
     chunk: Chunk, generate: Generate, used_titles: List[str], on_error: Optional[OnError]
 ) -> List[Chunk]:
-    """
-    The chunk(s) that replace `chunk`: itself with a model title, summary
-    and "Done when", or its parts if the model split it. Raises RefinementError
-    when the model's answer for the chunk cannot be used.
-    """
     body = chunk_body(chunk)
     units = split_units(body)
     refinement = _ask(generate, units, body, chunk, used_titles)
@@ -372,13 +321,10 @@ def _refine_one(
             summary="",
             content=content,
             word_count=len(content.split()),
-            # ponytail: a part is timed on its own, so a section's stated
-            # total is no longer exact after a split; rescale per section
-            # here if that starts to matter.
+            # ponytail: parts are timed alone, so a section's stated total can drift
             estimated_minutes=float(base_minutes(Draft(content=content, type=chunk.type, is_task=is_task))),
         )
-        # Each part is now a single step, so it gets its own title, summary
-        # and "Done when". A part the model cannot title keeps the rule title.
+        # Each part gets its own title, summary and "Done when"
         try:
             polished = _ask(generate, part, text, piece, used_titles)
             if not polished.needs_split:
@@ -394,20 +340,10 @@ def _refine_one(
     return pieces
 
 
+# Refine every chunk; a refused answer keeps the rule-made chunk
 def refine_chunks(
     chunks: Sequence[Chunk], generate: Generate, on_error: Optional[OnError] = None
 ) -> List[Chunk]:
-    """
-    Run the model over each chunk in turn and return the refined list.
-
-    Every chunk is sent, including the ones the rules already gave a "Done
-    when" (a brief's overview and final check), because those need a summary
-    too. A chunk whose model answer is malformed or breaks a rule keeps its
-    rule-based title and text and gets a generic "Done when", so no step is
-    ever shown without one. Ids are renumbered after any splits, and
-    `depends_on` follows the chunks it pointed at. `on_error`, if given, is
-    told about every refused answer, which is how an evaluation counts them.
-    """
     used_titles: List[str] = []
     groups: List[List[Chunk]] = []
     for chunk in chunks:
@@ -442,15 +378,11 @@ def refine_chunks(
     return refined
 
 
+# Wrap a Hugging Face model as a prompt-in, text-out function
 def make_generate(model, tokenizer, max_new_tokens: int = 700) -> Generate:
-    """
-    Wrap a loaded Hugging Face model as a `generate` function. Used by the
-    serving code and the training notebook, so the model is always prompted
-    the same way it was evaluated: chat template, the answer started with
-    ANSWER_PREFILL, greedy decoding, cut where the JSON object closes.
-    """
     import torch  # only where a model actually runs
 
+    # Generate one answer greedily, starting from "{"
     def generate(prompt: str) -> str:
         text = tokenizer.apply_chat_template(
             [{"role": "user", "content": prompt}], add_generation_prompt=True, tokenize=False

@@ -1,7 +1,4 @@
-"""
-Tests for the narrow model task. No model runs here: `generate` is a plain
-function returning canned text, which is all `refine_chunks` needs.
-"""
+# Tests for chunk refinement, using canned model answers
 
 from __future__ import annotations
 
