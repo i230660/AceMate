@@ -1,0 +1,12 @@
+[
+{"title": "Read style guide and articles", "summary": "Read the style guide section on paragraph structure, then read two articles and note how each opens its argument.", "done_when": "you've read the section and made a note for each article.", "needs_split": true, "split_points": [2], "parts": [
+{"title": "Read the paragraph structure guidance", "summary": "Read the departmental style guide section on paragraph structure; no written response is needed.", "done_when": "you can explain the guidance on paragraphs in your own words."},
+{"title": "Note how articles open arguments", "summary": "Read two peer-reviewed articles in your field and note how each introduces its argument.", "done_when": "you've written one note for each of the two articles."}]},
+{"title": "Identify topic sentences in draft", "summary": "Print your draft chapter and highlight every topic sentence.", "done_when": "every topic sentence on the printed draft is highlighted.", "needs_split": false, "split_points": []},
+{"title": "Collect your references together", "summary": "Gather your reference list in one file.", "done_when": "all of your references are saved in one file.", "needs_split": false, "split_points": []},
+{"title": "Rewrite two weak sentences", "summary": "- Rewrite the sentence about studies on social media and teens so it is formal and precise.\n- Rewrite the sentence about the researchers' finding on attention in the active voice.", "done_when": "you've written a new version of both sentences.", "needs_split": false, "split_points": []},
+{"title": "Fix quoting, citation and flow", "summary": "Diagnose a problem with heavy quoting, diagnose a faulty citation, then read your last paragraph aloud and mark trouble spots.", "done_when": "you've answered both questions and marked your paragraph.", "needs_split": true, "split_points": [2, 3], "parts": [
+{"title": "Diagnose risk: heavy quoting", "summary": "Identify what is risky about quoting 200 words from one source in a 2,000-word chapter and say how to fix it.", "done_when": "you've named the risk and written one way to fix it."},
+{"title": "Diagnose flaw: Smith citation", "summary": "Identify what is wrong with the citation \"Smith says so (2019)\" and say how to fix it.", "done_when": "you've named the problem and written how to fix it."},
+{"title": "Read your last paragraph aloud", "summary": "Read aloud the paragraph you wrote last and mark any sentence you stumble over.", "done_when": "you've read the whole paragraph aloud and marked each sentence you stumbled on."}]}
+]

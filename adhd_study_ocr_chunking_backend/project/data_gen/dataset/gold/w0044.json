@@ -1,0 +1,342 @@
+{
+  "worksheet": "w0044",
+  "subject": "operating systems",
+  "template": "checklist_bullets",
+  "split": "val",
+  "hard_cases": [
+    "instruction_separated_from_table",
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Read the checklist instructions",
+      "content": "Operating systems: memory and storage\nWork down the list in order and tick each item when it is done.",
+      "done_when": "you can say how to work through the list.",
+      "summary": "This sheet is on operating systems: memory and storage. Work down the list in order and tick each item when it is done.",
+      "word_count": 19,
+      "source_sentences": [
+        1,
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the textbook memory pages",
+      "content": "Items that say \"read\" or \"prepare\" need nothing written on this sheet.\n1) Read pages 84 to 87 of the textbook, on how an operating system manages memory.",
+      "done_when": "you can explain how an operating system manages memory in your own words.",
+      "summary": "Items that say \"read\" or \"prepare\" need nothing written on this sheet.\n\nItem 1: Read pages 84 to 87 of the textbook, on how an operating system manages memory.",
+      "word_count": 28,
+      "source_sentences": [
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Write an example per job",
+      "content": "2) For each job in the table at the bottom of this sheet, write one example of the operating system doing that job that you could actually see on a school PC.",
+      "done_when": "every job in the table has one example beside it.",
+      "summary": "Item 2: For each job in the table at the bottom of this sheet, write one example of the operating system doing that job that you could actually see on a school PC.",
+      "word_count": 32,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Prepare for the Task Manager practical",
+      "content": "3) Prepare for the practical: log in, open Task Manager and find the Processes tab.",
+      "done_when": "the Processes tab is open on your screen.",
+      "summary": "Item 3: Prepare for the practical: log in, open Task Manager and find the Processes tab.",
+      "word_count": 15,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Define the operating system kernel",
+      "content": "4) State in one line what the kernel of an operating system is.",
+      "done_when": "you've written a one-line definition.",
+      "summary": "Item 4: State in one line what the kernel of an operating system is.",
+      "word_count": 13,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Expand the GUI abbreviation",
+      "content": "5) State what the abbreviation GUI stands for.",
+      "done_when": "you've written the words the letters stand for.",
+      "summary": "Item 5: State what the abbreviation GUI stands for.",
+      "word_count": 8,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Calculate pages for the program",
+      "content": "6) A program needs 10 MB of memory and the operating system divides memory into pages of 4 KB; work out how many pages the program needs, showing each step (1 MB = 1024 KB).",
+      "done_when": "you've written the number of pages with each step shown.",
+      "summary": "Item 6: A program needs 10 MB of memory and the operating system divides memory into pages of 4 KB. Work out how many pages the program needs, showing each step (1 MB = 1024 KB).",
+      "word_count": 35,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Calculate photos on the stick",
+      "content": "7) A 16 GB memory stick is used for photos that average 3.2 MB each; work out how many photos fit, taking 1 GB as 1000 MB and showing your working.",
+      "done_when": "you've written the number of photos with your working shown.",
+      "summary": "Item 7: A 16 GB memory stick is used for photos that average 3.2 MB each. Work out how many photos fit, taking 1 GB as 1000 MB and showing your working.",
+      "word_count": 31,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Correct the virtual memory paragraph",
+      "content": "8) Rewrite the following paragraph so that every statement in it is correct: \"Virtual memory is extra RAM that the computer downloads when it runs out.",
+      "done_when": "you've rewritten this statement so that it is correct.",
+      "summary": "Item 8: Rewrite the paragraph so that every statement in it is correct. It begins: \"Virtual memory is extra RAM that the computer downloads when it runs out.\"",
+      "word_count": 26,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Correct the paragraph's remaining statements",
+      "content": "It is faster than real RAM because it is kept on the hard disk. When RAM is full, the operating system deletes the oldest program to make space.\"",
+      "done_when": "you've rewritten both statements so that each is correct.",
+      "summary": "The paragraph continues: \"It is faster than real RAM because it is kept on the hard disk. When RAM is full, the operating system deletes the oldest program to make space.\" Make these statements correct too.",
+      "word_count": 28,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Correct the device driver statement",
+      "content": "9) Correct this statement in one sentence: \"A device driver is a person who installs new hardware.\"",
+      "done_when": "you've written one sentence that corrects the statement.",
+      "summary": "Item 9: Correct this statement in one sentence: \"A device driver is a person who installs new hardware.\"",
+      "word_count": 17,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Choose interface for the technician",
+      "content": "10) Choose whether a command line interface or a graphical interface is better for a technician setting up 200 identical PCs and give your reason in one sentence.",
+      "done_when": "you've named one interface and written one sentence of reason.",
+      "summary": "Item 10: Choose whether a command line interface or a graphical interface is better for a technician setting up 200 identical PCs, and give your reason in one sentence.",
+      "word_count": 28,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Diagnose the slow PC",
+      "content": "11) A PC with 4 GB of RAM becomes very slow when 30 browser tabs are open and the disk light flashes constantly; identify the cause and suggest one way to reduce it.",
+      "done_when": "you've named the cause and written one way to reduce it.",
+      "summary": "Item 11: A PC with 4 GB of RAM becomes very slow when 30 browser tabs are open and the disk light flashes constantly. Identify the cause and suggest one way to reduce it.",
+      "word_count": 33,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Read the table note first",
+      "content": "12) Read the note below before you fill in the table.",
+      "done_when": "you have read the note before starting the table.",
+      "summary": "Item 12: Read the note below before you fill in the table.",
+      "word_count": 11,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Note what an operating system is",
+      "content": "Note: an operating system is the software that sits between the hardware and the applications.",
+      "done_when": "you can say what an operating system is in your own words.",
+      "summary": "Note: an operating system is the software that sits between the hardware and the applications.",
+      "word_count": 15,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "Study what makes examples specific",
+      "content": "A good example names something specific. \"It manages files\" is too vague; \"File Explorer shows my Homework folder with the size and date of each file\" is specific.",
+      "done_when": "you can explain the difference between a vague example and a specific one.",
+      "summary": "A good example names something specific.\n\n- Too vague: \"It manages files\".\n- Specific: \"File Explorer shows my Homework folder with the size and date of each file\".",
+      "word_count": 28,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Note the working-at-home rule",
+      "content": "If you are working at home, use your own computer or phone and say which it is.",
+      "done_when": "you know which device to use and to say which it is.",
+      "summary": "If you are working at home, use your own computer or phone and say which it is.",
+      "word_count": 17,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Write examples: memory and scheduling",
+      "content": "Job of the operating system\tExample seen on a school PC\nMemory management Processor scheduling (multitasking)",
+      "done_when": "both jobs have a specific example written beside them.",
+      "summary": "The table has two columns: job of the operating system and example seen on a school PC. Write an example for memory management and for processor scheduling (multitasking).",
+      "word_count": 16,
+      "source_sentences": [
+        23,
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Write examples: files, accounts, peripherals",
+      "content": "File management User accounts and security Managing peripherals with device drivers",
+      "done_when": "each of the three jobs has a specific example written beside it.",
+      "summary": "Write an example for each of these jobs: file management, user accounts and security, and managing peripherals with device drivers.",
+      "word_count": 11,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "title": "Prepare three questions for class",
+      "content": "13) Prepare three questions about anything on this sheet that you are unsure of, ready for the start of next lesson.",
+      "done_when": "you have three questions ready for next lesson.",
+      "summary": "Item 13: Prepare three questions about anything on this sheet that you are unsure of, ready for the start of next lesson.",
+      "word_count": 21,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

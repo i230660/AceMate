@@ -1,0 +1,170 @@
+[
+ {
+  "title": "Read the tutorial overview",
+  "summary": "Tutorial 6: CPU scheduling, following lectures 11 and 12.\n\n- Tutorials 5 to 8 together make up the 10 per cent participation component.\n- Each sheet is checked for a genuine attempt, not marked for correctness.\n- Bring grid paper and a ruler.\n- Watch for arithmetic slips in waiting-time calculations.",
+  "done_when": "you can explain how the sheet counts and what to bring, in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the algorithm names",
+  "summary": "The algorithms referred to are:\n\n- First come first served (FCFS).\n- Shortest job first (SJF).\n- Shortest remaining time first (SRTF).\n- Round robin (RR).\n- Preemptive priority.\n- The multilevel feedback queue.",
+  "done_when": "you can say what each abbreviation stands for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the workload choice task",
+  "summary": "Throughout, assume a context switch costs nothing unless a task says otherwise.\n\nScheduling tasks:\n\n- For each workload below, choose ONE of the candidate algorithms.\n- Justify the choice in a single sentence.\n- The table columns are workload, candidate algorithms, your choice and one-sentence justification.",
+  "done_when": "you can say the assumption and what to write for each workload.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose algorithm: payroll batch run",
+  "summary": "Workload: an overnight payroll run of 400 batch jobs with known run times and no interactive users. Choose one of FCFS, SJF or RR and justify it in one sentence.",
+  "done_when": "you've named one algorithm and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose algorithm: student terminals",
+  "summary": "Workload: a shared teaching server with 60 students typing commands in terminals. Choose one of FCFS, SJF or RR with a 20 ms quantum and justify it in one sentence.",
+  "done_when": "you've picked an algorithm for the server and justified it in one sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose algorithm: engine ignition task",
+  "summary": "Workload: an engine control unit in which the ignition task must run every 5 ms. Choose one of RR, preemptive priority or FCFS and justify it in one sentence.",
+  "done_when": "you've picked an algorithm for the engine unit and justified it in one sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose algorithm: video plus compile",
+  "summary": "Workload: a laptop playing a video while a large compile runs in the background. Choose one of multilevel feedback queue, FCFS or non-preemptive SJF and justify it in one sentence.",
+  "done_when": "you've picked an algorithm for the laptop and justified it in one sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose algorithm: printer queue",
+  "summary": "Workload: a print spooler feeding a single printer. Choose one of FCFS, RR or SRTF and justify it in one sentence.",
+  "done_when": "you've picked an algorithm for the spooler and justified it in one sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note process P1 timings",
+  "summary": "Process P1 has an arrival time of 0 ms and a burst time of 8 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+  "done_when": "you can state P1's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note process P2 timings",
+  "summary": "Process P2 has an arrival time of 1 ms and a burst time of 4 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+  "done_when": "you can state P2's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note process P3 timings",
+  "summary": "Process P3 has an arrival time of 2 ms and a burst time of 9 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+  "done_when": "you can state P3's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note process P4 timings",
+  "summary": "Process P4 has an arrival time of 3 ms and a burst time of 5 ms. The remaining tasks use this set of processes, all of which are CPU-bound.",
+  "done_when": "you can state P4's arrival and burst times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw FCFS chart and find waits",
+  "summary": "Draw the Gantt chart for FCFS, then calculate the waiting time of each process.",
+  "done_when": "you've drawn the chart and written a waiting time for each process.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Sketch the FCFS Gantt chart",
+    "summary": "Draw the Gantt chart for FCFS.",
+    "done_when": "you've drawn a chart showing every process in order."
+   },
+   {
+    "title": "Calculate FCFS waiting times",
+    "summary": "Calculate the waiting time of each process under FCFS.",
+    "done_when": "you've written one waiting time for each process."
+   }
+  ]
+ },
+ {
+  "title": "Calculate FCFS average turnaround",
+  "summary": "Calculate the average turnaround time under FCFS.",
+  "done_when": "you've written the average turnaround time with its units.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw SRTF chart and average wait",
+  "summary": "Draw the Gantt chart for SRTF and calculate the average waiting time.",
+  "done_when": "you've drawn the chart and written the average waiting time.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw round robin chart and submit",
+  "summary": "Draw the round robin Gantt chart, calculate the average waiting time and hand the sheet in.",
+  "done_when": "you've drawn the chart, written the average and know how to hand in.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Sketch the round robin chart",
+    "summary": "Draw the Gantt chart for round robin with a quantum of 3 ms.",
+    "done_when": "you've drawn a chart showing every time slice."
+   },
+   {
+    "title": "Calculate round robin wait, then submit",
+    "summary": "Calculate the average waiting time for round robin.\n\nHanding in:\n\n- Put the completed sheet in the grey box outside room B214 before 10:00 on Thursday 5 November.\n- Charts drawn freehand will not be checked, so use the grid paper.\n- Mark every context switch with a vertical line.",
+    "done_when": "you've written the average waiting time and can name the deadline and where to hand in."
+   }
+  ]
+ },
+ {
+  "title": "Explain why SRTF waits less",
+  "summary": "Explain in two sentences why SRTF gives a lower average waiting time than FCFS for this set of processes.",
+  "done_when": "you've written two sentences giving the reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Describe round robin's large-quantum behaviour",
+  "summary": "State what happens to round robin as the quantum becomes very large.",
+  "done_when": "you've written what round robin turns into or behaves like.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Redo round robin with switch cost",
+  "summary": "Repeat the round robin average waiting time calculation, assuming each context switch now costs 1 ms.",
+  "done_when": "you've written the new average waiting time with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the teaching server quantum",
+  "summary": "Choose the quantum, 1 ms or 10 ms, that you would use on the teaching server in the table, and justify it in one sentence.",
+  "done_when": "you've picked one quantum and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

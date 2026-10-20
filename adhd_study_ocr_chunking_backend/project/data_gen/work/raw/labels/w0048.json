@@ -1,0 +1,142 @@
+[
+ {
+  "title": "Note the working order rules",
+  "summary": "- Work in the order given.\n- Use wait() and signal() for semaphore operations throughout, as in lectures 13 and 14.",
+  "done_when": "you can say which two semaphore operations to use throughout.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the critical-section conditions",
+  "summary": "State the three conditions that a correct solution to the critical-section problem must satisfy.",
+  "done_when": "you've written three conditions.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define and illustrate a race",
+  "summary": "Define a race condition in one sentence, then give one example of a race from a program you have written or used.",
+  "done_when": "you've written the definition and one example.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Define the term race condition",
+    "summary": "Define a race condition in one sentence.",
+    "done_when": "you've written a one-sentence definition."
+   },
+   {
+    "title": "Give your own race example",
+    "summary": "Give one example of a race from a program you have written or used.",
+    "done_when": "you've described one race from a program you know."
+   }
+  ]
+ },
+ {
+  "title": "Read the shared counter setup",
+  "summary": "Two threads share the variable count, which starts at 0. Each thread runs the statement count = count + 1 exactly 100 000 times with no locking.",
+  "done_when": "you can describe what the two threads do in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the lost count updates",
+  "summary": "Explain why the final value of count can be less than 200 000, referring to the load, add and store steps of the statement.",
+  "done_when": "you've written an explanation that refers to the load, add and store steps.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the bounded-buffer setup",
+  "summary": "The function that follows is from a student's bounded-buffer producer.\n\n- The buffer holds 8 items.\n- The semaphore empty starts at 8.\n- full starts at 0.\n- mutex starts at 1.",
+  "done_when": "you can state the buffer size and each semaphore's starting value.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite produce() to avoid deadlock",
+  "summary": "Read the student's produce() function, then rewrite it so that it cannot deadlock when the buffer is full.",
+  "done_when": "you've written a new version of produce() that cannot deadlock on a full buffer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Correct the consume() function",
+  "summary": "The matching consumer, consume(), contains two separate mistakes.\n\n- Correct both faulty lines.\n- Describe what a user of the program would see go wrong if each mistake were left in.",
+  "done_when": "you've corrected two lines and described what a user would see for each mistake.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write readers-writers lock pseudocode",
+  "summary": "Write pseudocode for a readers-writers lock on a web server's access log, meeting all of these:\n\n- Any number of readers may be inside at once.\n- One writer at a time, with no reader inside.\n- Later readers must not overtake a waiting writer.\n- Use only counting semaphores and integer variables; no busy waiting.\n- Match every wait() with a signal() on every path, including a reader returning early on an empty log.",
+  "done_when": "you've written pseudocode and checked it against every condition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw the lock timeline",
+  "summary": "Draw a timeline for two readers and one writer using your lock, with the writer arriving second. Mark every point at which a thread blocks.",
+  "done_when": "your timeline shows all three threads with every blocking point marked.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare wait() call order",
+  "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, the order of wait() calls, before asking a demonstrator to sign you off.\n\n- Strong answer: waits on the counting semaphore (empty or full) before taking mutex.\n- Weak answer: takes mutex first, so a blocked thread holds the lock.",
+  "done_when": "you can say which column your answers fall in for this criterion.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare signal matching",
+  "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, matching signals, before asking a demonstrator to sign you off.\n\n- Strong answer: every path, including early returns, releases what it acquired.\n- Weak answer: a return or error path leaves mutex held.",
+  "done_when": "you can say which column your answers fall in for this criterion.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare buffer index wrapping",
+  "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, buffer arithmetic, before asking a demonstrator to sign you off.\n\n- Strong answer: the index wraps with the same size as the buffer array.\n- Weak answer: the index wraps with a different constant, skipping or overrunning slots.",
+  "done_when": "you can say which column your answers fall in for this criterion.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare writer fairness",
+  "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, fairness to writers, before asking a demonstrator to sign you off.\n\n- Strong answer: uses a turnstile or queue semaphore so new readers wait behind a waiting writer.\n- Weak answer: readers can keep arriving and the writer never runs.",
+  "done_when": "you can say which column your answers fall in for this criterion.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare explanation quality",
+  "summary": "Compare your answers to tasks 4, 5 and 6 with this criterion, explanation, before asking a demonstrator to sign you off.\n\n- Strong answer: names the interleaving of threads that would cause the fault.\n- Weak answer: says only that the code \"might break\".",
+  "done_when": "you can say which column your answers fall in for this criterion.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Tick the table and rewrite",
+  "summary": "For each row of the table, tick the column your answer to task 6 falls in, then rewrite any part of your pseudocode that falls in the weak column.",
+  "done_when": "every row is ticked and every weak part is rewritten.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Tick your column per row",
+    "summary": "Use the space for your timeline. Then, for each row of the table, tick the column your answer to task 6 falls in.",
+    "done_when": "every row of the table has one tick."
+   },
+   {
+    "title": "Rewrite weak pseudocode parts",
+    "summary": "Rewrite any part of your pseudocode that falls in the weak column.",
+    "done_when": "no part of your pseudocode is left in the weak column."
+   }
+  ]
+ }
+]

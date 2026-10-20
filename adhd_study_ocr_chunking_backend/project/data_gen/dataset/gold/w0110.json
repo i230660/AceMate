@@ -1,0 +1,339 @@
+{
+  "worksheet": "w0110",
+  "subject": "psychology",
+  "template": "checklist_bullets",
+  "split": "val",
+  "hard_cases": [
+    "stated_times",
+    "very_short_tasks"
+  ],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "question",
+      "title": "Read the practical's heading",
+      "content": "Practical Checklist: Does Chewing Gum Improve Word Recall?",
+      "done_when": "you can say what question the practical tests.",
+      "summary": "Read the heading: this is the practical checklist on whether chewing gum improves word recall.",
+      "word_count": 8,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read how the practical ran",
+      "content": "The class practical compared two groups of eight students who learned a list of 20 words for two minutes. One group chewed gum while learning and the other did not. Each student took part in one condition only.",
+      "done_when": "you can explain the procedure in your own words.",
+      "summary": "- The class practical compared two groups of eight students who learned a list of 20 words for two minutes.\n- One group chewed gum while learning and the other did not.\n- Each student took part in one condition only.",
+      "word_count": 38,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Review the textbook design pages",
+      "content": "- Read pages 112 to 115 on experimental designs.",
+      "done_when": "you can explain each experimental design in your own words.",
+      "summary": "Read pages 112 to 115 on experimental designs.",
+      "word_count": 9,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Prepare calculator and data sheet",
+      "content": "- Bring a calculator.\n- Print the raw data sheet.",
+      "done_when": "you have a calculator and a printed data sheet in front of you.",
+      "summary": "- Bring a calculator.\n- Print the raw data sheet.",
+      "word_count": 10,
+      "source_sentences": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Choose the design used",
+      "content": "- Choose the design this practical used: independent groups, repeated measures or matched pairs. Justify your choice in one sentence.\nModel answer: Independent groups, because each student took part in only one condition, so no participant could be compared with themselves and there were no order effects to counterbalance.",
+      "done_when": "you've named one design and written one sentence justifying it.",
+      "summary": "Choose the design this practical used (independent groups, repeated measures or matched pairs) and justify your choice in one sentence, then compare with the model answer.",
+      "word_count": 49,
+      "source_sentences": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Identify what was manipulated",
+      "content": "- State the independent variable.\nModel answer: Whether the student chewed gum while learning the word list (gum or no gum).",
+      "done_when": "you've written the variable in one sentence.",
+      "summary": "State the independent variable, then compare with the model answer.",
+      "word_count": 21,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Identify what was measured",
+      "content": "- State the dependent variable.\nModel answer: The number of words correctly recalled out of 20 in a three-minute free recall test.",
+      "done_when": "you've written the variable and how it was measured.",
+      "summary": "State the dependent variable, then compare with the model answer.",
+      "word_count": 22,
+      "source_sentences": [
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Pick a variable to control",
+      "content": "- Name one extraneous variable to control.\nModel answer: Noise in the room, controlled by testing both groups in the same quiet classroom at the same time of day.",
+      "done_when": "you've named one variable and how it could be controlled.",
+      "summary": "Name one extraneous variable to control, then compare with the model answer.",
+      "word_count": 29,
+      "source_sentences": [
+        17,
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Calculate both group means",
+      "content": "Gum group scores: 12, 14, 9, 15, 11, 13, 10, 12 No-gum group scores: 10, 8, 11, 9, 12, 7, 10, 9\n- Calculate the mean score for each group, showing your working.\nModel answer: Gum: 12 + 14 + 9 + 15 + 11 + 13 + 10 + 12 = 96, and 96 / 8 = 12.0 words. No gum: 10 + 8 + 11 + 9 + 12 + 7 + 10 + 9 = 76, and 76 / 8 = 9.5 words.",
+      "done_when": "you've written a mean for each group with your working shown.",
+      "summary": "Using the gum group scores (12, 14, 9, 15, 11, 13, 10, 12) and the no-gum group scores (10, 8, 11, 9, 12, 7, 10, 9), calculate the mean score for each group, showing your working. Then check against the model answer.",
+      "word_count": 86,
+      "source_sentences": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Calculate both group ranges",
+      "content": "- Calculate the range for each group.\nModel answer: Gum: 15 - 9 = 6. No gum: 12 - 7 = 5. Some textbooks add 1, giving 7 and 6; accept either if the method is stated.",
+      "done_when": "you've written a range for each group and stated your method.",
+      "summary": "Calculate the range for each group, then check against the model answer. Some textbooks add 1 to the range; either is accepted if the method is stated.",
+      "word_count": 37,
+      "source_sentences": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Convert gum mean to percentage",
+      "content": "- Express the gum group's mean as a percentage of the 20 words.\nModel answer: 12 / 20 x 100 = 60%.",
+      "done_when": "you've written the percentage with your working shown.",
+      "summary": "Express the gum group's mean as a percentage of the 20 words, then check against the model answer.",
+      "word_count": 22,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate the percentage difference",
+      "content": "- Work out how much higher the gum mean is than the no-gum mean, as a percentage of the no-gum mean. Show each step.\nModel answer: Difference = 12.0 - 9.5 = 2.5. Then 2.5 / 9.5 = 0.263, so the gum mean is 26.3% higher.",
+      "done_when": "you've written the percentage with every step of working shown.",
+      "summary": "Work out how much higher the gum mean is than the no-gum mean, as a percentage of the no-gum mean. Show each step, then check against the model answer.",
+      "word_count": 46,
+      "source_sentences": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Calculate the control group median",
+      "content": "- Find the median of the no-gum scores.\nModel answer: In order: 7, 8, 9, 9, 10, 10, 11, 12. The middle two values are 9 and 10, so the median is 9.5.",
+      "done_when": "you've put the scores in order and written the median.",
+      "summary": "Find the median of the no-gum scores, then check against the model answer.",
+      "word_count": 33,
+      "source_sentences": [
+        34,
+        35,
+        36
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Pick the right significance test",
+      "content": "- Choose one statistical test: Mann-Whitney U, Wilcoxon signed ranks or chi-squared. Justify your choice in one sentence.\nModel answer: Mann-Whitney U, because the study tests a difference between two unrelated groups and recall scores can be treated as at least ordinal data.",
+      "done_when": "you've named one test and written one sentence justifying it.",
+      "summary": "Choose one statistical test (Mann-Whitney U, Wilcoxon signed ranks or chi-squared) and justify your choice in one sentence, then compare with the model answer.",
+      "word_count": 43,
+      "source_sentences": [
+        37,
+        38,
+        39
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "State the gum null hypothesis",
+      "content": "- Write the null hypothesis.\nModel answer: There is no difference in the number of words recalled between students who chew gum while learning and students who do not; any difference is due to chance.",
+      "done_when": "you've written the null hypothesis as one sentence.",
+      "summary": "Write the null hypothesis for the practical, then compare with the model answer.",
+      "word_count": 35,
+      "source_sentences": [
+        40,
+        41
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Read handout B's conclusion",
+      "content": "- Read the conclusion paragraph on the model report (handout B) before writing your own.",
+      "done_when": "you can explain what the model conclusion covers in your own words.",
+      "summary": "Read the conclusion paragraph on the model report (handout B) before writing your own.",
+      "word_count": 15,
+      "source_sentences": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Write a limitation and improvement",
+      "content": "- Write one limitation of the practical and one improvement.\nModel answer: With only eight students per group, individual differences in memory ability could explain the result. Using a matched pairs design based on a pre-test of recall, or a larger sample of at least 20 per group, would reduce this.",
+      "done_when": "you've written one limitation and one improvement that addresses it.",
+      "summary": "Write one limitation of the practical and one improvement, then compare with the model answer.",
+      "word_count": 51,
+      "source_sentences": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Decide if results generalise",
+      "content": "- Decide whether the result can be generalised to exam revision. Justify in one sentence.\nModel answer: Not with confidence, because learning an unrelated word list for two minutes lacks mundane realism compared with revising meaningful material over several weeks.",
+      "done_when": "you've written your decision and one sentence justifying it.",
+      "summary": "Decide whether the result can be generalised to exam revision and justify your decision in one sentence, then compare with the model answer.",
+      "word_count": 40,
+      "source_sentences": [
+        46,
+        47,
+        48
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

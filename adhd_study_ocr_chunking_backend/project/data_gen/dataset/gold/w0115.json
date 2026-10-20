@@ -1,0 +1,388 @@
+{
+  "worksheet": "w0115",
+  "subject": "biology",
+  "template": "q_style",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note the paper's rules",
+      "content": "Attempt every question.\nCalculators are allowed. Show working for anything in Part B.",
+      "done_when": "you can state the three rules without looking.",
+      "summary": "- Attempt every question.\n- Calculators are allowed.\n- Show working for anything in Part B.",
+      "word_count": 13,
+      "source_sentences": [
+        2,
+        3,
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Define the linkage term",
+      "content": "Q1 Define linkage disequilibrium in one line.\nAnswer:",
+      "done_when": "you've written a one-line definition.",
+      "summary": "For Q1, define linkage disequilibrium in one line.",
+      "word_count": 8,
+      "source_sentences": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Explain what Ct means",
+      "content": "Q2: What does the Ct value in a quantitative PCR run represent?\nAnswer:",
+      "done_when": "you've written one sentence saying what the value represents.",
+      "summary": "For Q2, say what the Ct value in a quantitative PCR run represents.",
+      "word_count": 13,
+      "source_sentences": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Name the cDNA-making enzyme",
+      "content": "Question 3 Name the enzyme that synthesises cDNA from an RNA template.\nAnswer:",
+      "done_when": "you've written the name of one enzyme.",
+      "summary": "For Question 3, name the enzyme that synthesises cDNA from an RNA template.",
+      "word_count": 13,
+      "source_sentences": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "State the bottleneck's violated assumptions",
+      "content": "Q4 State the two assumptions of Hardy-Weinberg equilibrium that are violated by a population bottleneck.\nAnswer:",
+      "done_when": "you've written two assumptions.",
+      "summary": "For Q4, state the two assumptions of Hardy-Weinberg equilibrium that are violated by a population bottleneck.",
+      "word_count": 16,
+      "source_sentences": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Calculate allele and carrier figures",
+      "content": "Q5 In a sample of 500 individuals, 45 are homozygous for a recessive allele a. Assuming Hardy-Weinberg equilibrium, calculate the frequency of a, the frequency of A, and the expected number of heterozygous carriers. Show each step.",
+      "done_when": "you've written both frequencies and the carrier number with every step shown.",
+      "summary": "For Q5, in a sample of 500 individuals, 45 are homozygous for a recessive allele a. Assuming Hardy-Weinberg equilibrium, calculate the frequency of a, the frequency of A, and the expected number of heterozygous carriers. Show each step.",
+      "word_count": 37,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Calculate the qPCR fold change",
+      "content": "Working:\nQ6: A qPCR experiment gives these mean Ct values.\nTarget gene: 22.0 in treated cells and 24.5 in control cells. Reference gene: 18.0 in treated cells and 18.5 in control cells.\nCalculate delta Ct for each condition, the delta-delta Ct, and the fold change in expression using the Livak method.\nWorking:",
+      "done_when": "you've written both delta Ct values, the delta-delta Ct and the fold change with working.",
+      "summary": "Write your working for the previous question, then do Q6.\n\n- Target gene mean Ct: 22.0 in treated cells and 24.5 in control cells.\n- Reference gene mean Ct: 18.0 in treated cells and 18.5 in control cells.\n- Calculate delta Ct for each condition, the delta-delta Ct, and the fold change in expression using the Livak method.\n- Show your working.",
+      "word_count": 52,
+      "source_sentences": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Calculate rate: uninhibited enzyme",
+      "content": "Question 7 An enzyme has Vmax = 120 micromoles per minute and Km = 4 mM. Calculate the initial rate at a substrate concentration of 12 mM using the Michaelis-Menten equation.",
+      "done_when": "you've written the rate with its unit and your working.",
+      "summary": "For Question 7, an enzyme has Vmax = 120 micromoles per minute and Km = 4 mM. Calculate the initial rate at a substrate concentration of 12 mM using the Michaelis-Menten equation.",
+      "word_count": 31,
+      "source_sentences": [
+        24,
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Calculate rate: inhibitor added",
+      "content": "Working:\nQ8 A competitive inhibitor is added to the enzyme in Question 7 and doubles the apparent Km. Calculate the new rate at 12 mM substrate and express it as a percentage of the uninhibited rate.\nWorking:",
+      "done_when": "you've written the new rate and the percentage with working shown.",
+      "summary": "Write your working for the previous question, then do Q8: a competitive inhibitor is added to the enzyme in Question 7 and doubles the apparent Km. Calculate the new rate at 12 mM substrate and express it as a percentage of the uninhibited rate, showing your working.",
+      "word_count": 37,
+      "source_sentences": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Calculate the locus map distance",
+      "content": "Q9: A test cross produces 1,000 offspring, of which 80 and 70 fall into the two recombinant classes. Calculate the map distance between the two loci in centimorgans.",
+      "done_when": "you've written the distance in centimorgans with your working.",
+      "summary": "For Q9, a test cross produces 1,000 offspring, of which 80 and 70 fall into the two recombinant classes. Calculate the map distance between the two loci in centimorgans.",
+      "word_count": 28,
+      "source_sentences": [
+        30,
+        31
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Calculate Ne for unequal sexes",
+      "content": "Working:\nQuestion 10 A population of 200 breeding adults contains 20 males and 180 females. Calculate the effective population size using Ne = 4 Nm Nf / (Nm + Nf).\nWorking:",
+      "done_when": "you've written the value of Ne with your working shown.",
+      "summary": "Write your working for the previous question, then do Question 10: a population of 200 breeding adults contains 20 males and 180 females. Calculate the effective population size using Ne = 4 Nm Nf / (Nm + Nf), showing your working.",
+      "word_count": 31,
+      "source_sentences": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Read the error-fixing instructions",
+      "content": "Each item below was taken from a student script and contains at least one error. Rewrite it so that it is correct.\nDo not just list the errors.",
+      "done_when": "you can explain what to do with each item in your own words.",
+      "summary": "- Each item that follows was taken from a student script and contains at least one error.\n- Rewrite it so that it is correct.\n- Do not just list the errors.",
+      "word_count": 28,
+      "source_sentences": [
+        37,
+        38,
+        39
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Correct the carrier-frequency working",
+      "content": "Q11 Hardy-Weinberg working: \"The frequency of affected individuals is q squared = 0.16, so q = 0.08 and p = 0.92. The carrier frequency is pq = 0.074.\"\nCorrected working:",
+      "done_when": "you've rewritten the working so every line is correct.",
+      "summary": "For Q11, write a corrected version of this Hardy-Weinberg working: \"The frequency of affected individuals is q squared = 0.16, so q = 0.08 and p = 0.92. The carrier frequency is pq = 0.074.\"",
+      "word_count": 30,
+      "source_sentences": [
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Correct the amplification methods sentence",
+      "content": "Q12: Methods sentence: \"Total RNA was amplified directly with Taq polymerase and the fold change was calculated as 2 to the power of delta Ct.\"\nCorrected sentence:",
+      "done_when": "you've rewritten the sentence so it is correct.",
+      "summary": "For Q12, write a corrected version of this methods sentence: \"Total RNA was amplified directly with Taq polymerase and the fold change was calculated as 2 to the power of delta Ct.\"",
+      "word_count": 27,
+      "source_sentences": [
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Read the primer notes opening",
+      "content": "Question 13 Primer design notes: \"Both primers were 12 nucleotides long. Their melting temperatures were 52 degrees C and 68 degrees C.",
+      "done_when": "you can say the primer length and the two melting temperatures.",
+      "summary": "Read the start of the primer design notes for Question 13: both primers were 12 nucleotides long, and their melting temperatures were 52 degrees C and 68 degrees C.",
+      "word_count": 22,
+      "source_sentences": [
+        45,
+        46
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "Correct the primer design notes",
+      "content": "The forward primer ended in a run of five G residues at the 3' end to make it bind tightly.\"\nCorrected notes:",
+      "done_when": "you've rewritten the primer notes so they are correct.",
+      "summary": "The primer notes end: \"The forward primer ended in a run of five G residues at the 3' end to make it bind tightly.\" Write the corrected notes.",
+      "word_count": 22,
+      "source_sentences": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Correct the inhibitor results sentence",
+      "content": "Q14 Results sentence: \"The Lineweaver-Burk plot showed that the inhibitor was competitive because the lines for the inhibited and uninhibited enzyme crossed on the x-axis, meaning Km was unchanged.\"\nCorrected sentence:\nQ15: Figure legend: \"Figure 2.",
+      "done_when": "you've rewritten the results sentence so it is correct.",
+      "summary": "For Q14, write a corrected version of this results sentence: \"The Lineweaver-Burk plot showed that the inhibitor was competitive because the lines for the inhibited and uninhibited enzyme crossed on the x-axis, meaning Km was unchanged.\" Q15 is a figure legend that begins \"Figure 2.\"",
+      "word_count": 36,
+      "source_sentences": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Read the faulty figure legend",
+      "content": "Western blot showing mRNA levels of p53 in treated and untreated cells, normalised to total DNA.\"",
+      "done_when": "you can explain what the legend claims in your own words.",
+      "summary": "Read the rest of the figure legend: \"Western blot showing mRNA levels of p53 in treated and untreated cells, normalised to total DNA.\"",
+      "word_count": 16,
+      "source_sentences": [
+        52
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Correct legend, justify reference gene",
+      "content": "Corrected legend:\nQuestion 16 In one line, state why a reference gene is needed in relative quantification.\nAnswer:",
+      "done_when": "you've written a corrected legend and a one-line reason.",
+      "summary": "Write the corrected legend. Then, for Question 16, state in one line why a reference gene is needed in relative quantification.",
+      "word_count": 18,
+      "source_sentences": [
+        53,
+        55,
+        56,
+        57,
+        58
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Give next-generation genotype frequencies",
+      "content": "Q17 Give the genotype frequencies you would expect in the next generation of the population in Q5 if mating stays random and no evolutionary force acts.\nAnswer:",
+      "done_when": "you've written a frequency for each genotype.",
+      "summary": "For Q17, give the genotype frequencies you would expect in the next generation of the population in Q5 if mating stays random and no evolutionary force acts.",
+      "word_count": 27,
+      "source_sentences": [
+        53,
+        55,
+        56,
+        57,
+        58
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "worksheet": "w0032",
+  "subject": "human-computer interaction",
+  "template": "reading_then_questions",
+  "split": "train",
+  "hard_cases": [
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Read the passage with care",
+      "content": "Computing and Digital Design, Year 12\nRead the passage below carefully.",
+      "done_when": "you have read the whole passage through once.",
+      "summary": "Read the passage below carefully. This sheet is for Computing and Digital Design, Year 12.",
+      "word_count": 11,
+      "source_sentences": [
+        0,
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note: no writing needed",
+      "content": "You do not need to write anything for this part.",
+      "done_when": "you know this part is reading only.",
+      "summary": "Nothing has to be written for this part.",
+      "word_count": 10,
+      "source_sentences": [
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read about the stylus experiment",
+      "content": "In 1954 the psychologist Paul Fitts measured how long people took to move a stylus between two metal plates. He found that the time depended on only two things: how far away the target was and how wide it was.",
+      "done_when": "you can name the two things the time depended on.",
+      "summary": "In 1954 the psychologist Paul Fitts timed people moving a stylus between two metal plates. The time depended on only two things: how far away the target was and how wide it was.",
+      "word_count": 40,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Study the movement time formula",
+      "content": "Designers now call this Fitts's law. It is usually written as MT = a + b x ID, where MT is the movement time in seconds, and a and b are constants found by testing real users with a particular device. ID is the index of difficulty, measured in bits, and is calculated as ID = log2(D / W + 1), where D is the distance to the centre of the target and W is the width of the target along the direction of movement. A far, small target has a high ID and is slow to hit. A near, large target has a low ID and is quick. This is why the corners and edges of a desktop screen are so useful: the pointer stops there, so the target behaves as if it were very wide. It also explains why phone guidelines ask for large touch targets.\nThis sheet is practice for the interface design test in week 9.",
+      "done_when": "you can explain the formula and each of its letters in your own words.",
+      "summary": "Fitts's law: MT = a + b x ID.\n\n- MT is movement time in seconds; a and b are constants found by testing users with a device.\n- ID (index of difficulty, in bits) = log2(D / W + 1).\n- D is the distance to the target's centre; W is the target's width along the direction of movement.\n- Far, small targets have a high ID and are slow; near, large targets have a low ID and are quick.\n\nThis sheet is practice for the interface design test in week 9.",
+      "word_count": 160,
+      "source_sentences": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Note how the sheet counts",
+      "content": "It is not collected and it does not count towards your grade, but the test will contain a calculation of the same kind.",
+      "done_when": "you can say whether the sheet is graded and why it still matters.",
+      "summary": "This sheet is not collected and does not count towards your grade, but the test will contain a calculation of the same kind.",
+      "word_count": 23,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Note the constants to use",
+      "content": "Use a = 0.10 s and b = 0.15 s per bit for every calculation on this sheet.",
+      "done_when": "you have both constant values written where you can see them.",
+      "summary": "For every calculation on this sheet, use a = 0.10 s and b = 0.15 s per bit.",
+      "word_count": 18,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Define the two distance letters",
+      "content": "State what the letters D and W stand for in Fitts's law.\nAnswer:",
+      "done_when": "you've written what each of the two letters stands for.",
+      "summary": "State what the letters D and W stand for in Fitts's law.",
+      "word_count": 13,
+      "source_sentences": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Calculate the Save button time",
+      "content": "A Save button is 16 mm wide and its centre is 240 mm from the pointer; calculate its index of difficulty and its predicted movement time, showing each step.\nWorking:",
+      "done_when": "you've written the index of difficulty and the movement time with every step of working.",
+      "summary": "A Save button is 16 mm wide with its centre 240 mm from the pointer. Calculate its index of difficulty and its predicted movement time, showing each step.",
+      "word_count": 30,
+      "source_sentences": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Calculate the closer button time",
+      "content": "The same button is moved so that it is only 48 mm from the pointer; work out the new movement time, showing your steps.",
+      "done_when": "you've written the new movement time with your steps shown.",
+      "summary": "The same button is now only 48 mm from the pointer. Work out the new movement time, showing your steps.",
+      "word_count": 24,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Explain the top-edge menu advantage",
+      "content": "Working:\nExplain why a menu bar fixed to the top edge of the screen is quicker to reach than one floating 20 mm below the edge.\nAnswer:",
+      "done_when": "you've written an explanation that uses the idea of target width.",
+      "summary": "Explain why a menu bar fixed to the top edge of the screen is quicker to reach than one floating 20 mm below the edge.",
+      "word_count": 27,
+      "source_sentences": [
+        23,
+        24,
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Critique the Delete Playlist placement",
+      "content": "A music app has a 4 mm wide Delete Playlist icon placed right beside the Play button; describe the problem this causes and sketch a revised layout of the two controls.",
+      "done_when": "you've described the problem and drawn a new layout of both controls.",
+      "summary": "A music app has a 4 mm wide Delete Playlist icon right beside the Play button. Describe the problem this causes and sketch a revised layout of the two controls.",
+      "word_count": 31,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Rewrite the guideline for younger readers",
+      "content": "Answer and sketch:\nRewrite this guideline in plain language for a Year 8 student and give one example of an app that follows it: \"Frequently used targets should have a low index of difficulty.\"\nAnswer:",
+      "done_when": "you've written a plain-language version and named one app as an example.",
+      "summary": "Rewrite the guideline \"Frequently used targets should have a low index of difficulty\" in plain language for a Year 8 student, and give one example of an app that follows it.",
+      "word_count": 35,
+      "source_sentences": [
+        27,
+        28,
+        29
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Fill in the kiosk table",
+      "content": "Complete the table for the four targets on the school library kiosk.",
+      "done_when": "every empty cell in the table has a value.",
+      "summary": "Complete the table for the four targets on the school library kiosk.",
+      "word_count": 12,
+      "source_sentences": [
+        30
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Read the table column headings",
+      "content": "The pointer starts at the centre of the screen each time.\nPart B: Questions and table\nTarget\nDistance D (mm)\nWidth W (mm)\nD / W + 1\nID (bits)\nPredicted MT (s)",
+      "done_when": "you can say what goes in each column of the table.",
+      "summary": "The pointer starts at the centre of the screen each time. The table columns are: Target, Distance D (mm), Width W (mm), D / W + 1, ID (bits) and Predicted MT (s).",
+      "word_count": 33,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Complete row: search field",
+      "content": "Part B: Questions and table\nSearch box\n140\n20",
+      "done_when": "you've filled in every empty cell in this row.",
+      "summary": "Fill in the rest of the table row for the Search box, which has a distance of 140 and a width of 20.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Complete row: log out",
+      "content": "Part B: Questions and table\nLog out link\n310\n10",
+      "done_when": "you've filled in the three remaining cells of this row.",
+      "summary": "Fill in the rest of the table row for the Log out link, which has a distance of 310 and a width of 10.",
+      "word_count": 10,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Complete row: home",
+      "content": "Part B: Questions and table\nHome icon\n45\n15",
+      "done_when": "you've written a value in each blank cell of this row.",
+      "summary": "Fill in the rest of the table row for the Home icon, which has a distance of 45 and a width of 15.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Complete row: help",
+      "content": "Part B: Questions and table\nHelp button\n210\n30",
+      "done_when": "you've completed the blank cells for this target.",
+      "summary": "Fill in the rest of the table row for the Help button, which has a distance of 210 and a width of 30.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Identify the hardest kiosk target",
+      "content": "Name the target in the table that is hardest to hit and give one change to the kiosk screen that would make it easier.\nAnswer:",
+      "done_when": "you've named one target and written one change to the screen.",
+      "summary": "Name the target in the table that is hardest to hit and give one change to the kiosk screen that would make it easier.",
+      "word_count": 25,
+      "source_sentences": [
+        32,
+        33
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

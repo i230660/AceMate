@@ -1,0 +1,135 @@
+[
+ {
+  "title": "Read the assignment heading",
+  "summary": "This is Essay Assignment 2 for Year 11 English Literature, on Animal Farm. It is the teacher copy with model responses.",
+  "done_when": "you can say which subject and text this essay is for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the Animal Farm question",
+  "summary": "Essay: \"Power does not change the pigs; it only reveals what they already were.\" How far do you agree with this view of George Orwell's Animal Farm?\n\n- Take a clear position and defend it with close reference to at least three episodes from the novel.\n- Worth 20% of your coursework grade.\n- Show your teacher a one-side plan in the week beginning 3 November; it is not graded.\n- Final essay due Monday 17 November at the start of the lesson.",
+  "done_when": "you can state the question, the two dates and what the essay is worth.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the word limit",
+  "summary": "- Write 900 to 1,100 words, not counting the Works Cited list.\n- State the word count at the end.",
+  "done_when": "you can say the word range and where the count goes.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the source requirements",
+  "summary": "Use the novel itself plus at least two secondary sources, one of which must come from the class reading pack.",
+  "done_when": "you can say how many secondary sources you need and where one must come from.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the referencing rules",
+  "summary": "- Use MLA 9th edition, with in-text page references such as (Orwell 23) and a Works Cited list in alphabetical order.\n- Check that each paragraph opens with a topic sentence tied to the thesis and that the register is formal throughout.\n- Check that MLA is followed exactly.",
+  "done_when": "you can name the citation style and the two things to check.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the quotation limit",
+  "summary": "Keep quotations short: no single quotation may be longer than 25 words.",
+  "done_when": "you can state the longest a quotation may be.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the presentation format",
+  "summary": "Present the essay typed, double spaced, in 12 point, with your candidate number and not your name in the header.",
+  "done_when": "you can list the layout rules and what goes in the header.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Critique last year's draft paragraph",
+  "summary": "Read the sample paragraph from a draft handed in last year. Identify three things that are wrong with it and say how to fix each one.",
+  "done_when": "you've written three faults, each with a way to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the weak sample paragraph",
+  "summary": "Read the sample paragraph, which claims the pigs get bad, quotes \"Napoleon is always right\" as Squealer's, mentions the milk and apples, and ends by saying this shows power corrupts.",
+  "done_when": "you have read the paragraph and can say what it argues.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare with the model response",
+  "summary": "Compare your response with the model response, which names three faults and a fix for each:\n\n- Informal register, to be replaced with a precise claim.\n- A misattributed, unanalysed quotation.\n- A final sentence that proves nothing; use the Chapter 3 timing of the milk and apples to support or challenge the question's view.\n\nIt also notes a missing page reference in MLA form.",
+  "done_when": "you have compared your three faults and fixes with the model response.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Use the essay checklist",
+  "summary": "Next, go through the checklist that follows.",
+  "done_when": "you are ready to check your essay against each checklist item.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check thesis and topic sentences",
+  "summary": "Check that:\n\n- Your thesis answers \"how far\" and could be disagreed with.\n- Every body paragraph opens with a topic sentence that points back to the thesis.\n- Your essay takes an arguable position on \"how far\" and names the grounds for it.",
+  "done_when": "you have checked your thesis and the opening of every body paragraph.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your choice of episodes",
+  "summary": "Check that you have used at least three episodes, for example the milk and apples, the expulsion of Snowball, the changing of the commandments or the sale of Boxer.",
+  "done_when": "you have counted the episodes your essay uses.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check quotation length and references",
+  "summary": "Check that no quotation is longer than 25 words and that each has a page reference.",
+  "done_when": "you have checked every quotation for length and a page reference.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check for a counter-view",
+  "summary": "Check that you have stated and answered one opposing view.",
+  "done_when": "you have found where your essay states an opposing view and answers it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your secondary sources",
+  "summary": "Check that you have cited at least two secondary sources, one from the reading pack.",
+  "done_when": "you have counted your secondary sources and confirmed one is from the reading pack.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check Works Cited and length",
+  "summary": "Check that:\n\n- Your Works Cited list is alphabetical and in MLA 9th edition form.\n- The word count is between 900 and 1,100 and is written at the end.",
+  "done_when": "you have checked the Works Cited list and the word count.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the header details",
+  "summary": "Check that your candidate number, not your name, is in the header.",
+  "done_when": "you have looked at the header and confirmed what it shows.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the marking criteria",
+  "summary": "Check your draft against each row before you hand it in:\n\n- Evidence (8 marks): three or more episodes, each with a short embedded quotation and page reference.\n- Analysis (8 marks): explains how Orwell's choices of language and structure support the argument.\n- Counter-argument (4 marks): states the opposing view fairly and answers it.",
+  "done_when": "you have checked your draft against every row of the criteria.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

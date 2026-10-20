@@ -1,0 +1,121 @@
+[
+ {
+  "title": "Note the module name",
+  "summary": "This sheet belongs to the module BIOL1203 Microbes and Disease.",
+  "done_when": "you know which module this sheet is for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the essay question",
+  "summary": "Individual essay, 20% of module grade, due 12:00 noon Monday 9 November.\n\n- Discuss: \"Horizontal gene transfer, not spontaneous mutation, is the main reason antibiotic resistance spreads so quickly in hospitals.\"\n- Refer to at least two named bacterial species and two antibiotic classes.",
+  "done_when": "you can say what the essay asks, when it is due and what it is worth.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the word limit",
+  "summary": "Length is 1500 words, with 10% allowed either way. The reference list, figure legends and title do not count.",
+  "done_when": "you can state the length allowed and what is left out of the count.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the source requirements",
+  "summary": "- Use at least eight sources.\n- At least five must be peer-reviewed primary research articles published since 2010.\n- Textbooks and review articles may make up the rest.\n- Websites other than WHO, UKHSA or CDC surveillance pages are not acceptable sources.",
+  "done_when": "you can say how many sources you need and which kinds are allowed.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the referencing style",
+  "summary": "Cite in Harvard style: author and year in the text, with a full alphabetical reference list at the end.",
+  "done_when": "you can describe how to cite in the text and at the end.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the figure rules",
+  "summary": "- You may include up to two figures.\n- Each must be your own drawing or be redrawn from a cited source.\n- Screenshots of published figures will not be credited.",
+  "done_when": "you can say how many figures are allowed and what kind.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the essay structure",
+  "summary": "Write in continuous prose with an introduction, a developed argument and a conclusion. Subheadings are allowed but not required.",
+  "done_when": "you can name the parts your essay must have.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note how to submit",
+  "summary": "- Submit as a Word or PDF file through the Turnitin link on the BIOL1203 Canvas page.\n- Name the file with your student number only, for example 23017745.pdf, because marking is anonymous.",
+  "done_when": "you can say where to submit and how to name the file.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the planning section",
+  "summary": "This heading opens the Planning Tasks section, which is given 20 min.",
+  "done_when": "you know the planning tasks come next and how long they get.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the seminar task rules",
+  "summary": "- Complete the planning tasks in the week 5 seminar and bring them to your tutor.\n- They are not marked, but your tutor will not discuss your essay plan without them.",
+  "done_when": "you can say when to do the tasks and who to bring them to.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the gene transfer term",
+  "summary": "Define horizontal gene transfer in one line.",
+  "done_when": "you've written a one-line definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State what MIC measures",
+  "summary": "State in one line what a minimum inhibitory concentration (MIC) measures.",
+  "done_when": "you've written one line saying what it measures.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the resistance sentence",
+  "summary": "Rewrite this sentence so that it is scientifically accurate: \"Bacteria mutate in order to survive the antibiotic, and once a patient becomes resistant the drug stops working for them.\"",
+  "done_when": "you've written one scientifically accurate version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose your closest thesis statement",
+  "summary": "Choose the one example thesis statement that is closest to the argument you intend to make, and justify your choice in one sentence.",
+  "done_when": "you've picked one statement and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the one-page essay outline",
+  "summary": "Draft a one-page essay outline that:\n\n- Names your two species.\n- Gives one resistance mechanism for each, with the gene involved.\n- States for each: mutation of an existing gene or acquisition of new DNA.\n- Lists your three main primary articles, each with the figure or table you will discuss.\n- Ends with one sentence on which side of the essay question your evidence favours.",
+  "done_when": "your outline fits on one page and covers every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Use the sheet's reverse side",
+  "summary": "Write your outline on the back of this sheet.",
+  "done_when": "your work is on the back of the sheet.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review theses, checklist and criteria",
+  "summary": "The example thesis statements are for reference only: do not copy one. Yours must be in your own words and fit your chosen species.\n\nBefore You Submit (10 min): tick each line on your own copy.\n- Word count between 1350 and 1650, written at the end of the essay.\n- Species names in italics, genus abbreviated after first use.\n- Every in-text citation has a reference list entry.\n- At least five references are primary research articles from 2010 or later.\n- Your name appears nowhere in the file or file name.\n- Similarity report checked; you may resubmit until the deadline, after which the last version stands.\n\n- Late essays lose 5 percentage points per calendar day; more than seven days late is not marked.\n\nMarking criteria, equally weighted:\n- Argument: a clear, sustained position that weighs evidence for both mechanisms\n- Scientific accuracy: named genes, enzymes and mobile elements\n- Use of evidence: primary data described and interpreted, with study limits\n- Structure and style\n- Referencing: consistent Harvard style\n\nThe grade is not a simple average: Needs Work for scientific accuracy caps the essay at 58%.",
+  "done_when": "you have checked every item on the list and can name the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

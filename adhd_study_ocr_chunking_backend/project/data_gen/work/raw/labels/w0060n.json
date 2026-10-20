@@ -1,0 +1,142 @@
+[
+ {
+  "title": "Read the kiosk evaluation overview",
+  "summary": "Group heuristic evaluation of a hospital self check-in kiosk prototype, worth 35% of the unit.\n\n- Due 17:00 on Friday 23 October.\n- Groups of three, allocated by the unit coordinator and posted on the unit page in week 2; groups of two only where class size leaves a remainder.\n- Everyone gets the group mark, adjusted by peer assessment by up to plus or minus 10%.\n\nScenario:\n- Harrowgate General Hospital outpatient clinics have replaced the reception queue with touchscreen kiosks.\n- Patients scan an appointment letter or type their date of birth and surname, confirm their details, and are told which waiting area to go to.\n- Around one patient in four gives up and joins the desk queue; older patients and wheelchair users are over-represented.\n- The clickable prototype, with the real 22-inch portrait layout, is linked from the unit page.\n\nNothing to submit for this section; read it before your first group meeting. The second assignment, a usability test, builds on the problems you find.",
+  "done_when": "you can name the deadline, the weighting and what your group will evaluate.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note which items are warm-ups",
+  "summary": "The first three items are warm-ups answered individually in the week 3 studio. The rest are group work.",
+  "done_when": "you can say which items are done alone and which as a group.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give the Fitts's law definition",
+  "summary": "Write a definition of Fitts's law.",
+  "done_when": "you've written a definition of the law.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the Fitts's law answer",
+  "summary": "Model answer: the time to move to a target increases with the distance to it and decreases with its width, commonly written MT = a + b log2(D/W + 1).",
+  "done_when": "you have compared your definition with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the fourth Nielsen heuristic",
+  "summary": "Name Nielsen's fourth heuristic.",
+  "done_when": "you've written the name of one heuristic.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the fourth-heuristic answer",
+  "summary": "Model answer: Consistency and standards.",
+  "done_when": "you have compared your answer with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give the SUS scoring range",
+  "summary": "State the range of SUS scores.",
+  "done_when": "you've written the lowest and highest possible score.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the SUS range answer",
+  "summary": "Model answer: 0 to 100, with 68 usually taken as the average.",
+  "done_when": "you have compared your answer with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State what severity ratings record",
+  "summary": "State in one line what a severity rating records.",
+  "done_when": "you've written one line saying what the rating records.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check severity answer, inspect prototype",
+  "summary": "Read the model answer on severity ratings, then inspect the prototype alone and record every problem.",
+  "done_when": "you've read the model answer and recorded your own list of problems.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Review the severity rating answer",
+    "summary": "Model answer: a severity rating records how serious a usability problem is, on Nielsen's scale from 0 (not a problem) to 4 (usability catastrophe), considering its frequency, impact and persistence.",
+    "done_when": "you have compared your line with the model answer."
+   },
+   {
+    "title": "Record problems in the prototype",
+    "summary": "- Each evaluator inspects the prototype alone, working through the three supplied scenarios.\n- Record every problem with a screenshot, the heuristic violated and a severity rating.",
+    "done_when": "every problem you found has a screenshot, a heuristic and a severity rating."
+   }
+  ]
+ },
+ {
+  "title": "Merge the group's problem lists",
+  "summary": "Merge the individual lists into one consolidated problem table, with duplicates removed and an agreed severity for each problem.",
+  "done_when": "you have one table with no duplicates and an agreed severity for each problem.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose your evaluation framework",
+  "summary": "Choose either Nielsen's ten heuristics or Shneiderman's eight golden rules as the framework for your evaluation, and justify the choice in one sentence.",
+  "done_when": "you've named one framework and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the framework model answer",
+  "summary": "Model answer: Nielsen's ten heuristics, because they include help and documentation and error recovery, both central to a walk-up kiosk used once by untrained people, and they have an established severity scale.",
+  "done_when": "you have compared your choice and reason with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the button placement risk",
+  "summary": "On the \"Confirm your details\" screen the Cancel and Confirm buttons are the same colour and sit 8 mm apart at the bottom edge. Identify the usability risk this creates and say how you would reduce it.",
+  "done_when": "you've named the risk and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the button-risk model answer",
+  "summary": "Model answer: patients with tremor or reaching from a wheelchair are likely to press Cancel by mistake and lose their progress, a slip made worse by small, close targets. Separate the buttons, enlarge them to at least 20 mm, give Confirm a distinct colour and add an undo step after Cancel.",
+  "done_when": "you have compared your risk and fix with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Sketch redesigns for top problems",
+  "summary": "Produce redesign sketches for the three most severe problems, annotated to show which heuristic each change addresses.\n\nCheck: the sketches solve the stated problem without creating new ones, and the annotations are clear.",
+  "done_when": "you have three annotated sketches, each naming the heuristic it addresses.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the evaluation report",
+  "summary": "Write a report of no more than 2,500 words presenting your method, the consolidated table, the redesigns and a reflection on the limits of heuristic evaluation.",
+  "done_when": "your report covers all four parts and is within the word limit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and marking",
+  "summary": "- Submit one PDF per group through the Assignment 1 link on the INFO4420 Canvas site, named with the group number followed by A1, for example G07_A1.pdf.\n- Put the consolidated problem table in the report body; individual evaluators' raw lists go in an appendix, outside the word limit.\n- Sketches may be hand drawn and photographed if annotations are legible at normal zoom.\n- Each member must also complete the peer-assessment form on Canvas by 17:00 on Monday 26 October, or receive no upward adjustment.\n- Late reports lose 5% of the available marks per day, including weekend days, for up to seven days, then are not accepted.\n- Special consideration: any one member applies through the student portal; approval covers the whole group.\n\nMarked out of 100 on method, problem identification, severity and prioritisation, and reflection and presentation.\n\n- Individual warm-up items are unmarked but checked off in studio; a missing check-off reduces that member's peer-assessment adjustment.",
+  "done_when": "you can name the file name format, the peer-assessment deadline and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

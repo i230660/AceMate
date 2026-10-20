@@ -1,19 +1,4 @@
-"""
-The second narrow model task: what kind of document this is, and what each
-of its sections is for.
-
-The rules cut a document into sections (app/chunking/brief.py, structure
-only: headings, lists, tables, metadata). The model then answers one
-question per document, from a compact outline of those sections:
-
-    {"doc_type": "brief" | "worksheet", "roles": ["overview", "deliverable", ...]}
-
-A brief is then assembled from the roles (brief.brief_chunks); a worksheet
-goes to the sentence chunker as before. The model never sees or rewrites
-the full text, and an answer that is malformed, or has the wrong number of
-roles, falls back to the keyword rules in `rule_roles`, which are what the
-system used before this task existed.
-"""
+# Model task 2: is this a brief or a worksheet, and what is each section for
 
 from __future__ import annotations
 
@@ -31,8 +16,7 @@ Generate = Callable[[str], str]
 DOC_TYPES = ("worksheet", "brief")
 ROLES = ("overview", "deliverable", "process", "criteria", "submission", "reference")
 
-# Beyond this many sections the outline gets too long for the model, and the
-# rules decide alone.
+# Documents with more sections than this are labelled by the rules
 MAX_SECTIONS = 40
 _PREVIEW_WORDS = 25
 _HEADING_WORDS = 14
@@ -69,10 +53,12 @@ Judge each section by what it says, not by its heading alone.
 Return only the JSON object."""
 
 
+# Raised when the model's role answer is unusable
 class RoleError(ValueError):
-    """The model's role answer is malformed."""
+    pass
 
 
+# Document type, sections and who decided (model or rules)
 @dataclass
 class Decision:
     doc_type: str
@@ -83,11 +69,12 @@ class Decision:
 
 # --- Outline ---------------------------------------------------------------------------
 
+# Sections that need a role (containers only group others)
 def labelled(sections: Sequence[Section]) -> List[Section]:
-    """The sections that get a role: containers only frame their children."""
     return [s for s in sections if not s.container]
 
 
+# Short description of a section's layout for the outline
 def _shape(section: Section) -> str:
     rows = [line for line in section.lines if CELL_SEP in line]
     bullets = sum(1 for line in section.lines if brief.BULLET.match(line))
@@ -102,6 +89,7 @@ def _shape(section: Section) -> str:
     return ", ".join(parts)
 
 
+# First words of a section for the outline
 def _preview(section: Section) -> str:
     text = " ".join(line for line in section.lines if CELL_SEP not in line) or " ".join(
         line.replace(CELL_SEP, " | ") for line in section.lines[1:2]
@@ -110,13 +98,14 @@ def _preview(section: Section) -> str:
     return " ".join(words[:_PREVIEW_WORDS]) + (" ..." if len(words) > _PREVIEW_WORDS else "")
 
 
+# Cut text to a few words
 def _short(text: str) -> str:
     words = text.split()
     return " ".join(words[:_HEADING_WORDS]) + (" ..." if len(words) > _HEADING_WORDS else "")
 
 
+# Build the model prompt from the document outline
 def build_role_prompt(front: Sequence[str], sections: Sequence[Section]) -> str:
-    """The full model input for one document."""
     lines = [ROLE_INSTRUCTIONS, ""]
     if front:
         metadata = [line.split(":", 1)[0] for line in front if is_metadata_line(line)]
@@ -133,12 +122,8 @@ def build_role_prompt(front: Sequence[str], sections: Sequence[Section]) -> str:
 
 # --- Strict parser -------------------------------------------------------------------
 
+# Parse the model's answer strictly, or raise RoleError
 def parse_roles(raw: str, section_count: int) -> Tuple[str, List[str]]:
-    """
-    Parse the model's answer, or raise RoleError. As strict as the chunk
-    parser: one JSON object, exactly the two keys, a known document type and
-    exactly one known role per section.
-    """
     try:
         data = json.loads(raw)
     except (TypeError, ValueError) as exc:
@@ -158,8 +143,8 @@ def parse_roles(raw: str, section_count: int) -> Tuple[str, List[str]]:
 
 # --- Rules (the fallback) --------------------------------------------------------------
 
+# Keyword fallback for the document type and roles
 def rule_roles(text: str, sections: Sequence[Section]) -> Tuple[str, List[str]]:
-    """Keyword rules: the document type and roles used when no model answer is usable."""
     roles = []
     for section in labelled(sections):
         heading = section.heading
@@ -181,15 +166,12 @@ def rule_roles(text: str, sections: Sequence[Section]) -> Tuple[str, List[str]]:
 
 # --- Deciding --------------------------------------------------------------------------
 
+# Split into sections and label them, by the model or the rules
 def decide(
     cleaned_text: str,
     generate: Optional[Generate] = None,
     on_error: Optional[Callable[[RoleError], None]] = None,
 ) -> Decision:
-    """
-    Cut the document into sections and label them: by the model when one is
-    given and answers usably, otherwise by the rules.
-    """
     front, sections = brief.sections(cleaned_text)
     targets = labelled(sections)
 

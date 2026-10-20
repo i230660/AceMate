@@ -1,0 +1,156 @@
+[
+ {
+  "title": "Read the worksheet heading",
+  "summary": "This is the Seminar 5 worksheet on evaluating primary sources on the 1918-19 influenza pandemic.",
+  "done_when": "you can say what this worksheet is about.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the provenance term",
+  "summary": "Before the seminar starts, define \"provenance\" quickly, in a few words.",
+  "done_when": "you've written a few words defining the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define a primary source",
+  "summary": "Before the seminar starts, define \"primary source\" quickly, in a few words.",
+  "done_when": "you've written a few words defining the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name an official source type",
+  "summary": "Before the seminar starts, name one type of official source, in a few words.",
+  "done_when": "you've written one type of official source.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain silence in sources",
+  "summary": "Before the seminar starts, say in a few words what is meant by \"silence\" in a source.",
+  "done_when": "you've written a few words explaining the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the case table instructions",
+  "summary": "Each row of the table describes a source and an inference a previous student drew from it.\n\n- The columns are: case, source, student's inference, what is wrong or risky, and how to fix it.\n- In the last two columns, say what is wrong or risky about the inference and how the student could fix it.\n- A fix could be qualifying the claim or naming a second source to check against.",
+  "done_when": "you can explain what goes in the last two columns.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose inference: censored newspaper",
+  "summary": "Case 5): a city newspaper from October 1918, operating under wartime censorship, reports that the epidemic is \"well in hand\". The student inferred that the outbreak was mild in that city. Say what is wrong or risky about the inference and how to fix it.",
+  "done_when": "you've filled in both empty cells for this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose inference: death register",
+  "summary": "Case 6): a municipal death register records 412 deaths from \"pneumonia\" and 37 from \"influenza\" in one month. The student inferred that influenza killed only 37 people that month. Say what is wrong or risky about the inference and how to fix it.",
+  "done_when": "you've filled in both empty cells for this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose inference: nurse's letter",
+  "summary": "Case 7): a private letter from a nurse to her sister describes a ward where \"half the beds were emptied by morning\". The student inferred that mortality in the hospital was 50 per cent. Say what is wrong or risky about the inference and how to fix it.",
+  "done_when": "you've filled in both empty cells for this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose inference: oral history",
+  "summary": "Case 8): an oral history interview recorded in 1976 with a man who was six years old in 1918. The student inferred that it is an exact account of what happened in his street. Say what is wrong or risky about the inference and how to fix it.",
+  "done_when": "you've filled in both empty cells for this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose inference: tonic advertisement",
+  "summary": "Case 9): an advertisement for a tonic claims it \"prevents the Spanish grippe\". The student inferred that doctors at the time believed tonics prevented influenza. Say what is wrong or risky about the inference and how to fix it.",
+  "done_when": "you've filled in both empty cells for this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit your forum thread work",
+  "summary": "By Friday noon, post to your group's forum thread:\n\n- Completed S1 table, typed.\n- 200-word paragraph (over 220 returned) comparing reliability of sources in cases 6) and 7) for estimating deaths.\n- Full Chicago-style footnote for one published primary pandemic source you found via the library catalogue.",
+  "done_when": "all three items are posted in your group's thread.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note how posts are graded",
+  "summary": "Forum posts count towards the 10% seminar participation mark.",
+  "done_when": "you can say what the forum posts count towards.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your paragraph: provenance",
+  "summary": "Before posting, check your paragraph for provenance.\n\n- Strong evaluation: identifies the author's position and what she could and could not have observed from her ward.\n- Weak evaluation: \"The nurse was there so it is reliable\".",
+  "done_when": "your paragraph matches the strong evaluation on this aspect.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your paragraph: purpose",
+  "summary": "Before posting, check your paragraph for purpose.\n\n- Strong evaluation: notes that a death register was compiled for administration, under pressure, with inconsistent diagnostic labels.\n- Weak evaluation: \"It is official so it is accurate\".",
+  "done_when": "your paragraph matches the strong evaluation on this aspect.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your paragraph: corroboration",
+  "summary": "Before posting, check your paragraph for corroboration.\n\n- Strong evaluation: tests the letter's impression against the register's totals for the same week.\n- Weak evaluation: treats each source separately.",
+  "done_when": "your paragraph matches the strong evaluation on this aspect.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your paragraph: language",
+  "summary": "Before posting, check how your paragraph reads the source's language.\n\n- Strong evaluation: reads \"half the beds\" as an impression of scale, not a measurement.\n- Weak evaluation: converts a figure of speech into a statistic.",
+  "done_when": "your paragraph matches the strong evaluation on this aspect.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your paragraph: judgement",
+  "summary": "Before posting, check your paragraph's judgement.\n\n- Strong evaluation: concludes how far each source can be used and for which question.\n- Weak evaluation: ends with \"both sources are biased\".",
+  "done_when": "your paragraph matches the strong evaluation on this aspect.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify your poorest sentence",
+  "summary": "Underline the weakest sentence in your paragraph.",
+  "done_when": "one sentence in your paragraph is underlined.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the underlined sentence",
+  "summary": "Rewrite your weakest sentence so that it follows the strong column.",
+  "done_when": "you've written one improved version of the sentence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick the anachronism-prone case",
+  "summary": "Say which case in S1 involves the greatest risk of anachronism, and why.",
+  "done_when": "you've named one case and given a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note next week's reading",
+  "summary": "Read for next week: the chapter on memory and oral testimony in the course reader, pages 88 to 112.",
+  "done_when": "you can name the chapter and its page range.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

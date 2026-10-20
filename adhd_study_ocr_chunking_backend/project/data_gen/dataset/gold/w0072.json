@@ -1,0 +1,371 @@
+{
+  "worksheet": "w0072",
+  "subject": "databases",
+  "template": "reading_then_questions",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the formative sheet note",
+      "content": "This tutorial sheet is formative. It is not handed in and carries no marks, but questions of this kind have made up roughly a quarter of the final examination in each of the last three years.",
+      "done_when": "you can explain in your own words why the sheet matters although it carries no marks.",
+      "summary": "- This tutorial sheet is formative: it is not handed in and carries no marks.\n- Questions of this kind have made up roughly a quarter of the final examination in each of the last three years.",
+      "word_count": 36,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note when to attempt it",
+      "content": "Attempt it before the Week 9 tutorial. Worked solutions will be posted on the module page on the Monday after the tutorial.",
+      "done_when": "you can say when to attempt the sheet and when solutions appear.",
+      "summary": "- Attempt the sheet before the Week 9 tutorial.\n- Worked solutions will be posted on the module page on the Monday after the tutorial.",
+      "word_count": 22,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Note the equipment needed",
+      "content": "You will need a calculator; a laptop is not required.",
+      "done_when": "you have a calculator ready.",
+      "summary": "You will need a calculator; a laptop is not required.",
+      "word_count": 10,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Read about B+-tree fanout",
+      "content": "A B+-tree index stores keys in sorted order across fixed-size pages. Every internal page holds keys and child pointers, so the number of children per page, called the fanout, depends on the page size and on the width of a key plus a pointer. With 8 KB pages, an 8-byte integer key and an 8-byte pointer, an internal page holds roughly 500 entries once the page header is allowed for. A high fanout keeps the tree shallow: a lookup reads one page per level, so even a table of ten million rows is normally reached in three or four page reads. Leaf pages are linked to their neighbours, which makes a range scan cheap inside the index itself.\nThe expensive part comes afterwards.",
+      "done_when": "you can explain fanout and why a high fanout keeps the tree shallow in your own words.",
+      "summary": "B+-tree index:\n\n- Keys sorted across fixed-size pages.\n- Fanout (children per internal page) depends on page size and the width of a key plus a pointer: 8 KB pages with an 8-byte integer key and 8-byte pointer hold roughly 500 entries.\n- High fanout keeps the tree shallow: one page read per level, so ten million rows take three or four reads.\n- Linked leaf pages make range scans cheap inside the index; the expensive part comes afterwards.",
+      "word_count": 123,
+      "source_sentences": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Read about unclustered index cost",
+      "content": "In an unclustered index each matching entry points to a heap page that may be anywhere on disk, so fetching k matching rows can cost up to k random page reads. A sequential scan, by contrast, reads every heap page exactly once, in order. The optimiser therefore prefers the index only when the predicate is selective enough.",
+      "done_when": "you can explain in your own words when the optimiser prefers the index.",
+      "summary": "- In an unclustered index each matching entry points to a heap page that may be anywhere on disk, so fetching k matching rows can cost up to k random page reads.\n- A sequential scan reads every heap page exactly once, in order.\n- The optimiser therefore prefers the index only when the predicate is selective enough.",
+      "word_count": 57,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Read the figures reminder",
+      "content": "Use these figures throughout.",
+      "done_when": "you know the next figures apply to the whole sheet.",
+      "summary": "Use the figures that follow in every question.",
+      "word_count": 4,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Note the ORDERS table figures",
+      "content": "The table ORDERS holds 10,000,000 rows of 100 bytes each. Treat every page as having 8,000 usable bytes. A leaf entry in the index on order_id is 16 bytes, leaf pages are kept 80% full, and the internal fanout is 500. Show your working for every numerical answer.",
+      "done_when": "you can state the row, page, leaf entry and fanout figures without looking.",
+      "summary": "- The table ORDERS holds 10,000,000 rows of 100 bytes each.\n- Treat every page as having 8,000 usable bytes.\n- A leaf entry in the index on order_id is 16 bytes.\n- Leaf pages are kept 80% full.\n- The internal fanout is 500.\n- Show your working for every numerical answer.",
+      "word_count": 48,
+      "source_sentences": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "question",
+      "title": "Calculate heap page counts",
+      "content": "1. How many rows fit on one heap page, and how many heap pages does ORDERS occupy?",
+      "done_when": "you've written the rows per page and the number of heap pages.",
+      "summary": "Work out how many rows fit on one heap page and how many heap pages ORDERS occupies.",
+      "word_count": 17,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Record working for heap pages",
+      "content": "Working:\nAnswer:",
+      "done_when": "the working and answer spaces are both filled in.",
+      "summary": "Write your working and your answer in the spaces provided.",
+      "word_count": 2,
+      "source_sentences": [
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "question",
+      "title": "Calculate leaf entries and pages",
+      "content": "2. How many index entries does a leaf page hold at 80% occupancy, and how many leaf pages does the index need?",
+      "done_when": "you've written the entries per leaf page and the number of leaf pages.",
+      "summary": "Work out how many index entries a leaf page holds at 80% occupancy and how many leaf pages the index needs.",
+      "word_count": 22,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Record working for leaf pages",
+      "content": "Working:\nAnswer:",
+      "done_when": "the working and answer spaces are both filled in.",
+      "summary": "Write your working and your answer in the spaces provided.",
+      "word_count": 2,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate the tree's levels",
+      "content": "3. Using the fanout of 500, work out how many levels the B+-tree has, counting the root and the leaf level.",
+      "done_when": "you've written the number of levels with your working.",
+      "summary": "Using the fanout of 500, work out how many levels the B+-tree has, counting the root and the leaf level.",
+      "word_count": 21,
+      "source_sentences": [
+        30
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Count page reads for a lookup",
+      "content": "Working:\nAnswer:\n4. How many page reads does a lookup of a single order_id cost, including the read of the heap page?\nAnswer:",
+      "done_when": "you've written the number of page reads for one lookup.",
+      "summary": "Fill in the working and answer for the previous question. Then work out how many page reads a lookup of a single order_id costs, including the read of the heap page, and write the answer.",
+      "word_count": 23,
+      "source_sentences": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "question",
+      "title": "Find the break-even fraction",
+      "content": "Answer:\n5. Assume that the index on customer_region is unclustered, that the index pages themselves can be ignored, and that every matching row costs one page read. What fraction of the rows must a predicate match before the sequential scan becomes the cheaper plan?",
+      "done_when": "you've written the fraction at which the sequential scan becomes cheaper.",
+      "summary": "Assume the index on customer_region is unclustered, the index pages themselves can be ignored, and every matching row costs one page read. Work out what fraction of the rows a predicate must match before the sequential scan becomes the cheaper plan.",
+      "word_count": 44,
+      "source_sentences": [
+        35,
+        36
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Record working for break-even fraction",
+      "content": "Working:\nAnswer:",
+      "done_when": "the working and answer spaces are both filled in.",
+      "summary": "Write your working and your answer in the spaces provided.",
+      "word_count": 2,
+      "source_sentences": [
+        37,
+        38
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "Note the costlier random read",
+      "content": "6. Now suppose a random page read costs four times as much as a sequential one.",
+      "done_when": "you can state the new cost assumption for random reads.",
+      "summary": "Now suppose a random page read costs four times as much as a sequential one.",
+      "word_count": 16,
+      "source_sentences": [
+        39
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Redo break-even with new cost",
+      "content": "Recalculate the break-even fraction from question 5.\nWorking:\nAnswer:",
+      "done_when": "you've written the new fraction with your working.",
+      "summary": "Recalculate the break-even fraction from question 5, writing your working and answer.",
+      "word_count": 9,
+      "source_sentences": [
+        40,
+        41,
+        42
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Explain the clustered index effect",
+      "content": "7. In two sentences, explain why the answer to question 5 would change if the index were clustered.\nAnswer:",
+      "done_when": "you've written two sentences explaining the change.",
+      "summary": "In two sentences, explain why the answer to question 5 would change if the index were clustered.",
+      "word_count": 19,
+      "source_sentences": [
+        43,
+        44
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Fill in the range query table",
+      "content": "Fill in the empty cells for a range query on ORDERS using the unclustered index and the assumptions of question 5.",
+      "done_when": "every empty cell in the table has a value.",
+      "summary": "Fill in the empty cells for a range query on ORDERS using the unclustered index and the assumptions of question 5.",
+      "word_count": 21,
+      "source_sentences": [
+        46
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "title": "Note the selectivity column",
+      "content": "The first column gives the selectivity of the predicate.",
+      "done_when": "you can say what the first column of the table shows.",
+      "summary": "The first column of the table gives the selectivity of the predicate.",
+      "word_count": 9,
+      "source_sentences": [
+        47
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "title": "Complete rows for four selectivities",
+      "content": "Selectivity\tRows matched\tIndex plan cost (page reads)\tSequential scan cost (page reads)\tCheaper plan\n0.01% 0.1% 1% 5%",
+      "done_when": "each of the four rows has all its cells filled in.",
+      "summary": "For selectivities of 0.01%, 0.1%, 1% and 5%, fill in the rows matched, the index plan cost in page reads, the sequential scan cost in page reads and the cheaper plan.",
+      "word_count": 19,
+      "source_sentences": [
+        48,
+        49
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

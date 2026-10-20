@@ -1,0 +1,149 @@
+[
+ {
+  "title": "Note the sheet's exam purpose",
+  "summary": "- No written answer needed for this part; it does not count towards your report grade.\n- Prepares for the summer source paper: Section A carries 30 of the 80 marks, on usefulness and provenance.\n- Answers in Thursday's lesson.\n- First, read both sources once for content.",
+  "done_when": "you've read both sources once and can say what the sheet prepares you for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read sources again for provenance",
+  "summary": "- Read the sources a second time for provenance: who produced the source, when, for whom and why.\n- Only then turn to the questions.",
+  "done_when": "you can say who produced each source, when, for whom and why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the Deutsche Zeitung caption",
+  "summary": "This source is from the front page of the German nationalist newspaper Deutsche Zeitung, 28 June 1919.",
+  "done_when": "you can say what kind of newspaper printed the source and on what date.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the newspaper's opening lines",
+  "summary": "Read the start of the newspaper extract: it cries \"Vengeance!\" to the German nation and says a disgraceful treaty is being signed today in the Hall of Mirrors at Versailles.",
+  "done_when": "you can describe the tone of these lines in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the newspaper's closing lines",
+  "summary": "Read the end of the newspaper extract: it tells readers never to forget and promises vengeance for the shame of 1919.",
+  "done_when": "you can say what the extract promises its readers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the Nicolson extract",
+  "summary": "This source is from Peacemaking 1919 by Harold Nicolson, published in 1933. Nicolson had been a junior member of the British delegation at the Paris Peace Conference.\n\nHe writes that they came to Paris confident that the new order was about to be established, and left convinced that it had merely fouled the old.",
+  "done_when": "you can say who Nicolson was and put his view into your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the treaty's signing year",
+  "summary": "Give the year in which the Treaty of Versailles was signed.",
+  "done_when": "you've written one year.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State what Article 231 said",
+  "summary": "Say what Article 231 of the treaty stated.",
+  "done_when": "you've written what the article stated.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give the German army limit",
+  "summary": "Say how many men the German army was limited to.",
+  "done_when": "you've written one number of men.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define provenance and give reparations",
+  "summary": "Define the term \"provenance\" in one line, then give the total reparations figure set in 1921.",
+  "done_when": "you've written the definition and the figure.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Define provenance in one line",
+    "summary": "Define the term \"provenance\" in one line.",
+    "done_when": "you've written a one-line definition."
+   },
+   {
+    "title": "State the 1921 reparations figure",
+    "summary": "Give the total reparations figure that the Reparations Commission set in 1921.",
+    "done_when": "you've written one total figure."
+   }
+  ]
+ },
+ {
+  "title": "Analyse Source A's words and audience",
+  "summary": "Underline and explain two emotive words in Source A, then identify its intended audience and say why its date matters.",
+  "done_when": "you've answered both questions about Source A.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Underline and explain emotive words",
+    "summary": "Underline two emotive words in Source A and explain what each one suggests about the mood of the nationalist press.",
+    "done_when": "two words are underlined and each has an explanation."
+   },
+   {
+    "title": "Identify Source A's audience",
+    "summary": "Identify the intended audience of Source A and give one reason why the date of publication matters.",
+    "done_when": "you've named the audience and written one reason about the date."
+   }
+  ]
+ },
+ {
+  "title": "Explain Nicolson's role and delay",
+  "summary": "State what Nicolson's role was in 1919, and explain how the fourteen-year gap before publication might affect the value of Source B.",
+  "done_when": "you've written his role and one effect of the gap on the source's value.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Copy and reword disappointment phrase",
+  "summary": "Copy the phrase from Source B that best shows disappointment, then rewrite it in your own words.",
+  "done_when": "you've copied one phrase and written it again in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the primary German source",
+  "summary": "Say which of the two sources is a primary source for German public opinion in 1919.",
+  "done_when": "you've named one of the two sources.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the Source A usefulness paragraph",
+  "summary": "- Write one paragraph of 120-150 words.\n- Explain how far Source A is useful to a historian studying German reactions to the treaty.\n- Refer to both its content and its provenance.",
+  "done_when": "you've written 120-150 words that refer to both content and provenance.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare attitudes in both sources",
+  "summary": "- Write a paragraph of about 200 words comparing the attitudes towards the treaty shown in Source A and Source B.\n- Use at least one short quotation from each source.\n- Use at least two facts from your own knowledge, such as the loss of Alsace-Lorraine, the demilitarisation of the Rhineland or the ban on union with Austria.",
+  "done_when": "you've written about 200 words with a quotation from each source and two facts of your own.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give your verdict on statement",
+  "summary": "In one sentence, give your overall judgement on this statement: \"By 1919 almost nobody believed the treaty would bring a lasting peace.\"",
+  "done_when": "you've written one sentence giving your judgement.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

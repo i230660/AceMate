@@ -1,0 +1,348 @@
+{
+  "worksheet": "w0071",
+  "subject": "physics (mechanics)",
+  "template": "q_style",
+  "split": "train",
+  "hard_cases": [
+    "tempting_non_split",
+    "very_short_tasks"
+  ],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the value of g",
+      "content": "Tutor answer key.\nTake g = 9.81 m s-2 throughout.",
+      "done_when": "you can state the value of g to use in every question.",
+      "summary": "This is the tutor answer key. Take g = 9.81 m s-2 throughout.",
+      "word_count": 10,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Study the free-body method",
+      "content": "There is nothing to write in this part.\nStudy this method before attempting the questions. Draw only real forces acting on it: weight, normal force, friction, tension and any applied force. Choose axes parallel and perpendicular to the slope, so that the acceleration lies along one axis.",
+      "done_when": "you can explain which forces to draw and how to choose the axes.",
+      "summary": "There is nothing to write in this part; study the method before attempting the questions.\n\n- Draw only real forces acting on the body: weight, normal force, friction, tension and any applied force.\n- Choose axes parallel and perpendicular to the slope, so that the acceleration lies along one axis.",
+      "word_count": 47,
+      "source_sentences": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Learn the slope force components",
+      "content": "Resolve the weight into mg sin(theta) down the slope and mg cos(theta) into the slope. Because there is no acceleration perpendicular to the surface, N = mg cos(theta) when no other force has a perpendicular component. Kinetic friction has magnitude mu_k N and opposes the motion; static friction can take any value up to mu_s N.",
+      "done_when": "you can explain how the weight is resolved and how each friction force is found.",
+      "summary": "- Resolve the weight: mg sin(theta) down the slope, mg cos(theta) into it.\n- N = mg cos(theta) when no other force has a perpendicular component.\n- Kinetic friction: mu_k N, opposing motion. Static friction: up to mu_s N.",
+      "word_count": 56,
+      "source_sentences": [
+        9,
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "State the second law of motion",
+      "content": "Q1 State Newton's second law.\nAnswer: The net force on a body equals the rate of change of its momentum; for constant mass, F = ma.",
+      "done_when": "you've written the law as one sentence or equation.",
+      "summary": "State Newton's second law. The answer key gives it as net force equalling the rate of change of momentum, with F = ma for constant mass.",
+      "word_count": 26,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Write the impulse definition",
+      "content": "Q2: Define impulse.\nAnswer: The product of a force and the time for which it acts, equal to the change in momentum. Unit: N s.",
+      "done_when": "you've written a one-sentence definition with its unit.",
+      "summary": "Define impulse. The answer key gives it as the product of a force and the time for which it acts, equal to the change in momentum, with unit N s.",
+      "word_count": 25,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Give the torque unit",
+      "content": "Question 3 Give the SI unit of torque.\nAnswer: The newton metre, N m.",
+      "done_when": "you've written the name and symbol of one unit.",
+      "summary": "Give the SI unit of torque. The answer key gives the newton metre, N m.",
+      "word_count": 14,
+      "source_sentences": [
+        18,
+        19
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Classify kinetic friction",
+      "content": "Q4 Is kinetic friction a conservative force?\nAnswer: No. The work it does depends on the path taken.",
+      "done_when": "you've answered yes or no with a short reason.",
+      "summary": "Say whether kinetic friction is a conservative force. The answer key says no, because the work it does depends on the path taken.",
+      "word_count": 18,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Find the block's acceleration",
+      "content": "Q5: A 4.0 kg block slides down a slope inclined at 30 degrees to the horizontal. The coefficient of kinetic friction is 0.20. Find the acceleration of the block.",
+      "done_when": "you've written the acceleration with its unit and direction.",
+      "summary": "A 4.0 kg block slides down a slope inclined at 30 degrees to the horizontal, with a coefficient of kinetic friction of 0.20. Find the acceleration of the block.",
+      "word_count": 29,
+      "source_sentences": [
+        23,
+        24,
+        25
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Check the acceleration working",
+      "content": "Answer: N = mg cos 30 = 4.0 x 9.81 x 0.866 = 33.98 N. Friction = 0.20 x 33.98 = 6.80 N up the slope. Weight component down the slope = 4.0 x 9.81 x 0.500 = 19.62 N. Net force = 19.62 - 6.80 = 12.82 N. a = 12.82 / 4.0 = 3.2 m s-2 down the slope.",
+      "done_when": "you have compared each line of your working with the answer key.",
+      "summary": "The answer key works through:\n\n- Normal force: N = 33.98 N.\n- Friction: 6.80 N up the slope.\n- Weight component down the slope: 19.62 N.\n- Net force: 12.82 N.\n- Acceleration: 3.2 m s-2 down the slope.",
+      "word_count": 61,
+      "source_sentences": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Choose method: frictionless ramp speed",
+      "content": "Question 6 The same block is released from rest at the top of a frictionless ramp of vertical height 1.25 m. Choose either energy conservation or constant-acceleration kinematics to find its speed at the bottom, and justify your choice in one sentence.\nAnswer: Energy conservation, because the speed depends only on the height dropped and neither the slope length nor the angle is given. v = sqrt(2gh) = sqrt(2 x 9.81 x 1.25) = sqrt(24.5) = 4.95 m s-1.",
+      "done_when": "you've named a method, justified it in one sentence and written the speed.",
+      "summary": "The same block is released from rest at the top of a frictionless ramp of vertical height 1.25 m.\n\n- Choose energy conservation or constant-acceleration kinematics to find its speed at the bottom.\n- Justify your choice in one sentence.\n- Then compare your method, reason and speed with the answer given.",
+      "word_count": 79,
+      "source_sentences": [
+        30,
+        31,
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Diagnose error: extra diagram arrow",
+      "content": "Q7 A student's free-body diagram for Q5 shows four arrows: weight, normal force, friction and an arrow labelled \"ma\" pointing down the slope. Identify the error and say how to prevent it.\nAnswer: \"ma\" is not a force; it is the result of the net force. Prevent it by asking of every arrow \"which object exerts this force?\" and by drawing the acceleration separately, beside the diagram.",
+      "done_when": "you've named the error and written one way to prevent it.",
+      "summary": "Q7: a free-body diagram for Q5 has four arrows: weight, normal force, friction and \"ma\" pointing down the slope. Identify the error and say how to prevent it.\n\nThen compare with the answer: what \"ma\" is, and two ways to prevent the error.",
+      "word_count": 67,
+      "source_sentences": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Choose axes for the slope",
+      "content": "Q8: Choose the better pair of axes for Q5, horizontal and vertical or parallel and perpendicular to the slope, and justify in one sentence.\nAnswer: Parallel and perpendicular, because the acceleration then has a single component and only the weight needs resolving.",
+      "done_when": "you've named one pair of axes and given one sentence of justification.",
+      "summary": "Choose the better pair of axes for Q5, horizontal and vertical or parallel and perpendicular to the slope, and justify in one sentence. The answer key chooses parallel and perpendicular, because the acceleration then has a single component and only the weight needs resolving.",
+      "word_count": 42,
+      "source_sentences": [
+        37,
+        38
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Find the minimum static friction",
+      "content": "Question 9 Find the minimum coefficient of static friction needed for the block to stay at rest on the 30 degree slope.",
+      "done_when": "you've written the coefficient with your working.",
+      "summary": "Find the minimum coefficient of static friction needed for the block to stay at rest on the 30 degree slope.",
+      "word_count": 22,
+      "source_sentences": [
+        39
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Check the static friction answer",
+      "content": "Answer: At the point of slipping, mg sin(theta) = mu_s mg cos(theta), so mu_s = tan 30 = 0.58.",
+      "done_when": "you have compared your coefficient and working with the answer key.",
+      "summary": "The answer key: at the point of slipping, mg sin(theta) = mu_s mg cos(theta), so mu_s = tan 30 = 0.58.",
+      "word_count": 19,
+      "source_sentences": [
+        40
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Compare diagram feature: body",
+      "content": "Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in. Answer: Expect all six strong features; the commonest miss is a vertical normal force.\nFeature: Body\nWeak diagram: Detailed sketch of block and slope with arrows scattered around it\nStrong diagram: Body isolated as a dot or box, with the slope shown only as a reference line",
+      "done_when": "you've noted whether your drawing of the body is weak or strong.",
+      "summary": "Q10: compare your diagram for Q5 with the table and note which column each feature of yours falls in. Expect all six strong features; the commonest miss is a vertical normal force.\n\nBody: a weak diagram is a detailed sketch of block and slope with arrows scattered around it; a strong diagram isolates the body as a dot or box, with the slope shown only as a reference line.",
+      "word_count": 66,
+      "source_sentences": [
+        42,
+        43
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Compare diagram feature: weight",
+      "content": "Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.\nFeature: Weight\nWeak diagram: Drawn perpendicular to the slope\nStrong diagram: Drawn vertically downward and labelled mg = 39.2 N",
+      "done_when": "you've noted whether your weight arrow is weak or strong.",
+      "summary": "Compare the weight arrow on your diagram with the table. Weak: drawn perpendicular to the slope. Strong: drawn vertically downward and labelled mg = 39.2 N.",
+      "word_count": 39,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Compare diagram feature: normal force",
+      "content": "Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.\nFeature: Normal force\nWeak diagram: Drawn vertically upward, equal to mg\nStrong diagram: Drawn perpendicular to the surface and labelled N = 34.0 N",
+      "done_when": "you've noted whether your normal force arrow is weak or strong.",
+      "summary": "Compare the normal force on your diagram with the table. Weak: drawn vertically upward, equal to mg. Strong: drawn perpendicular to the surface and labelled N = 34.0 N.",
+      "word_count": 43,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Compare diagram feature: friction",
+      "content": "Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.\nFeature: Friction\nWeak diagram: Missing, or pointing down the slope\nStrong diagram: Drawn up the slope, opposing the motion, labelled 6.8 N",
+      "done_when": "you've noted whether your friction arrow is weak or strong.",
+      "summary": "Compare the friction arrow on your diagram with the table. Weak: missing, or pointing down the slope. Strong: drawn up the slope, opposing the motion, labelled 6.8 N.",
+      "word_count": 41,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Compare diagram feature: extra arrows",
+      "content": "Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.\nFeature: Extra arrows\nWeak diagram: Includes \"ma\" or \"force of motion\"\nStrong diagram: Only real forces; acceleration shown beside the diagram",
+      "done_when": "you've noted whether your diagram has any arrows that are not real forces.",
+      "summary": "Compare your diagram with the table for extra arrows. Weak: includes \"ma\" or \"force of motion\". Strong: only real forces, with acceleration shown beside the diagram.",
+      "word_count": 40,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Compare diagram feature: axes",
+      "content": "Q10 Compare your diagram for Q5 with the table and note which column each feature of yours falls in.\nFeature: Axes\nWeak diagram: Not shown\nStrong diagram: x along the slope, y perpendicular to it, both labelled",
+      "done_when": "you've noted whether your axes are weak or strong.",
+      "summary": "Compare the axes on your diagram with the table. Weak: not shown. Strong: x along the slope, y perpendicular to it, both labelled.",
+      "word_count": 37,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

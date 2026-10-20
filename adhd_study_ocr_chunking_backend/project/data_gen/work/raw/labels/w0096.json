@@ -1,0 +1,98 @@
+[
+ {
+  "title": "Read the auction lab aims",
+  "summary": "Lab Session 3: a double auction market, compared with the supply and demand model. Lab report: 10% of the module mark.\n\n- Learn to construct supply and demand schedules from private values and costs, calculate market efficiency, and describe how a per-unit tax changes price and quantity.\n\nEquipment:\n\n- One lab PC each, running the MarketLab client.\n- Role card (buyer or seller) with a private value or cost between 20 and 110 tokens.\n- Printed record sheet handed out at the door.\n- Calculator.",
+  "done_when": "you can explain the aims of the session and list the equipment in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plan the report sections",
+  "summary": "Write it alone from your own session's data, in this order:\n\n- Introduction (at most 150 words): the competitive model's prediction.\n- Method: trading rules and tax treatment, your own words.\n- Results: one table (round, trades, mean price); one chart, mean price by round against the equilibrium (64 tokens, 18 units).\n- Discussion: Q1 to Q4.\n- Conclusion: two or three sentences.\n\nQ1: efficiency for Rounds 6 and 10 = realised surplus / maximum possible surplus; show each step.",
+  "done_when": "you can list the report sections in order and have both efficiency figures with working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the Round 2 explanation",
+  "summary": "Q2: Choose one explanation for why Round 2 prices were far from 64 tokens (inexperienced traders, a thin market, or strategic bidding) and justify your choice in one sentence.",
+  "done_when": "you've named one explanation and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose a session bias",
+  "summary": "Q3: Identify one feature of the way the session was run that could bias the results, and say how you would fix or reduce it.",
+  "done_when": "you've named one feature and written one way to fix or reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Take your seat and log in",
+  "summary": "Sit at the PC shown on the seating plan and log in with the session code written on the whiteboard. Do not show your role card to anyone.",
+  "done_when": "you are logged in at your assigned PC with your role card hidden.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Split the tax, practise, check",
+  "summary": "Work out how the 12-token tax was shared, play the practice round, and read what makes a weak report.",
+  "done_when": "you've worked out the tax shares, played Round 1 and read the weak-report warning.",
+  "needs_split": true,
+  "split_points": [
+   3,
+   5
+  ],
+  "parts": [
+   {
+    "title": "Calculate the tax incidence",
+    "summary": "Q4: Sellers paid the 12-token tax. Using your Round 10 price, work out how many tokens of the tax were passed on to buyers and how many were borne by sellers.",
+    "done_when": "you've written the tokens paid by buyers and the tokens borne by sellers."
+   },
+   {
+    "title": "Run the practice round",
+    "summary": "Play Round 1 as a practice round lasting 3 minutes. Its trades do not count and should not appear in your results.",
+    "done_when": "the practice round is over and left out of your results."
+   },
+   {
+    "title": "Review the weak report warning",
+    "summary": "Check: a weak report\n\n- is missing a section or uses the practice round in its results;\n- quotes the equilibrium from this brief without any supply and demand schedule;\n- gives efficiency as a percentage with no working;\n- has a discussion that repeats the introduction.",
+    "done_when": "you have checked your report against every item on the list."
+   }
+  ]
+ },
+ {
+  "title": "Run the rounds and export",
+  "summary": "Play the counted rounds, play the tax rounds, then export the data and hand back your role card.",
+  "done_when": "all rounds are played, recorded and exported.",
+  "needs_split": true,
+  "split_points": [
+   5,
+   7
+  ],
+  "parts": [
+   {
+    "title": "Run and record the untaxed rounds",
+    "summary": "- Play Rounds 2 to 6, 4 minutes each.\n- Buyers bid, sellers ask; a bid at or above the lowest ask trades.\n- One unit per trader per round.\n- After each round, record the number of trades and mean trade price on your sheet.",
+    "done_when": "your record sheet shows the trades and mean price for each of these rounds."
+   },
+   {
+    "title": "Run the taxed rounds",
+    "summary": "After Round 6 the demonstrator will announce a tax of 12 tokens per unit, paid by sellers. Play Rounds 7 to 10 under the tax.",
+    "done_when": "you have played every round under the tax."
+   },
+   {
+    "title": "Copy the session data home",
+    "summary": "- Before leaving, export the session file (File, Export, CSV) and email it to yourself.\n- Report due in the Moodle dropbox \"Lab 3 Report\" by 17:00 on Thursday 5 November 2026; not accepted without that CSV.\n- Return your role card to the demonstrator.",
+    "done_when": "the CSV is in your inbox and your role card is handed back."
+   }
+  ]
+ },
+ {
+  "title": "Note the format and quality criteria",
+  "summary": "- Use 11-point type, 1.5 line spacing and numbered pages.\n- No more than 1,200 words, excluding the table, the chart and any appendix.\n- Submit one PDF named ECON1105_Lab3_studentnumber.pdf.\n- Put your student number and lab group (A to F) in the header; no name anywhere.\n- Marked anonymously out of 20, returned within two weeks; the usual School late penalty applies.\n- Missed the session? Contact the lab coordinator within three working days for another group's data set.\n\nAn excellent report explains, not just describes:\n\n- Efficiency calculations correct and easy to follow.\n- Chart with labelled axes and a visible equilibrium line, referred to in the text.\n- Discussion links what happened in the room to the model.\n- Tax incidence answer refers to the relative slopes of supply and demand, with a figure for how much buyers paid.\n- Q2 answered with a reason.",
+  "done_when": "you can name the word limit, the file to hand in and what makes a report excellent.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

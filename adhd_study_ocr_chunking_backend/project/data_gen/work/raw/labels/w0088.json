@@ -1,0 +1,65 @@
+[
+ {
+  "title": "Read the aims and equipment",
+  "summary": "Ramp practical on instantaneous velocity; report worth 10% of the term grade.\n\nAims:\n\n- Measure the distance a ball rolls from rest down a ramp at several times.\n- Estimate its velocity at t = 1.0 s using difference quotients.\n- Compare with the derivative of a fitted model.\n\nEquipment:\n\n- 1.2 m plastic guttering as a ramp, raised 6 cm at one end.\n- Steel ball bearing, 25 mm in diameter.\n- Metre rule and masking tape.\n- Stopwatch reading to 0.01 s, or a phone filming at 60 frames per second.\n- Graph paper or a spreadsheet.",
+  "done_when": "you can explain the aims in your own words and name the equipment.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the report heading details",
+  "summary": "Include a title, the date of the practical and the names of your group members.",
+  "done_when": "your report shows a title, the date and every group member's name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the table of results",
+  "summary": "Include a results table with units and the mean of your three trials.",
+  "done_when": "your table has units and a mean for the three trials.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write out the procedure calculations",
+  "summary": "Include the calculations from procedure steps (c), (d) and (e), set out in full.",
+  "done_when": "all three calculations are written out in full.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draw the graph with tangent",
+  "summary": "Include a labelled graph of s against t with the tangent at t = 1.0 s drawn on it.",
+  "done_when": "your graph is labelled and has the tangent drawn.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the difference quotient discussion",
+  "summary": "- Write a discussion of 150 to 250 words.\n- Explain why the central difference is closer to the derivative than the forward difference.\n- Explain what would happen to the forward difference if the time interval were made smaller.",
+  "done_when": "you've written 150 to 250 words covering both explanations.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the model discussion",
+  "summary": "Compare your discussion with the model answer. Check you explain:\n- Why the forward difference over [1.0, 1.5] overestimates the gradient at the left-hand end.\n- What the difference quotient over [1.0, 1.0 + h] tends to as h tends to 0.\n- Why the central difference is exact for a quadratic.",
+  "done_when": "you can explain the model answer's reasoning in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Correct the student's working",
+  "summary": "Include a corrected version of the student working in procedure step (g) and one sentence explaining the mistake.",
+  "done_when": "you've written the corrected working and one sentence on the mistake.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note hand-in rules and marking",
+  "summary": "- Maximum three sides of A4, including the graph; handwritten or typed.\n- Name and teaching group at the top of every page.\n- Hand in to the tray in M4 by the start of the lesson on Wednesday 19 November, or upload a scan named Ramp_Surname.pdf to the class page by 8:45 am that day.\n- Reports are individual, though data are shared.\n- Late reports lose 2 marks.\n\nEach section should show:\n- Results table: time (s) and distance (m) headings; three trials and a mean\n- Difference quotient: a fraction with values substituted, then evaluated\n- Derivative: ds/dt = 0.5 t stated, then evaluated at t = 1.0 s in m/s\n- Discussion: the idea of a limit as the interval shrinks\n\nCompare with these bands first:\n- Excellent (9 to 10 marks): complete data with units, all three velocity calculations correct, differences between estimates explained with limits, student working corrected with a reason.\n- Adequate (5 to 8 marks): correct calculations but thin discussion and unexplained correction.\n- Weak (0 to 4 marks): missing sections or units, or the student's error repeated.",
+  "done_when": "you can name the deadline and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

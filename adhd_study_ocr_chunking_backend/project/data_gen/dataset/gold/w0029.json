@@ -1,0 +1,114 @@
+{
+  "worksheet": "w0029",
+  "subject": "statistics",
+  "template": "lettered_parts",
+  "split": "test",
+  "hard_cases": [
+    "very_long_task",
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the drug trial scenario",
+      "content": "A clinic enrols 120 patients in a trial of a blood pressure drug. Patients are randomly allocated to drug or placebo (60 each). After eight weeks the drug group has a mean systolic reduction of 12 mmHg with standard deviation 9, and the placebo group has a mean reduction of 5 mmHg with standard deviation 8. Eleven patients in the drug group dropped out, mostly because of dizziness, and no follow-up data were collected on them.",
+      "done_when": "you can explain the trial design and its results in your own words.",
+      "summary": "- 120 patients randomly allocated to a blood pressure drug or placebo (60 each), for eight weeks.\n- Drug: mean systolic reduction 12 mmHg, standard deviation 9.\n- Placebo: mean reduction 5 mmHg, standard deviation 8.\n- Eleven drug-group patients dropped out, mostly because of dizziness, with no follow-up data collected.",
+      "word_count": 76,
+      "source_sentences": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the CONSORT guidance",
+      "content": "(a) Read the CONSORT flow diagram guidance on the module site; no written response is needed.",
+      "done_when": "you can explain what the guidance covers in your own words.",
+      "summary": "Read the CONSORT flow diagram guidance on the module site; no written response is needed.",
+      "word_count": 16,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Calculate mean difference and error",
+      "content": "(b) Work out the difference in mean reduction between groups and the standard error of that difference, showing your steps.",
+      "done_when": "you've written both values with every step of working shown.",
+      "summary": "Work out the difference in mean reduction between the groups and the standard error of that difference, showing your steps.",
+      "word_count": 20,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Pick the analysis approach",
+      "content": "(c) Decide whether to analyse by intention to treat or per protocol and justify your choice in one sentence.",
+      "done_when": "you've named one approach and written one sentence justifying it.",
+      "summary": "Decide whether to analyse by intention to treat or per protocol and justify your choice in one sentence.",
+      "word_count": 19,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Diagnose bias: trial dropouts",
+      "content": "(d) Identify the bias risk from the dropouts and say how to reduce it in one sentence.",
+      "done_when": "you've named the bias and written one sentence on reducing it.",
+      "summary": "Identify the bias risk from the dropouts and say how to reduce it in one sentence.",
+      "word_count": 17,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Draft the analysis plan response",
+      "content": "(e) Write a response of at least 80 words that states the null hypothesis, names the test you would use, explains how you would check its assumptions, describes how you would handle the missing outcomes, and reports the effect size you would present alongside the p-value.",
+      "done_when": "you've written at least 80 words covering every point on the list.",
+      "summary": "Write a response of at least 80 words that:\n\n- States the null hypothesis.\n- Names the test you would use.\n- Explains how you would check its assumptions.\n- Describes how you would handle the missing outcomes.\n- Reports the effect size you would present alongside the p-value.",
+      "word_count": 46,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

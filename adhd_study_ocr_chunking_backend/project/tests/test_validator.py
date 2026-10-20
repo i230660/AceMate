@@ -12,6 +12,7 @@ def _chunk(**overrides) -> dict:
         "title": "Rewrite the survey question",
         "content": "Make this survey item neutral and give it a clear scale: How annoying is registration?",
         "done_when": "you have written one neutral question with a scale.",
+        "summary": "Rewrite the survey item so that it is neutral and has a clear scale.",
     }
     chunk.update(overrides)
     return chunk
@@ -39,6 +40,8 @@ def test_good_chunk_passes():
         ({"title": "Rewrite the survey question so..."}, "title_truncated"),
         ({"title": "Make this survey item neutral"}, "title_in_body"),
         ({"done_when": ""}, "missing_done_when"),
+        ({"summary": ""}, "missing_summary"),
+        ({"summary": "Rewrite the survey item in under 20 words."}, "summary_new_number"),
         ({"content": "Rewrite the survey item so it is neutral, and rewrite the mitigation so it names the bias."},
          "two_deliverables"),
     ],
@@ -89,5 +92,5 @@ def test_accepts_chunk_objects_and_reports_missing_done_when():
                   word_count=11, source_sentences=[0])
     report = validate_chunks([chunk])
     assert report.chunks[0].id == 7
-    assert set(report.chunks[0].reasons) == {"title_not_verb_first", "missing_done_when"}
+    assert set(report.chunks[0].reasons) == {"title_not_verb_first", "missing_done_when", "missing_summary"}
     assert "FAIL  7  Evaporation" in report.to_text()

@@ -1,0 +1,85 @@
+[
+ {
+  "title": "Review the reading task instructions",
+  "summary": "Read the passage, then answer the questions in Section 2.",
+  "done_when": "you know what to read and which questions to answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read passage: focus over length",
+  "summary": "Read the passage: markers reward precision, not length.\n\n- A 1,500-word essay making one argument clearly usually beats a 2,500-word essay that wanders.\n- Experienced writers plan first: decide a thesis, choose three or four supporting points, and give each a word budget.",
+  "done_when": "you can explain the passage's main point in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read passage: sample word budget",
+  "summary": "Read the rest of the passage:\n\n- In a 1,500-word essay, a writer might spend 150 words on the introduction, 1,200 on three body paragraphs of 400 words each, and 150 on the conclusion.\n- This also makes editing easier, because the writer can see at once which paragraph has grown too long.",
+  "done_when": "you can explain how the example essay is divided in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the markers' preference reason",
+  "summary": "Using the passage, state why markers prefer focused essays.",
+  "done_when": "you've written one reason taken from the passage.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer three passage questions",
+  "summary": "Correct the belief about longer essays, calculate the share of the essay that is body text, then quote a planning phrase and reword it.",
+  "done_when": "you've written a corrected statement, a percentage and a reworded phrase.",
+  "needs_split": true,
+  "split_points": [
+   4,
+   5
+  ],
+  "parts": [
+   {
+    "title": "Correct the longer-essay belief",
+    "summary": "The passage says that \"a longer essay is always a better one\" is a belief. Identify what is wrong with this belief and give a corrected statement.",
+    "done_when": "you've named the problem and written one corrected statement."
+   },
+   {
+    "title": "Calculate the body text percentage",
+    "summary": "Calculate the percentage of the 1,500-word essay that is body text, showing your steps.",
+    "done_when": "you've written the percentage with every step of working shown."
+   },
+   {
+    "title": "Pick and paraphrase a planning phrase",
+    "summary": "Quote one phrase from the passage that shows planning and rewrite it in your own words.",
+    "done_when": "you've copied one phrase and written it again in your own words."
+   }
+  ]
+ },
+ {
+  "title": "Complete budgets and choose cut",
+  "summary": "Complete the word budget table for a 2,000-word essay, then underline the paragraph you would cut first.",
+  "done_when": "the table is complete and one paragraph is underlined.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Calculate budgets for longer essay",
+    "summary": "Complete the table of word budgets for a 2,000-word essay with an introduction of 10%, a conclusion of 10% and three equal body paragraphs.",
+    "done_when": "every row of the table has a word budget."
+   },
+   {
+    "title": "Underline the first paragraph to cut",
+    "summary": "Underline the paragraph you would cut first.",
+    "done_when": "you've underlined one paragraph in the table."
+   }
+  ]
+ },
+ {
+  "title": "Calculate each body paragraph share",
+  "summary": "The table gives the introduction as 10 and the conclusion as 10. Fill in the value for each body paragraph.",
+  "done_when": "the body paragraph row of the table is filled in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

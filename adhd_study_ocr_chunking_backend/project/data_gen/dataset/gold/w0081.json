@@ -1,0 +1,378 @@
+{
+  "worksheet": "w0081",
+  "subject": "essay writing",
+  "template": "sections_with_tables",
+  "split": "train",
+  "hard_cases": [
+    "instruction_separated_from_table",
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read why paragraphs fail",
+      "content": "English Language, Year 11\nAn argument essay paragraph has a job to do, and most weak paragraphs fail because one part is missing.",
+      "done_when": "you can explain why most weak paragraphs fail in your own words.",
+      "summary": "This is an English Language, Year 11 sheet. An argument essay paragraph has a job to do, and most weak paragraphs fail because one part is missing.",
+      "word_count": 23,
+      "source_sentences": [
+        0,
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note the paragraph pattern",
+      "content": "We use the PEEL pattern: Point, Evidence, Explanation, Link.",
+      "done_when": "you can name each part of the pattern without looking.",
+      "summary": "The class uses the PEEL pattern: Point, Evidence, Explanation, Link.",
+      "word_count": 9,
+      "source_sentences": [
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Note the essay title used",
+      "content": "Today's sheet uses the essay title \"Should the school day start at 10 am?\" throughout.",
+      "done_when": "you can state the essay title used on this sheet.",
+      "summary": "The whole sheet uses the essay title \"Should the school day start at 10 am?\"",
+      "word_count": 15,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Identify each sentence's fault",
+      "content": "For the table in S2, write in the last column what is wrong with each sentence.",
+      "done_when": "every row has a fault written in the last column.",
+      "summary": "For the table in S2, write in the last column what is wrong with each sentence.",
+      "word_count": 16,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Write improved sentences below",
+      "content": "Write a better version underneath the table.",
+      "done_when": "you've written the better version underneath the table.",
+      "summary": "Write a better version of the sentences underneath the table.",
+      "word_count": 7,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Define a topic sentence",
+      "content": "Keep that in mind as you work through S1.\n1. Define \"topic sentence\".",
+      "done_when": "you've written a definition in your own words.",
+      "summary": "Keep the earlier point in mind as you work through S1, then define \"topic sentence\".",
+      "word_count": 13,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "question",
+      "title": "State the PEEL words",
+      "content": "2. What does PEEL stand for?",
+      "done_when": "you've written one word for each letter.",
+      "summary": "Write what PEEL stands for.",
+      "word_count": 6,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "List contrast connectives",
+      "content": "3. Name two linking words for contrast.",
+      "done_when": "you've written two words that signal contrast.",
+      "summary": "Name two linking words for contrast.",
+      "word_count": 7,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "question",
+      "title": "Define counter-argument",
+      "content": "4. What is a counter-argument?",
+      "done_when": "you've written a definition in your own words.",
+      "summary": "Explain what a counter-argument is.",
+      "word_count": 5,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Read the finished example case",
+      "content": "Read the case below. The class did this one together last term, so both columns are already complete; it is here to show you what a finished answer looks like, and you do not need to add anything to it.\nOriginal paragraph: Teenagers are tired. A study said so. So school should start later.\nProblem found: No explanation of how the evidence supports the point, and the study is not named\nImproved version: Teenagers are biologically inclined to fall asleep late. A 2017 survey of 1,200 pupils in Leeds found that 68% slept under seven hours on school nights. This suggests that an early start cuts into sleep pupils cannot easily make up, which is why a 10 am start deserves serious consideration.",
+      "done_when": "you can explain what the improved version adds in your own words.",
+      "summary": "Example of improving a paragraph:\n\n- Original: \"Teenagers are tired. A study said so. So school should start later.\"\n- Problem: evidence not linked to the point; study not named.\n- Improved: names a 2017 survey of 1,200 Leeds pupils (68% slept under seven hours) and explains why that supports a 10 am start.",
+      "word_count": 123,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Read the table's column headings",
+      "content": "Each row below is one sentence from a different student's essay on the 10 am start. The sentences are numbered so we can discuss them.\nNo.\nSentence from a student essay\nPart of PEEL it should be\nWhat is wrong",
+      "done_when": "you can name every column of the table.",
+      "summary": "Each row of the table is one numbered sentence from a different student's essay on the 10 am start. The columns give the number, the sentence, the part of PEEL it should be, and what is wrong.",
+      "word_count": 40,
+      "source_sentences": [
+        16,
+        17
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Diagnose sentence 5: mornings",
+      "content": "Each row below is one sentence from a different student's essay on the 10 am start.\n5.\nEveryone knows that mornings are the worst.\nPoint",
+      "done_when": "you've written what is wrong in the last column.",
+      "summary": "Read sentence 5, \"Everyone knows that mornings are the worst\", which should be the Point, and decide what is wrong with it.",
+      "word_count": 25,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Diagnose sentence 6: statistics",
+      "content": "Each row below is one sentence from a different student's essay on the 10 am start.\n6.\nStatistics show this is true.\nEvidence",
+      "done_when": "you've written what is wrong in the last column.",
+      "summary": "Read sentence 6, \"Statistics show this is true\", which should be the Evidence, and decide what is wrong with it.",
+      "word_count": 23,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Diagnose sentence 7: repeated wording",
+      "content": "Each row below is one sentence from a different student's essay on the 10 am start.\n7.\nThis shows that it shows pupils would do better.\nExplanation",
+      "done_when": "you've written what is wrong in the last column.",
+      "summary": "Read sentence 7, \"This shows that it shows pupils would do better\", which should be the Explanation, and decide what is wrong with it.",
+      "word_count": 27,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Diagnose sentence 8: buses, lunch",
+      "content": "Each row below is one sentence from a different student's essay on the 10 am start.\n8.\nAnyway, buses are also a problem, and so is lunch.\nLink",
+      "done_when": "you've written what is wrong in the last column.",
+      "summary": "Read sentence 8, \"Anyway, buses are also a problem, and so is lunch\", which should be the Link, and decide what is wrong with it.",
+      "word_count": 28,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Diagnose sentence 9: insulting tone",
+      "content": "Each row below is one sentence from a different student's essay on the 10 am start.\n9.\nSome idiots think a late start makes pupils lazy.\nCounter-argument",
+      "done_when": "you've written what is wrong in the last column.",
+      "summary": "Read sentence 9, \"Some idiots think a late start makes pupils lazy\", which should be the Counter-argument, and decide what is wrong with it.",
+      "word_count": 27,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Rewrite the mornings sentence",
+      "content": "10. Rewrite sentence 5 as a clear point.",
+      "done_when": "you've written one sentence that makes a clear point.",
+      "summary": "Rewrite sentence 5 as a clear point.",
+      "word_count": 8,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Rewrite the insulting sentence formally",
+      "content": "11. Rewrite sentence 9 in a formal tone.",
+      "done_when": "you've written one formal version of the sentence.",
+      "summary": "Rewrite sentence 9 in a formal tone.",
+      "word_count": 8,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Pick the poorest sentence",
+      "content": "12. Choose the weakest sentence from the table and explain in two or three sentences why it would lose marks.",
+      "done_when": "you've named one sentence and written two or three sentences of explanation.",
+      "summary": "Choose the weakest sentence from the table and explain in two or three sentences why it would lose marks.",
+      "word_count": 20,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Draft the opposing PEEL paragraph",
+      "content": "13. Write one full PEEL paragraph of 90 to 120 words arguing against a 10 am start, using this fact as your evidence: a later finish would leave only 45 minutes of daylight for after-school sport in December.",
+      "done_when": "you've written 90 to 120 words that use the given fact.",
+      "summary": "- Write one full PEEL paragraph of 90 to 120 words.\n- Argue against a 10 am start.\n- Use this fact as your evidence: a later finish would leave only 45 minutes of daylight for after-school sport in December.",
+      "word_count": 38,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Identify your paragraph's main sentence",
+      "content": "14. Underline your topic sentence.",
+      "done_when": "one sentence in your paragraph is underlined.",
+      "summary": "Underline your topic sentence.",
+      "word_count": 5,
+      "source_sentences": [
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "concept",
+      "title": "Label a partner's paragraph",
+      "content": "15. Swap with a partner and label the P, E, E and L in their paragraph; if one is missing, tell them which.",
+      "done_when": "your partner's paragraph is labelled and any gap pointed out.",
+      "summary": "Swap with a partner and label the P, E, E and L in their paragraph. If one is missing, tell them which.",
+      "word_count": 23,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 23,
+      "type": "concept",
+      "title": "Note where to file the sheet",
+      "content": "Keep this sheet in your folder. We will use the S2 table again when we plan the timed essay in two weeks.",
+      "done_when": "the sheet is filed where you can find it again.",
+      "summary": "Keep this sheet in your folder. The S2 table will be used again when the class plans the timed essay in two weeks.",
+      "word_count": 22,
+      "source_sentences": [
+        25,
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

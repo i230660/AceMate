@@ -1,8 +1,4 @@
-"""
-Tests for the offline evaluation in evaluation/ (not shipped). The "model"
-here is a plain function, so the whole prepare -> answer -> report loop runs
-on local files.
-"""
+# Tests for the offline evaluation, using a plain function as the model
 
 from __future__ import annotations
 
@@ -22,7 +18,7 @@ def _row(row_id, body, gold):
 
 
 def _answer(title, done_when="you've written it out in full.", points=()):
-    return json.dumps({"title": title, "done_when": done_when,
+    return json.dumps({"title": title, "summary": "Do the step as it is written.", "done_when": done_when,
                        "needs_split": bool(points), "split_points": list(points)})
 
 
@@ -36,8 +32,8 @@ INPUTS = {
 }
 
 
+# Fake model: splits the two-sentence step, titles the rest by their first verb
 def fake_model(prompt: str) -> str:
-    """Splits the two-sentence step, titles everything else by its first verb."""
     if "Now the step to label:" not in prompt:
         return "not a role answer"  # the role prompt: refused, so the rules decide
     step = prompt.split("Now the step to label:")[1].split("Step:")[1]

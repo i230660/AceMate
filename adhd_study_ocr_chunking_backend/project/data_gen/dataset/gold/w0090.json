@@ -1,0 +1,352 @@
+{
+  "worksheet": "w0090",
+  "subject": "psychology",
+  "template": "free_text_prompts",
+  "split": "val",
+  "hard_cases": [
+    "instruction_separated_from_table"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the worksheet notes",
+      "content": "This worksheet goes with the week 7 lectures on memory. It is not graded, but tutors record whether you brought a completed copy, and completed copies count towards the 5% tutorial preparation mark. Your tutorial is in your usual room; the Friday 2 pm group moves to Room 3.14 this week only.",
+      "done_when": "you can say how the worksheet counts and where your tutorial is.",
+      "summary": "- This worksheet goes with the week 7 lectures on memory.\n- It is not graded, but tutors record whether you brought a completed copy.\n- Completed copies count towards the 5% tutorial preparation mark.\n- Your tutorial is in your usual room; the Friday 2 pm group moves to Room 3.14 this week only.",
+      "word_count": 52,
+      "source_sentences": [
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note the Part D instructions",
+      "content": "For the small table in Part D, tick one box in each row to show which store of the working memory model you think is mainly involved; do this after you have finished Parts B and C, not before.",
+      "done_when": "you can say what to tick and when to do it.",
+      "summary": "For the small table in Part D, tick one box in each row to show which store of the working memory model you think is mainly involved. Do this after you have finished Parts B and C, not before.",
+      "word_count": 39,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Read the first item's instruction",
+      "content": "1. Read the summary below carefully.\nThere is nothing to write for this item.",
+      "done_when": "you know that this item only needs reading.",
+      "summary": "Item 1: read the summary below carefully. There is nothing to write for this item.",
+      "word_count": 14,
+      "source_sentences": [
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Read the working memory summary",
+      "content": "Baddeley and Hitch (1974) proposed that short-term memory is not a single store but a working memory system with several components. The phonological loop holds speech-based information for about two seconds unless it is rehearsed. The visuospatial sketchpad holds visual and spatial information. The central executive directs attention and coordinates the other components but has very limited capacity. In 2000 Baddeley added the episodic buffer, which binds information from the other components and from long-term memory into a single episode. Evidence comes from dual-task studies: people can do a verbal task and a visual task together far better than two verbal tasks.",
+      "done_when": "you can explain each component in your own words.",
+      "summary": "Working memory model (Baddeley and Hitch, 1974): several components, not a single store.\n\n- Phonological loop: speech-based information, about two seconds unless rehearsed.\n- Visuospatial sketchpad: visual and spatial information.\n- Central executive: directs attention, coordinates the others; very limited capacity.\n- Episodic buffer (added 2000): binds information from the others and long-term memory into one episode.\n- Evidence: dual-task studies; verbal plus visual tasks go far better than two verbal tasks.",
+      "word_count": 102,
+      "source_sentences": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Compare the two memory models",
+      "content": "2. Look again at Figure 7.4 in the textbook, the diagram of the multi-store model by Atkinson and Shiffrin (1968), and compare it in your head with the summary above.",
+      "done_when": "you can name one way the diagram differs from the summary.",
+      "summary": "Item 2: look again at Figure 7.4 in the textbook, the diagram of the multi-store model by Atkinson and Shiffrin (1968), and compare it in your head with the summary above.",
+      "word_count": 30,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Explain how the models differ",
+      "content": "Complete each sentence in your own words.\nNothing to write.\n3. The main difference between the multi-store model and the working memory model is...",
+      "done_when": "you've finished the sentence in your own words.",
+      "summary": "Nothing needs writing for the item before. For item 3, complete the sentence in your own words: the main difference between the multi-store model and the working memory model is...",
+      "word_count": 24,
+      "source_sentences": [
+        17,
+        19,
+        20
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Explain Miller's number",
+      "content": "Complete each sentence in your own words.\n4. Miller's \"magical number seven, plus or minus two\" refers to...",
+      "done_when": "you've finished the sentence in your own words.",
+      "summary": "Item 4: complete the sentence in your own words, saying what Miller's \"magical number seven, plus or minus two\" refers to.",
+      "word_count": 18,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Explain the word-length effect",
+      "content": "Complete each sentence in your own words.\n5. The word-length effect supports the idea of a phonological loop because...",
+      "done_when": "you've finished the sentence with a reason.",
+      "summary": "Item 5: complete the sentence in your own words, saying why the word-length effect supports the idea of a phonological loop.",
+      "word_count": 19,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Explain dual-task separation",
+      "content": "Complete each sentence in your own words.\n6. A dual-task experiment shows that two components are separate when...",
+      "done_when": "you've finished the sentence in your own words.",
+      "summary": "Item 6: complete the sentence in your own words, saying when a dual-task experiment shows that two components are separate.",
+      "word_count": 18,
+      "source_sentences": [
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Explain the K.F. problem",
+      "content": "Complete each sentence in your own words.\n7. Patient K.F., who had poor verbal short-term memory but could still form long-term memories, is a problem for the multi-store model because...",
+      "done_when": "you've finished the sentence with a reason.",
+      "summary": "Item 7: complete the sentence in your own words, saying why Patient K.F., who had poor verbal short-term memory but could still form long-term memories, is a problem for the multi-store model.",
+      "word_count": 30,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Compare the rehearsal types",
+      "content": "Complete each sentence in your own words.\n8. Maintenance rehearsal differs from elaborative rehearsal in that...",
+      "done_when": "you've finished the sentence in your own words.",
+      "summary": "Item 8: complete the sentence in your own words, saying how maintenance rehearsal differs from elaborative rehearsal.",
+      "word_count": 16,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "State a central executive criticism",
+      "content": "Complete each sentence in your own words.\n9. One criticism of the central executive as a concept is...",
+      "done_when": "you've finished the sentence with one criticism.",
+      "summary": "Item 9: complete the sentence in your own words, giving one criticism of the central executive as a concept.",
+      "word_count": 18,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Explain the podcast revision problem",
+      "content": "10. A student revises by reading her notes aloud while a podcast plays in the background, and finds she remembers very little. In four or five sentences, use the working memory model to explain why.",
+      "done_when": "you've written four or five sentences of explanation.",
+      "summary": "Item 10: a student revises by reading her notes aloud while a podcast plays in the background, and remembers very little. In four or five sentences, use the working memory model to explain why.",
+      "word_count": 35,
+      "source_sentences": [
+        28,
+        29
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Choose the best evidence",
+      "content": "11. Which of the following is the best single piece of evidence for separate verbal and visual stores? Choose one and justify your choice in one sentence: (i) the serial position curve, (ii) dual-task interference studies, (iii) the capacity limit of about seven items.",
+      "done_when": "you've picked one option and written one sentence of justification.",
+      "summary": "Item 11: decide which is the best single piece of evidence for separate verbal and visual stores, and justify your choice in one sentence. The options are (i) the serial position curve, (ii) dual-task interference studies, (iii) the capacity limit of about seven items.",
+      "word_count": 44,
+      "source_sentences": [
+        30,
+        31
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Interpret the trigram study",
+      "content": "12. Peterson and Peterson (1959) found that recall of consonant trigrams fell to about 10% after 18 seconds when rehearsal was prevented by counting backwards in threes. Write a short paragraph saying what this tells us about the duration of short-term memory and suggesting one reason other than decay for the forgetting.",
+      "done_when": "you've written a short paragraph that includes one other reason.",
+      "summary": "Item 12: Peterson and Peterson (1959) found that recall of consonant trigrams fell to about 10% after 18 seconds when rehearsal was prevented by counting backwards in threes.\n\n- Write a short paragraph saying what this tells us about the duration of short-term memory.\n- Suggest one reason other than decay for the forgetting.",
+      "word_count": 52,
+      "source_sentences": [
+        32,
+        33
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Describe an episodic buffer example",
+      "content": "13. Describe one everyday situation in which the episodic buffer would be needed, and explain what it would be combining.",
+      "done_when": "you've described one situation and what is combined.",
+      "summary": "Item 13: describe one everyday situation in which the episodic buffer would be needed and explain what it would be combining.",
+      "word_count": 20,
+      "source_sentences": [
+        34
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Fill in the store table",
+      "content": "Everyday task\tPhonological loop\tVisuospatial sketchpad\tCentral executive\nRepeating a phone number to yourself Picturing the route to the library Switching between writing notes and listening Mentally rotating a shape",
+      "done_when": "every task row has a box ticked.",
+      "summary": "The table lists everyday tasks against the phonological loop, visuospatial sketchpad and central executive. The tasks are:\n\n- Repeating a phone number to yourself.\n- Picturing the route to the library.\n- Switching between writing notes and listening.\n- Mentally rotating a shape.",
+      "word_count": 30,
+      "source_sentences": [
+        35,
+        36
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Write a question for your tutor",
+      "content": "14. Before next week I would like my tutor to explain...",
+      "done_when": "you've finished the sentence with one thing to be explained.",
+      "summary": "Item 14: complete the sentence saying what you would like your tutor to explain before next week.",
+      "word_count": 11,
+      "source_sentences": [
+        38
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Name the least convincing idea",
+      "content": "15. The idea from this week that I found least convincing was...",
+      "done_when": "you've finished the sentence in your own words.",
+      "summary": "Item 15: complete the sentence about the idea from this week that you found least convincing.",
+      "word_count": 12,
+      "source_sentences": [
+        39,
+        40,
+        41
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Note the Chapter 8 reading",
+      "content": "Next week's topic is forgetting and eyewitness testimony. Read Chapter 8, pages 231 to 249, before the lecture.",
+      "done_when": "you can name the chapter and its page range.",
+      "summary": "Next week's topic is forgetting and eyewitness testimony. Read Chapter 8, pages 231 to 249, before the lecture.",
+      "word_count": 18,
+      "source_sentences": [
+        39,
+        40,
+        41
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

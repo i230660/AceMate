@@ -1,0 +1,107 @@
+[
+ {
+  "title": "Note the policy brief details",
+  "summary": "Team annotated policy brief, worth 35% of the final grade.\n\n- Due Friday 12 December, 16:00; late work loses 5% per day, up to five days.\n- One Word document, maximum 4,000 words, on the course site, Assessments tab.\n- Teams of three.\n- Graded on argument, evidence, editing and collaboration.",
+  "done_when": "you can name the deadline, the format and where to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the first brief draft",
+  "summary": "Hand in a 1,500-word draft policy brief.",
+  "done_when": "your 1,500-word draft is ready to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Add the executive summary page",
+  "summary": "Include a one-page executive summary.",
+  "done_when": "your executive summary fits on one page.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit teammates' tracked changes",
+  "summary": "Hand in tracked changes from two team members.",
+  "done_when": "tracked changes from two team members are ready to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain your rejected edits",
+  "summary": "Add a short note on which edits you rejected, and why.",
+  "done_when": "you've written a short note listing the rejected edits with reasons.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit the revised brief",
+  "summary": "Hand in the revised brief of 2,000 words.",
+  "done_when": "your 2,000-word revised brief is ready to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit reflection, review submission quality",
+  "summary": "Hand in an individual 300-word reflection, then compare your work with the table of strong and weak submissions.",
+  "done_when": "your reflection is ready and you've checked each component against the table.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Submit your individual reflection",
+    "summary": "Hand in an individual 300-word reflection.",
+    "done_when": "your 300-word reflection is ready to hand in."
+   },
+   {
+    "title": "Review strong versus weak submissions",
+    "summary": "Compare each component with the strong and weak versions:\n\n- Draft Brief: strong gives a clear recommendation supported by data; weak describes the problem only.\n- Peer Edit Record: strong has substantive edits on argument; weak has only spelling changes.\n- Final Brief: strong shows visible improvement; weak is almost identical to the draft.\n- Reflection: strong is specific about what changed; weak gives generic praise of the team.",
+    "done_when": "you have checked every item on the list."
+   }
+  ]
+ },
+ {
+  "title": "Check what the summary includes",
+  "summary": "The summary must include:\n\n- The problem in one sentence.\n- The recommendation.\n- The two strongest pieces of evidence.",
+  "done_when": "your summary has every listed item.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the tuition opening",
+  "summary": "A team's draft states: “Everyone knows tuition is too high, so the government must act.” Identify what is wrong with this opening and say how to fix it.",
+  "done_when": "you've named the problem and written how to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the commuter traffic recommendation",
+  "summary": "- Write a paragraph of about 120 words.\n- Recommend one policy to reduce commuter traffic in a mid-sized city.\n- Include one statistic.",
+  "done_when": "you've written about 120 words that include one statistic.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the single-writer risk",
+  "summary": "Identify the risk in letting one member write the whole brief and say how to reduce it.",
+  "done_when": "you've named the risk and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Reflect on your teammates' best edit",
+  "summary": "Write a reflection paragraph of 100 words on the most valuable edit your teammates made.",
+  "done_when": "you've written a paragraph of about 100 words about one edit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the brief before submitting",
+  "summary": "Before handing in, check:\n\n- The document is in .docx format.\n- The executive summary fits on one page.\n- All members are named on page 1.\n- There is a number in every claim.\n- There is one clear recommendation.\n- It is under 200 words.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,169 @@
+[
+ {
+  "title": "Read the HPLC setup",
+  "summary": "The sheet's experiment: caffeine in an energy drink measured by reversed-phase HPLC.\n\n- C18 column, 150 mm x 4.6 mm, 5 micrometre particles\n- Isocratic mobile phase, 70:30 water:methanol with 0.1% formic acid\n- Flow rate 1.0 mL/min\n- UV detection at 273 nm",
+  "done_when": "you can explain the experiment and its conditions in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the calibration and sample results",
+  "summary": "- Five caffeine standards at 10, 25, 50, 100 and 200 mg/L were each injected in triplicate, giving a linear calibration with R squared = 0.9991.\n- The drink was degassed by sonication, filtered through a 0.45 micrometre syringe filter and diluted 1:10 with mobile phase.\n- The diluted sample gave a mean concentration of 31.4 mg/L from three injections, with a relative standard deviation of 1.8%.\n- The can label states 320 mg/L.",
+  "done_when": "you can explain how the sample was prepared and what was measured.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the departmental guide pages",
+  "summary": "Do the two reading tasks, Q1 and Q2, from the guide \"Reporting Analytical Data\"; neither needs a written answer.",
+  "done_when": "you have read pages 4 to 6 and studied the page 7 caption.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Read the guide on reporting",
+    "summary": "Q1: read pages 4 to 6 of the departmental guide \"Reporting Analytical Data\", covering significant figures, uncertainty and figures of merit. Nothing is to be written for this question.",
+    "done_when": "you can explain the guide's main points in your own words."
+   },
+   {
+    "title": "Review the model chromatogram caption",
+    "summary": "Q2: study the example chromatogram caption on page 7 of the guide so that you know what a complete caption contains. No written answer is required.",
+    "done_when": "you can list what a complete caption contains."
+   }
+  ]
+ },
+ {
+  "title": "Read the student's weak draft",
+  "summary": "Read the student's draft Results paragraph. It calls the calibration \"really good\" and quotes R2 = 0.99911234 as proof of accuracy, gives the caffeine result as 31.4 and says the drink is basically the same as the label, and says the peaks looked fine.",
+  "done_when": "you can explain what the draft claims in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the Results paragraph",
+  "summary": "Q3: rewrite the draft paragraph in an appropriate scientific register and add the dilution-corrected concentration with its unit.",
+  "done_when": "your paragraph is formal and includes the corrected concentration with a unit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain linearity versus accuracy",
+  "summary": "Q4: the draft treats a high R squared as proof of accuracy. Explain in two or three sentences why linearity does not establish accuracy.",
+  "done_when": "you've written two or three sentences of explanation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite caption and sketch axes",
+  "summary": "Q5: rewrite the figure caption \"Graph of results\" as a complete caption, and sketch the axes the calibration plot should have.",
+  "done_when": "you've written the caption and sketched labelled axes.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Write a full graph caption",
+    "summary": "Q5: rewrite the figure caption \"Graph of results\" as a complete caption.",
+    "done_when": "you've written one complete caption for the figure."
+   },
+   {
+    "title": "Draw the calibration plot axes",
+    "summary": "Sketch the axes, with labels and units, that the calibration plot should have.",
+    "done_when": "both axes are drawn with a label and a unit."
+   }
+  ]
+ },
+ {
+  "title": "List the missing method details",
+  "summary": "Q6: the draft Method section only says the sample was prepared and run on the HPLC. List the details from the scenario that must be added for another analyst to repeat the work.",
+  "done_when": "you've listed the details another analyst would need.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your reported concentration",
+  "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: 314 mg/L, stated with RSD (1.8%, n = 3) and corrected for the 1:10 dilution.\n- Weak: 31.4, with no unit, no dilution correction and no measure of precision.",
+  "done_when": "you've ticked the row or noted what to change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your calibration reporting",
+  "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: equation of the line, R squared to four decimal places, range 10 to 200 mg/L, and a residual plot.\n- Weak: R squared quoted to eight figures as the only evidence of quality.",
+  "done_when": "you've ticked the row or noted what to change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your label comparison",
+  "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: difference of 1.9% from the labelled 320 mg/L, discussed against the method's uncertainty.\n- Weak: \"Basically the same as the label\".",
+  "done_when": "you've ticked the row or noted what to change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your chromatographic conditions",
+  "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: column dimensions, mobile phase composition, flow rate, wavelength and injection volume all given.\n- Weak: \"Run on the HPLC\".",
+  "done_when": "you've ticked the row or noted what to change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your detection limits",
+  "summary": "When revising your Experiment 5 report, tick the figures of merit row only when your report matches the strong column.\n\n- Strong: limit of detection and limit of quantitation estimated from the calibration and stated with the method used.\n- Weak: no mention of detection limits.",
+  "done_when": "you've ticked the row or noted what to change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your peak identification",
+  "summary": "When revising your Experiment 5 report, tick this row only when your report matches the strong column.\n\n- Strong: retention time matched to the standard and confirmed by spiking the sample.\n- Weak: \"The peaks looked fine\".",
+  "done_when": "you've ticked the row or noted what to change.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the difference from label",
+  "summary": "Q7: calculate the percentage difference between the measured and labelled concentrations and state whether you consider the label claim supported.",
+  "done_when": "you've written the percentage difference and a judgement on the claim.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer the last three questions",
+  "summary": "- Q8: describe how you would carry out a spiked recovery and state the recovery range you would accept.\n- Q9: suggest one likely interferent at 273 nm and say how you would check for co-elution.\n- Q10: write a three-sentence conclusion for the experiment.",
+  "done_when": "you've answered Q8, Q9 and Q10.",
+  "needs_split": true,
+  "split_points": [
+   3,
+   4
+  ],
+  "parts": [
+   {
+    "title": "Describe a spiked recovery test",
+    "summary": "Q8: the student did not run a spiked recovery. Describe how you would carry one out here and state what recovery range you would accept.",
+    "done_when": "you've described the procedure and stated an acceptable range."
+   },
+   {
+    "title": "Identify a likely interferent",
+    "summary": "Q9: suggest one likely interferent in an energy drink at 273 nm and say how you would check for co-elution.",
+    "done_when": "you've named one interferent and one way to check for it."
+   },
+   {
+    "title": "Write the experiment's conclusion",
+    "summary": "Q10: write a three-sentence conclusion for this experiment that a marker would place in the strong column.",
+    "done_when": "you've written three sentences of conclusion."
+   }
+  ]
+ },
+ {
+  "title": "Note what to bring Tuesday",
+  "summary": "Bring your answers to Q3 to Q10 to the workshop on Tuesday. Q5 will be peer-reviewed in pairs.",
+  "done_when": "you can say which answers to bring and when.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

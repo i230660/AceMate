@@ -1,0 +1,44 @@
+[
+ {
+  "title": "Read the workshop overview",
+  "summary": "In-class workshop, 60 minutes, worth 10% of the module.\n\n- Source: a British recruitment poster from 1915 urging women to encourage their men to enlist.\n- Practise the OPCVL method: origin, purpose, content, value and limitations.",
+  "done_when": "you can describe the poster and name the parts of the OPCVL method.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check answers against the table",
+  "summary": "Before handing in, check your answers against the table below.",
+  "done_when": "you have checked each answer against the table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review strong and weak analysis",
+  "summary": "Compare your analysis with the table:\n- Origin: name author, date and audience, not just \"a poster from the war\".\n- Purpose: explain the aim of the persuasion.\n- Limitations: say what propaganda does and does not reveal, not just \"biased\".",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name the poster's committee",
+  "summary": "Name the committee that produced the poster, then compare your answer with the model answer.",
+  "done_when": "you've written the committee's name and checked it against the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the poster's purpose",
+  "summary": "- Write a paragraph of about 120 words explaining the purpose of the poster.\n- Then compare your paragraph with the model answer.",
+  "done_when": "you've written about 120 words and compared them with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Assess a limitation of the poster",
+  "summary": "- Write a paragraph of about 100 words assessing one limitation of the poster as evidence of public opinion.\n- Then compare your paragraph with the model answer.",
+  "done_when": "you've written about 100 words and compared them with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

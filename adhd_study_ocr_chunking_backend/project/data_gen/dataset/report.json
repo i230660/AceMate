@@ -1,66 +1,67 @@
 {
   "accepted": {
-    "train": 437,
-    "val": 54,
-    "test": 98
+    "train": 2007,
+    "val": 365,
+    "test": 598
   },
-  "rejected": 68,
+  "rejected": 447,
   "rejected_by_reason": {
-    "duplicate": 6,
+    "too_short": 57,
+    "split_part_too_short": 9,
+    "empty": 2,
+    "two_deliverables": 268,
+    "flattened_table": 9,
+    "duplicate": 36,
+    "summary_new_number": 24,
     "title_too_long": 21,
     "rules_would_split": 20,
-    "two_deliverables": 12,
     "bad_format": 1,
-    "title_in_body": 6,
-    "split_part_too_short": 1,
-    "too_short": 1
+    "title_in_body": 6
   },
-  "worksheets_skipped": {
-    "chunks not labelled yet": 163
-  },
+  "worksheets_skipped": {},
   "by_task": {
-    "refine": 426,
+    "refine": 2807,
     "roles": 163
   },
   "role_rows_by_doc_type": {
     "brief": 63,
     "worksheet": 100
   },
-  "needs_split_share": 0.15,
-  "noisy_share": 0.073,
+  "needs_split_share": 0.071,
+  "noisy_share": 0.233,
   "by_subject": {
-    "essay writing": 47,
-    "geography": 41,
-    "biology": 39,
-    "Python programming": 37,
-    "operating systems": 41,
-    "chemistry lab reports": 51,
-    "physics (mechanics)": 35,
-    "statistics": 43,
-    "human-computer interaction": 42,
-    "databases": 43,
-    "calculus": 43,
-    "psychology": 41,
-    "history source analysis": 43,
-    "economics": 43
+    "essay writing": 267,
+    "geography": 222,
+    "biology": 191,
+    "Python programming": 216,
+    "operating systems": 276,
+    "chemistry lab reports": 253,
+    "physics (mechanics)": 97,
+    "statistics": 218,
+    "human-computer interaction": 246,
+    "databases": 172,
+    "calculus": 160,
+    "psychology": 194,
+    "history source analysis": 250,
+    "economics": 208
   },
   "by_template": {
-    "brief_prose_deadline": 9,
-    "numbered_dot": 11,
-    "brief_no_headings": 9,
-    "q_style": 13,
-    "free_text_prompts": 13,
-    "brief_numbered_tasks": 12,
-    "numbered_paren": 9,
-    "assignment_brief": 11,
-    "instruction_then_table": 14,
-    "instruction_inside_table": 11,
-    "sections_with_tables": 10,
-    "reading_then_questions": 10,
+    "brief_prose_deadline": 127,
+    "numbered_dot": 137,
+    "brief_no_headings": 82,
+    "q_style": 220,
+    "free_text_prompts": 206,
+    "brief_numbered_tasks": 174,
+    "numbered_paren": 177,
+    "assignment_brief": 222,
+    "instruction_then_table": 243,
+    "instruction_inside_table": 180,
+    "sections_with_tables": 202,
+    "reading_then_questions": 168,
     "direct": 426,
-    "brief_essay_rubric": 10,
-    "checklist_bullets": 6,
-    "brief_lab_report": 11,
-    "lettered_parts": 4
+    "brief_essay_rubric": 121,
+    "checklist_bullets": 106,
+    "brief_lab_report": 118,
+    "lettered_parts": 61
   }
 }

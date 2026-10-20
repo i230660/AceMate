@@ -1,0 +1,68 @@
+{
+  "worksheet": "w0015n",
+  "subject": "chemistry lab reports",
+  "template": "brief_essay_rubric",
+  "split": "val",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the chromatography essay brief",
+      "content": "CHEM 4500: Advanced Analytical Methods\nEssay Assignment: Reliability in Chromatographic Quantification\nEssay Question\n“Method validation matters more than instrument sensitivity when reporting trace analytes.” Discuss with reference to calibration, limits of detection and matrix effects.\nRequirements\nWord count: 2,000 words (plus or minus 10%). Number of sources: at\nleast ten, including four primary research papers. Citation style: ACS.\nGrading Rubric\tCriterion Excellent Good Needs Work\nArgument Takes a clear, defended position Position stated but\tinconsistent No position\nTechnical depth Explains calibration, LOD and matrix effects accurately\tCovers two of the three Mentions terms without explanation\nEvidence Uses primary literature critically Uses reviews only Uses\twebsites\nExample Thesis Statements\nRead these examples for reference only; no response is needed.\n“Because matrix effects can suppress signals by more than 30%, a validated method with matrix-matched calibration is more reliable than a more sensitive detector used with solvent standards.”",
+      "done_when": "you can say the essay question, the word count and the source rules in your own words.",
+      "summary": "Essay for CHEM 4500 on reliability in chromatographic quantification.\n\nQuestion:\n\n- Discuss the claim that method validation matters more than instrument sensitivity when reporting trace analytes.\n- Refer to calibration, limits of detection and matrix effects.\n\nRequirements:\n\n- 2,000 words (plus or minus 10%).\n- At least ten sources, including four primary research papers.\n- ACS citation style.\n\nGrading rubric:\n\n- Argument: take a clear, defended position.\n- Technical depth: explain calibration, LOD and matrix effects accurately.\n- Evidence: use primary literature critically, not only reviews or websites.\n\nThe example thesis statement (about matrix effects suppressing signals by more than 30%) is for reference only; no response is needed.",
+      "word_count": 146,
+      "source_sentences": [],
+      "estimated_minutes": 2,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Draft the opening paragraph",
+      "content": "Write a paragraph of 150 words for your introduction stating your position and outlining your three main points.",
+      "done_when": "you've written an introduction that gives a position and outlines three points.",
+      "summary": "Write a 150 word introduction paragraph that states your position and outlines your three main points.",
+      "word_count": 18,
+      "source_sentences": [],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Check the ACS referencing",
+      "content": "Check that every source is cited in ACS style.",
+      "done_when": "you have checked each citation against ACS style.",
+      "summary": "Check that every source you used is cited in ACS style.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Check the essay length",
+      "content": "Confirm your word count is within the limit.",
+      "done_when": "you have counted the words and compared them with the limit.",
+      "summary": "Confirm that your word count is within the limit.",
+      "word_count": 8,
+      "source_sentences": [],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

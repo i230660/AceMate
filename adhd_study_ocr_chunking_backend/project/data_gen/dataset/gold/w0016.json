@@ -1,0 +1,194 @@
+{
+  "worksheet": "w0016",
+  "subject": "physics (mechanics)",
+  "template": "instruction_then_table",
+  "split": "train",
+  "hard_cases": [
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note grading and collaboration rules",
+      "content": "Background: this sheet is worth 5% of the module, is due in the tutorial in week 7 and may be discussed with classmates, but the work you hand in must be your own.",
+      "done_when": "you can name the deadline, the weighting and the rule about working with classmates.",
+      "summary": "- This sheet is worth 5% of the module.\n- It is due in the tutorial in week 7.\n- You may discuss it with classmates, but the work you hand in must be your own.",
+      "word_count": 33,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Review directions before the table",
+      "content": "Read the instructions below, then complete the table.",
+      "done_when": "you have read the instructions and know what the table asks for.",
+      "summary": "Read the instructions that follow, then complete the table.",
+      "word_count": 8,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Describe each row's block motion",
+      "content": "A block of mass 2.0 kg is pushed along a horizontal surface. For each row, state the net force condition and the type of motion. Use g = 9.8 m/s^2 where needed.",
+      "done_when": "every row has a net force condition and a type of motion written down.",
+      "summary": "A block of mass 2.0 kg is pushed along a horizontal surface.\n\n- For each row, state the net force condition and the type of motion.\n- Use g = 9.8 m/s^2 where needed.",
+      "word_count": 32,
+      "source_sentences": [
+        4,
+        5,
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Calculate missing force table values",
+      "content": "Applied force (N) Friction (N) Net force (N) Motion description 10 10 15 10 0 5",
+      "done_when": "every row of the table has a net force and a motion description.",
+      "summary": "The table gives the applied force (N) and friction (N) for each row. Fill in the net force (N) and the motion description for every row.",
+      "word_count": 16,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Write out Newton's force law",
+      "content": "2. State Newton’s second law in one line.",
+      "done_when": "you've written the law as one line.",
+      "summary": "State Newton's second law in one line.",
+      "word_count": 8,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Identify the momentum unit",
+      "content": "3. Give the SI unit of momentum.",
+      "done_when": "you've written one SI unit.",
+      "summary": "Give the SI unit of momentum.",
+      "word_count": 7,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Pick term: mass versus weight",
+      "content": "4. Choose between “mass” and “weight” for the quantity measured in newtons, and justify your choice in one sentence.",
+      "done_when": "you've named one term and written one sentence justifying it.",
+      "summary": "Choose whether \"mass\" or \"weight\" is the quantity measured in newtons and justify your choice in one sentence.",
+      "word_count": 19,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Calculate acceleration: second table row",
+      "content": "5. State the net acceleration for row 2 and show the calculation.",
+      "done_when": "you've written the acceleration with the calculation shown.",
+      "summary": "State the net acceleration for row 2 and show the calculation.",
+      "word_count": 12,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Calculate the ball's flight time",
+      "content": "6. A ball is thrown horizontally at 12 m/s from a 20 m cliff. Calculate the time of flight.",
+      "done_when": "you've written a time with its unit and your working.",
+      "summary": "A ball is thrown horizontally at 12 m/s from a 20 m cliff. Calculate the time of flight.",
+      "word_count": 19,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Sketch the ball's path",
+      "content": "Draw the trajectory.",
+      "done_when": "you've drawn the path from the cliff top to the ground.",
+      "summary": "Draw the trajectory of the ball thrown from the cliff.",
+      "word_count": 3,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Explain an air resistance assumption",
+      "content": "7. Choose one assumption you made about air resistance and state the effect it has on your answer in one sentence.",
+      "done_when": "you've named one assumption and written one sentence on its effect.",
+      "summary": "Choose one assumption you made about air resistance and state its effect on your answer in one sentence.",
+      "word_count": 21,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

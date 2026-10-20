@@ -273,6 +273,7 @@ export function BreakingDown() {
         nav.navigate('YourTasks');
         startJourney(chunks.map((c, i) => ({
           n: i + 1, title: c.title, content: c.content, doneWhen: c.done_when || undefined,
+          summary: c.summary || undefined,
           external: c.external || undefined, example: c.example || undefined,
           minutes: Math.max(1, Math.round(c.estimated_minutes)),
         })));

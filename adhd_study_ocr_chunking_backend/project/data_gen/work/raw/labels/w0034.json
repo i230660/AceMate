@@ -1,0 +1,100 @@
+[
+ {
+  "title": "Note the seminar topic",
+  "summary": "This is the Seminar 6 worksheet, on evaluating a sweetened beverage levy.",
+  "done_when": "you can say what this worksheet is about.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read through the passage twice",
+  "summary": "Read the passage twice before attempting anything else. Nothing needs to be written at this stage.",
+  "done_when": "you have read the passage two times.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Study the Harlow Bay report",
+  "summary": "- January 2023: Harlow Bay levy of 1.5 cents per fluid ounce on sugar-sweetened beverages, collected from distributors.\n- Council report compares prices and volumes in 62 supermarkets, twelve months before and after.\n- A 2-litre bottle (67.6 fluid ounces) rose 79 cents on average; volumes fell 31 per cent.\n- Report claims full pass-through to shoppers and that sugar consumption fell by almost a third; no comparison city.\n- Pell, four kilometres away, no levy: soft drink sales up 14 per cent at its two largest supermarkets.\n- Summer 2023 was unusually cool.\n- Largest regional bottler raised wholesale prices nationally by 6 per cent in March 2023.",
+  "done_when": "you can explain the report's findings and the other facts in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate levy and pass-through rate",
+  "summary": "Calculate the levy due on one 2-litre bottle, then express the observed price rise as a pass-through rate to the nearest whole per cent.",
+  "done_when": "you've written the levy amount and a whole-number percentage.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Assess the full pass-through claim",
+  "summary": "State whether the report's own figures support its claim that the levy was passed through in full.",
+  "done_when": "you've written whether the claim is supported, based on the figures.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the before-and-after weakness",
+  "summary": "Identify the main weakness of a simple before-and-after comparison in this setting and say how a difference-in-differences design would reduce it.",
+  "done_when": "you've named the weakness and said how the other design reduces it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Interpret the Pell sales figure",
+  "summary": "Explain what the Pell sales figure implies about the claim that consumption fell by almost a third, and name one data source that would give a better estimate.",
+  "done_when": "you've written the explanation and named one data source.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the elasticity paragraph",
+  "summary": "- Write a paragraph of 150 to 180 words.\n- Explain what the pass-through rate you calculated suggests about the relative price elasticities of demand and supply for sweetened beverages in Harlow Bay.",
+  "done_when": "you've written one paragraph of 150 to 180 words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the council advice paragraph",
+  "summary": "- Write a paragraph of about 120 words.\n- Advise the council whether the levy should be judged by the revenue it raises or by the fall in consumption.\n- Use the idea of a Pigouvian tax.",
+  "done_when": "you've written about 120 words that use the Pigouvian tax idea.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in the table",
+  "summary": "Complete the table.",
+  "done_when": "every cell in the table has an entry.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the second column entries",
+  "summary": "In the second column write \"overstates\", \"understates\" or \"unclear\".",
+  "done_when": "every row has one of the three words in its second column.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the table headings",
+  "summary": "The table has three columns: threat to the estimate, effect on the reported 31 per cent fall, and how to reduce it.",
+  "done_when": "you can say what goes in each column.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the threats to cover",
+  "summary": "The table rows cover these threats:\n\n- Cross-border shopping in Pell.\n- Unusually cool summer in 2023.\n- National wholesale price rise in March 2023.\n- Switching to untaxed sugary products such as fruit juice.",
+  "done_when": "you can list the threats the table covers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Take the sheet to seminar",
+  "summary": "Bring the completed sheet to the seminar, where two groups will be asked to present their table.",
+  "done_when": "your completed sheet is packed for the seminar.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

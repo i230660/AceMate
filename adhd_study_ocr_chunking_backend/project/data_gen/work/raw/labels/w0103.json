@@ -1,0 +1,121 @@
+[
+ {
+  "title": "Read background and preparatory task",
+  "summary": "Read the project background, then do the preparatory reading.",
+  "done_when": "you've read the background and finished the three reading items.",
+  "needs_split": true,
+  "split_points": [
+   9
+  ],
+  "parts": [
+   {
+    "title": "Read the variational project background",
+    "summary": "Project on the hanging chain and the minimal surface of revolution, worth 35% of the module mark.\n\nYou will:\n- Repair a faulty derivation.\n- Carry out a complete analysis of the soap-film problem.\n- Investigate numerically what happens when the two rings are pulled too far apart.\n\nBackground:\n- Both problems give a functional J[y] = integral of F(y, y') dx, with no explicit dependence on x.\n- The Euler-Lagrange equation then has a first integral, the Beltrami identity F - y' dF/dy' = C, reducing a second-order problem to a first-order one.",
+    "done_when": "you can explain the three things the project asks for in your own words."
+   },
+   {
+    "title": "Study the preparatory reading",
+    "summary": "Preparatory reading; nothing is handed in.\n\n- Read Sections 2.1 to 2.4 of the module notes (first variation, fundamental lemma, Beltrami identity).\n- Study Worked Example 2.7 (shortest path on a cylinder) until you can reproduce it without the notes.\n- Read the two-page handout \"Natural Boundary Conditions\" on the module page.",
+    "done_when": "you can reproduce the worked example without the notes and have read both other items."
+   }
+  ]
+ },
+ {
+  "title": "Note the faulty derivation rules",
+  "summary": "Find and repair the three errors in the working for J[y] = integral of y sqrt(1 + y'^2) dx.\n\n- 30 of the 100 marks, 10 per error repaired; a right answer with a faulty line left in earns at most 12.\n- Upload it as a separate file by 17:00 on Friday 13 November 2026, three weeks before the rest.\n- Numerical work, with convergence evidence and sensible starting values: 15 marks.",
+  "done_when": "you can name the deadline, how many errors to find and how the marks are given.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check line: the partial derivative",
+  "summary": "Check Line 1 of the past script: F = y sqrt(1 + y'^2), so dF/dy' = y y' / sqrt(1 + y'^2).",
+  "done_when": "you've decided whether this line holds an error and noted why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check line: the Beltrami substitution",
+  "summary": "Check Line 2 of the past script: Beltrami gives y sqrt(1 + y'^2) - y y'^2 / sqrt(1 + y'^2) = C.",
+  "done_when": "you've decided whether this line holds an error and noted why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check line: the simplification",
+  "summary": "Check Line 3 of the past script: simplifying, y sqrt(1 + y'^2) = C.",
+  "done_when": "you've decided whether this line holds an error and noted why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check line: solving for the slope",
+  "summary": "Check Line 4 of the past script: hence y' = sqrt(C^2 / y^2 - 1).",
+  "done_when": "you've decided whether this line holds an error and noted why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check line: the integration",
+  "summary": "Check Line 5 of the past script: separating variables and integrating, y = C cos((x - a) / C).",
+  "done_when": "you've decided whether this line holds an error and noted why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the corrected derivation",
+  "summary": "Q4: Rewrite the derivation with every line correct and add a one-line reason beside each line you changed.",
+  "done_when": "every line is rewritten and each changed line has a one-line reason beside it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State and sketch the solution",
+  "summary": "Q5: State the corrected general solution and sketch it for C = 1 and a = 0 on the interval from x = -2 to x = 2.",
+  "done_when": "you've written the general solution and drawn its sketch over the given interval.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the soap film setup",
+  "summary": "Two circular rings of radius 1 are placed on a common axis at x = -b and x = b, and a soap film spans them. This is the main task and should take up most of your report.",
+  "done_when": "you can describe the setup in your own words and know this is the main task.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Solve the minimal surface problem",
+  "summary": "Find the curve y(x) joining (-b, 1) and (b, 1) whose surface of revolution about the x-axis has least area.\n\n- Set up the area functional; apply the Beltrami identity.\n- Impose both boundary conditions: cosh(b / C) = 1 / C.\n- For b = 0.5, solve by Newton's method; give both roots to six decimal places.\n- Evaluate the area integral for each root to find the smaller area.\n- Compare both areas with 2 pi, the two-disc Goldschmidt area.",
+  "done_when": "you've reported both roots, picked the smaller-area one and compared both areas with the two-disc solution.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot and tabulate the candidates",
+  "summary": "Q7: Plot the two candidate curves for b = 0.5 on one set of axes and tabulate their areas to four decimal places.",
+  "done_when": "you have one plot with both curves and a table of their areas.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find the critical ring separation",
+  "summary": "Q8: Find to three decimal places the critical value of b above which the equation in Q6 has no real root, and explain in no more than 150 words what happens physically to the film at that separation.",
+  "done_when": "you've written the critical value to the required precision and an explanation within the word limit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the Newton iteration program",
+  "summary": "Q9: Write the Newton iteration you used as a short program and include a table of its first six iterates from the starting value C = 0.9.",
+  "done_when": "you have the program and a table of its first six iterates.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the report and marking rules",
+  "summary": "- Report: at most 2,500 words of text; equations, tables, figures and code appendix excluded.\n- Typeset in LaTeX or Word, equations numbered; handwritten scans only for Task 2.\n- Files: MATH3310_studentID_task2.pdf and MATH3310_studentID_report.pdf.\n- Upload the report to the module page's Project dropbox by 16:00, Friday 4 December 2026.\n- Harvard-reference all sources, including the module notes.\n- Acknowledge others' code in a comment at the top of the appendix.\n- Late: 5 marks per working day per file.\n\nMarks: Task 3 analysis (correct, complete) 40; exposition, notation, figures 15.\nFirst class: justify every step; say whether an extremal is a minimum.",
+  "done_when": "you can name the word limit, the deadline and the two files to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

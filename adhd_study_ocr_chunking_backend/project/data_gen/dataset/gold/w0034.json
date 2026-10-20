@@ -1,0 +1,242 @@
+{
+  "worksheet": "w0034",
+  "subject": "economics",
+  "template": "reading_then_questions",
+  "split": "test",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the seminar topic",
+      "content": "Seminar 6 worksheet: evaluating a sweetened beverage levy",
+      "done_when": "you can say what this worksheet is about.",
+      "summary": "This is the Seminar 6 worksheet, on evaluating a sweetened beverage levy.",
+      "word_count": 8,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read through the passage twice",
+      "content": "Read the passage twice before attempting anything else; nothing needs to be written at this stage.",
+      "done_when": "you have read the passage two times.",
+      "summary": "Read the passage twice before attempting anything else. Nothing needs to be written at this stage.",
+      "word_count": 16,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Study the Harlow Bay report",
+      "content": "In January 2023 the city of Harlow Bay introduced a levy of 1.5 cents per fluid ounce on sugar-sweetened beverages, collected from distributors. A consultancy report commissioned by the council compares average shelf prices and volumes sold in 62 Harlow Bay supermarkets in the twelve months before and the twelve months after the levy began. It finds that the price of a 2-litre bottle (67.6 fluid ounces) rose by 79 cents on average and that volumes sold fell by 31 per cent. The report concludes that the levy was \"passed through to shoppers in full\" and that \"sugar consumption among residents fell by almost a third\". It uses no comparison city. The neighbouring town of Pell, four kilometres away, has no levy, and its two largest supermarkets reported a 14 per cent rise in soft drink sales over the same period. The summer of 2023 was also unusually cool, and the largest regional bottler raised its wholesale prices nationally by 6 per cent in March 2023.",
+      "done_when": "you can explain the report's findings and the other facts in your own words.",
+      "summary": "- January 2023: Harlow Bay levy of 1.5 cents per fluid ounce on sugar-sweetened beverages, collected from distributors.\n- Council report compares prices and volumes in 62 supermarkets, twelve months before and after.\n- A 2-litre bottle (67.6 fluid ounces) rose 79 cents on average; volumes fell 31 per cent.\n- Report claims full pass-through to shoppers and that sugar consumption fell by almost a third; no comparison city.\n- Pell, four kilometres away, no levy: soft drink sales up 14 per cent at its two largest supermarkets.\n- Summer 2023 was unusually cool.\n- Largest regional bottler raised wholesale prices nationally by 6 per cent in March 2023.",
+      "word_count": 166,
+      "source_sentences": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Calculate levy and pass-through rate",
+      "content": "Calculate the levy due on one 2-litre bottle and express the observed price rise as a pass-through rate, to the nearest whole per cent.",
+      "done_when": "you've written the levy amount and a whole-number percentage.",
+      "summary": "Calculate the levy due on one 2-litre bottle, then express the observed price rise as a pass-through rate to the nearest whole per cent.",
+      "word_count": 24,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Assess the full pass-through claim",
+      "content": "State whether the report's claim that the levy was passed through in full is supported by its own figures.",
+      "done_when": "you've written whether the claim is supported, based on the figures.",
+      "summary": "State whether the report's own figures support its claim that the levy was passed through in full.",
+      "word_count": 19,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Identify the before-and-after weakness",
+      "content": "Identify the main weakness of a simple before-and-after comparison in this setting and say how a difference-in-differences design would reduce it.",
+      "done_when": "you've named the weakness and said how the other design reduces it.",
+      "summary": "Identify the main weakness of a simple before-and-after comparison in this setting and say how a difference-in-differences design would reduce it.",
+      "word_count": 21,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Interpret the Pell sales figure",
+      "content": "Explain what the Pell sales figure implies about the claim that consumption fell by almost a third, and name one data source that would give a better estimate.",
+      "done_when": "you've written the explanation and named one data source.",
+      "summary": "Explain what the Pell sales figure implies about the claim that consumption fell by almost a third, and name one data source that would give a better estimate.",
+      "word_count": 28,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Draft the elasticity paragraph",
+      "content": "In a paragraph of 150 to 180 words, explain what the pass-through rate you calculated suggests about the relative price elasticities of demand and supply for sweetened beverages in Harlow Bay.",
+      "done_when": "you've written one paragraph of 150 to 180 words.",
+      "summary": "- Write a paragraph of 150 to 180 words.\n- Explain what the pass-through rate you calculated suggests about the relative price elasticities of demand and supply for sweetened beverages in Harlow Bay.",
+      "word_count": 31,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Draft the council advice paragraph",
+      "content": "Write a paragraph of about 120 words advising the council whether the levy should be judged by the revenue it raises or by the fall in consumption, using the idea of a Pigouvian tax.",
+      "done_when": "you've written about 120 words that use the Pigouvian tax idea.",
+      "summary": "- Write a paragraph of about 120 words.\n- Advise the council whether the levy should be judged by the revenue it raises or by the fall in consumption.\n- Use the idea of a Pigouvian tax.",
+      "word_count": 34,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Fill in the table",
+      "content": "Complete the table.",
+      "done_when": "every cell in the table has an entry.",
+      "summary": "Complete the table.",
+      "word_count": 3,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Write the second column entries",
+      "content": "In the second column write \"overstates\", \"understates\" or \"unclear\".",
+      "done_when": "every row has one of the three words in its second column.",
+      "summary": "In the second column write \"overstates\", \"understates\" or \"unclear\".",
+      "word_count": 9,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "title": "Read the table headings",
+      "content": "Threat to the estimate\tEffect on the reported 31 per cent fall\tHow to reduce it",
+      "done_when": "you can say what goes in each column.",
+      "summary": "The table has three columns: threat to the estimate, effect on the reported 31 per cent fall, and how to reduce it.",
+      "word_count": 16,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Review the threats to cover",
+      "content": "Cross-border shopping in Pell Unusually cool summer in 2023 National wholesale price rise in March 2023 Switching to untaxed sugary products such as fruit juice",
+      "done_when": "you can list the threats the table covers.",
+      "summary": "The table rows cover these threats:\n\n- Cross-border shopping in Pell.\n- Unusually cool summer in 2023.\n- National wholesale price rise in March 2023.\n- Switching to untaxed sugary products such as fruit juice.",
+      "word_count": 25,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Take the sheet to seminar",
+      "content": "Bring the completed sheet to the seminar, where two groups will be asked to present their table.",
+      "done_when": "your completed sheet is packed for the seminar.",
+      "summary": "Bring the completed sheet to the seminar, where two groups will be asked to present their table.",
+      "word_count": 17,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

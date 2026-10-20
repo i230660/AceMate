@@ -1,0 +1,330 @@
+{
+  "worksheet": "w0055",
+  "subject": "history source analysis",
+  "template": "checklist_bullets",
+  "split": "test",
+  "hard_cases": [],
+  "answers": "worked",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the seminar checklist topic",
+      "content": "Seminar 6 Checklist: Two Accounts of Smithfield, June 1381 Tutor copy with model answers",
+      "done_when": "you can say which seminar and topic this checklist covers.",
+      "summary": "This is the Seminar 6 checklist on two accounts of Smithfield, June 1381. It is the tutor copy with model answers.",
+      "word_count": 14,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Tick off steps in sequence",
+      "content": "Work down the list in order and tick each step when it is done.",
+      "done_when": "you know to tick each step as you finish it.",
+      "summary": "Work down the list in order and tick each step when it is done.",
+      "word_count": 14,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Note which steps need writing",
+      "content": "Steps without a model answer need nothing written.",
+      "done_when": "you can tell which steps need a written answer.",
+      "summary": "Steps without a model answer need nothing written.",
+      "word_count": 8,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Read the Anonimalle Chronicle pages",
+      "content": "1. Read the extract from the Anonimalle Chronicle in the course reader, pages 112 to 115, which covers the meeting between Richard II and the rebels at Smithfield.",
+      "done_when": "you can describe this account of the meeting in your own words.",
+      "summary": "Read the extract from the Anonimalle Chronicle in the course reader, pages 112 to 115. It covers the meeting between Richard II and the rebels at Smithfield.",
+      "word_count": 28,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Read Froissart's Smithfield account",
+      "content": "2. Read the extract from Froissart's Chronicles, Book II, in the reader, pages 116 to 119, which describes the same meeting.",
+      "done_when": "you can describe this account of the meeting in your own words.",
+      "summary": "Read the extract from Froissart's Chronicles, Book II, in the reader, pages 116 to 119. It describes the same meeting.",
+      "word_count": 21,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Print the line-numbered extracts",
+      "content": "3. Print both extracts with line numbers and bring them with you, as we will refer to passages by line.",
+      "done_when": "you have both extracts printed with line numbers, ready to bring.",
+      "summary": "Print both extracts with line numbers and bring them with you, because passages will be referred to by line.",
+      "word_count": 20,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "State who killed Wat Tyler",
+      "content": "4. State in one line who struck down Wat Tyler, and on what date.\nModel answer: William Walworth, the mayor of London, at Smithfield on 15 June 1381.",
+      "done_when": "you've written one line with a name and a date.",
+      "summary": "State in one line who struck down Wat Tyler, and on what date. A model answer follows.",
+      "word_count": 28,
+      "source_sentences": [
+        8,
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Define the term provenance",
+      "content": "5. Define \"provenance\" in one line.\nModel answer: The origin of a source: who produced it, when, where and for whom, and how it has come down to us.",
+      "done_when": "you've written a one-line definition.",
+      "summary": "Define \"provenance\" in one line. A model answer follows.",
+      "word_count": 29,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Prepare the agree-differ list",
+      "content": "6. Prepare a two-column list of the points on which the two accounts agree and the points on which they differ, and bring it to the seminar.",
+      "done_when": "you have a two-column list ready to bring to the seminar.",
+      "summary": "Prepare a two-column list of the points on which the two accounts agree and the points on which they differ. Bring it to the seminar.",
+      "word_count": 27,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Check your list against model",
+      "content": "Model answer (minimum expected): Agree that Tyler approached the king on horseback, that Walworth wounded him and that the king then rode towards the rebels. Differ on Tyler's manner (the Anonimalle has him rinse his mouth rudely in front of the king; Froissart has him pick a quarrel with a squire over a dagger) and on what the rebels were demanding.",
+      "done_when": "you have compared your list with every point in the model answer.",
+      "summary": "Compare your list with the model answer (the minimum expected):\n- Agreements: how Tyler approached the king, who wounded him, and what the king did next.\n- Differences: Tyler's manner in each account, and what the rebels were demanding.",
+      "word_count": 61,
+      "source_sentences": [
+        13,
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "State the rising's tax trigger",
+      "content": "7. State in one line the tax that set off the rising.\nModel answer: The poll tax of 1380, charged at three groats (one shilling) a head on everyone over fifteen.",
+      "done_when": "you've written one line naming the tax.",
+      "summary": "State in one line the tax that set off the rising. A model answer follows.",
+      "word_count": 31,
+      "source_sentences": [
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Rewrite the Froissart essay claim",
+      "content": "8. Rewrite this sentence from a past essay so that it makes a claim the evidence can support: \"Froissart was there, so his account is the truth about what the rebels wanted.\"\nModel answer: \"Froissart was not in England in 1381 and depended on what noble informants told him, so his account is better evidence of how the aristocracy understood the rising than of the rebels' own aims.\"",
+      "done_when": "you've written one sentence whose claim the evidence can support.",
+      "summary": "Rewrite this sentence from a past essay so that it makes a claim the evidence can support: \"Froissart was there, so his account is the truth about what the rebels wanted.\" A model answer follows.",
+      "word_count": 68,
+      "source_sentences": [
+        18,
+        19
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Correct the chronicle footnote",
+      "content": "9. Correct the following footnote: \"Anonimalle Chronicle, written by Froissart at York in 1381.\"\nModel answer: The chronicle is anonymous and was compiled at St Mary's Abbey, York; its account of 1381 probably draws on a report by someone who witnessed the events in London. A correct note reads: The Anonimalle Chronicle, 1333 to 1381, ed.",
+      "done_when": "you've written a corrected footnote.",
+      "summary": "Correct this footnote: \"Anonimalle Chronicle, written by Froissart at York in 1381.\" A model answer and the start of a correct note follow.",
+      "word_count": 56,
+      "source_sentences": [
+        20,
+        21,
+        22
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Note the edition citation ending",
+      "content": "V.\nH. Galbraith (Manchester, 1927), followed by the page number.",
+      "done_when": "you can say what details the correct note ends with.",
+      "summary": "This is the end of the correct footnote: V. H. Galbraith (Manchester, 1927), followed by the page number.",
+      "word_count": 10,
+      "source_sentences": [
+        23,
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Identify risk in rebel numbers",
+      "content": "10. Identify what is risky about quoting the chroniclers' figure of 60,000 rebels as a fact, and say how you would reduce that risk in an essay.\nModel answer: Medieval chroniclers used large round numbers to mean \"a very great crowd\", and neither writer could have counted; the risk is false precision. Reduce it by attributing the number (\"the chronicler claims\"), noting that it is conventional, and comparing it with indirect evidence such as the poll tax returns for Kent and Essex.",
+      "done_when": "you've named the risk and written one way to reduce it.",
+      "summary": "Identify what is risky about quoting the chroniclers' figure of 60,000 rebels as a fact, and say how you would reduce that risk in an essay. A model answer follows.",
+      "word_count": 82,
+      "source_sentences": [
+        25,
+        26,
+        27
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Identify the translation quoting problem",
+      "content": "11. Identify what is wrong with quoting the reader's modern English text as though it were the chronicler's own words, and say how to fix it.\nModel answer: The Anonimalle Chronicle was written in Anglo-Norman French, so every English word is a translator's choice, and an argument built on a single loaded word may rest on the translation. Fix it by naming the translator and edition in the note and, where the argument depends on one word, checking the original term.",
+      "done_when": "you've named the problem and written one way to fix it.",
+      "summary": "Identify what is wrong with quoting the reader's modern English text as though it were the chronicler's own words, and say how to fix it. A model answer follows.",
+      "word_count": 81,
+      "source_sentences": [
+        28,
+        29,
+        30
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Compare the writers' tone",
+      "content": "12. Write three sentences comparing the tone each writer takes towards Tyler, quoting one phrase from each extract with its line number.\nModel answer (indicative): The Anonimalle writer presents Tyler as insolent but treats his demands as worth recording in detail.",
+      "done_when": "you've written three sentences with one quoted phrase and line number from each extract.",
+      "summary": "- Write three sentences comparing the tone each writer takes towards Tyler.\n- Quote one phrase from each extract with its line number.\n\nThe start of an indicative model answer follows.",
+      "word_count": 41,
+      "source_sentences": [
+        31,
+        32
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Review model answer on tone",
+      "content": "Froissart presents him as a low-born troublemaker whose death restores proper order. The difference reflects their audiences: a monastic compiler using a well-informed report, and a court writer whose patrons were the people the rebels threatened.",
+      "done_when": "you have compared your sentences with the model answer.",
+      "summary": "Rest of the indicative model answer on tone:\n\n- Froissart presents Tyler as a low-born troublemaker whose death restores proper order.\n- The difference reflects their audiences: a monastic compiler using a well-informed report, and a court writer whose patrons were the people the rebels threatened.",
+      "word_count": 36,
+      "source_sentences": [
+        33,
+        34
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Read tutor comments on list",
+      "content": "13. Read the tutor's comments on your list from step 6 before you leave, and keep the list for the source commentary due in week 9.",
+      "done_when": "you've read the comments and put the list somewhere safe.",
+      "summary": "Read the tutor's comments on your list from step 6 before you leave. Keep the list for the source commentary due in week 9.",
+      "word_count": 26,
+      "source_sentences": [
+        35
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

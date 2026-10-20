@@ -1,0 +1,210 @@
+{
+  "worksheet": "w0001",
+  "subject": "geography",
+  "template": "numbered_dot",
+  "split": "train",
+  "hard_cases": [
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Read the energy balance chapter",
+      "content": "Seminar Worksheet 5\nRead Chapter 4 of Oke et al., Urban Climates (2017), on the surface energy balance of cities; no written response is needed.",
+      "done_when": "you can explain the surface energy balance of cities in your own words.",
+      "summary": "Seminar Worksheet 5: read Chapter 4 of Oke et al., Urban Climates (2017), on the surface energy balance of cities. No written response is needed.",
+      "word_count": 25,
+      "source_sentences": [
+        1,
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Define the heat island term",
+      "content": "Define “urban heat island” in one line.\nContext: Table 1 in the reading reports a mean nocturnal heat island intensity of 4.2 degrees C for Seoul.",
+      "done_when": "you've written a one-line definition.",
+      "summary": "Define “urban heat island” in one line. For context, Table 1 in the reading reports a mean nocturnal heat island intensity of 4.2 degrees C for Seoul.",
+      "word_count": 26,
+      "source_sentences": [
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Name the two causes",
+      "content": "Name two causes.",
+      "done_when": "you've written two causes.",
+      "summary": "Name two causes.",
+      "word_count": 3,
+      "source_sentences": [
+        6,
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "State the albedo unit",
+      "content": "State the unit of albedo.",
+      "done_when": "you've written the unit of albedo.",
+      "summary": "State the unit used for albedo.",
+      "word_count": 5,
+      "source_sentences": [
+        6,
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Read the heatwave context",
+      "content": "Context: The 2003 European heatwave is estimated to have caused roughly 70,000 excess deaths across the continent.",
+      "done_when": "you can say what the heatwave figure describes without looking.",
+      "summary": "Read the context: the 2003 European heatwave is estimated to have caused roughly 70,000 excess deaths across the continent.",
+      "word_count": 17,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Explain night-time heat and mortality",
+      "content": "4. Explain, in a full paragraph of about 150 words, why night-time temperatures matter for heat-related mortality.",
+      "done_when": "you've written a paragraph of about 150 words giving your explanation.",
+      "summary": "- Write a full paragraph of about 150 words.\n- Explain why night-time temperatures matter for heat-related mortality.",
+      "word_count": 17,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 8.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Name a mitigation measure",
+      "content": "5. Name one mitigation measure.",
+      "done_when": "you've written one measure.",
+      "summary": "Name one mitigation measure.",
+      "word_count": 5,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Read the Paris heat plan",
+      "content": "6. Read the city of Paris heat action plan summary on the course site; no written response is needed.",
+      "done_when": "you can explain the main points of the plan in your own words.",
+      "summary": "Read the city of Paris heat action plan summary on the course site. No written response is needed.",
+      "word_count": 19,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Read the city council context",
+      "content": "Context: Your city council has asked for guidance on adaptation priorities for a coastal city of 800,000 people.",
+      "done_when": "you can describe the council's request in your own words.",
+      "summary": "Read the context: your city council has asked for guidance on adaptation priorities for a coastal city of 800,000 people.",
+      "word_count": 18,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Compare green roofs, cool pavements",
+      "content": "7. Write a full paragraph of 250 to 300 words comparing green roofs with cool pavements as heat adaptation measures, referring to cost, durability and co-benefits.",
+      "done_when": "you've written 250 to 300 words that cover cost, durability and co-benefits.",
+      "summary": "- Write a full paragraph of 250 to 300 words.\n- Compare green roofs with cool pavements as heat adaptation measures.\n- Refer to cost, durability and co-benefits.",
+      "word_count": 26,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 12.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Give a limitation per measure",
+      "content": "8. Give one limitation of each.",
+      "done_when": "you've written one limitation for each.",
+      "summary": "Give one limitation of each.",
+      "word_count": 6,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "List the stakeholders",
+      "content": "9. List two stakeholders.",
+      "done_when": "you've written two stakeholders.",
+      "summary": "List two stakeholders.",
+      "word_count": 4,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

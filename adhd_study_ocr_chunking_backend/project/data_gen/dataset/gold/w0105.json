@@ -1,0 +1,343 @@
+{
+  "worksheet": "w0105",
+  "subject": "economics",
+  "template": "sections_with_tables",
+  "split": "test",
+  "hard_cases": [
+    "very_short_tasks",
+    "very_long_task"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the sheet's ground rules",
+      "content": "Attempt every case.\nMarks are shown in the tables.",
+      "done_when": "you know to attempt every case and where the marks are shown.",
+      "summary": "Attempt every case. Marks are shown in the tables.",
+      "word_count": 9,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Define the welfare loss term",
+      "content": "Answer each of these in the space below it.\n1) Define deadweight loss.",
+      "done_when": "you've written a definition in the space.",
+      "summary": "Define deadweight loss in the space below the question.",
+      "word_count": 13,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "State the market power formula",
+      "content": "Answer each of these in the space below it.\n2) State the Lerner index formula.",
+      "done_when": "you've written one formula in the space.",
+      "summary": "State the Lerner index formula in the space below the question.",
+      "word_count": 15,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Name an externality-correcting tax",
+      "content": "Answer each of these in the space below it.\n3) Name one Pigouvian tax.",
+      "done_when": "you've written the name of one tax in the space.",
+      "summary": "Name one Pigouvian tax in the space below the question.",
+      "word_count": 14,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "question",
+      "title": "State the Nash equilibrium condition",
+      "content": "Answer each of these in the space below it.\n4) What does a Nash equilibrium require?",
+      "done_when": "you've written the requirement in the space.",
+      "summary": "Say what a Nash equilibrium requires, in the space below the question.",
+      "word_count": 16,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Solve the monopoly case",
+      "content": "Each row is a separate case. Work out the quantities asked for in the fourth column, showing every step on a separate sheet. Prices are in pounds and quantities in thousands of units.\nSetting: Monopoly\nData: Demand P = 120 - 2Q; marginal cost 20\nFind: Profit-maximising Q and P, and the Lerner index\nMarks: 6",
+      "done_when": "you've written the quantity, the price and the index with every step shown.",
+      "summary": "Monopoly case (6 marks): demand is P = 120 - 2Q and marginal cost is 20. Find the profit-maximising Q and P, and the Lerner index. Show every step on a separate sheet. Prices are in pounds and quantities in thousands of units.",
+      "word_count": 56,
+      "source_sentences": [
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Solve the Cournot duopoly case",
+      "content": "Each row is a separate case.\nSetting: Cournot duopoly\nData: Demand P = 100 - Q; each firm has marginal cost 10\nFind: Each firm's output, the market price and each firm's profit\nMarks: 8",
+      "done_when": "you've written the output, the price and the profit with your working.",
+      "summary": "Cournot duopoly case (8 marks): demand is P = 100 - Q and each firm has marginal cost 10. Find each firm's output, the market price and each firm's profit.",
+      "word_count": 35,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Solve the seller tax case",
+      "content": "Each row is a separate case.\nSetting: Per-unit tax\nData: Demand Q = 200 - 4P; supply Q = 6P - 50; tax of 5 per unit on sellers\nFind: Price paid by buyers, price kept by sellers, and the deadweight loss\nMarks: 8",
+      "done_when": "you've written both prices and the deadweight loss with your working.",
+      "summary": "Per-unit tax case (8 marks): demand is Q = 200 - 4P, supply is Q = 6P - 50, and there is a tax of 5 per unit on sellers. Find the price paid by buyers, the price kept by sellers, and the deadweight loss.",
+      "word_count": 44,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Calculate the investment's present value",
+      "content": "Each row is a separate case.\nSetting: Investment appraisal\nData: Outlay 500 now; returns of 150 at the end of each of 4 years; discount rate 8%\nFind: Net present value to the nearest whole number\nMarks: 5",
+      "done_when": "you've written the net present value as a whole number with your working.",
+      "summary": "Investment appraisal case (5 marks): outlay of 500 now, returns of 150 at the end of each of 4 years, discount rate 8%. Find the net present value to the nearest whole number.",
+      "word_count": 38,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Solve the two-market pricing case",
+      "content": "Each row is a separate case.\nSetting: Price discrimination\nData: Market A: P = 80 - Q; market B: P = 50 - 0.5Q; marginal cost 10\nFind: Price and quantity in each market under third-degree price discrimination\nMarks: 8",
+      "done_when": "you've written a price and a quantity for each market with your working.",
+      "summary": "Price discrimination case (8 marks): market A has P = 80 - Q, market B has P = 50 - 0.5Q, and marginal cost is 10. Find the price and quantity in each market under third-degree price discrimination.",
+      "word_count": 40,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Read the choice table layout",
+      "content": "Each row is a separate case. For every row, choose one of the two options and justify it in one sentence.\nCase\nSituation\nOption A\nOption B\nYour choice and one-sentence reason",
+      "done_when": "you can say what to write in the last column of each row.",
+      "summary": "Each row is a separate case. For every row, choose one of the two options and justify it in one sentence. The columns are Case, Situation, Option A, Option B, and your choice with a one-sentence reason.",
+      "word_count": 32,
+      "source_sentences": [
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Choose the emissions policy",
+      "content": "Each row is a separate case.\n1)\nA regulator wants to cut emissions from 400 firms whose abatement costs differ widely and are unknown to it\nUniform emission standard\nTradable permits",
+      "done_when": "you've picked one option and written your reason.",
+      "summary": "A regulator wants to cut emissions from 400 firms whose abatement costs differ widely and are unknown to it. Choose between a uniform emission standard and tradable permits.",
+      "word_count": 31,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Choose the water pricing rule",
+      "content": "Each row is a separate case.\n2)\nA natural monopoly water company has falling average cost over the whole range of demand\nMarginal cost pricing with a subsidy\nAverage cost pricing",
+      "done_when": "you've picked one option and written your reason.",
+      "summary": "A natural monopoly water company has falling average cost over the whole range of demand. Choose between marginal cost pricing with a subsidy and average cost pricing.",
+      "word_count": 31,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Choose the airline competition model",
+      "content": "Each row is a separate case.\n3)\nTwo airlines on one route compete by setting capacity a season in advance\nModel as Bertrand\nModel as Cournot",
+      "done_when": "you've picked one option and written your reason.",
+      "summary": "Two airlines on one route compete by setting capacity a season in advance. Choose whether to model this as Bertrand or as Cournot.",
+      "word_count": 26,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Choose the licence auction format",
+      "content": "Each row is a separate case.\n4)\nA seller auctions one licence to bidders with independent private values and wants bidders to bid their true value\nFirst-price sealed bid\nSecond-price sealed bid",
+      "done_when": "you've picked one option and written your reason.",
+      "summary": "A seller auctions one licence to bidders with independent private values and wants bidders to bid their true value. Choose between a first-price sealed bid and a second-price sealed bid.",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Choose the two-good tax structure",
+      "content": "Each row is a separate case.\n5)\nA government must raise a fixed revenue from two goods with own-price elasticities of -0.3 and -1.8\nHigher tax rate on the inelastic good\nEqual tax rates",
+      "done_when": "you've picked one option and written your reason.",
+      "summary": "A government must raise a fixed revenue from two goods with own-price elasticities of -0.3 and -1.8. Choose between a higher tax rate on the inelastic good and equal tax rates.",
+      "word_count": 34,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Explain the Cournot cooperation problem",
+      "content": "Written tasks\n1) Using your answer to S1 case 2, write a paragraph of 150 to 180 words explaining why the two Cournot firms would both earn more by each producing half the monopoly output, yet neither can be expected to do so in a one-shot game.\n2) Return to S1 case 3.",
+      "done_when": "you've written a paragraph within the word range that covers both halves of the explanation.",
+      "summary": "Written task 1: Using your answer to S1 case 2, write a paragraph of 150 to 180 words explaining why the two Cournot firms would both earn more by each producing half the monopoly output, yet neither can be expected to do so in a one-shot game.\n\nWritten task 2 starts by returning to S1 case 3.",
+      "word_count": 53,
+      "source_sentences": [
+        17,
+        18,
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Redo the tax case calculations",
+      "content": "Suppose the government replaces the per-unit tax of 5 on sellers with a tax of the same size collected from buyers, and at the same time the supply curve becomes perfectly elastic at a price of 25. Recalculate the price paid by buyers and the price kept by sellers, state who now bears the burden of the tax, calculate the new tax revenue and deadweight loss.",
+      "done_when": "you've written both prices, who bears the burden, the revenue and the deadweight loss.",
+      "summary": "The per-unit tax of 5 moves from sellers to buyers, and supply becomes perfectly elastic at a price of 25.\n\n- Recalculate the prices paid by buyers and kept by sellers.\n- State who bears the burden.\n- Calculate new tax revenue and deadweight loss.",
+      "word_count": 66,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Explain incidence versus elasticity",
+      "content": "Explain in no more than 100 words why the legal incidence of the tax made no difference to your answer while the change in supply elasticity did.",
+      "done_when": "you've written an explanation within the word limit that covers both points.",
+      "summary": "Explain in no more than 100 words why the legal incidence of the tax made no difference to your answer while the change in supply elasticity did.",
+      "word_count": 27,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "State and critique the Ramsey rule",
+      "content": "3) For S2 case 5, state the Ramsey inverse-elasticity rule and say in two or three sentences why following it may conflict with equity.",
+      "done_when": "you've stated the rule and written two or three sentences on equity.",
+      "summary": "Written task 3: For S2 case 5, state the Ramsey inverse-elasticity rule and say in two or three sentences why following it may conflict with equity.",
+      "word_count": 24,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "title": "Submit answers to the office",
+      "content": "Hand your answers to the departmental office (Room 2.14) by 12:00 on Friday 30 October. Feedback classes run in Week 6.",
+      "done_when": "you can name the deadline and where to hand in.",
+      "summary": "- Hand your answers to the departmental office (Room 2.14) by 12:00 on Friday 30 October.\n- Feedback classes run in Week 6.",
+      "word_count": 21,
+      "source_sentences": [
+        23,
+        24
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

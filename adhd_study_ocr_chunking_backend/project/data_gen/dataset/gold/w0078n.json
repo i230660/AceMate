@@ -1,0 +1,241 @@
+{
+  "worksheet": "w0078n",
+  "subject": "calculus",
+  "template": "instruction_then_table",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the convergence theorem notes",
+      "content": "Q1 Read Section 7.3 of the course notes, \"The Dominated Convergence Theorem and its use in differentiating under the integral sign\"; there is nothing to write for this question.",
+      "done_when": "you can explain the theorem and how it is used in your own words.",
+      "summary": "Q1: read Section 7.3 of the course notes, \"The Dominated Convergence Theorem and its use in differentiating under the integral sign\". There is nothing to write for this question.",
+      "word_count": 29,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Learn the worked example",
+      "content": "Q2 Study the worked example below until you could reproduce it without looking; you do not need to hand anything in for it.\nWorked example.",
+      "done_when": "you can reproduce the worked example without looking.",
+      "summary": "Q2: study the worked example until you could reproduce it without looking. You do not need to hand anything in for it.",
+      "word_count": 25,
+      "source_sentences": [
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Trace the worked integral example",
+      "content": "Let F(t) be the integral from 0 to infinity of exp(-x^2) cos(tx) dx. The integrand and its partial derivative with respect to t, which is -x exp(-x^2) sin(tx), are both bounded in absolute value by integrable functions of x that do not depend on t, namely exp(-x^2) and x exp(-x^2). So we may differentiate under the integral sign, and integrating by parts gives F'(t) = -(t/2) F(t). Since F(0) = sqrt(pi)/2, we get F(t) = (sqrt(pi)/2) exp(-t^2/4).",
+      "done_when": "you can explain each stage of the example in your own words.",
+      "summary": "Follow the worked example for F(t), the integral from 0 to infinity of exp(-x^2) cos(tx) dx:\n\n- Integrand and its partial derivative in t are bounded by integrable functions of x independent of t, so differentiate under the integral sign.\n- Integrate by parts to get a differential equation for F(t); F(0) fixes the solution.",
+      "word_count": 77,
+      "source_sentences": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Classify integral: sine over x",
+      "content": "For every integral in the table below, decide whether it converges, converges only conditionally, or diverges. In the third column name the test or comparison you used, and in the fourth column write the comparison function or the key estimate. You may quote the p-test, the limit comparison test, Dirichlet's test and the Dominated Convergence Theorem without proof.\nQ3\nintegral from 1 to infinity of sin(x)/x dx",
+      "done_when": "you've written a verdict, the test used and the comparison function or key estimate.",
+      "summary": "For Q3, the integral from 1 to infinity of sin(x)/x dx:\n\n- Decide whether it converges, converges only conditionally, or diverges.\n- In the third column name the test or comparison you used.\n- In the fourth column write the comparison function or the key estimate.\n\nYou may quote the p-test, the limit comparison test, Dirichlet's test and the Dominated Convergence Theorem without proof.",
+      "word_count": 67,
+      "source_sentences": [
+        11,
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Classify integral: absolute sine over x",
+      "content": "For every integral in the table below, decide whether it converges, converges only conditionally, or diverges.\nQ4\nintegral from 1 to infinity of abs(sin x)/x dx",
+      "done_when": "you've written a verdict, the test used and the comparison function or key estimate.",
+      "summary": "For Q4, the integral from 1 to infinity of abs(sin x)/x dx, decide whether it converges, converges only conditionally, or diverges.",
+      "word_count": 26,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Classify integral: log over root",
+      "content": "For every integral in the table below, decide whether it converges, converges only conditionally, or diverges.\nQ5\nintegral from 0 to 1 of ln(x)/sqrt(x) dx",
+      "done_when": "you've written a verdict, the test used and the comparison function or key estimate.",
+      "summary": "For Q5, the integral from 0 to 1 of ln(x)/sqrt(x) dx, decide whether it converges, converges only conditionally, or diverges.",
+      "word_count": 25,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Classify integral: cubic times Gaussian",
+      "content": "For every integral in the table below, decide whether it converges, converges only conditionally, or diverges.\nQ6\nintegral from 0 to infinity of x^3 exp(-x^2) dx",
+      "done_when": "you've written a verdict, the test used and the comparison function or key estimate.",
+      "summary": "For Q6, the integral from 0 to infinity of x^3 exp(-x^2) dx, decide whether it converges, converges only conditionally, or diverges.",
+      "word_count": 26,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Classify integral: log power p",
+      "content": "For every integral in the table below, decide whether it converges, converges only conditionally, or diverges.\nQ7\nintegral from 2 to infinity of 1/(x (ln x)^p) dx, as a function of p",
+      "done_when": "you've written a verdict for each range of p, the test used and the key estimate.",
+      "summary": "For Q7, the integral from 2 to infinity of 1/(x (ln x)^p) dx, decide as a function of p whether it converges, converges only conditionally, or diverges.",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Classify integral: sine of x squared",
+      "content": "For every integral in the table below, decide whether it converges, converges only conditionally, or diverges.\nQ8\nintegral from 0 to infinity of sin(x^2) dx",
+      "done_when": "you've written a verdict, the test used and the comparison function or key estimate.",
+      "summary": "For Q8, the integral from 0 to infinity of sin(x^2) dx, decide whether it converges, converges only conditionally, or diverges.",
+      "word_count": 25,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Explain the failed convergence hypothesis",
+      "content": "Q9 The sequence f_n(x) = n x exp(-n x^2) on [0, 1] converges pointwise to 0, but the integral of f_n over [0, 1] tends to 1/2. In a paragraph of 120 to 150 words, explain which hypothesis of the Dominated Convergence Theorem fails here and why uniform convergence also fails.",
+      "done_when": "you've written a paragraph within the word range covering both failures.",
+      "summary": "Q9: the sequence f_n(x) = n x exp(-n x^2) on [0, 1] converges pointwise to 0, but the integral of f_n over [0, 1] tends to 1/2. In a paragraph of 120 to 150 words, explain which hypothesis of the Dominated Convergence Theorem fails here and why uniform convergence also fails.",
+      "word_count": 51,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Explain the Q3 and Q4 results",
+      "content": "Q10 Write one paragraph explaining to a second-year student why the result in Q3 does not contradict the result in Q4.",
+      "done_when": "you've written one paragraph a second-year student could follow.",
+      "summary": "Q10: write one paragraph explaining to a second-year student why the result in Q3 does not contradict the result in Q4.",
+      "word_count": 21,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Evaluate G(a) and its limit",
+      "content": "Q11 Use the method of the worked example to evaluate G(a) = integral from 0 to infinity of (exp(-ax) sin x)/x dx for a > 0 then state the limit as a tends to 0 from above.",
+      "done_when": "you've written a formula for G(a) and the value of the limit.",
+      "summary": "Q11: use the method of the worked example to evaluate G(a) = integral from 0 to infinity of (exp(-ax) sin x)/x dx for a > 0, then state the limit as a tends to 0 from above.",
+      "word_count": 37,
+      "source_sentences": [
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Justify the limit inside the integral",
+      "content": "Q12 In your answer to Q11 you took a limit inside an integral. Write a paragraph of about 100 words justifying that step, or saying honestly what extra argument (for example Abel's theorem for integrals) would be needed to make it rigorous.",
+      "done_when": "you've written about 100 words justifying the step or naming the extra argument needed.",
+      "summary": "Q12: in your answer to Q11 you took a limit inside an integral. Write a paragraph of about 100 words justifying that step, or saying honestly what extra argument (for example Abel's theorem for integrals) would be needed to make it rigorous.",
+      "word_count": 42,
+      "source_sentences": [
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Note the hand-in rules",
+      "content": "Hand in Q3 to Q12 at the start of the tutorial in week 8. Answers to Q9, Q10 and Q12 must be in full sentences; a list of formulas will not receive credit for those three questions.",
+      "done_when": "you can name the deadline, what to hand in and which answers need full sentences.",
+      "summary": "- Hand in Q3 to Q12 at the start of the tutorial in week 8.\n- Answers to Q9, Q10 and Q12 must be in full sentences; a list of formulas will not receive credit for those three questions.",
+      "word_count": 37,
+      "source_sentences": [
+        21,
+        22
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

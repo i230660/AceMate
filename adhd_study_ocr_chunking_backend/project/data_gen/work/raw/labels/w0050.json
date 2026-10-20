@@ -1,0 +1,114 @@
+[
+ {
+  "title": "Note the assignment key facts",
+  "summary": "Assignment 2 (xv6 multi-level feedback queue), 25% of the module.\n\n- Due 23:59 on Sunday 14 March.\n- Teams of two, chosen in week 3; no changes.\n- Same mark for both unless the contribution statement shows a serious imbalance.",
+  "done_when": "you can name the deadline, the weighting and the team rule.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the feedback queue brief",
+  "summary": "Replace xv6-riscv's round-robin loop in scheduler() in kernel/proc.c with a three-level feedback queue.\n\n- Quantum: level 0 is 1 timer tick, level 1 is 2 ticks, level 2 is 4 ticks.\n- Demote a process that uses its whole quantum by one level; otherwise it stays.\n- Every 100 ticks, move all runnable processes back to level 0.\n\n- Kernels that do not boot get at most 10 of the 35 implementation marks, so tag a working version early.\n- Late work loses 10% per day for up to three days, then is not accepted.\n- Request extensions through the Faculty mitigating circumstances portal.\n- Teams may discuss the design, but all code must be your own; it is checked automatically against other submissions and public xv6 forks.",
+  "done_when": "you can explain the queue rules and the late penalty in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in the benchmark results",
+  "summary": "- Fill in the results table that appears later in the brief.\n- Use the three workloads supplied in user/bench: cpubound, iobound and mixed.\n- Give each figure as the mean of five runs on a single emulated CPU.\n- Copy the completed table into your report.",
+  "done_when": "every cell of the table is filled and the table is in your report.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the starting tag rules",
+  "summary": "- You will also review a piece of kernel code written by someone else, because reading unfamiliar concurrent code critically is part of systems work.\n- Start from the tag a2-start in the course repository.\n- Do not rebase onto later commits of upstream xv6; the markers build against a2-start.",
+  "done_when": "you can name the tag to start from and what you must not do.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define starvation for priority schedulers",
+  "summary": "State in one line what starvation means for a priority scheduler.",
+  "done_when": "you've written one line saying what starvation means.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Implement queue and getpinfo()",
+  "summary": "Implement the three-level feedback queue in kernel/proc.c, then add a getpinfo() system call.",
+  "done_when": "the queue is implemented and the system call is added.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Build the feedback queue scheduler",
+    "summary": "Implement the three-level feedback queue in kernel/proc.c.",
+    "done_when": "the kernel boots and schedules processes with your three-level queue."
+   },
+   {
+    "title": "Add the getpinfo() system call",
+    "summary": "Add a system call getpinfo() that reports, for every process, its current level and the ticks it has used at each level.",
+    "done_when": "the call returns each process's level and its ticks at each level."
+   }
+  ]
+ },
+ {
+  "title": "Write the mlfqtest program",
+  "summary": "- Write user program mlfqtest.c: start one CPU-bound and one I/O-bound child and print their levels every 10 ticks.\n- Exit with status 0 only if the I/O-bound child was never demoted below level 0.\n- Push the whole repository to your team's School GitLab project, tagged a2-final; tag time, not report upload, decides lateness.",
+  "done_when": "the program runs as described and the repository is pushed and tagged.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the boost.diff patch",
+  "summary": "The file patches/boost.diff is a previous student's version of the 100-tick priority boost. Identify what is unsafe in the way it reads and writes p->state and p->level, and explain how to fix it.",
+  "done_when": "you've named what is unsafe and written how to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name the context-switch function",
+  "summary": "Give in one line the name of the xv6 function that switches from a process's kernel thread back to the scheduler's context.",
+  "done_when": "you've written one line naming the function.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot benchmark response times",
+  "summary": "Run the three benchmark workloads under the original round-robin scheduler and under your scheduler. Plot mean response time for each as a grouped bar chart.",
+  "done_when": "you have a grouped bar chart covering every workload under both schedulers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the results analysis",
+  "summary": "- Write an analysis of no more than 600 words that explains the results.\n- Name one workload for which your scheduler performs worse than round robin, with the reason.",
+  "done_when": "you've written an analysis within the word limit that names one such workload and why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify a scheduler gaming trick",
+  "summary": "Identify one way a user process could game your scheduler to stay at level 0 while doing CPU-bound work, and describe the change to the accounting that would prevent it.",
+  "done_when": "you've described one way to game the scheduler and one accounting change to stop it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the contribution statement",
+  "summary": "Write a contribution statement of at most 100 words, signed by both members.\n\nThe blank results table follows it: rows for cpubound, iobound and mixed, each under Round robin and MLFQ, with columns for mean turnaround (ticks), mean response (ticks) and context switches.",
+  "done_when": "you have a signed statement within the word limit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review marking criteria and report format",
+  "summary": "Marked on:\n\n- Scheduler: correct demotion and boost; passes hidden tests with CPUS=1 and CPUS=3.\n- getpinfo() and test program.\n- Review of boost.diff: name the race and the missing lock.\n- Measurement: complete table, five runs per cell, chart with units.\n- Analysis and gaming question, tied to the numbers.\n- One-line answers and contribution statement.\n\nReport:\n\n- Single PDF, at most five A4 pages, uploaded by one team member to the Assignment 2 slot on Moodle.\n- In order: answers to (a) and (e), review for (d), table, chart, analysis, answer to (h), contribution statement.\n- No code in the report; it is read from the tagged commit.",
+  "done_when": "you can name the report's page limit, where it is uploaded and the order of its contents.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

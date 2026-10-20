@@ -1,0 +1,121 @@
+[
+ {
+  "title": "Note the essay assignment heading",
+  "summary": "Year 12 Digital Design, Essay Assignment 2: Touchscreens in Cars. This is the teacher copy with model answers to the planning questions.",
+  "done_when": "you can say which assignment this is.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the essay question",
+  "summary": "Essay question: \"To what extent do touchscreen controls make cars less safe to drive than physical controls?\"\n\n- Take a position.\n- Support it with evidence about how people perceive and operate controls.\n- Deal fairly with the opposing view.\n\nContext: many new cars replace buttons and dials with one touchscreen.",
+  "done_when": "you can state the essay question and the three things your essay must do.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the planning lesson rules",
+  "summary": "Complete these questions in the planning lesson. They are not marked, but your plan will be checked before you start the draft.",
+  "done_when": "you can say when to do the questions and what gets checked.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Study the handout and diagram",
+  "summary": "Q1: Study the handout \"Glance time and the two-second rule\" and the diagram of a dashboard with tactile controls. There is nothing to write.",
+  "done_when": "you can explain the handout's main idea in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the glance distance",
+  "summary": "Q2: A car is travelling at 90 km/h and the driver looks at the touchscreen for 2.4 seconds to change the fan speed. Work out how far the car travels in that time, showing your steps.",
+  "done_when": "you've written the distance in metres with your steps shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the distance model answer",
+  "summary": "Model answer:\n\n- 90 km/h = 90,000 m / 3,600 s = 25 m/s.\n- Distance = speed x time = 25 x 2.4 = 60 m.",
+  "done_when": "you have compared your working with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the volume control type",
+  "summary": "Q3: Choose either a rotating knob or an on-screen slider for volume control and justify your choice in one sentence.",
+  "done_when": "you've named one control and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the volume control answer",
+  "summary": "Model answer: a rotating knob, because it can be found and turned by touch alone, so the driver's eyes stay on the road.",
+  "done_when": "you have compared your choice and reason with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the buried demister control",
+  "summary": "Q4: In one car the windscreen demister is three menu levels deep on the touchscreen. Identify the usability problem and suggest how to reduce it.",
+  "done_when": "you've named the problem and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the demister model answer",
+  "summary": "Model answer: a control needed urgently takes too many steps and too much visual attention to reach. Reduce it by giving the demister a permanent physical button or a fixed position on every screen.",
+  "done_when": "you have compared your problem and fix with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plan thesis and supporting points",
+  "summary": "Q5: Write your thesis statement and list the three main points you will use to support it.",
+  "done_when": "you've written a thesis statement and three supporting points.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the thesis plan answer",
+  "summary": "Model answer: the thesis should be like the strong examples below. Three points might be:\n\n- Glance time and distance travelled.\n- Lack of tactile feedback.\n- The counter-argument that voice control and steering-wheel buttons reduce the risk.",
+  "done_when": "you have compared your thesis and points with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite thesis and sketch dashboard",
+  "summary": "Rewrite a weak thesis as an arguable claim, then sketch a dashboard layout that supports your argument.",
+  "done_when": "you've written the new thesis and drawn the layout.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Sharpen the weak thesis",
+    "summary": "Q6: Rewrite the weak thesis \"Touchscreens are bad\" as an arguable claim.",
+    "done_when": "you've written one sentence that someone could argue against."
+   },
+   {
+    "title": "Sketch a supporting dashboard layout",
+    "summary": "Sketch a dashboard layout that would support your argument.",
+    "done_when": "you've drawn a dashboard layout that fits your argument."
+   }
+  ]
+ },
+ {
+  "title": "Check the rewritten thesis answer",
+  "summary": "Model answer: \"Touchscreens are safe for navigation set up before a journey but unsafe for controls adjusted while driving, which should remain physical.\" The sketch should show a screen for maps with physical knobs for volume, temperature and demisting below it.",
+  "done_when": "you have compared your thesis and sketch with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note essay requirements and checklist",
+  "summary": "- Length: 900 to 1,100 words, not counting the reference list; write the count at the end of the essay.\n- Sources: at least four, including at least one book or journal article and no more than one manufacturer's own website.\n- Harvard style: in-text citations and an alphabetical reference list.\n- Worth 20 per cent of the unit's coursework grade.\n- Due Monday 23 November 2026 at 08:45, uploaded to the school learning portal as a .docx file.\n- Late work is capped at a pass unless your head of year has signed an extension form.\n\nCheck before handing in:\n- The thesis is in the first paragraph and answered in the conclusion.\n- Every paragraph makes one point and links back to the question.\n- Every cited source is in the reference list.\n- The opposing view has its own paragraph.\n- The file is named with your surname and candidate number and opens after saving.\n\nGraded on:\n- Thesis and argument\n- Use of design concepts, applied to specific controls\n- Evidence and sources\n- Counter-argument\n- Referencing and expression",
+  "done_when": "you can name the deadline and what to hand in, and have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

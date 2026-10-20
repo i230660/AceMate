@@ -1,0 +1,355 @@
+{
+  "worksheet": "w0118",
+  "subject": "calculus",
+  "template": "free_text_prompts",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note where answers go",
+      "content": "Write your responses in the space under each prompt.",
+      "done_when": "you can say where each response is written.",
+      "summary": "Write your responses in the space under each prompt.",
+      "word_count": 9,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note the full-sentence rule",
+      "content": "Full sentences are expected wherever you are asked to explain.",
+      "done_when": "you can say when full sentences are expected.",
+      "summary": "Use full sentences wherever you are asked to explain.",
+      "word_count": 10,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Read the sentence-completion instruction",
+      "content": "Complete each sentence so that it is a precise mathematical statement.",
+      "done_when": "you can explain what a finished sentence must be.",
+      "summary": "Complete each sentence so that it is a precise mathematical statement.",
+      "word_count": 11,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Complete: polar Jacobian statement",
+      "content": "The Jacobian determinant for the change from Cartesian to polar coordinates in the plane is...",
+      "done_when": "you've finished the sentence as a precise mathematical statement.",
+      "summary": "Finish the sentence stating the Jacobian determinant for the change from Cartesian to polar coordinates in the plane.",
+      "word_count": 15,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Complete: Fubini swap condition",
+      "content": "Fubini's theorem allows the order of integration in a double integral to be swapped provided that...",
+      "done_when": "you've finished the sentence with a precise condition.",
+      "summary": "Finish the sentence stating the condition under which Fubini's theorem allows the order of integration in a double integral to be swapped.",
+      "word_count": 16,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Complete: conservative field condition",
+      "content": "A continuously differentiable vector field F on a simply connected domain is conservative exactly when...",
+      "done_when": "you've finished the sentence with a precise condition.",
+      "summary": "Finish the sentence stating exactly when a continuously differentiable vector field F on a simply connected domain is conservative.",
+      "word_count": 15,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Complete: Green's line integral statement",
+      "content": "Green's theorem relates the line integral of P dx + Q dy around a positively oriented simple closed curve C to...",
+      "done_when": "you've finished the sentence as a precise mathematical statement.",
+      "summary": "Finish the sentence saying what Green's theorem relates the line integral of P dx + Q dy around a positively oriented simple closed curve C to.",
+      "word_count": 21,
+      "source_sentences": [
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Complete: outward flux statement",
+      "content": "The divergence theorem says that the outward flux of F through a closed surface S equals...",
+      "done_when": "you've finished the sentence as a precise mathematical statement.",
+      "summary": "Finish the sentence saying what the divergence theorem says the outward flux of F through a closed surface S equals.",
+      "word_count": 16,
+      "source_sentences": [
+        9,
+        10
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Calculate integral: line-parabola region",
+      "content": "Evaluate the double integral of xy over the region bounded by the line y = x and the parabola y = x^2, showing the limits you choose and every step of the integration.",
+      "done_when": "you've written the value with your limits and every step shown.",
+      "summary": "Evaluate the double integral of xy over the region bounded by the line y = x and the parabola y = x^2. Show the limits you choose and every step of the integration.",
+      "word_count": 33,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Find the constrained maximum",
+      "content": "Use the method of Lagrange multipliers to find the maximum value of f(x, y) = xy subject to the constraint x^2 + 4y^2 = 8, writing out the system of equations you solve and checking which critical points give the maximum.",
+      "done_when": "you've written the system, checked the critical points and stated the maximum.",
+      "summary": "Use the method of Lagrange multipliers to find the maximum value of f(x, y) = xy subject to the constraint x^2 + 4y^2 = 8. Write out the system of equations you solve and check which critical points give the maximum.",
+      "word_count": 41,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Derive the Gaussian integral value",
+      "content": "Show that the integral of e^(-x^2) over the whole real line equals the square root of pi by squaring the integral and changing to polar coordinates. Write out each step, including where the Jacobian enters.",
+      "done_when": "you've written every step, with the Jacobian step marked.",
+      "summary": "Show that the integral of e^(-x^2) over the whole real line equals the square root of pi by squaring the integral and changing to polar coordinates. Write out each step, including where the Jacobian enters.",
+      "word_count": 35,
+      "source_sentences": [
+        14,
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate integral: ellipse via Green",
+      "content": "Use Green's theorem to compute the line integral of -y dx + x dy anticlockwise around the ellipse x^2 / 9 + y^2 / 4 = 1, and state the area fact you rely on.",
+      "done_when": "you've written the value of the integral and the area fact you used.",
+      "summary": "Use Green's theorem to compute the line integral of -y dx + x dy anticlockwise around the ellipse x^2 / 9 + y^2 / 4 = 1, and state the area fact you rely on.",
+      "word_count": 35,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Find the paraboloid's volume",
+      "content": "Find the volume of the solid that lies under the paraboloid z = 4 - x^2 - y^2 and above the plane z = 0, showing the change of coordinates you make.",
+      "done_when": "you've written the volume with the change of coordinates shown.",
+      "summary": "Find the volume of the solid that lies under the paraboloid z = 4 - x^2 - y^2 and above the plane z = 0, showing the change of coordinates you make.",
+      "word_count": 32,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Choose coordinates: sphere-cone region",
+      "content": "To integrate f(x, y, z) = z over the region inside the sphere x^2 + y^2 + z^2 = 4 and above the cone z = sqrt(x^2 + y^2), you could use Cartesian, cylindrical or spherical coordinates. Choose one and justify your choice in one sentence.",
+      "done_when": "you've named one coordinate system and written one sentence justifying it.",
+      "summary": "To integrate f(x, y, z) = z over the region inside the sphere x^2 + y^2 + z^2 = 4 and above the cone z = sqrt(x^2 + y^2), choose Cartesian, cylindrical or spherical coordinates and justify your choice in one sentence.",
+      "word_count": 46,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Choose test: improper sine integral",
+      "content": "To decide whether the integral from 1 to infinity of sin(x) / x^2 dx converges, you could use direct comparison, the limit comparison test or integration by parts. Choose one and justify your choice in one sentence.",
+      "done_when": "you've named one method and written one sentence justifying it.",
+      "summary": "To decide whether the integral from 1 to infinity of sin(x) / x^2 dx converges, choose direct comparison, the limit comparison test or integration by parts, and justify your choice in one sentence.",
+      "word_count": 37,
+      "source_sentences": [
+        21,
+        22
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Choose method: cube flux",
+      "content": "To compute the flux of F = (x, y, z) outward through the surface of the unit cube, you could parametrise the six faces or apply the divergence theorem. Choose one and justify your choice in one sentence.",
+      "done_when": "you've named one method and written one sentence justifying it.",
+      "summary": "To compute the flux of F = (x, y, z) outward through the surface of the unit cube, choose between parametrising the six faces and applying the divergence theorem, and justify your choice in one sentence.",
+      "word_count": 38,
+      "source_sentences": [
+        23,
+        24
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Explain the differing iterated integrals",
+      "content": "The iterated integrals of (x^2 - y^2) / (x^2 + y^2)^2 over the unit square give pi / 4 in one order and -pi / 4 in the other. In four or five sentences, explain why this does not contradict Fubini's theorem.",
+      "done_when": "you've written four or five sentences of explanation.",
+      "summary": "The iterated integrals of (x^2 - y^2) / (x^2 + y^2)^2 over the unit square give pi / 4 in one order and -pi / 4 in the other. In four or five sentences, explain why this does not contradict Fubini's theorem.",
+      "word_count": 42,
+      "source_sentences": [
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Describe checking a multiplier answer",
+      "content": "In a short paragraph, describe how you would check a Lagrange multiplier answer when the constraint set is closed and bounded, and say what changes when it is not bounded.",
+      "done_when": "you've written a short paragraph covering both the bounded and unbounded cases.",
+      "summary": "In a short paragraph, describe how you would check a Lagrange multiplier answer when the constraint set is closed and bounded, and say what changes when it is not bounded.",
+      "word_count": 30,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Identify your least certain step",
+      "content": "The step on this sheet where I was least sure of my reasoning was...",
+      "done_when": "you've finished the sentence by naming one step.",
+      "summary": "Finish the sentence naming the step on this sheet where you were least sure of your reasoning.",
+      "word_count": 14,
+      "source_sentences": [
+        28
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "title": "Explain the polar r factor",
+      "content": "If I had to explain to a second-year student why the extra factor of r appears in polar integrals, I would say...",
+      "done_when": "you've finished the sentence with an explanation in your own words.",
+      "summary": "Finish the sentence saying how you would explain to a second-year student why the extra factor of r appears in polar integrals.",
+      "word_count": 22,
+      "source_sentences": [
+        29
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "title": "Name a result needing notes",
+      "content": "One result from this sheet that I could not yet prove without notes is...",
+      "done_when": "you've finished the sentence by naming one result.",
+      "summary": "Finish the sentence naming one result from this sheet that you could not yet prove without notes.",
+      "word_count": 14,
+      "source_sentences": [
+        30
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

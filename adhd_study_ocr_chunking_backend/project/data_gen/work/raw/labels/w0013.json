@@ -1,0 +1,72 @@
+[
+ {
+  "title": "Note the Hardy-Weinberg assignment details",
+  "summary": "BIOL 4650 assignment brief: Hardy-Weinberg Analysis of a Field Dataset (Answer Key).\n\n- Due at 12:00 on Monday 24 November.\n- Worth 20% of the module.\n- Completed in pairs.\n\nAnalyse a genotype dataset collected from a snail population and report whether it conforms to Hardy-Weinberg equilibrium.",
+  "done_when": "you can name the deadline, the weighting and what the assignment asks for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate allele frequencies and counts",
+  "summary": "In a population of 500 snails, 320 are AA, 140 are Aa and 40 are aa. Work out the allele frequencies and the expected genotype counts under Hardy-Weinberg, showing your steps.",
+  "done_when": "you've written the frequencies and expected counts with your working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your frequency calculations",
+  "summary": "Compare your allele frequencies and expected genotype counts with the model answer.",
+  "done_when": "you have compared each of your values with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the statistical test",
+  "summary": "Choose between a chi-square test and a t-test for comparing observed and expected counts, and justify your choice in one sentence.",
+  "done_when": "you've named one test and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your test choice",
+  "summary": "Compare your chosen test and your reason with the model answer.",
+  "done_when": "you have compared your choice with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Interpret the departure from equilibrium",
+  "summary": "- Write a paragraph of about 150 words interpreting the departure from equilibrium.\n- Suggest one biological cause.",
+  "done_when": "you've written about 150 words that include one biological cause.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your interpretation paragraph",
+  "summary": "Compare your interpretation and your suggested cause with the model answer.",
+  "done_when": "you have compared your paragraph with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the large-snail sampling risk",
+  "summary": "Identify the risk of sampling only the largest snails and say how to reduce it in one sentence.",
+  "done_when": "you've written one sentence naming the risk and how to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your sampling risk answer",
+  "summary": "Compare your risk and your way of reducing it with the model answer.",
+  "done_when": "you have compared your sentence with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and marks",
+  "summary": "- Submit one PDF named Surname1_Surname2_HW.pdf through the module site, with calculations as an appendix.\n- Late work loses 10% per day for up to three days, then no marks without a documented extension.\n\nMarks: Calculation 8 (with working), Statistical choice 4 (justified), Interpretation 8.",
+  "done_when": "you can name the file to hand in, the late penalty and what is marked.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

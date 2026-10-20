@@ -1,31 +1,4 @@
-"""
-Semantic chunking of cleaned OCR text into small, focused, ADHD-friendly
-study chunks.
-
-The chunker is *hybrid*: embeddings alone cannot see educational structure,
-so cosine similarity is only one of several signals. A concept explanation
-and the task attached to it are similar enough that a pure-similarity
-chunker merges them, while a four-sentence explanation contains enough
-sentence-to-sentence variation that the same chunker shreds it. Both are
-wrong, so grouping combines:
-
-    1. sentence embeddings           (MiniLM, app/chunking/embeddings.py)
-    2. sentence position             (heading starts / paragraph order)
-    3. semantic similarity           (adjacent cosine + document average)
-    4. linguistic cues               (anaphora, shared subject, naming)
-    5. question/task indicators      (app/chunking/structure.py)
-    6. paragraph / line boundaries   (preserved through segmentation)
-
-Pipeline:
-    cleaned text
-        -> sentence segmentation (+ heading and task/question detection)
-        -> MiniLM sentence embeddings
-        -> adjacent cosine similarity
-        -> structure-aware boundary detection
-        -> grouping (explanation kept whole; task kept whole; the two
-           never merged)
-        -> title + type per chunk
-"""
+# Splits cleaned text into small study chunks using sentence embeddings plus structure rules
 
 from __future__ import annotations
 
@@ -70,9 +43,7 @@ _ABBREVIATIONS = {
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'“])")
 
-# A worksheet item number standing alone ("1.", "(a)", "Q3:"). The full stop
-# in "1. Name the green pigment..." is not a sentence ending, so a piece that
-# is nothing but such a marker must be glued to the text that follows it.
+# A bare item number ("1.", "(a)") is glued to the text after it
 _ITEM_MARKER_ONLY_RE = re.compile(
     r"^\(?(?:[0-9]{1,2}|[a-h]|(?:q(?:uestion)?|task|exercise)\s*[0-9]{1,2})[.):]?$",
     re.IGNORECASE,
@@ -83,8 +54,8 @@ _ITEM_MARKER_ONLY_RE = re.compile(
 _LABELLED_LINE_RE = re.compile(r"^[A-Z][^.:!?]{0,30}:\s+\S")
 
 
+# Split one line into sentences on punctuation
 def _split_line_into_sentences(line: str) -> List[str]:
-    """Split a single line of text into sentences using punctuation cues."""
     line = line.strip()
     if not line:
         return []
@@ -111,16 +82,8 @@ def _split_line_into_sentences(line: str) -> List[str]:
     return [s.strip() for s in sentences if s.strip()]
 
 
+# Turn cleaned text into Sentence objects with heading, paragraph and line info
 def segment_sentences(cleaned_text: str) -> List[Sentence]:
-    """
-    Turn cleaned text into an ordered list of Sentence objects.
-
-    Each sentence carries three structural signals used later by the
-    grouping step: whether it is a probable heading, which paragraph of the
-    source it came from (a blank line starts a new paragraph), and whether
-    it is an instruction/question sentence. It also records its source
-    line, so a chunk can be rebuilt with the worksheet's own line breaks.
-    """
     sentences: List[Sentence] = []
     index = 0
     paragraph = 0
@@ -158,8 +121,7 @@ def segment_sentences(cleaned_text: str) -> List[Sentence]:
             )
             index += 1
 
-    # Task/question detection is resolved across the sequence so that a
-    # multi-sentence instruction is recognised as one instruction.
+    # Tasks are detected across sentences so a multi-sentence instruction stays one
     content_positions = [i for i, s in enumerate(sentences) if not s.is_heading]
     if content_positions:
         flags = detect_task_flags(
@@ -169,8 +131,7 @@ def segment_sentences(cleaned_text: str) -> List[Sentence]:
         for position, flag in zip(content_positions, flags):
             sentences[position].is_task = flag
 
-        # Everything on a labelled line answers to its label, so the line
-        # is a task or an explanation as a whole, never half of each.
+        # A labelled line is either all task or all explanation
         first_on_line: dict = {}
         for position in content_positions:
             sentence = sentences[position]
@@ -183,32 +144,17 @@ def segment_sentences(cleaned_text: str) -> List[Sentence]:
 
 # --- Boundary detection -----------------------------------------------------
 
+# Word count of text
 def _word_count(text: str) -> int:
     return len(text.split())
 
 
+# Boundaries where similarity to the next sentence drops sharply
 def find_semantic_boundaries(
     similarities: List[float],
     similarity_threshold: float = 0.55,
     relative_drop: float = 0.15,
 ) -> List[int]:
-    """
-    Purely similarity-based boundary detection (kept as a standalone,
-    reusable signal; `group_sentences` combines it with the structural
-    signals rather than trusting it on its own).
-
-    Two complementary signals are combined:
-      1. Absolute threshold: a gap is a boundary if the raw cosine
-         similarity between the two sentences drops below
-         `similarity_threshold`.
-      2. Relative drop: a sharp *local* drop relative to the document's own
-         typical similarity (more than `relative_drop` below the mean) is
-         also treated as a boundary, which adapts to documents that are
-         generally more or less "chatty" between sentences.
-
-    Returns a sorted list of gap indices (gap i sits between sentence i and
-    sentence i+1).
-    """
     if not similarities:
         return []
 
@@ -226,6 +172,7 @@ def find_semantic_boundaries(
     return boundaries
 
 
+# True when two adjacent explanation sentences start a new concept
 def _is_concept_boundary(
     previous_text: str,
     next_text: str,
@@ -236,20 +183,6 @@ def _is_concept_boundary(
     relative_drop: float,
     strong_dissimilarity: float,
 ) -> bool:
-    """
-    Decide whether two adjacent *explanatory* sentences belong to different
-    concepts.
-
-    The bias is deliberately towards keeping an explanation whole: a full
-    stop is not a reason to split, and a single low similarity score is not
-    either. A boundary needs several independent signals to agree, and two
-    cues can veto it outright:
-
-      - the next sentence points back at the previous one ("This process
-        is known as condensation."), so it cannot stand alone;
-      - the two sentences visibly share their subject and are not
-        semantically distant.
-    """
     if continues_previous_topic(next_text):
         return False
 
@@ -260,24 +193,11 @@ def _is_concept_boundary(
     if subject_shared and not below_absolute:
         return False
 
-    # Genuinely unrelated neighbours (a photosynthesis sentence followed by
-    # a volcano sentence) are decisive on their own: no shared subject and a
-    # similarity far below the "merely a different aspect of the same idea"
-    # range. This also covers the case of a single sentence gap, where a
-    # relative drop cannot be measured against a document average.
-    #
-    # The default (0.20) is set from measured MiniLM behaviour: unrelated
-    # subjects score ~0.14, while two sentences covering different aspects
-    # of one explanation ("carbon dioxide enters through stomata" /
-    # "water travels up from the roots") score ~0.29-0.32 and must stay
-    # together.
+    # Unrelated neighbours with no shared subject are always split
     if not subject_shared and similarity < strong_dissimilarity:
         return True
 
-    # A blank line in the source is an authored break, not OCR noise
-    # (wrapped lines are rejoined during cleaning and stay in the same
-    # paragraph), so a paragraph break between two sentences that do not
-    # even share a subject is a boundary on its own.
+    # A blank line between unrelated sentences is a real break
     if paragraph_changed and not subject_shared:
         return True
 
@@ -287,6 +207,7 @@ def _is_concept_boundary(
     return signals >= 3
 
 
+# Group sentences into chunks using similarity, tasks, paragraphs and size limits
 def group_sentences(
     sentences: Sequence[str],
     embeddings: np.ndarray,
@@ -300,27 +221,6 @@ def group_sentences(
     strong_dissimilarity: float = 0.20,
     line_ids: Optional[Sequence[int]] = None,
 ) -> List[List[int]]:
-    """
-    Group content-sentence indices into chunks.
-
-    Structural rules come first:
-      - an explanation and a task never share a chunk (type change is
-        always a boundary);
-      - a heading always starts a new chunk;
-      - consecutive task sentences stay together as one instruction unless
-        a paragraph break or an item number ("2.", "(b)") marks a genuinely
-        new task;
-      - consecutive explanatory sentences only split on a real topic shift
-        (see `_is_concept_boundary`).
-
-    `max_words` / `max_sentences` are a generous safety valve, not the
-    primary driver: semantic coherence takes priority, so a coherent
-    explanation is allowed to run past the old ~100-word guideline rather
-    than be cut in half.
-
-    Returns a list of groups; each group is a list of indices into
-    `sentences`.
-    """
     if len(sentences) == 0:
         return []
     if len(sentences) == 1:
@@ -346,12 +246,7 @@ def group_sentences(
         paragraph_changed = paragraphs[i] != paragraphs[i - 1]
 
         if tasks[i] != tasks[i - 1]:
-            # An explanation and its task are separate meaningful units -
-            # unless the worksheet wrote them as one. A scenario and the
-            # instruction that follows it on the same line ("A game asks
-            # for camera access at launch. Name the privacy risk.") are one
-            # step, and so is an instruction with the labelled material
-            # under it ("Correct this working." / "Student's answer: ...").
+            # Keep an explanation and its task apart, unless written on the same line
             same_line = line_ids is not None and line_ids[i] == line_ids[i - 1]
             scenario_then_task = tasks[i] and same_line
             task_then_material = (
@@ -408,19 +303,8 @@ _LINKING_VERBS = {
 _TASK_TITLE_PREFIX = {"task": "Practice", "question": "Question"}
 
 
+# Short title without a model: the named term, the heading, or the first words
 def generate_title(content: str, heading: Optional[str] = None) -> str:
-    """
-    Produce a short chunk title without using an LLM:
-      1. Prefer the term the passage explicitly names ("This process is
-         called evaporation." -> "Evaporation"). This is checked before the
-         heading because a heading is often document-level ("THE WATER
-         CYCLE") while the chunk is about one specific idea within it.
-      2. Otherwise, use a detected heading, if one applies to this chunk.
-      3. Otherwise, try to isolate the subject of the first sentence by
-         cutting it right before its first linking verb
-         ("Photosynthesis is..." -> "Photosynthesis").
-      4. Otherwise, fall back to the first few meaningful words.
-    """
     words = content.split()
     if not words:
         return heading.strip() if heading else "Untitled"
@@ -446,6 +330,7 @@ def generate_title(content: str, heading: Optional[str] = None) -> str:
     return title
 
 
+# Title a task after the concept it practises
 def _task_title(
     content: str,
     chunk_type: str,
@@ -453,14 +338,6 @@ def _task_title(
     previous_concept_title: Optional[str],
     position: int,
 ) -> str:
-    """
-    Title a task by the concept it belongs to ("Practice: Evaporation"), so
-    the association between an explanation and its task survives into the
-    output. `position` is how many tasks have already followed that same
-    concept, so a second task on the same explanation is distinguishable
-    ("Practice: Condensation (2)"). Falls back to the instruction's own
-    opening words.
-    """
     if heading:
         return heading.strip()
     if previous_concept_title:
@@ -472,13 +349,8 @@ def _task_title(
 
 # --- Public entry point ------------------------------------------------------
 
+# Rebuild chunk text keeping the source's line breaks
 def _join_keeping_lines(sentences: Sequence[Sentence]) -> str:
-    """
-    Rebuild a chunk's text from its sentences, keeping the source's line
-    breaks: sentences from one line are joined by a space, sentences from
-    different lines by a newline, so a numbered or bulleted list still reads
-    as a list.
-    """
     text = ""
     for position, sentence in enumerate(sentences):
         if position:
@@ -487,6 +359,7 @@ def _join_keeping_lines(sentences: Sequence[Sentence]) -> str:
     return text
 
 
+# Chunk one run of prose into drafts
 def _prose_drafts(
     text: str,
     section: Optional[str],
@@ -494,17 +367,9 @@ def _prose_drafts(
     max_words: int,
     max_sentences: int,
 ) -> Tuple[List[Draft], Optional[str], int]:
-    """
-    Sentence-chunk one run of prose into drafts.
-
-    `section` is the heading the run starts under. Returns the drafts, the
-    heading in force at the end of the run (so a table that follows knows
-    which section it belongs to) and the number of sentences consumed.
-    """
     all_sentences = segment_sentences(text)
 
-    # Separate content sentences from headings, remembering which heading
-    # (if any) immediately precedes each content sentence.
+    # Split headings from content, remembering the heading above each sentence
     content: List[Sentence] = []
     heading_before: List[Optional[str]] = []
     sections: List[Optional[str]] = []
@@ -539,17 +404,14 @@ def _prose_drafts(
     drafts: List[Draft] = []
     for group in groups:
         group_texts = [content_texts[i] for i in group]
-        # A chunk is a task chunk when the sentences it was built from are
-        # instruction sentences (grouping guarantees a group is all-task or
-        # all-explanation).
+        # A chunk built from instruction sentences is a task
         is_task_group = any(content[i].is_task for i in group)
         drafts.append(
             Draft(
                 content=_join_keeping_lines([content[i] for i in group]),
                 type=classify_chunk_type(group_texts, is_task_group),
                 is_task=is_task_group,
-                # A heading only titles the chunk if it directly precedes
-                # the chunk's first sentence (not one buried inside it).
+                # A heading titles a chunk only if it sits right above it
                 heading=heading_before[group[0]],
                 section=sections[group[0]],
                 source_sentences=[index_offset + content[i].index for i in group],
@@ -562,32 +424,16 @@ def _prose_drafts(
     return drafts, section, len(all_sentences)
 
 
+# Main entry point: decide brief or worksheet, then chunk it
 def generate_chunks(
     cleaned_text: str,
     max_words: int = 220,
     max_sentences: int = 8,
     role_model: Optional[RoleGenerate] = None,
 ) -> ChunkingResult:
-    """
-    Full chunking pipeline entry point.
-
-    Prose is grouped by the sentence chunker; tables and the worksheet rules
-    that span chunks (shared instructions, intros, time) are handled by
-    app/chunking/worksheet.py.
-
-    Parameters
-    ----------
-    cleaned_text: text already produced by
-        app.preprocessing.text_cleaner.clean_text
-    max_words: safety-valve cap on words per chunk. Coherence takes
-        priority over this number - it exists to stop a runaway chunk, not
-        to force an explanation apart.
-    max_sentences: safety-valve cap on sentences per chunk.
-    """
     if not cleaned_text or not cleaned_text.strip():
         return ChunkingResult(source_text="", chunks=[])
-    # Worksheet or brief, and what each section of a brief is for: the role
-    # model decides when one is given, the keyword rules otherwise.
+    # Worksheet or brief, and each section's role: the model decides if given, else the rules
     decision = decide(cleaned_text, role_model)
     if decision.doc_type == "brief":
         return ChunkingResult(
@@ -596,8 +442,8 @@ def generate_chunks(
     return worksheet_chunks(cleaned_text, max_words, max_sentences)
 
 
+# Worksheet path: sentence chunking plus the worksheet rules
 def worksheet_chunks(cleaned_text: str, max_words: int = 220, max_sentences: int = 8) -> ChunkingResult:
-    """The worksheet path: sentence chunking plus the worksheet rules."""
     drafts: List[Draft] = []
     section: Optional[str] = None
     sentences_seen = 0
@@ -638,10 +484,7 @@ def worksheet_chunks(cleaned_text: str, max_words: int = 220, max_sentences: int
                 previous_concept_title,
                 tasks_since_concept,
             )
-            # A task can't be understood, let alone completed, before the
-            # explanation it practices, so reordering must keep it after
-            # that chunk. No preceding explanation (a worksheet that opens
-            # straight on a task) means nothing to depend on.
+            # A task depends on the explanation before it, so it can't be moved above it
             depends_on = [previous_concept_id] if previous_concept_id is not None else []
         else:
             title = generate_title(content, heading=draft.heading)

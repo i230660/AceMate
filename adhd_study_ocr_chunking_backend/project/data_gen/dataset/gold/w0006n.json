@@ -1,0 +1,168 @@
+{
+  "worksheet": "w0006n",
+  "subject": "economics",
+  "template": "free_text_prompts",
+  "split": "test",
+  "hard_cases": [
+    "very_short_tasks",
+    "stated_times"
+  ],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Complete the opportunity cost sentence",
+      "content": "Written Response Sheet 2\nComplete the sentence: Opportunity cost is the...",
+      "done_when": "you've finished the sentence in your own words.",
+      "summary": "Written Response Sheet 2: complete the sentence that begins “Opportunity cost is the...”.",
+      "word_count": 11,
+      "source_sentences": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Define the scarcity term",
+      "content": "Define “scarcity”.",
+      "done_when": "you've written a definition of the term.",
+      "summary": "Define “scarcity”.",
+      "word_count": 2,
+      "source_sentences": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Name a public good",
+      "content": "Name one public good.",
+      "done_when": "you've written one example.",
+      "summary": "Name one public good.",
+      "word_count": 4,
+      "source_sentences": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Correct the coffee demand sentence",
+      "content": "4. A student wrote: “When the price of coffee rises, demand falls because the demand curve shifts left.” Rewrite the sentence so that it is economically correct.",
+      "done_when": "you've written one corrected sentence.",
+      "summary": "Rewrite the student's sentence, “When the price of coffee rises, demand falls because the demand curve shifts left.”, so that it is economically correct.",
+      "word_count": 27,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Complete the demand curve sentence",
+      "content": "5. Complete the sentence: A movement along the demand curve is caused by...",
+      "done_when": "you've finished the sentence with a cause.",
+      "summary": "Complete the sentence that begins “A movement along the demand curve is caused by...”.",
+      "word_count": 13,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Explain the price ceiling shortage",
+      "content": "6. In a paragraph of about 150 words, explain why a price ceiling set below the equilibrium price can create a shortage, using a numerical example of your own.",
+      "done_when": "you've written about 150 words that include your own numerical example.",
+      "summary": "- Write a paragraph of about 150 words.\n- Explain why a price ceiling set below the equilibrium price can create a shortage.\n- Use a numerical example of your own.",
+      "word_count": 29,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 8.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Complete the rent control sentence",
+      "content": "7. Complete the sentence: One unintended consequence of rent control is...",
+      "done_when": "you've finished the sentence with one consequence.",
+      "summary": "Complete the sentence that begins “One unintended consequence of rent control is...”.",
+      "word_count": 11,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Check your question 6 answer",
+      "content": "Before submitting, tick each criterion your answer to question 6 meets.",
+      "done_when": "you have gone through every criterion and ticked the ones you meet.",
+      "summary": "Before submitting, tick each criterion that your answer to question 6 meets.",
+      "word_count": 11,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Review strong and weak responses",
+      "content": "Criterion Strong response Weak response Use of terms Uses “quantity demanded” and “quantity supplied” correctly Uses “demand” and “supply” interchangeably Example Gives specific prices and quantities Gives no numbers Conclusion States the size of the shortage Stops without a conclusion",
+      "done_when": "you have checked every item on the list.",
+      "summary": "Compare your answer with the criteria:\n\n- Use of terms: a strong response uses “quantity demanded” and “quantity supplied” correctly; a weak one uses “demand” and “supply” interchangeably.\n- Example: a strong response gives specific prices and quantities; a weak one gives no numbers.\n- Conclusion: a strong response states the size of the shortage; a weak one stops without a conclusion.",
+      "word_count": 40,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

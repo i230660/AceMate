@@ -1,0 +1,334 @@
+{
+  "worksheet": "w0063",
+  "subject": "history source analysis",
+  "template": "q_style",
+  "split": "test",
+  "hard_cases": [
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note the sheet's exam purpose",
+      "content": "Nothing in this first part needs a written answer. The sheet prepares you for the source paper in the summer examination, where Section A carries 30 of the 80 marks and always asks about usefulness and provenance. We will go through the answers together in Thursday's lesson, so the sheet does not count towards your report grade. Work in this order:\n1) Read both sources once for content.",
+      "done_when": "you've read both sources once and can say what the sheet prepares you for.",
+      "summary": "- No written answer needed for this part; it does not count towards your report grade.\n- Prepares for the summer source paper: Section A carries 30 of the 80 marks, on usefulness and provenance.\n- Answers in Thursday's lesson.\n- First, read both sources once for content.",
+      "word_count": 68,
+      "source_sentences": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read sources again for provenance",
+      "content": "2) Read them again for provenance: who produced the source, when, for whom and why.\n3) Only then turn to the questions.",
+      "done_when": "you can say who produced each source, when, for whom and why.",
+      "summary": "- Read the sources a second time for provenance: who produced the source, when, for whom and why.\n- Only then turn to the questions.",
+      "word_count": 22,
+      "source_sentences": [
+        9,
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the Deutsche Zeitung caption",
+      "content": "From the front page of the German nationalist newspaper Deutsche Zeitung, 28 June 1919.",
+      "done_when": "you can say what kind of newspaper printed the source and on what date.",
+      "summary": "This source is from the front page of the German nationalist newspaper Deutsche Zeitung, 28 June 1919.",
+      "word_count": 14,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Read the newspaper's opening lines",
+      "content": "\"Vengeance! German nation! Today in the Hall of Mirrors at Versailles a disgraceful treaty is being signed.",
+      "done_when": "you can describe the tone of these lines in your own words.",
+      "summary": "Read the start of the newspaper extract: it cries \"Vengeance!\" to the German nation and says a disgraceful treaty is being signed today in the Hall of Mirrors at Versailles.",
+      "word_count": 17,
+      "source_sentences": [
+        13,
+        14,
+        15
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Read the newspaper's closing lines",
+      "content": "Never forget it!\nThere will be vengeance for the shame of 1919.\"",
+      "done_when": "you can say what the extract promises its readers.",
+      "summary": "Read the end of the newspaper extract: it tells readers never to forget and promises vengeance for the shame of 1919.",
+      "word_count": 12,
+      "source_sentences": [
+        16,
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Read the Nicolson extract",
+      "content": "From Peacemaking 1919 by Harold Nicolson, published in 1933. Nicolson had been a junior member of the British delegation at the Paris Peace Conference.\n\"We came to Paris confident that the new order was about to be established; we left it convinced that the new order had merely fouled the old.\"",
+      "done_when": "you can say who Nicolson was and put his view into your own words.",
+      "summary": "This source is from Peacemaking 1919 by Harold Nicolson, published in 1933. Nicolson had been a junior member of the British delegation at the Paris Peace Conference.\n\nHe writes that they came to Paris confident that the new order was about to be established, and left convinced that it had merely fouled the old.",
+      "word_count": 51,
+      "source_sentences": [
+        19,
+        20,
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "question",
+      "title": "State the treaty's signing year",
+      "content": "Q1 In which year was the Treaty of Versailles signed?",
+      "done_when": "you've written one year.",
+      "summary": "Give the year in which the Treaty of Versailles was signed.",
+      "word_count": 10,
+      "source_sentences": [
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "question",
+      "title": "State what Article 231 said",
+      "content": "Q2: What did Article 231 of the treaty state?",
+      "done_when": "you've written what the article stated.",
+      "summary": "Say what Article 231 of the treaty stated.",
+      "word_count": 9,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "question",
+      "title": "Give the German army limit",
+      "content": "Question 3 To how many men was the German army limited?",
+      "done_when": "you've written one number of men.",
+      "summary": "Say how many men the German army was limited to.",
+      "word_count": 11,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "question",
+      "title": "Define provenance in one line",
+      "content": "Q4 Define the term \"provenance\" in one line.",
+      "done_when": "you've written a one-line definition.",
+      "summary": "Define the term \"provenance\" in one line.",
+      "word_count": 8,
+      "source_sentences": [
+        26,
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "question",
+      "title": "State the 1921 reparations figure",
+      "content": "Q5: What total reparations figure did the Reparations Commission set in 1921?",
+      "done_when": "you've written one total figure.",
+      "summary": "Give the total reparations figure that the Reparations Commission set in 1921.",
+      "word_count": 12,
+      "source_sentences": [
+        26,
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "title": "Underline and explain emotive words",
+      "content": "Q6 Underline two emotive words in Source A and explain what each one suggests about the mood of the nationalist press.",
+      "done_when": "two words are underlined and each has an explanation.",
+      "summary": "Underline two emotive words in Source A and explain what each one suggests about the mood of the nationalist press.",
+      "word_count": 21,
+      "source_sentences": [
+        29,
+        30
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Identify Source A's audience",
+      "content": "Question 7 Identify the intended audience of Source A and give one reason why the date of publication matters.",
+      "done_when": "you've named the audience and written one reason about the date.",
+      "summary": "Identify the intended audience of Source A and give one reason why the date of publication matters.",
+      "word_count": 19,
+      "source_sentences": [
+        29,
+        30
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Explain Nicolson's role and delay",
+      "content": "Q8: State what Nicolson's role was in 1919 and explain how the fourteen-year gap before publication might affect the value of Source B.",
+      "done_when": "you've written his role and one effect of the gap on the source's value.",
+      "summary": "State what Nicolson's role was in 1919, and explain how the fourteen-year gap before publication might affect the value of Source B.",
+      "word_count": 23,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Copy and reword disappointment phrase",
+      "content": "Q9 Copy the phrase from Source B that best shows disappointment, then rewrite it in your own words.",
+      "done_when": "you've copied one phrase and written it again in your own words.",
+      "summary": "Copy the phrase from Source B that best shows disappointment, then rewrite it in your own words.",
+      "word_count": 18,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "question",
+      "title": "Identify the primary German source",
+      "content": "Q10: Which of the two sources is a primary source for German public opinion in 1919?",
+      "done_when": "you've named one of the two sources.",
+      "summary": "Say which of the two sources is a primary source for German public opinion in 1919.",
+      "word_count": 16,
+      "source_sentences": [
+        33
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Draft the Source A usefulness paragraph",
+      "content": "Question 11 Write one paragraph of 120-150 words explaining how far Source A is useful to a historian studying German reactions to the treaty. Refer to both its content and its provenance.",
+      "done_when": "you've written 120-150 words that refer to both content and provenance.",
+      "summary": "- Write one paragraph of 120-150 words.\n- Explain how far Source A is useful to a historian studying German reactions to the treaty.\n- Refer to both its content and its provenance.",
+      "word_count": 32,
+      "source_sentences": [
+        35,
+        36
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Compare attitudes in both sources",
+      "content": "Q12: Write a paragraph of about 200 words comparing the attitudes towards the treaty shown in Source A and Source B. Use at least one short quotation from each source and at least two facts from your own knowledge, such as the loss of Alsace-Lorraine, the demilitarisation of the Rhineland or the ban on union with Austria.",
+      "done_when": "you've written about 200 words with a quotation from each source and two facts of your own.",
+      "summary": "- Write a paragraph of about 200 words comparing the attitudes towards the treaty shown in Source A and Source B.\n- Use at least one short quotation from each source.\n- Use at least two facts from your own knowledge, such as the loss of Alsace-Lorraine, the demilitarisation of the Rhineland or the ban on union with Austria.",
+      "word_count": 57,
+      "source_sentences": [
+        37,
+        38
+      ],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Give your verdict on statement",
+      "content": "Q13 In one sentence, give your overall judgement on this statement: \"By 1919 almost nobody believed the treaty would bring a lasting peace.\"",
+      "done_when": "you've written one sentence giving your judgement.",
+      "summary": "In one sentence, give your overall judgement on this statement: \"By 1919 almost nobody believed the treaty would bring a lasting peace.\"",
+      "word_count": 23,
+      "source_sentences": [
+        39
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

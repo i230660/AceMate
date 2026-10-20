@@ -1,0 +1,350 @@
+{
+  "worksheet": "w0092n",
+  "subject": "databases",
+  "template": "q_style",
+  "split": "train",
+  "hard_cases": [
+    "stated_times",
+    "very_long_task"
+  ],
+  "answers": "worked",
+  "noisy": true,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the library database scenario",
+      "content": "Scenario: Hillcrest School library keeps its records in a relational database with three tables.\nBook(BookID, Title, Author, Genre, CopiesOwned)\nMember(MemberID, FirstName, 5urname, YearGroup)\nLoan(LoanID, BookID, MemberID, DateOut, DateDue, DateReturned)",
+      "done_when": "you can name the three tables and what each one stores.",
+      "summary": "Hillcrest School library keeps its records in a relational database with three tables:\n\n- Book(BookID, Title, Author, Genre, CopiesOwned)\n- Member(MemberID, FirstName, Surname, YearGroup)\n- Loan(LoanID, BookID, MemberID, DateOut, DateDue, DateReturned)",
+      "word_count": 29,
+      "source_sentences": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the Q1 instruction",
+      "content": "Q1 Each query below contains one error. Rewrite it so that it runs correctly.",
+      "done_when": "you can say what to do with each query.",
+      "summary": "Q1: each query below contains one error. Rewrite it so that it runs correctly.",
+      "word_count": 14,
+      "source_sentences": [
+        7,
+        8
+      ],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Check the genre query answer",
+      "content": "Answer: SELECT Title, Author FROM Book WHERE Genre = 'Fantasy'; Text values must be in quotes, otherwise Fantasy is read as a column name.",
+      "done_when": "you can explain the correction in your own words.",
+      "summary": "Read the answer key for the first query: the corrected query selects Title and Author from Book where Genre = 'Fantasy'. Text values must be in quotes, otherwise Fantasy is read as a column name.",
+      "word_count": 24,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Rewrite the sorting query",
+      "content": "b. SELECT Surname FROM Member ORDER YearGroup;\nAnswer: SELECT Surname FROM Member ORDER BY YearGroup; The keyword is ORDER BY.",
+      "done_when": "you've written a corrected query and compared it with the key.",
+      "summary": "Rewrite the query that lists Surname from Member sorted by YearGroup so that it runs correctly, then check it against the answer key.",
+      "word_count": 20,
+      "source_sentences": [
+        11,
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Rewrite the unreturned loans query",
+      "content": "C. SELECT * FROM Loan WHERE DateReturned = NULL;\nAnswer: SELECT * FROM Loan WHERE DateReturned IS NULL; NULL cannot be compared with =, so the original returns no rows.",
+      "done_when": "you've written a corrected query and compared it with the key.",
+      "summary": "Rewrite the query that selects from Loan by testing DateReturned so that it runs correctly, then check it against the answer key.",
+      "word_count": 30,
+      "source_sentences": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Rewrite the copies statement",
+      "content": "Q2: The librarian wanted to add 2 copies to book 114 and wrote the statement below. Rewrite it so that only that one book changes.",
+      "done_when": "you've written a statement that changes only one book.",
+      "summary": "Q2: the librarian wanted to add 2 copies to book 114 and wrote the statement below. Rewrite it so that only that one book changes.",
+      "word_count": 25,
+      "source_sentences": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Check the Q2 answer",
+      "content": "Answer: UPDATE Book SET CopiesOwned = CopiesOwned + 2 WHERE BookID = 114; Without a WHERE clause every row in Book is updated.",
+      "done_when": "you can explain why the extra clause is needed.",
+      "summary": "Read the answer key for Q2: the UPDATE statement adds 2 to CopiesOwned with a WHERE clause on BookID = 114. Without a WHERE clause every row in Book is updated.",
+      "word_count": 23,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Read the Question 3 instruction",
+      "content": "Question 3 For each situation, say what is wrong or risky and how you would fix or reduce it.",
+      "done_when": "you can say what two things each answer needs.",
+      "summary": "Question 3: for each situation, say what is wrong or risky and how you would fix or reduce it.",
+      "word_count": 19,
+      "source_sentences": [
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Diagnose risk: names in Loan",
+      "content": "(a) The Loan table stores the member's first name and surname in every loan row as well as MemberID.",
+      "done_when": "you've named the problem and written one fix.",
+      "summary": "Situation: the Loan table stores the member's first name and surname in every loan row as well as MemberID. Say what is wrong or risky and how you would fix or reduce it.",
+      "word_count": 19,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Check the duplicated names answer",
+      "content": "Answer: This is redundant data. If a member changes surname, some rows may be updated and others missed (an update anomaly), and storage is wasted. Fix: remove the name fields from Loan and keep only MemberID as a foreign key to Member.",
+      "done_when": "you have compared your answer with the key.",
+      "summary": "Read the answer key:\n\n- This is redundant data.\n- If a member changes surname, some rows may be updated and others missed (an update anomaly), and storage is wasted.\n- Fix: remove the name fields from Loan and keep only MemberID as a foreign key to Member.",
+      "word_count": 42,
+      "source_sentences": [
+        22,
+        23,
+        24
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Diagnose risk: joined query text",
+      "content": "b) A search page builds its query by joining text: \"SELECT * FROM Member WHERE Surname = '\" + userInput + \"'\".",
+      "done_when": "you've named the problem and written one fix.",
+      "summary": "Situation: a search page builds its query by joining text, putting userInput straight into a SELECT on Member by Surname. Say what is wrong or risky and how you would fix or reduce it.",
+      "word_count": 22,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Check the search page answer",
+      "content": "Answer: This allows SQL injection, for example typing ' OR '1'='1 returns every member. Fix: use a parameterised (prepared) query and validate the input length and characters.",
+      "done_when": "you have compared your answer with the key.",
+      "summary": "Read the answer key:\n\n- This allows SQL injection; for example, typing ' OR '1'='1 returns every member.\n- Fix: use a parameterised (prepared) query and validate the input length and characters.",
+      "word_count": 27,
+      "source_sentences": [
+        26,
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Diagnose risk: single database copy",
+      "content": "- The only copy of the database file is on the librarian's desktop PC.",
+      "done_when": "you've named the risk and written one way to reduce it.",
+      "summary": "Situation: the only copy of the database file is on the librarian's desktop PC. Say what is wrong or risky and how you would fix or reduce it.",
+      "word_count": 14,
+      "source_sentences": [
+        28
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Check the backup answer",
+      "content": "Answer: A disk failure, theft or fire loses all records. Reduce the risk with a scheduled daily backup kept off site or in cloud storage, and test that it can be restored.",
+      "done_when": "you have compared your answer with the key.",
+      "summary": "Read the answer key:\n\n- A disk failure, theft or fire loses all records.\n- Reduce the risk with a scheduled daily backup kept off site or in cloud storage.\n- Test that the backup can be restored.",
+      "word_count": 32,
+      "source_sentences": [
+        29,
+        30
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "title": "Read the Q4 situation",
+      "content": "Q4 MemberID is typed in by hand when a new student joins, and the field has not been set as the primary key.",
+      "done_when": "you can explain the situation in your own words.",
+      "summary": "Q4: MemberID is typed in by hand when a new student joins, and the field has not been set as the primary key.",
+      "word_count": 23,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Diagnose risk: hand-typed MemberID",
+      "content": "Say what could go wrong and how to prevent it.\nAnswer: Two members could be given the same MemberID, so loans could not be matched to one person. Set MemberID as the primary key (unique, not null) and make it an auto-number field so staff never type it.",
+      "done_when": "you've written what could go wrong and how to prevent it.",
+      "summary": "Say what could go wrong with the MemberID field and how to prevent it, then check your answer against the key.",
+      "word_count": 48,
+      "source_sentences": [
+        32,
+        33,
+        34
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Write the overdue loans query",
+      "content": "Q5: Write a single SQL query that the librarian can run to list overdue loans. The query must show each member's first name and surname, the title of the book and the date it was due; it must include only loans where DateReturned is empty and DateDue is before 2 June 2025; it must join all three tables using their primary and foreign keys rather than repeating any data; the results must be sorted by DateDue with the oldest first; and members in Year 13 must be left out because they are on study leave.\nAnswer: SELECT Member.FirstName, Member.Surname, Book.Title, Loan.DateDue FROM Loan INNER JOIN Member ON Loan.MemberlD = Member.MemberID INNER JOIN Book ON Loan.BookID = Book.BookID WHERE Loan.DateReturned IS NULL AND Loan.DateDue < '2025-06-02' AND Member.YearGroup <> 13 ORDER BY Loan.DateDue ASC;\nMarking notes for Q5: 1 mark for the correct four fields, 2 marks for the two joins, 2 marks for the three conditions joined with AND, 1 mark for ORDER BY. Accept!= in place of <>. Do not accept = NULL.",
+      "done_when": "you've written one query that meets every listed requirement.",
+      "summary": "Q5: write a single SQL query that the librarian can run to list overdue loans.\n\n- Show each member's first name and surname, the title of the book and the date it was due.\n- Include only loans where DateReturned is empty and DateDue is before 2 June 2025.\n- Join all three tables using their primary and foreign keys rather than repeating any data.\n- Sort the results by DateDue with the oldest first.\n- Leave out members in Year 13, because they are on study leave.\n\nThen check against the answer key. Marking notes:\n\n- 1 mark for the correct four fields.\n- 2 marks for the two joins.\n- 2 marks for the three conditions joined with AND.\n- 1 mark for ORDER BY.\n- != is accepted in place of <>; = NULL is not accepted.",
+      "word_count": 174,
+      "source_sentences": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Explain the missing-condition output",
+      "content": "Question 6 A student answers Q5 without the condition on DateReturned. Explain what is wrong with the output.",
+      "done_when": "you've written what is wrong with the output.",
+      "summary": "Question 6: a student answers Q5 without the condition on DateReturned. Explain what is wrong with the output.",
+      "word_count": 18,
+      "source_sentences": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Check the Question 6 answer",
+      "content": "Answer: Books that were returned late, or returned on time before 2 June, would still be listed, so members would be chased for books they have a1ready handed back.",
+      "done_when": "you have compared your answer with the key.",
+      "summary": "Read the answer key: books that were returned late, or returned on time before 2 June, would still be listed, so members would be chased for books they have already handed back.",
+      "word_count": 29,
+      "source_sentences": [
+        44
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

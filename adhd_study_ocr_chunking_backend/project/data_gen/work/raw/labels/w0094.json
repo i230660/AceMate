@@ -1,0 +1,212 @@
+[
+ {
+  "title": "Note the tutorial sheet rules",
+  "summary": "This is the Week 5 sheet. Bring it to your tutorial. It is not collected or marked.",
+  "done_when": "you know to bring the sheet and that it is not marked.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare to read the notes",
+  "summary": "Read the notes below carefully before your tutorial. There is nothing to write in this section.",
+  "done_when": "you know this section is reading only.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the sequence and slicing notes",
+  "summary": "- A list is mutable: you can change, add or remove items.\n- A tuple is immutable: reassigning an item raises a TypeError.\n- Strings are immutable too: word.upper() returns a new string.\n- s[start:stop:step] returns a new object from index start up to, but not including, stop.\n- Leaving out start means from the beginning; leaving out stop means to the end.\n- A negative index counts from the end: s[-1] is the last item.\n- b = a does not copy a list: both names refer to one object, so changes through b show through a.",
+  "done_when": "you can explain mutable versus immutable, slicing and aliasing in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note how to copy a list",
+  "summary": "To make a separate copy of a list, use a.copy() or a[:].",
+  "done_when": "you can name the two ways to copy a list without looking.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare the two sorting tools",
+  "summary": "nums.sort() sorts the list in place and returns None, whereas sorted(nums) leaves nums alone and returns a new sorted list.",
+  "done_when": "you can explain the difference between the two in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the starting nums list",
+  "summary": "Every row of the table uses the same three definitions, run afresh before each expression. The first is nums = [4, 8, 15, 16, 23, 42].",
+  "done_when": "you can say what nums holds and that it is reset for each row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the prediction table instructions",
+  "summary": "The other two definitions are word = \"python\" and pair = (3, 7).\n\nFor each expression in the table rows:\n\n- Write the value that print() would show and the type of that value.\n- Do not run the code.\n- If the line raises an error, write the name of the exception in the third column and leave the fourth empty.",
+  "done_when": "you can explain what goes in each column and what to do when a line raises an error.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: nums middle slice",
+  "summary": "Predict the output of the slice nums[1:4].",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: nums negative index",
+  "summary": "Predict the output of nums[-2].",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: word with negative step",
+  "summary": "Predict the output of word[::-1].",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: length plus item",
+  "summary": "Predict the output of len(pair) + nums[0].",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: tuple item assignment",
+  "summary": "Predict the output of pair[0] = 5.",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: sort method call",
+  "summary": "Predict the output of nums.sort().",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: upper then slice",
+  "summary": "Predict the output of word.upper()[0:2].",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: nums step slice",
+  "summary": "Predict the output of nums[::2].",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: tuple concatenation",
+  "summary": "Predict the output of pair + (11,).",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Predict output: large word index",
+  "summary": "Predict the output of word[10].",
+  "done_when": "you've written the printed value and its type, or the exception name.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer questions a and b",
+  "summary": "Answer two questions in a single line each: what \"mutable\" means, and which built-in function counts the items in a sequence.",
+  "done_when": "you've written a one-line answer to both questions.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Define the word mutable",
+    "summary": "(a) Say in a single line what \"mutable\" means when applied to a Python object.",
+    "done_when": "you've written a one-line meaning of the word."
+   },
+   {
+    "title": "Name the item-counting function",
+    "summary": "(b) Say in a single line which built-in function returns the number of items in a sequence.",
+    "done_when": "you've written the name of one built-in function."
+   }
+  ]
+ },
+ {
+  "title": "Answer questions c and d",
+  "summary": "Answer two questions in a single line each: the exception raised by nums[10], and the value of a after the aliasing code runs.",
+  "done_when": "you've written a one-line answer to both questions.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Name the nums index exception",
+    "summary": "(c) Say in a single line the name of the exception raised by nums[10].",
+    "done_when": "you've written the name of one exception."
+   },
+   {
+    "title": "State a after the append",
+    "summary": "(d) Say in a single line the value of a after running a = [1, 2], then b = a, then b.append(3).",
+    "done_when": "you've written the value of a as one line."
+   }
+  ]
+ },
+ {
+  "title": "Answer questions e and f",
+  "summary": "Answer two questions in a single line each: what word[2:] evaluates to, and one difference between nums.sort() and sorted(nums).",
+  "done_when": "you've written a one-line answer to both questions.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Evaluate the open-ended word slice",
+    "summary": "(e) Say in a single line what word[2:] evaluates to.",
+    "done_when": "you've written the value of the slice as one line."
+   },
+   {
+    "title": "State one sorting difference",
+    "summary": "(f) State in a single line one difference between nums.sort() and sorted(nums).",
+    "done_when": "you've written one difference in a single line."
+   }
+  ]
+ },
+ {
+  "title": "Answer questions g and h",
+  "summary": "Answer two questions in a single line each: the index of the last item of a sequence of length n, and which of list, tuple and str can be a dictionary key.",
+  "done_when": "you've written a one-line answer to both questions.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "State the last item's index",
+    "summary": "(g) Say in a single line the index of the last item of a sequence of length n.",
+    "done_when": "you've written the index as an expression in n."
+   },
+   {
+    "title": "Identify valid dictionary key types",
+    "summary": "(h) Say in a single line which of list, tuple and str can be used as a dictionary key.",
+    "done_when": "you've written which of the three types qualify."
+   }
+  ]
+ },
+ {
+  "title": "Verify your predictions in the interpreter",
+  "summary": "If you finish early:\n\n- Open the interpreter and check your Section 2 predictions one at a time.\n- Put a cross next to any row you got wrong.\n- Ask your tutor about those rows before you leave.",
+  "done_when": "every prediction has been checked and each wrong row has a cross.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

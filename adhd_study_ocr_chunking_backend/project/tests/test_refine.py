@@ -1,11 +1,9 @@
-"""
-Tests for the narrow model task. No model runs here: `generate` is a plain
-function returning canned text, which is all `refine_chunks` needs.
-"""
+# Tests for chunk refinement, using canned model answers
 
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -34,6 +32,7 @@ def _chunk(content: str, **overrides) -> Chunk:
 def _answer(**overrides) -> str:
     answer = {
         "title": "Rewrite the survey question",
+        "summary": "Rewrite the survey item so that it is neutral.",
         "done_when": "you've written one neutral question with a scale.",
         "needs_split": False,
         "split_points": [],
@@ -82,6 +81,7 @@ def test_parser_accepts_a_well_formed_answer():
         "```json\n" + _answer() + "\n```",
         "[" + _answer() + "]",
         json.dumps({"title": "Rewrite it", "done_when": "you have rewritten it."}),
+        json.dumps({k: v for k, v in json.loads(_answer()).items() if k != "summary"}),
         _answer(note="extra key"),
         _answer(title=""),
         _answer(done_when="done"),
@@ -106,7 +106,8 @@ def test_valid_answer_sets_title_and_done_when_and_passes_the_validator():
     assert len(refined) == 1
     assert refined[0].title == "Rewrite the survey question"
     assert refined[0].done_when == "you've written one neutral question with a scale."
-    assert refined[0].content == ONE_TASK
+    assert refined[0].summary == "Rewrite the survey item so that it is neutral."
+    assert refined[0].content == ONE_TASK  # the summary never replaces the task text
     assert validate_chunks(refined).passed
 
 
@@ -118,11 +119,15 @@ def test_valid_answer_sets_title_and_done_when_and_passes_the_validator():
         _answer(title="Rewrite this weak survey item so it is neutral"),  # too long
         _answer(title="Make this survey item neutral"),      # copied from the text
         _answer(title="Rewrite the survey..."),              # truncated
+        _answer(summary=""),
+        _answer(summary="Rewrite the survey item in 15 words."),  # a number the task never gives
     ],
 )
 def test_unusable_answer_keeps_the_rule_based_chunk(raw):
     original = _chunk(ONE_TASK)
-    assert refine_chunks([original], lambda prompt: raw) == [original]
+    refined = refine_chunks([original], lambda prompt: raw)
+    # Untouched apart from a generic "Done when", so no step is shown without one.
+    assert refined == [replace(original, done_when=refined[0].done_when)] and refined[0].done_when
 
 
 def test_repeated_title_falls_back_for_the_later_chunk():
@@ -131,7 +136,7 @@ def test_repeated_title_falls_back_for_the_later_chunk():
     refined = refine_chunks([first, second], lambda prompt: _answer())
     assert refined[0].title == "Rewrite the survey question"
     assert refined[1].title == "Rule title..."
-    assert refined[1].done_when == ""
+    assert refined[1].summary == ""
 
 
 def test_split_makes_one_chunk_per_deliverable_each_with_its_own_title():
@@ -153,7 +158,7 @@ def test_split_makes_one_chunk_per_deliverable_each_with_its_own_title():
 def test_split_that_leaves_a_fragment_is_refused():
     original = _chunk("Rewrite the weak survey item so that it is neutral, and rewrite it.")
     refined = refine_chunks([original], lambda prompt: _answer(needs_split=True, split_points=[2]))
-    assert refined == [original]
+    assert refined == [replace(original, done_when=refined[0].done_when)]
 
 
 def test_ids_and_dependencies_follow_a_split():
@@ -189,7 +194,8 @@ def test_first_json_object_stops_after_the_object(text, expected):
 
 
 def test_prefill_and_stop_rule_turn_a_continuation_into_a_parseable_answer():
-    continuation = '"title": "Rewrite the survey question", "done_when": "you have one neutral question.", ' \
+    continuation = '"title": "Rewrite the survey question", "summary": "Rewrite it.", ' \
+                   '"done_when": "you have one neutral question.", ' \
                    '"needs_split": false, "split_points": []}\n```'
     answer = first_json_object(ANSWER_PREFILL + continuation)
     assert parse_refinement(answer, unit_count=1).title == "Rewrite the survey question"

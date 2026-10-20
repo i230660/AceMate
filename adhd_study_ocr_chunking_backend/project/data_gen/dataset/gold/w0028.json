@@ -1,0 +1,190 @@
+{
+  "worksheet": "w0028",
+  "subject": "essay writing",
+  "template": "reading_then_questions",
+  "split": "train",
+  "hard_cases": [
+    "two_deliverables_one_sentence"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Review the reading task instructions",
+      "content": "Read the passage and answer the questions in Section 2.",
+      "done_when": "you know what to read and which questions to answer.",
+      "summary": "Read the passage, then answer the questions in Section 2.",
+      "word_count": 10,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read passage: focus over length",
+      "content": "Many students believe that a longer essay is always a better one.\nIn reality, markers reward precision.\nA 1,500-word essay that makes one argument clearly will usually score higher than a 2,500-word essay that wanders between ideas. The reason is that length without focus forces the reader to work out the point for themselves. Experienced writers therefore plan before they write. They decide on a thesis, choose three or four supporting points and allocate a word budget to each.",
+      "done_when": "you can explain the passage's main point in your own words.",
+      "summary": "Read the passage: markers reward precision, not length.\n\n- A 1,500-word essay making one argument clearly usually beats a 2,500-word essay that wanders.\n- Experienced writers plan first: decide a thesis, choose three or four supporting points, and give each a word budget.",
+      "word_count": 79,
+      "source_sentences": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 25.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "example",
+      "title": "Read passage: sample word budget",
+      "content": "For instance, in a 1,500-word essay, a writer might spend 150 words on the introduction, 1,200 on three body paragraphs of 400 words each, and 150 on the conclusion. This approach also makes editing easier, because the writer can see at once which paragraph has grown too long.",
+      "done_when": "you can explain how the example essay is divided in your own words.",
+      "summary": "Read the rest of the passage:\n\n- In a 1,500-word essay, a writer might spend 150 words on the introduction, 1,200 on three body paragraphs of 400 words each, and 150 on the conclusion.\n- This also makes editing easier, because the writer can see at once which paragraph has grown too long.",
+      "word_count": 48,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "State the markers' preference reason",
+      "content": "According to the passage, state why markers prefer focused essays.",
+      "done_when": "you've written one reason taken from the passage.",
+      "summary": "Using the passage, state why markers prefer focused essays.",
+      "word_count": 10,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Correct the longer-essay belief",
+      "content": "The passage claims that “a longer essay is always a better one” is a belief. Identify what is wrong with this belief and give a corrected statement.",
+      "done_when": "you've named the problem and written one corrected statement.",
+      "summary": "The passage says that \"a longer essay is always a better one\" is a belief. Identify what is wrong with this belief and give a corrected statement.",
+      "word_count": 27,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Calculate the body text percentage",
+      "content": "Calculate the percentage of the 1,500-word essay that is body text, showing your steps.",
+      "done_when": "you've written the percentage with every step of working shown.",
+      "summary": "Calculate the percentage of the 1,500-word essay that is body text, showing your steps.",
+      "word_count": 14,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 25.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Pick and paraphrase a planning phrase",
+      "content": "Quote one phrase that shows planning and rewrite it in your own words.",
+      "done_when": "you've copied one phrase and written it again in your own words.",
+      "summary": "Quote one phrase from the passage that shows planning and rewrite it in your own words.",
+      "word_count": 13,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Calculate budgets for longer essay",
+      "content": "5. Complete the table of word budgets for a 2,000-word essay with an introduction of 10%, a conclusion of 10% and three equal body paragraphs.",
+      "done_when": "every row of the table has a word budget.",
+      "summary": "Complete the table of word budgets for a 2,000-word essay with an introduction of 10%, a conclusion of 10% and three equal body paragraphs.",
+      "word_count": 25,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Underline the first paragraph to cut",
+      "content": "Underline the paragraph you would cut first.",
+      "done_when": "you've underlined one paragraph in the table.",
+      "summary": "Underline the paragraph you would cut first.",
+      "word_count": 7,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Calculate each body paragraph share",
+      "content": "Introduction 10 Body paragraph (each)\nConclusion 10",
+      "done_when": "the body paragraph row of the table is filled in.",
+      "summary": "The table gives the introduction as 10 and the conclusion as 10. Fill in the value for each body paragraph.",
+      "word_count": 7,
+      "source_sentences": [
+        21,
+        22
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

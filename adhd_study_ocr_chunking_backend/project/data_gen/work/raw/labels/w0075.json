@@ -1,0 +1,93 @@
+[
+ {
+  "title": "Read the can project overview",
+  "summary": "Team project: find the closed cylindrical can holding 330 cubic centimetres with the least surface area. Worth 15% of the semester grade.\n\n- Due Friday 5 June, 3:30 pm.\n- Hand in one team report as a PDF and one A3 poster.\n- Teams of three or four, assigned in class; runs three weeks, Weeks 6 to 8.\n- Graded on correctness of the calculus, clarity of working, quality of the graph, and the team record.\n- Check the answer in two independent ways and explain why shop cans do not match it.\n- Questions to Ms Okonkwo-Reyes, Room M14, Tuesday and Thursday lunchtimes.",
+  "done_when": "you can name the deadline, the two things to hand in and what the team must find.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Derive the minimum-area dimensions",
+  "summary": "Written derivation: radius and height minimising surface area of a closed cylinder, volume 330 cm3.\n\n- Locate the stationary point with the first derivative; classify it with the second.\n- Check every line follows from the last, and variables are defined.",
+  "done_when": "you've written a full derivation that ends with a radius and height and confirms the minimum.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Correct the faulty derivative line",
+  "summary": "Correct the faulty line of working printed under the list and explain in one sentence what went wrong.",
+  "done_when": "you've written the corrected line and one sentence about the mistake.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the faulty working line",
+  "summary": "Read the faulty working you must correct: S = 2 pi r^2 + 660/r, so dS/dr = 4 pi r + 660/r^2.",
+  "done_when": "you have read the line and are ready to look for the mistake.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plot surface area against radius",
+  "summary": "- Draw a graph of S against r for r between 1 cm and 8 cm.\n- Mark the minimum point with its coordinates.\n- Produce the graph with software and label both axes with units.",
+  "done_when": "your software graph has labelled axes with units and the minimum marked with coordinates.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build a table of S values",
+  "summary": "Make a table of at least six values of S, three on each side of the minimum.",
+  "done_when": "your table has at least six values, three on each side of the minimum.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Measure a real drinks can",
+  "summary": "- Measure the radius and height of a real 330 ml drinks can and calculate its surface area.\n- Check: measurements given with units and precision, percentage difference calculated, one reason argued clearly.",
+  "done_when": "you've written the radius, height and surface area of the can with units.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the excess percentage",
+  "summary": "Give the percentage by which the real can's surface area exceeds your minimum.",
+  "done_when": "you've written the percentage difference with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose reason: non-optimal can shape",
+  "summary": "Choose the one reason you think best explains why manufacturers depart from the optimum shape and justify it in one sentence.",
+  "done_when": "you've named one reason and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record the team's weekly work",
+  "summary": "- Write a one-page log showing who did what in each of the three weeks.\n- The log must be signed by every member of the team.",
+  "done_when": "the one-page log covers all three weeks and every member has signed it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the derivation's required contents",
+  "summary": "Component 1 derivation checklist:\n\n- Diagram labelled with r and h.\n- What is minimised and held constant.\n- Eliminate h with h = 330 / (pi r^2).\n- Surface area in terms of r alone.\n- First derivative set to zero, solved.\n- Second derivative at the stationary point.\n- r, h and S with units, two decimal places.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Apply the optimisation method steps",
+  "summary": "- Draw the diagram; define variables in words.\n- Write objective and constraint as two separate equations.\n- Remove one variable using the constraint.\n- Differentiate, each term as a power of r.\n- Solve dS/dr = 0; reject non-physical values.\n- Classify with the second derivative.\n- State the answer in a sentence; check the graph.",
+  "done_when": "you've completed each stage and stated the answer in a sentence checked against the graph.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and self-checks",
+  "summary": "- Report: one PDF, at most six pages, four components in the order above.\n- Poster: A3, landscape, readable from two metres.\n- Name it CanProject_Team plus your team letter (CanProject_TeamD.pdf).\n- One member uploads the PDF to the Calculus class page; hand the poster to Ms Okonkwo-Reyes in person.\n- Late projects lose 10% per school day.\n\nCheck:\n- Variables defined before use.\n- A classmate could follow each line.\n- Stationary point shown to be a minimum.\n- r and h satisfy pi r^2 h = 330.\n- Units on every final number.\n\n- Graph and numerical check: smooth curve, axes with units, minimum marked and matching the derivation to two decimal places.\n- Team record: specific entries, naming person and week.",
+  "done_when": "you can name the page limit, the file name, where each item goes and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

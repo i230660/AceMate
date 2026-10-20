@@ -1,0 +1,163 @@
+[
+ {
+  "title": "Fill in your details",
+  "summary": "Write your name and your class in the blanks.",
+  "done_when": "both blanks at the top are filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the sentence-completion rule",
+  "summary": "Finish each sentence in your own words.",
+  "done_when": "you know each sentence must be finished in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish sentence: need for operating system",
+  "summary": "Finish the sentence about what every application would have to do without an operating system, in one or two lines.",
+  "done_when": "you've finished the sentence in one or two lines of your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish sentence: scheduler's job",
+  "summary": "Finish the sentence about what the scheduler does when two programs both want the processor at the same moment, in one or two lines.",
+  "done_when": "you've finished the sentence in one or two lines of your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish sentence: device driver role",
+  "summary": "Finish the sentence saying what a device driver is, in one or two lines.",
+  "done_when": "you've finished the sentence in one or two lines of your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish sentence: two interface types",
+  "summary": "Finish the sentence giving the main difference between a command-line interface and a graphical user interface, in one or two lines.",
+  "done_when": "you've finished the sentence in one or two lines of your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish sentence: launching a program",
+  "summary": "Finish the sentence about what the operating system does first when the user double-clicks a program icon, in one or two lines.",
+  "done_when": "you've finished the sentence in one or two lines of your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the program's page count",
+  "summary": "A program needs 2,500 KB of memory and the operating system uses pages of 4 KB. Work out how many pages the program needs.",
+  "done_when": "you've written the number of pages with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check whether the program fits",
+  "summary": "Worked answer: number of pages = memory needed divided by page size = 2,500 / 4 = 625 pages.\n\nNext question: the same computer has 512 free page frames in RAM. Decide whether the whole program will fit in RAM.",
+  "done_when": "you've followed the page calculation and written yes or no for the fit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the virtual memory answer",
+  "summary": "Worked answer: 625 is greater than 512, so no. The remaining 625 - 512 = 113 pages have to be held in virtual memory on the disk and swapped in when they are needed.",
+  "done_when": "you can explain in your own words where the leftover pages go.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the laptop memory overflow",
+  "summary": "A laptop has 8 GB of RAM. The operating system is using 2.5 GB and a web browser is using 3.2 GB. The user opens a game that needs 4 GB. Work out how much memory must be moved to virtual memory, showing every step and giving units.",
+  "done_when": "you've written an amount of memory with units and every step shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate time slices and total",
+  "summary": "A round-robin scheduler gives each process a time slice of 20 ms. Three processes need 50 ms, 30 ms and 70 ms of processor time. Work out how many time slices each process needs and the total time until all three have finished, ignoring switching time. Show every step and give units.",
+  "done_when": "you've written a slice count for each process and a total time with units.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate blocks used and wasted",
+  "summary": "A hard disk stores files in blocks of 4 KB. A text file is 10 KB in size. Work out how many blocks the file occupies and how much space is wasted, showing every step and giving units.",
+  "done_when": "you've written the number of blocks and the wasted space with units.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the print queue method",
+  "summary": "A school has one print server shared by 30 classroom computers. Most print jobs are one or two pages long, with a few of over 100 pages. Choose one scheduling method for the print queue (first come first served, shortest job first, or round robin) and justify your choice in one sentence.",
+  "done_when": "you've named one method and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the virtual memory slowdown",
+  "summary": "In a short paragraph of 60 to 80 words, explain why a computer becomes noticeably slower when it is using a lot of virtual memory.",
+  "done_when": "you've written a paragraph within the word range that gives a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish sentence: thrashing",
+  "summary": "Finish the sentence saying when thrashing happens.",
+  "done_when": "you've finished the sentence in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare your answers with descriptions",
+  "summary": "Before you hand this sheet in, compare what you have written with the descriptions that follow.",
+  "done_when": "you know to compare your answers with the descriptions before handing in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review standards: completions and calculations",
+  "summary": "- Sentence completions: use the correct technical term (for example \"interrupt\", \"process\" or \"kernel\") and say what the operating system actually does; avoid statements true of any software.\n- Calculations: formula or method first, then substitute the numbers, end with a unit; no bare number.",
+  "done_when": "you can explain what makes a completion and a calculation strong.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review standards: justifications and paragraphs",
+  "summary": "- Justification: name a feature of the situation and link it to the method; not just \"faster\" or \"better\".\n- Paragraph: say secondary storage is far slower than RAM, not that the computer \"has too much to do\".",
+  "done_when": "you can explain what makes a justification and a paragraph strong.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify your weakest answer",
+  "summary": "Look at your five answers in Section 1 and finish the sentence naming the one closest to the weak description.",
+  "done_when": "you've written the number of one answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite your weakest answer",
+  "summary": "Rewrite that answer so that it matches the strong description.",
+  "done_when": "you've written a new version that fits the strong description.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name your least sure topic",
+  "summary": "Finish the sentence naming the part of memory management you are least sure about.",
+  "done_when": "you've finished the sentence with one part of memory management.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write a question for next lesson",
+  "summary": "Finish the sentence with one question you would like answered next lesson.",
+  "done_when": "you've written one question of your own.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

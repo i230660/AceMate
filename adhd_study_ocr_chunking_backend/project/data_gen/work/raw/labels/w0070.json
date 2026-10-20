@@ -1,0 +1,135 @@
+[
+ {
+  "title": "Fill in name and date",
+  "summary": "Write your name and the date in the spaces at the top of the sheet.",
+  "done_when": "your name and the date are written on the sheet.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the worksheet instructions",
+  "summary": "- Finish each sentence starter in your own words.\n- Answer the longer prompts in full sentences.\n- Use the space under each item.\n- Calculators are allowed in Part B.",
+  "done_when": "you can explain how to answer the starters and the longer prompts.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name a river's drained area",
+  "summary": "Finish the sentence by giving the term for the area of land drained by a river and its tributaries.",
+  "done_when": "you've finished the sentence with the correct term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name where rivers meet",
+  "summary": "Finish the sentence by giving the term for the point where two rivers join.",
+  "done_when": "you've finished the sentence with the correct term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the units of discharge",
+  "summary": "Finish the sentence by saying what discharge is measured in.",
+  "done_when": "you've finished the sentence with a unit of measurement.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write a lag time definition",
+  "summary": "Define lag time in one line.",
+  "done_when": "you've written a one-line definition of the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Describe hydraulic action",
+  "summary": "Finish the sentence describing the process of hydraulic action.",
+  "done_when": "you've finished the sentence with a description of the process.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name the dissolved-load process",
+  "summary": "Finish the sentence by naming the process that moves the load a river carries in solution.",
+  "done_when": "you've finished the sentence with the name of a process.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate channel area and discharge",
+  "summary": "A river channel is 6.0 m wide with a mean depth of 0.8 m, and the mean velocity of the water is 0.45 m per second. Calculate the cross-sectional area of the channel and then the discharge in cumecs, showing each step.",
+  "done_when": "you've written the area and the discharge in cumecs with each step shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the hydraulic radius",
+  "summary": "The wetted perimeter of the same channel is 7.2 m. Work out the hydraulic radius to two decimal places and show your working.",
+  "done_when": "you've written the radius to two decimal places with working shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the storm lag time",
+  "summary": "During a storm, peak rainfall was recorded at 14:00 and peak discharge at 21:30 on the same day. Work out the lag time in hours.",
+  "done_when": "you've written the lag time as a number of hours.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the river's average gradient",
+  "summary": "A river rises at 420 m above sea level and reaches a lake at 180 m after flowing 16 km. Calculate the average gradient in metres per kilometre, showing the steps.",
+  "done_when": "you've written the gradient in metres per kilometre with the steps shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the channel's efficiency",
+  "summary": "Using your answer to item 8, finish the sentence saying whether the channel is efficient or inefficient and why.",
+  "done_when": "you've finished the sentence with a judgement and a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain urbanisation and lag time",
+  "summary": "Finish the sentence explaining why urbanisation tends to shorten lag time.",
+  "done_when": "you've finished the sentence with a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the flashy hydrograph",
+  "summary": "Finish the sentence explaining why a hydrograph for a small upland basin with steep slopes and impermeable rock would look \"flashy\".",
+  "done_when": "you've finished the sentence with a reason based on the basin's features.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the meander paragraph",
+  "summary": "- Write one paragraph of 120 to 150 words.\n- Explain how a meander forms and how it migrates across a floodplain over time.\n- Use the terms thalweg, river cliff, slip-off slope and helicoidal flow.",
+  "done_when": "you've written a paragraph within the word range that uses all four terms.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Argue the Ashby Weir option",
+  "summary": "Write a paragraph of about 200 words arguing which option the council should choose.\n\n- Ashby Weir, inside a meander, flooded in 2019 and 2023.\n- Either raise embankments by one metre, or pay upstream farmers to plant 40 hectares of woodland and restore floodplain.",
+  "done_when": "you've written a paragraph of about 200 words that argues for one option.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Weigh three flood-option factors",
+  "summary": "In your argument, consider cost, how quickly each option would work and what happens downstream.",
+  "done_when": "your paragraph covers cost, speed and downstream effects.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the key flood factor",
+  "summary": "Finish the sentence naming the single most important factor in the flood risk at Ashby Weir and giving the reason.",
+  "done_when": "you've finished the sentence with one factor and a reason.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

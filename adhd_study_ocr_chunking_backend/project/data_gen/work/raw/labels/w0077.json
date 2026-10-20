@@ -1,0 +1,127 @@
+[
+ {
+  "title": "Read the vinegar investigation overview",
+  "summary": "Practical Investigation 2: check the label claim that vinegar contains about 5 g of ethanoic acid per 100 cm3.\n\n- In weeks 5 and 6, titrate diluted vinegar of one brand against 0.100 mol/dm3 sodium hydroxide, with phenolphthalein indicator.\n- Counts for 15% of your practical endorsement grade.\n- Work in pairs at the bench, but each person writes and hands in their own report.\n- To repeat a run: Mr Okonkwo is in Lab C2 during both double periods and at Thursday lunchtime.",
+  "done_when": "you can explain what you are testing, how, and what the report is worth.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the flawed draft method",
+  "summary": "Read this student draft method before touching glassware; it has unsafe and poor-result steps:\n\n- Fill the burette with vinegar to the top from a beaker held above your head.\n- Pipette 25 cm3 of sodium hydroxide by mouth.\n- Add about 10 drops of indicator.\n- Run in vinegar quickly until the colour changes, then record the reading.\n- Do it once.",
+  "done_when": "you have read the draft method and can say what it tells you to do.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List faults in the draft",
+  "summary": "Write a list of at least five faults in the draft method, each marked as either a safety risk or a source of error.",
+  "done_when": "your list has at least five faults, each marked as a safety risk or a source of error.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Suggest a fix per fault",
+  "summary": "For each fault, write one sentence saying how to fix or reduce it.",
+  "done_when": "every fault on your list has one sentence beside it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete the risk assessment",
+  "summary": "Fill in a risk assessment for 0.100 mol/dm3 sodium hydroxide and phenolphthalein solution, using the department's blank form.",
+  "done_when": "the department's form is filled in for both chemicals.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run titration and calculate concentration",
+  "summary": "Carry out the titration, note the deadline and initialling rule, then calculate the concentration of ethanoic acid.",
+  "done_when": "you have concordant titres, an initialled results sheet and the concentration calculated.",
+  "needs_split": true,
+  "split_points": [
+   5,
+   6
+  ],
+  "parts": [
+   {
+    "title": "Run the accurate titrations",
+    "summary": "- Dilute 25.0 cm3 vinegar to 250.0 cm3 in a volumetric flask.\n- Titrate 25.0 cm3 portions with sodium hydroxide.\n- One rough run, then accurate runs until two titres agree within 0.10 cm3.\n- Record burette readings to two decimal places.",
+    "done_when": "you have two concordant titres with every reading recorded to two decimal places."
+   },
+   {
+    "title": "Note the deadline and initialling",
+    "summary": "- The finished report is due by 3:30 pm on Friday 14 November.\n- Nothing will be accepted from students whose raw results sheet was not initialled in the lab on the day they collected the data, so do not leave the room without that initial.",
+    "done_when": "you can name the deadline and your results sheet has been initialled."
+   },
+   {
+    "title": "Calculate the ethanoic acid concentration",
+    "summary": "From your concordant titres, work out the concentration of ethanoic acid in the original vinegar in mol/dm3 and in g per 100 cm3 (Mr of CH3COOH = 60.0).",
+    "done_when": "you've written the concentration in both units."
+   }
+  ]
+ },
+ {
+  "title": "Create the titration results table",
+  "summary": "Produce a results table with headings and units, showing initial reading, final reading and titre for every run.",
+  "done_when": "your table has headings with units and three values for every run.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the mean titre",
+  "summary": "Give the mean titre, with the runs you used clearly ticked.",
+  "done_when": "you've written the mean and ticked the runs it uses.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Set out the full calculation",
+  "summary": "Write a full calculation, set out line by line, ending in g per 100 cm3.",
+  "done_when": "your calculation is written line by line and ends in the required unit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate difference from label value",
+  "summary": "Give the percentage difference between your value and the label value.",
+  "done_when": "you've written the percentage difference.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the weak conclusion",
+  "summary": "Read the conclusion taken from another report. It is vague, uses the wrong tense in places and makes a claim the data cannot support. It says the experiment worked really well and proved the company is lying, gives 4.6 as lower, blames human error and promises to be more careful next time.",
+  "done_when": "you have read the conclusion and can point to where it is vague or unsupported.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the weak conclusion",
+  "summary": "Write a rewritten version of this conclusion, between 80 and 120 words, in the past tense and third person, quoting the value with its unit.",
+  "done_when": "you've written a conclusion within the word range, in past tense and third person, with the value and unit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name two specific error sources",
+  "summary": "Give two named sources of error to replace the phrase \"human error\", each with its likely effect on the titre (too high or too low).",
+  "done_when": "you've named two sources of error, each with its effect on the titre.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your own conclusion",
+  "summary": "Write your own conclusion and evaluation for your own results, to the same standard.",
+  "done_when": "you've written a conclusion and evaluation for your own results.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and marks",
+  "summary": "- 900 to 1,200 words, excluding tables, calculations and the risk assessment form; more than 10% over loses 3 marks.\n- Save as a single PDF named CHM12B_Inv2_Surname_Initial.pdf and upload to the Investigation 2 folder on the school learning platform.\n- Paper copies only if the platform is down, in the tray outside C2.\n- Source every data value you did not measure, including the label value and the Mr, in a numbered list at the end (textbook page number, or full web address with date viewed).\n- Attach a photograph or scan of your initialled raw results sheet as the last page.\n- Late reports lose 5 marks per school day without an extension note signed by your tutor.\n\nMarks (total 50; no risk assessment means no more than 30):\n- Faults in the draft method, with practical fixes (10 marks)\n- Risk assessment for each chemical (5 marks)\n- Results table (8 marks)\n- Calculation, every step shown (10 marks)\n- Rewritten conclusion (7 marks)\n- Evaluation (10 marks)",
+  "done_when": "you can name the word limit, the file name, where to upload and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,156 @@
+[
+ {
+  "title": "Note the sheet's ground rules",
+  "summary": "Attempt every case. Marks are shown in the tables.",
+  "done_when": "you know to attempt every case and where the marks are shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define the welfare loss term",
+  "summary": "Define deadweight loss in the space below the question.",
+  "done_when": "you've written a definition in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the market power formula",
+  "summary": "State the Lerner index formula in the space below the question.",
+  "done_when": "you've written one formula in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name an externality-correcting tax",
+  "summary": "Name one Pigouvian tax in the space below the question.",
+  "done_when": "you've written the name of one tax in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the Nash equilibrium condition",
+  "summary": "Say what a Nash equilibrium requires, in the space below the question.",
+  "done_when": "you've written the requirement in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Solve the monopoly case",
+  "summary": "Monopoly case (6 marks): demand is P = 120 - 2Q and marginal cost is 20. Find the profit-maximising Q and P, and the Lerner index. Show every step on a separate sheet. Prices are in pounds and quantities in thousands of units.",
+  "done_when": "you've written the quantity, the price and the index with every step shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Solve the Cournot duopoly case",
+  "summary": "Cournot duopoly case (8 marks): demand is P = 100 - Q and each firm has marginal cost 10. Find each firm's output, the market price and each firm's profit.",
+  "done_when": "you've written the output, the price and the profit with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Solve the seller tax case",
+  "summary": "Per-unit tax case (8 marks): demand is Q = 200 - 4P, supply is Q = 6P - 50, and there is a tax of 5 per unit on sellers. Find the price paid by buyers, the price kept by sellers, and the deadweight loss.",
+  "done_when": "you've written both prices and the deadweight loss with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the investment's present value",
+  "summary": "Investment appraisal case (5 marks): outlay of 500 now, returns of 150 at the end of each of 4 years, discount rate 8%. Find the net present value to the nearest whole number.",
+  "done_when": "you've written the net present value as a whole number with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Solve the two-market pricing case",
+  "summary": "Price discrimination case (8 marks): market A has P = 80 - Q, market B has P = 50 - 0.5Q, and marginal cost is 10. Find the price and quantity in each market under third-degree price discrimination.",
+  "done_when": "you've written a price and a quantity for each market with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the choice table layout",
+  "summary": "Each row is a separate case. For every row, choose one of the two options and justify it in one sentence. The columns are Case, Situation, Option A, Option B, and your choice with a one-sentence reason.",
+  "done_when": "you can say what to write in the last column of each row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the emissions policy",
+  "summary": "A regulator wants to cut emissions from 400 firms whose abatement costs differ widely and are unknown to it. Choose between a uniform emission standard and tradable permits.",
+  "done_when": "you've picked one option and written your reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the water pricing rule",
+  "summary": "A natural monopoly water company has falling average cost over the whole range of demand. Choose between marginal cost pricing with a subsidy and average cost pricing.",
+  "done_when": "you've picked one option and written your reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the airline competition model",
+  "summary": "Two airlines on one route compete by setting capacity a season in advance. Choose whether to model this as Bertrand or as Cournot.",
+  "done_when": "you've picked one option and written your reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the licence auction format",
+  "summary": "A seller auctions one licence to bidders with independent private values and wants bidders to bid their true value. Choose between a first-price sealed bid and a second-price sealed bid.",
+  "done_when": "you've picked one option and written your reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the two-good tax structure",
+  "summary": "A government must raise a fixed revenue from two goods with own-price elasticities of -0.3 and -1.8. Choose between a higher tax rate on the inelastic good and equal tax rates.",
+  "done_when": "you've picked one option and written your reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the Cournot cooperation problem",
+  "summary": "Written task 1: Using your answer to S1 case 2, write a paragraph of 150 to 180 words explaining why the two Cournot firms would both earn more by each producing half the monopoly output, yet neither can be expected to do so in a one-shot game.\n\nWritten task 2 starts by returning to S1 case 3.",
+  "done_when": "you've written a paragraph within the word range that covers both halves of the explanation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Redo the tax case and explain",
+  "summary": "Recalculate the tax case under the new assumptions, then explain the result.",
+  "done_when": "the recalculations and the explanation are both written.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Redo the tax case calculations",
+    "summary": "The per-unit tax of 5 moves from sellers to buyers, and supply becomes perfectly elastic at a price of 25.\n\n- Recalculate the prices paid by buyers and kept by sellers.\n- State who bears the burden.\n- Calculate new tax revenue and deadweight loss.",
+    "done_when": "you've written both prices, who bears the burden, the revenue and the deadweight loss."
+   },
+   {
+    "title": "Explain incidence versus elasticity",
+    "summary": "Explain in no more than 100 words why the legal incidence of the tax made no difference to your answer while the change in supply elasticity did.",
+    "done_when": "you've written an explanation within the word limit that covers both points."
+   }
+  ]
+ },
+ {
+  "title": "State and critique the Ramsey rule",
+  "summary": "Written task 3: For S2 case 5, state the Ramsey inverse-elasticity rule and say in two or three sentences why following it may conflict with equity.",
+  "done_when": "you've stated the rule and written two or three sentences on equity.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Submit answers to the office",
+  "summary": "- Hand your answers to the departmental office (Room 2.14) by 12:00 on Friday 30 October.\n- Feedback classes run in Week 6.",
+  "done_when": "you can name the deadline and where to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

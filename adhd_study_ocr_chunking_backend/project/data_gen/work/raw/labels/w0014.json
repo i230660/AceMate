@@ -1,0 +1,77 @@
+[
+ {
+  "title": "Move past the empty step",
+  "summary": "This step has no text. Move on to the next step.",
+  "done_when": "you have moved on to the next step.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the titration report deadline",
+  "summary": "This brief describes the report you will write after the titration practical in week 6.\n\n- Due at 15:00 on Wednesday 19 November.\n- Worth 20% of your course mark.\n- Submit individually as a single PDF through the class page.\n- Reports without a title and your name are not marked.",
+  "done_when": "you can name the deadline and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the grading weights",
+  "summary": "Your report is graded on:\n\n- Accuracy of your results: 40%.\n- Clarity of your method: 20%.\n- Quality of your analysis: 30%.\n- Presentation: 10%.",
+  "done_when": "you can name what is graded and which part counts most.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check report against the criteria",
+  "summary": "You must also check your own report against the criteria table provided later in this brief, since most lost marks come from the same few causes.",
+  "done_when": "you have checked your report against every row of the criteria table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the titration practical",
+  "summary": "In the practical you:\n\n- Titrate 25.0 mL of diluted vinegar against 0.100 mol/L sodium hydroxide using phenolphthalein indicator.\n- Repeat until you have three concordant titres within 0.10 mL.\n- Calculate the percentage by mass of acetic acid.",
+  "done_when": "you can explain the steps of the practical in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the concordant titres paragraph",
+  "summary": "Write a paragraph of 150 words on:\n\n- how you chose concordant titres and calculated the mean titre\n- any assumption about vinegar density\n- glassware used to measure the 25.0 mL\n- endpoint colour change\n- how to reduce random error in a repeat, with at least one specific technique change",
+  "done_when": "you've written about 150 words covering every listed point.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish questions and note late rules",
+  "summary": "Check the criteria table, give the balanced equation, deal with one safety risk and note the late rules.",
+  "done_when": "you've checked the table, answered both questions and can state the late rules.",
+  "needs_split": true,
+  "split_points": [
+   2,
+   3,
+   5
+  ],
+  "parts": [
+   {
+    "title": "Review the report criteria table",
+    "summary": "Compare your report with the strong and weak versions:\n\n- Titres: strong lists three concordant values in a table with units; weak gives a single value with no units.\n- Calculation: strong shows every step with the balanced equation; weak gives only a final answer.\n- Conclusion: strong compares the result with the label value and comments on error; weak states “it worked”.",
+    "done_when": "you have checked every item on the list."
+   },
+   {
+    "title": "Give the balanced reaction equation",
+    "summary": "Give the balanced equation for the reaction of acetic acid with sodium hydroxide.",
+    "done_when": "you've written one balanced equation."
+   },
+   {
+    "title": "Identify a practical safety risk",
+    "summary": "Identify one safety risk in the practical and state how you reduced it.",
+    "done_when": "you've named one risk and written how you reduced it."
+   },
+   {
+    "title": "Note late and extension rules",
+    "summary": "- Late reports lose 10% per day.\n- No report is accepted more than five days after the deadline.\n- If you need an extension, speak to your teacher before the deadline and bring supporting evidence.",
+    "done_when": "you can state the late penalty and how to ask for an extension."
+   }
+  ]
+ }
+]

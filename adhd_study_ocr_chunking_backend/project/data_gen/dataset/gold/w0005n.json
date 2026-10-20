@@ -1,0 +1,129 @@
+{
+  "worksheet": "w0005n",
+  "subject": "essay writing",
+  "template": "q_style",
+  "split": "train",
+  "hard_cases": [
+    "stated_times",
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": true,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Calculate the body word count",
+      "content": "Time: 25 minutes in total\nQ1 An essay is set at 1,200 words. If the introduction is 10% of the total and the conclusion is 8%, work out how many words are left for the body, showing your steps.",
+      "done_when": "you've written the number of words for the body with your working shown.",
+      "summary": "- You have 25 minutes in total.\n- An essay is set at 1,200 words: the introduction is 10% of the total and the conclusion is 8%.\n- Work out how many words are left for the body, showing your steps.",
+      "word_count": 39,
+      "source_sentences": [
+        1,
+        3,
+        4
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Name the central argument sentence",
+      "content": "Q2: Give the term for the single sentence that states an essay’s central argument.",
+      "done_when": "you've written the term.",
+      "summary": "Give the term for the single sentence that states an essay's central argument.",
+      "word_count": 14,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Fix the pollution thesis",
+      "content": "Question 3 Below is a thesis: “In this essay I will talk about pollution.” Say what is wrong with it and how to fix it in one sentence.",
+      "done_when": "you've written one sentence naming the problem and the fix.",
+      "summary": "Say what is wrong with the thesis “In this essay I will talk about pollution.” and how to fix it, in one sentence.",
+      "word_count": 28,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Check your paragraph with the table",
+      "content": "Q4 Use the table to check your own paragraph before moving on.",
+      "done_when": "you have checked your paragraph against every row of the table.",
+      "summary": "Check your own paragraph against the table before moving on.",
+      "word_count": 12,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Review strong and weak examples",
+      "content": "Feature Strong example Weak example Topic sentence Makes one clear claim Announces a topic only Evidence Specific statistic with source “Many people think so” Link Ends by returning to the thesis Stops abruptly",
+      "done_when": "you have checked every item on the list.",
+      "summary": "Compare your paragraph with the strong and weak examples:\n\n- Topic sentence: strong makes one clear claim; weak announces a topic only.\n- Evidence: strong gives a specific statistic with source; weak says “Many people think so”.\n- Link: strong ends by returning to the thesis; weak stops abruptly.",
+      "word_count": 33,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Choose the stronger essay opening",
+      "content": "Q5: Choose the stronger opening, “Since the dawn of time” or “In 2022, 62% of students reported...”, and justify your choice in one sentence.",
+      "done_when": "you've picked one opening and written one sentence justifying it.",
+      "summary": "Choose the stronger opening, “Since the dawn of time” or “In 2022, 62% of students reported...”, and justify your choice in one sentence.",
+      "word_count": 24,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Name a contrast transition word",
+      "content": "Question 6 Name one transition word that signals contrast.",
+      "done_when": "you've written one transition word.",
+      "summary": "Name one transition word that signals contrast.",
+      "word_count": 9,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

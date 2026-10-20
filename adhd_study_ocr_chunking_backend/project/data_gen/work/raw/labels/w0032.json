@@ -1,0 +1,142 @@
+[
+ {
+  "title": "Read the passage with care",
+  "summary": "Read the passage below carefully. This sheet is for Computing and Digital Design, Year 12.",
+  "done_when": "you have read the whole passage through once.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note: no writing needed",
+  "summary": "Nothing has to be written for this part.",
+  "done_when": "you know this part is reading only.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read about the stylus experiment",
+  "summary": "In 1954 the psychologist Paul Fitts timed people moving a stylus between two metal plates. The time depended on only two things: how far away the target was and how wide it was.",
+  "done_when": "you can name the two things the time depended on.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Study the movement time formula",
+  "summary": "Fitts's law: MT = a + b x ID.\n\n- MT is movement time in seconds; a and b are constants found by testing users with a device.\n- ID (index of difficulty, in bits) = log2(D / W + 1).\n- D is the distance to the target's centre; W is the target's width along the direction of movement.\n- Far, small targets have a high ID and are slow; near, large targets have a low ID and are quick.\n\nThis sheet is practice for the interface design test in week 9.",
+  "done_when": "you can explain the formula and each of its letters in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note how the sheet counts",
+  "summary": "This sheet is not collected and does not count towards your grade, but the test will contain a calculation of the same kind.",
+  "done_when": "you can say whether the sheet is graded and why it still matters.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the constants to use",
+  "summary": "For every calculation on this sheet, use a = 0.10 s and b = 0.15 s per bit.",
+  "done_when": "you have both constant values written where you can see them.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define letters and calculate Save button",
+  "summary": "Say what D and W stand for, then calculate the index of difficulty and predicted movement time for a Save button.",
+  "done_when": "you've written both meanings and the full calculation.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Define the two distance letters",
+    "summary": "State what the letters D and W stand for in Fitts's law.",
+    "done_when": "you've written what each of the two letters stands for."
+   },
+   {
+    "title": "Calculate the Save button time",
+    "summary": "A Save button is 16 mm wide with its centre 240 mm from the pointer. Calculate its index of difficulty and its predicted movement time, showing each step.",
+    "done_when": "you've written the index of difficulty and the movement time with every step of working."
+   }
+  ]
+ },
+ {
+  "title": "Calculate the closer button time",
+  "summary": "The same button is now only 48 mm from the pointer. Work out the new movement time, showing your steps.",
+  "done_when": "you've written the new movement time with your steps shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the top-edge menu advantage",
+  "summary": "Explain why a menu bar fixed to the top edge of the screen is quicker to reach than one floating 20 mm below the edge.",
+  "done_when": "you've written an explanation that uses the idea of target width.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Critique the Delete Playlist placement",
+  "summary": "A music app has a 4 mm wide Delete Playlist icon right beside the Play button. Describe the problem this causes and sketch a revised layout of the two controls.",
+  "done_when": "you've described the problem and drawn a new layout of both controls.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the guideline for younger readers",
+  "summary": "Rewrite the guideline \"Frequently used targets should have a low index of difficulty\" in plain language for a Year 8 student, and give one example of an app that follows it.",
+  "done_when": "you've written a plain-language version and named one app as an example.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in the kiosk table",
+  "summary": "Complete the table for the four targets on the school library kiosk.",
+  "done_when": "every empty cell in the table has a value.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the table column headings",
+  "summary": "The pointer starts at the centre of the screen each time. The table columns are: Target, Distance D (mm), Width W (mm), D / W + 1, ID (bits) and Predicted MT (s).",
+  "done_when": "you can say what goes in each column of the table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete row: search field",
+  "summary": "Fill in the rest of the table row for the Search box, which has a distance of 140 and a width of 20.",
+  "done_when": "you've filled in every empty cell in this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete row: log out",
+  "summary": "Fill in the rest of the table row for the Log out link, which has a distance of 310 and a width of 10.",
+  "done_when": "you've filled in the three remaining cells of this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete row: home",
+  "summary": "Fill in the rest of the table row for the Home icon, which has a distance of 45 and a width of 15.",
+  "done_when": "you've written a value in each blank cell of this row.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Complete row: help",
+  "summary": "Fill in the rest of the table row for the Help button, which has a distance of 210 and a width of 30.",
+  "done_when": "you've completed the blank cells for this target.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Identify the hardest kiosk target",
+  "summary": "Name the target in the table that is hardest to hit and give one change to the kiosk screen that would make it easier.",
+  "done_when": "you've named one target and written one change to the screen.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

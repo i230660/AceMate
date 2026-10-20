@@ -1,0 +1,65 @@
+[
+ {
+  "title": "Note the portfolio assignment details",
+  "summary": "Assignment 2: Argumentative Paragraph Portfolio.\n\n- Due 17:00 on Friday 14 November.\n- Worth 25% of your final grade.\n- Done individually.",
+  "done_when": "you can name the deadline, the weighting and what the assignment asks for.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Define a key paragraph term",
+  "summary": "Define the term “topic sentence” in one line.",
+  "done_when": "you've written a one-line definition.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name the course referencing system",
+  "summary": "Name the citation style this course uses.",
+  "done_when": "you've written the name of one citation style.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the remote work sample",
+  "summary": "Read the sample essay “Remote Work and Productivity” on the course site. No written response is needed.",
+  "done_when": "you can explain the sample essay's main argument in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Diagnose the social media paragraph",
+  "summary": "Identify what is wrong or risky about the body paragraph that opens with “Social media is bad.” and ends without a concluding link, and say how to fix it.",
+  "done_when": "you've named the problem and written one way to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List connecting phrases",
+  "summary": "List three linking phrases.",
+  "done_when": "you've written three phrases.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give a hedging example",
+  "summary": "Give one example of hedging.",
+  "done_when": "you've written one example of hedged wording.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the in-person lectures paragraph",
+  "summary": "Write a 200-word paragraph arguing that universities should keep first-year lectures in person.",
+  "done_when": "you've written a paragraph of about 200 words that argues the point.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission and marking rules",
+  "summary": "- Submit one Word file (.docx) named SURNAME_Initial_A2.docx through the Assignments tab on the course site.\n- Use 12-point Times New Roman, 1.5 line spacing.\n- Late work loses 5% per day for up to five days, then zero without an extension approved before the deadline.\n\nMarks:\n- Claim and topic sentence 5\n- Evidence 8 (at least two sources, cited)\n- Analysis 7\n- Language and referencing 5",
+  "done_when": "you can name the file format, the late penalty and what is marked.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

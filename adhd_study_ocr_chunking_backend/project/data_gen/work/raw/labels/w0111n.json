@@ -1,0 +1,128 @@
+[
+ {
+  "title": "Read the scheduling sections",
+  "summary": "Pre-reading (10 min): read Sections 5.3 and 5.7 of the course text on the multilevel feedback queue and the Linux Completely Fair Scheduler.",
+  "done_when": "you can explain both schedulers in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Study the task tree diagram",
+  "summary": "- Study the diagram of the red-black tree of runnable tasks ordered by virtual runtime.\n- There is nothing to write for this part.\n- Next is part 2, Choosing a Mechanism (15 min).",
+  "done_when": "you can explain how the tree orders tasks in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick mechanism: interrupt handler case",
+  "summary": "Situation: an interrupt handler on an 8-core machine must protect a critical section of about five instructions.\n\n- Pick exactly one of the offered mechanisms: spinlock, sleeping mutex or counting semaphore.\n- Give your reason in a single sentence.\n- If you think two would work, pick the one with the lower overhead on the common path.",
+  "done_when": "you've named one mechanism and written one sentence saying why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick mechanism: worker job buffer",
+  "summary": "Situation: 64 worker threads take jobs from a bounded buffer that holds at most 8 items.\n\n- Pick one of the offered mechanisms: counting semaphore, spinlock or disabling interrupts.\n- Give your reason in one sentence.",
+  "done_when": "you've named one mechanism and written one sentence saying why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick mechanism: read-heavy routing table",
+  "summary": "Situation: a routing table is read about 10,000 times for every update.\n\n- Pick one of the offered mechanisms: read-copy-update, single mutex or test-and-set lock.\n- Give your reason in one sentence.",
+  "done_when": "you've named one mechanism and written one sentence saying why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick mechanism: long queue wait",
+  "summary": "Situation: a user-level thread must wait until a queue becomes non-empty and may wait for seconds.\n\n- Pick one of the offered mechanisms: condition variable with mutex, busy-wait loop or spinlock.\n- Give your reason in one sentence.",
+  "done_when": "you've named one mechanism and written one sentence saying why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick mechanism: cyclic page access",
+  "summary": "Situation: a process touches five pages in a strict repeating cycle and has four frames.\n\n- Pick one of the offered mechanisms: FIFO, LRU or Clock (second chance).\n- Give your reason in one sentence.",
+  "done_when": "you've named one mechanism and written one sentence saying why.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review the round robin example",
+  "summary": "Work through the example: compute the average waiting time under round robin with a quantum of 4 ms for three processes that all arrive at t = 0 (P1 with a burst of 10 ms, P2 with a burst of 4 ms, P3 with a burst of 6 ms), ignoring context-switch cost.\n\nFollow the worked layout in order:\n\n- The Gantt order.\n- The completion times.\n- The waiting times (completion time minus burst time).\n- The average waiting time.",
+  "done_when": "you can explain each line of the working in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the quiz layout",
+  "summary": "Quiz 3 on Friday uses this layout, with the Gantt order first and the arithmetic last.",
+  "done_when": "you can say which layout the quiz uses and when it is.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Design queue and choose quantum",
+  "summary": "Design a multilevel feedback queue for the server, then choose a quantum for the top queue and justify it. Nothing from the previous part is collected.",
+  "done_when": "you've written the design and a justified quantum choice.",
+  "needs_split": true,
+  "split_points": [
+   5
+  ],
+  "parts": [
+   {
+    "title": "Design the feedback queue scheduler",
+    "summary": "Queue Design (25 min): a multilevel feedback queue for a 4-core server running an interactive shell and batch compilation jobs. Nothing from this part is collected.\n\nSpecify:\n- At least three queues, each with a quantum\n- Demotion rule after a whole quantum\n- Boost rule so batch jobs cannot starve\n- Treatment of I/O blocking before quantum expiry\n\nFit half a page; assume no known burst lengths; name one workload it handles badly.",
+    "done_when": "your half-page design covers every listed item and names one bad workload."
+   },
+   {
+    "title": "Pick the highest queue's quantum",
+    "summary": "Choose one quantum for the top queue (2 ms, 10 ms or 100 ms) and justify it in one sentence.",
+    "done_when": "you've written one quantum and one sentence justifying it."
+   }
+  ]
+ },
+ {
+  "title": "Describe how to cheat demotion",
+  "summary": "State one way a process could game your demotion rule.",
+  "done_when": "you've written one way a process could exploit your rule.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare your quanta answer",
+  "summary": "Before handing your design to your neighbour, compare its quanta with the table and tick the column that matches.\n\n- Strong answer: short at the top (for example 8 ms) and longer lower down, with numbers given.\n- Weak answer: same quantum in every queue, or no numbers.\n\nRewrite this aspect if you ticked the right-hand column.",
+  "done_when": "you've ticked one column and rewritten the aspect if it was weak.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare your demotion answer",
+  "summary": "Compare the demotion rule in your design with the table.\n\n- Strong answer: based on total CPU time used at a level, so yielding just before the quantum ends does not help.\n- Weak answer: based only on whether the last quantum was fully used.",
+  "done_when": "you've decided which column matches your demotion rule.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare your starvation answer",
+  "summary": "Compare how your design handles starvation with the table.\n\n- Strong answer: periodic priority boost with a stated period, such as every 500 ms.\n- Weak answer: says that starvation is unlikely.",
+  "done_when": "you've decided which column matches your starvation rule.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare your blocking-process answer",
+  "summary": "Compare how your design treats I/O-bound processes with the table.\n\n- Strong answer: they stay at their level and keep their accounting when they block early.\n- Weak answer: they are reset to the top queue on every I/O.",
+  "done_when": "you've decided which column matches your I/O handling.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare your bad-workload answer",
+  "summary": "Compare the weak spot named in your design with the table.\n\n- Strong answer: names a specific workload, such as many CPU-bound jobs arriving just after a boost.\n- Weak answer: says the design works for all workloads.",
+  "done_when": "you've decided which column matches your weak spot.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,135 @@
+[
+ {
+  "title": "Read about Python collections",
+  "summary": "Reading (5 min): how Python keeps a group of values together.\n\n- List, square brackets: ordered and changeable; you can append, remove or replace an item at an index.\n- Tuple, round brackets: ordered but immutable, so its contents cannot be altered once created; suits values that belong together and never change.\n- Dictionary, curly brackets: stores key-value pairs; look a value up by its key, not its position.\n- Keys must be unique: a second value under an existing key replaces the first.\n- Finding an item in a long list checks items one by one; a dictionary goes almost directly to the key, which is much faster.",
+  "done_when": "you can explain how a list, a tuple and a dictionary differ in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the answering rule",
+  "summary": "The Questions section is given 20 min. Answer in full sentences unless told otherwise.",
+  "done_when": "you can say how answers should be written and how long the section gets.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find the word for unchangeable",
+  "summary": "Write down the word from the passage that means \"cannot be changed after it is created\".",
+  "done_when": "you've written one word taken from the passage.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give each structure's bracket type",
+  "summary": "Give the type of bracket used for each of the three structures.",
+  "done_when": "you've written a bracket type for each of the three structures.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain storing under existing key",
+  "summary": "Explain what happens when a value is stored in a dictionary under a key that is already there.",
+  "done_when": "you've written a full sentence saying what happens.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the code's final output",
+  "summary": "Look at the code that follows and write what is printed by the last line.",
+  "done_when": "you've written exactly what the last line prints.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read basket code, explain error",
+  "summary": "Read the basket code that belongs to (d). Then, for (e), explain why the code that follows produces an error, using a term from the passage.",
+  "done_when": "you've traced the basket code and written an explanation for (e).",
+  "needs_split": true,
+  "split_points": [
+   5
+  ],
+  "parts": [
+   {
+    "title": "Trace the basket list code",
+    "summary": "Read the code for (d): it makes a basket list, appends an item, replaces the item at index 1 and prints the list. Work out what the last line prints.",
+    "done_when": "you can say what the list holds when it is printed."
+   },
+   {
+    "title": "Explain why the code fails",
+    "summary": "Explain why the code that follows produces an error, using a term from the passage.",
+    "done_when": "you've written an explanation that uses one term from the passage."
+   }
+  ]
+ },
+ {
+  "title": "Read home code, choose structure",
+  "summary": "Read the code that (e) refers to. Then, for (f), choose a list or a tuple for a colour's RGB values and justify the choice.",
+  "done_when": "you've read the code and answered (f) with a justification.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Read the home coordinates code",
+    "summary": "This is the code for (e): it creates home = (51.5, -0.12) and then tries to set home[0] = 52.0.",
+    "done_when": "you can say what each of the two lines tries to do."
+   },
+   {
+    "title": "Choose structure for RGB colour",
+    "summary": "Choose a list or a tuple for storing the three RGB values of a colour that a game uses for its background and never changes, and justify your choice in one sentence.",
+    "done_when": "you've named one structure and written one sentence justifying it."
+   }
+  ]
+ },
+ {
+  "title": "Choose structure for locker lookup",
+  "summary": "Choose a list or a dictionary for a program that looks up a pupil's locker number from their username in a school of 1400 pupils, and justify your choice in one sentence.",
+  "done_when": "you've named one structure and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the dictionary-versus-list paragraph",
+  "summary": "Write a paragraph of 60 to 80 words explaining to a classmate who missed the lesson when a dictionary is a better choice than a list.",
+  "done_when": "you've written a paragraph of 60 to 80 words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Add your own example",
+  "summary": "Include one example of your own in the paragraph that is not in the passage.",
+  "done_when": "your paragraph has one example that is not from the passage.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the stock dictionary line",
+  "summary": "Write one line of Python that creates a dictionary called stock in which \"pens\" has the value 40 and \"rulers\" has the value 15.",
+  "done_when": "you've written one line of Python that creates the dictionary.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in the structures table",
+  "summary": "Complete the table that follows. It is given 5 min.",
+  "done_when": "you know the table comes next and how long it gets.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick a structure per situation",
+  "summary": "For each situation, write the most suitable structure and a short reason. The table has columns for situation, best structure and reason.",
+  "done_when": "every situation has a structure and a short reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Classify the listed situations",
+  "summary": "The situations for the table are:\n\n- The scores a player gets in each round of a quiz, added one at a time.\n- The latitude and longitude of the school.\n- Each country matched with its capital city.\n- The months of the year, in order.\n- The number of each item left in a tuck shop.",
+  "done_when": "you've written a structure and a short reason for every situation.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

@@ -1,0 +1,487 @@
+{
+  "worksheet": "w0091",
+  "subject": "biology",
+  "template": "numbered_paren",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the worksheet heading",
+      "content": "Problem-Based Worksheet 8: Designing and Validating a CRISPR-Cas9 Knockout",
+      "done_when": "you can say what this worksheet is about.",
+      "summary": "This is Problem-Based Worksheet 8, on designing and validating a CRISPR-Cas9 knockout.",
+      "word_count": 9,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Read the knockout scenario",
+      "content": "Scenario for all sections: your group wants to knock out TP53 in the human colorectal cell line HCT116 and then test whether induction of CDKN1A (p21) after DNA damage is lost. Cells will be treated with 0.5 micromolar doxorubicin for 24 hours.",
+      "done_when": "you can explain the planned experiment in your own words.",
+      "summary": "Scenario for all sections:\n\n- Your group wants to knock out TP53 in the human colorectal cell line HCT116.\n- You will then test whether induction of CDKN1A (p21) after DNA damage is lost.\n- Cells will be treated with 0.5 micromolar doxorubicin for 24 hours.",
+      "word_count": 42,
+      "source_sentences": [
+        2,
+        3
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Read the delivery question",
+      "content": "1) You must choose a delivery method for Cas9 and the guide RNA.",
+      "done_when": "you can say what you are about to choose.",
+      "summary": "Question 1) is about choosing a delivery method for Cas9 and the guide RNA.",
+      "word_count": 13,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Choose a delivery method",
+      "content": "(a) Choose one of the following and justify your choice in one sentence: plasmid transfection, lentiviral transduction, or electroporation of a ribonucleoprotein complex.",
+      "done_when": "you've named one method and written one sentence of justification.",
+      "summary": "Choose one of plasmid transfection, lentiviral transduction, or electroporation of a ribonucleoprotein complex, and justify your choice in one sentence.",
+      "word_count": 23,
+      "source_sentences": [
+        6
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "State the off-target consequence",
+      "content": "(b) State one consequence of your choice for off-target cutting.",
+      "done_when": "you've written one consequence for off-target cutting.",
+      "summary": "State one consequence of your delivery choice for off-target cutting.",
+      "word_count": 10,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Read the two guide options",
+      "content": "2) Two guide RNAs are available: guide 1 targets exon 2 and guide 2 targets exon 10 of TP53.",
+      "done_when": "you can say which exon each guide targets.",
+      "summary": "Question 2): two guide RNAs are available. Guide 1 targets exon 2 and guide 2 targets exon 10 of TP53.",
+      "word_count": 19,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Choose the better guide",
+      "content": "(a) Choose the guide more likely to give a complete loss of function and justify your choice in one sentence.",
+      "done_when": "you've named one guide and written one sentence of justification.",
+      "summary": "Choose the guide more likely to give a complete loss of function and justify your choice in one sentence.",
+      "word_count": 20,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Explain late frameshift effects",
+      "content": "(b) Explain why a frameshift late in the coding sequence may leave a partly functional protein.",
+      "done_when": "you've written an explanation in your own words.",
+      "summary": "Explain why a frameshift late in the coding sequence may leave a partly functional protein.",
+      "word_count": 16,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Name the Cas9 PAM",
+      "content": "3) Name the PAM sequence recognised by Streptococcus pyogenes Cas9.",
+      "done_when": "you've written the PAM sequence.",
+      "summary": "Question 3): name the PAM sequence recognised by Streptococcus pyogenes Cas9.",
+      "word_count": 10,
+      "source_sentences": [
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Read the plan: transfection",
+      "content": "A previous student's validation plan is summarised here: \"Transfected the pooled population and collected cells after 48 hours.",
+      "done_when": "you can explain this part of the plan in your own words.",
+      "summary": "Read the start of a previous student's validation plan: the pooled population was transfected and the cells were collected after 48 hours.",
+      "word_count": 18,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Read the plan: western blot",
+      "content": "Ran a western blot for p53 with no loading control.",
+      "done_when": "you can explain this part of the plan in your own words.",
+      "summary": "Read the next part of the plan: a western blot for p53 was run with no loading control.",
+      "word_count": 10,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "title": "Read the plan: band and qPCR",
+      "content": "The band was fainter, so the knockout worked. Measured p21 by qPCR in one well of treated knockout cells and normalised to nothing. Did not include untreated cells.\"",
+      "done_when": "you can explain this part of the plan in your own words.",
+      "summary": "Read the rest of the plan:\n\n- The band was fainter, so the student decided the knockout worked.\n- p21 was measured by qPCR in one well of treated knockout cells and normalised to nothing.\n- Untreated cells were not included.",
+      "word_count": 28,
+      "source_sentences": [
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "List four flaws in the plan",
+      "content": "4) List four distinct problems with this plan.",
+      "done_when": "you've listed four different problems.",
+      "summary": "Question 4): list four distinct problems with the student's validation plan.",
+      "word_count": 8,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Describe a fix per flaw",
+      "content": "5) For each problem in 4), state how you would fix or reduce it.\n6) The student used a pooled population.",
+      "done_when": "every problem in your list has a fix written beside it.",
+      "summary": "Question 5): for each problem you listed in 4), state how you would fix or reduce it. Question 6) then notes that the student used a pooled population.",
+      "word_count": 21,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 4.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Explain the faint pooled band",
+      "content": "(a) Explain why a pool can show a faint p53 band even when editing was efficient.",
+      "done_when": "you've written an explanation in your own words.",
+      "summary": "Explain why a pool can show a faint p53 band even when editing was efficient.",
+      "word_count": 16,
+      "source_sentences": [
+        21
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Describe isolating a clonal line",
+      "content": "(b) Describe how you would isolate and confirm a clonal knockout line, including the sequencing method.",
+      "done_when": "your description covers isolating, confirming and the sequencing method.",
+      "summary": "Describe how you would isolate and confirm a clonal knockout line, including the sequencing method.",
+      "word_count": 16,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Identify the doxorubicin handling risk",
+      "content": "7) Doxorubicin is cytotoxic and a suspected carcinogen; identify the main handling risk in this experiment and say how to reduce it.",
+      "done_when": "you've named the risk and written one way to reduce it.",
+      "summary": "Question 7): doxorubicin is cytotoxic and a suspected carcinogen. Identify the main handling risk in this experiment and say how to reduce it.",
+      "word_count": 22,
+      "source_sentences": [
+        23
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Check reporting: confirming the knockout",
+      "content": "Use the table to check the methods and results you write for question 8). Your version should match the strong column in every row.\nItem reported: Knockout confirmation\nStrong: Sanger sequencing of both alleles showing frameshift indels, plus western blot with a validated antibody\nWeak: \"The band looked fainter\"",
+      "done_when": "your writing matches the strong column for this item.",
+      "summary": "Use this row to check what you write for question 8); your version should match the strong column.\n\n- Strong: Sanger sequencing of both alleles showing frameshift indels, plus western blot with a validated antibody.\n- Weak: \"The band looked fainter\".",
+      "word_count": 49,
+      "source_sentences": [
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "Check reporting: loading control",
+      "content": "Use the table to check the methods and results you write for question 8).\nItem reported: Loading control\nStrong: GAPDH or beta-actin on the same membrane, with quantified ratios\nWeak: None shown",
+      "done_when": "your writing matches the strong column for this item.",
+      "summary": "Use this row to check what you write for question 8).\n\n- Strong: GAPDH or beta-actin on the same membrane, with quantified ratios.\n- Weak: none shown.",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Check reporting: qPCR normalisation",
+      "content": "Use the table to check the methods and results you write for question 8).\nItem reported: qPCR normalisation\nStrong: Delta-delta Ct against two reference genes, with primer efficiencies stated\nWeak: Raw Ct values compared directly",
+      "done_when": "your writing matches the strong column for this item.",
+      "summary": "Use this row to check what you write for question 8).\n\n- Strong: delta-delta Ct against two reference genes, with primer efficiencies stated.\n- Weak: raw Ct values compared directly.",
+      "word_count": 35,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Check reporting: replication",
+      "content": "Use the table to check the methods and results you write for question 8).\nItem reported: Replication\nStrong: Three independent biological replicates, each with technical triplicates\nWeak: One well",
+      "done_when": "your writing matches the strong column for this item.",
+      "summary": "Use this row to check what you write for question 8).\n\n- Strong: three independent biological replicates, each with technical triplicates.\n- Weak: one well.",
+      "word_count": 29,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Check reporting: controls",
+      "content": "Use the table to check the methods and results you write for question 8).\nItem reported: Controls\nStrong: Parental cells and a non-targeting guide control, each with and without doxorubicin\nWeak: Treated knockout cells only",
+      "done_when": "your writing matches the strong column for this item.",
+      "summary": "Use this row to check what you write for question 8).\n\n- Strong: parental cells and a non-targeting guide control, each with and without doxorubicin.\n- Weak: treated knockout cells only.",
+      "word_count": 35,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 23,
+      "type": "task",
+      "title": "Check reporting: statistics",
+      "content": "Use the table to check the methods and results you write for question 8).\nItem reported: Statistics\nStrong: Named test, exact p-values and n given in the figure legend\nWeak: \"Significant difference\"",
+      "done_when": "your writing matches the strong column for this item.",
+      "summary": "Use this row to check what you write for question 8).\n\n- Strong: named test, exact p-values and n given in the figure legend.\n- Weak: \"Significant difference\".",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 24,
+      "type": "task",
+      "title": "Draft the qPCR methods paragraph",
+      "content": "8) Write a methods paragraph of 120 to 160 words for the qPCR measurement of CDKN1A.",
+      "done_when": "you've written a methods paragraph of 120 to 160 words.",
+      "summary": "Question 8): write a methods paragraph of 120 to 160 words for the qPCR measurement of CDKN1A.",
+      "word_count": 16,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 6.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 25,
+      "type": "task",
+      "title": "Write the bar chart legend",
+      "content": "9) Write a figure legend for a bar chart of relative CDKN1A expression in the four conditions.",
+      "done_when": "you've written one complete legend for the chart.",
+      "summary": "Question 9): write a figure legend for a bar chart of relative CDKN1A expression in the four conditions.",
+      "word_count": 17,
+      "source_sentences": [
+        28
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 26,
+      "type": "concept",
+      "title": "Read the residual induction result",
+      "content": "10) Suppose CDKN1A is still induced 2-fold by doxorubicin in your confirmed knockout clone, compared with 12-fold in parental cells.",
+      "done_when": "you can explain the result in your own words.",
+      "summary": "Question 10): suppose CDKN1A is still induced 2-fold by doxorubicin in your confirmed knockout clone, compared with 12-fold in parental cells.",
+      "word_count": 20,
+      "source_sentences": [
+        30
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 27,
+      "type": "task",
+      "title": "Give two explanations for induction",
+      "content": "(a) Give two biological explanations for the residual induction.",
+      "done_when": "you've written two different biological explanations.",
+      "summary": "Give two biological explanations for the residual induction.",
+      "word_count": 9,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 28,
+      "type": "task",
+      "title": "Choose the follow-up experiment",
+      "content": "(b) Choose the one experiment you would do next from this list and justify it in one sentence: knock down TP73 by siRNA, repeat the western blot, or increase the doxorubicin dose.",
+      "done_when": "you've named one experiment and written one sentence of justification.",
+      "summary": "Choose the one experiment you would do next and justify it in one sentence. The options are: knock down TP73 by siRNA, repeat the western blot, or increase the doxorubicin dose.",
+      "word_count": 32,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 29,
+      "type": "task",
+      "title": "Evaluate the HCT116 cell line",
+      "content": "11) State one reason HCT116 is a suitable line for this experiment and one limitation of drawing general conclusions from it.",
+      "done_when": "you've written one reason and one limitation.",
+      "summary": "Question 11): state one reason HCT116 is a suitable line for this experiment and one limitation of drawing general conclusions from it.",
+      "word_count": 21,
+      "source_sentences": [
+        33
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 30,
+      "type": "concept",
+      "title": "Note what to bring Thursday",
+      "content": "Bring a completed copy to the Thursday problem class; questions 4), 8) and 10) will be discussed in groups.",
+      "done_when": "you can say what to bring and which questions are discussed.",
+      "summary": "Bring a completed copy to the Thursday problem class. Questions 4), 8) and 10) will be discussed in groups.",
+      "word_count": 19,
+      "source_sentences": [
+        34
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

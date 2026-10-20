@@ -1,0 +1,149 @@
+[
+ {
+  "title": "Read the worksheet notes",
+  "summary": "- This worksheet goes with the week 7 lectures on memory.\n- It is not graded, but tutors record whether you brought a completed copy.\n- Completed copies count towards the 5% tutorial preparation mark.\n- Your tutorial is in your usual room; the Friday 2 pm group moves to Room 3.14 this week only.",
+  "done_when": "you can say how the worksheet counts and where your tutorial is.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the Part D instructions",
+  "summary": "For the small table in Part D, tick one box in each row to show which store of the working memory model you think is mainly involved. Do this after you have finished Parts B and C, not before.",
+  "done_when": "you can say what to tick and when to do it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the first item's instruction",
+  "summary": "Item 1: read the summary below carefully. There is nothing to write for this item.",
+  "done_when": "you know that this item only needs reading.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the working memory summary",
+  "summary": "Working memory model (Baddeley and Hitch, 1974): several components, not a single store.\n\n- Phonological loop: speech-based information, about two seconds unless rehearsed.\n- Visuospatial sketchpad: visual and spatial information.\n- Central executive: directs attention, coordinates the others; very limited capacity.\n- Episodic buffer (added 2000): binds information from the others and long-term memory into one episode.\n- Evidence: dual-task studies; verbal plus visual tasks go far better than two verbal tasks.",
+  "done_when": "you can explain each component in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare the two memory models",
+  "summary": "Item 2: look again at Figure 7.4 in the textbook, the diagram of the multi-store model by Atkinson and Shiffrin (1968), and compare it in your head with the summary above.",
+  "done_when": "you can name one way the diagram differs from the summary.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain how the models differ",
+  "summary": "Nothing needs writing for the item before. For item 3, complete the sentence in your own words: the main difference between the multi-store model and the working memory model is...",
+  "done_when": "you've finished the sentence in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain Miller's number",
+  "summary": "Item 4: complete the sentence in your own words, saying what Miller's \"magical number seven, plus or minus two\" refers to.",
+  "done_when": "you've finished the sentence in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the word-length effect",
+  "summary": "Item 5: complete the sentence in your own words, saying why the word-length effect supports the idea of a phonological loop.",
+  "done_when": "you've finished the sentence with a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain dual-task separation",
+  "summary": "Item 6: complete the sentence in your own words, saying when a dual-task experiment shows that two components are separate.",
+  "done_when": "you've finished the sentence in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the K.F. problem",
+  "summary": "Item 7: complete the sentence in your own words, saying why Patient K.F., who had poor verbal short-term memory but could still form long-term memories, is a problem for the multi-store model.",
+  "done_when": "you've finished the sentence with a reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare the rehearsal types",
+  "summary": "Item 8: complete the sentence in your own words, saying how maintenance rehearsal differs from elaborative rehearsal.",
+  "done_when": "you've finished the sentence in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State a central executive criticism",
+  "summary": "Item 9: complete the sentence in your own words, giving one criticism of the central executive as a concept.",
+  "done_when": "you've finished the sentence with one criticism.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the podcast revision problem",
+  "summary": "Item 10: a student revises by reading her notes aloud while a podcast plays in the background, and remembers very little. In four or five sentences, use the working memory model to explain why.",
+  "done_when": "you've written four or five sentences of explanation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the best evidence",
+  "summary": "Item 11: decide which is the best single piece of evidence for separate verbal and visual stores, and justify your choice in one sentence. The options are (i) the serial position curve, (ii) dual-task interference studies, (iii) the capacity limit of about seven items.",
+  "done_when": "you've picked one option and written one sentence of justification.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Interpret the trigram study",
+  "summary": "Item 12: Peterson and Peterson (1959) found that recall of consonant trigrams fell to about 10% after 18 seconds when rehearsal was prevented by counting backwards in threes.\n\n- Write a short paragraph saying what this tells us about the duration of short-term memory.\n- Suggest one reason other than decay for the forgetting.",
+  "done_when": "you've written a short paragraph that includes one other reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Describe an episodic buffer example",
+  "summary": "Item 13: describe one everyday situation in which the episodic buffer would be needed and explain what it would be combining.",
+  "done_when": "you've described one situation and what is combined.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in the store table",
+  "summary": "The table lists everyday tasks against the phonological loop, visuospatial sketchpad and central executive. The tasks are:\n\n- Repeating a phone number to yourself.\n- Picturing the route to the library.\n- Switching between writing notes and listening.\n- Mentally rotating a shape.",
+  "done_when": "every task row has a box ticked.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write a question for your tutor",
+  "summary": "Item 14: complete the sentence saying what you would like your tutor to explain before next week.",
+  "done_when": "you've finished the sentence with one thing to be explained.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Finish reflection and note reading",
+  "summary": "- Item 15: complete the sentence about the idea from this week that you found least convincing.\n- Next week's topic is forgetting and eyewitness testimony; read Chapter 8, pages 231 to 249, before the lecture.",
+  "done_when": "you've finished the sentence and can name the reading.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Name the least convincing idea",
+    "summary": "Item 15: complete the sentence about the idea from this week that you found least convincing.",
+    "done_when": "you've finished the sentence in your own words."
+   },
+   {
+    "title": "Note the Chapter 8 reading",
+    "summary": "Next week's topic is forgetting and eyewitness testimony. Read Chapter 8, pages 231 to 249, before the lecture.",
+    "done_when": "you can name the chapter and its page range."
+   }
+  ]
+ }
+]

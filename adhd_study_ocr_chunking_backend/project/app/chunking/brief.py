@@ -1,28 +1,4 @@
-"""
-Assignment briefs: deliverables for a multi-day project, not questions to
-answer. They are chunked differently from worksheets, by rules alone:
-
-  1. one overview chunk first: the deadline on one line, then the rest of
-     the metadata and every background section ("why this exists", "how
-     this connects"), since none of it has an action;
-  2. one chunk per deliverable: each line under a numbered component that
-     names something to hand in is its own chunk, with the lines that
-     qualify it ("The question must ...") kept alongside;
-  3. working order: when the brief or its addendum spells out a numbered
-     process ("1. Draft ... 2. Recruit ... 5. Revise ... 6. Write a note"),
-     the deliverables it covers follow that order, and the steps no
-     deliverable covers become chunks of their own;
-  4. reference material is attached, never a chunk of its own: a strong /
-     weak table becomes one-line "Check:" items on the chunk each row
-     describes, a "... includes:" list joins the chunk it describes, and
-     worked examples, samples, templates and explanations go into that
-     chunk's optional example text;
-  5. the submission checklist (and any self-check) is the last chunk.
-
-Titles and "Done when" lines for the deliverable chunks are left to the
-refinement model, as for worksheets; the overview and the final check get
-fixed ones here.
-"""
+# Assignment briefs: overview first, one chunk per deliverable in working order, reference attached as checks/examples, checklist last
 
 from __future__ import annotations
 
@@ -63,7 +39,7 @@ _NUMBERED = re.compile(r"^\(?\d{1,2}[.)]\s+")
 _BULLET = re.compile(r"^[-•▪◦*–]\s+")
 _CONDITIONAL = re.compile(r"^if\b", re.I)
 
-# Where the object of an instruction ends: "Draft [your protocol] using ...".
+# Where the object of an instruction ends
 _OBJECT_END = re.compile(
     r"\s(?:using|to|for|with|on|in|from|based|describing|that|which|as|by|about|after|before)\s"
     r"|[—–(:,;]"
@@ -94,12 +70,8 @@ ATTACHMENT_HEADING, BACKGROUND_HEADING = _ATTACHMENT_HEADING, _BACKGROUND_HEADIN
 EXAMPLE_HEADING, RUBRIC_COLUMN = _EXAMPLE_HEADING, _RUBRIC_COLUMN
 
 
+# True when the text looks like an assignment brief (metadata block or deliverables heading)
 def is_brief(text: str) -> bool:
-    """
-    A brief announces itself with a metadata block (Due, Weight, Format ...)
-    or, with at least one such line, a "Required Components" / "Deliverables"
-    heading. Anything else is chunked as a worksheet.
-    """
     lines = [line.strip() for line in text.split("\n")]
     metadata = sum(1 for line in lines if is_metadata_line(line))
     has_deliverables = any(is_probable_heading(line) and _DELIVERABLES_HEADING.search(line) for line in lines)
@@ -108,6 +80,7 @@ def is_brief(text: str) -> bool:
 
 # --- Reading the document -------------------------------------------------------------
 
+# One section of a document: heading, lines, parent heading and role
 @dataclass
 class Section:
     heading: str
@@ -117,26 +90,10 @@ class Section:
     role: str = ""  # what the section is for, set by app/chunking/roles.py
 
 
+# Cut a document into front matter and sections, by structure only
 def sections(cleaned_text: str) -> tuple[List[str], List[Section]]:
-    """
-    Cut a document into its front matter and its sections, by structure
-    alone (what each section is for is decided in app/chunking/roles.py).
-
-      - Front matter: the title lines and the metadata block that opens the
-        document (a block starting within its first few lines), plus anything
-        before the first heading.
-      - A heading with nothing under it, followed by another heading, is a
-        container (a title, a part heading, "Required Components"): the
-        sections after it sit under it. Containers that open the document
-        are its title lines and join the front matter.
-      - In an attached document (an addendum) that numbers its sections,
-        unnumbered headings are sub-headings inside them. In one that does
-        not, every heading is a section.
-      - A document with no headings at all is cut at its blank lines.
-    """
     lines = [line.strip() for line in cleaned_text.split("\n")]
-    # Only a metadata block near the top counts. A "Format: PDF" or "Word
-    # limit: 1500" line in a submission section near the end is content.
+    # Only a metadata block near the top counts as front matter
     seen, first = 0, None
     for n, line in enumerate(lines):
         if not line:
@@ -155,6 +112,7 @@ def sections(cleaned_text: str) -> tuple[List[str], List[Section]]:
     front = [line for line in lines[: end + 1] if line]
     body = lines[end + 1:]
 
+    # True when line n is a heading
     def is_heading(n: int) -> bool:
         line = body[n]
         if not line or is_metadata_line(line) or CELL_SEP in line:
@@ -200,10 +158,7 @@ def sections(cleaned_text: str) -> tuple[List[str], List[Section]]:
         else:
             out.append(Section(heading=line))
 
-    # A heading with nothing under it, straight before another heading,
-    # frames what follows: a title, a part heading, "Required Components".
-    # It is a container, not a section to label. A heading that is itself
-    # an instruction ("Task 3: Write the conclusion") is kept: it is work.
+    # An empty heading right before another heading only groups what follows
     parent, children_numbered = "", False
     for n, section in enumerate(out):
         numbered = bool(_NUMBERED.match(section.heading))
@@ -227,9 +182,9 @@ def sections(cleaned_text: str) -> tuple[List[str], List[Section]]:
 
 # --- Building the chunks --------------------------------------------------------------
 
+# One action: a deliverable, or process steps no deliverable covers
 @dataclass
 class Item:
-    """One action: a deliverable, or a run of process steps no deliverable covers."""
 
     lines: List[str]
     steps: List[str] = field(default_factory=list)
@@ -239,11 +194,13 @@ class Item:
     order: Optional[int] = None  # position in the process, when it has one
     is_process: bool = False
 
+    # Item text: its lines joined
     @property
     def text(self) -> str:
         return "\n".join(self.lines + self.steps + self.includes)
 
 
+# Crude word stem for matching ("notes" -> "note")
 def _stem(word: str) -> str:
     for suffix in ("ing", "ed", "es", "s"):
         if word.endswith(suffix) and len(word) - len(suffix) >= 4:
@@ -251,6 +208,7 @@ def _stem(word: str) -> str:
     return word
 
 
+# Stemmed meaningful words of text
 def _words(text: str) -> set:
     return {_stem(w) for w in content_words(text)}
 
@@ -258,15 +216,13 @@ def _words(text: str) -> set:
 _DETERMINERS = {"a", "an", "the", "your", "our", "their", "this", "that", "these", "one"}
 
 
+# Line without its list marker
 def _strip_marker(text: str) -> str:
     return _NUMBERED.sub("", _BULLET.sub("", text.strip()))
 
 
+# Words naming what a line is about ("Draft your protocol" -> protocol)
 def _object(text: str, skip_verb: bool) -> List[str]:
-    """
-    The words naming what a line is about, in order: "Draft [your protocol]
-    using ..." -> ["protocol"]; "A brief note on what ..." -> ["brief", "note"].
-    """
     text = _strip_marker(text)
     if skip_verb:
         text = text.split(" ", 1)[1] if " " in text else ""
@@ -274,22 +230,22 @@ def _object(text: str, skip_verb: bool) -> List[str]:
     return [_stem(w.lower()) for w in re.findall(r"[A-Za-z][A-Za-z'-]*", phrase) if w.lower() not in _DETERMINERS]
 
 
+# The main noun a line is about
 def _head(text: str, skip_verb: bool) -> Optional[str]:
-    """The last word of the object: the thing itself ("note", "protocol")."""
     words = _object(text, skip_verb)
     return words[-1] if words else None
 
 
+# First deliverable whose name contains the given word
 def _owner(items: List[Item], head: Optional[str], taken: set = frozenset()) -> Optional[Item]:
-    """The first deliverable whose own name contains `head`."""
     return next(
         (i for i in items if i.lines and id(i) not in taken and head and head in _object(i.lines[0], False)),
         None,
     )
 
 
+# What an item produces
 def _item_head(item: Item) -> Optional[str]:
-    """What an item makes ("protocol"), or for a run of process steps, what they are about."""
     if item.lines:
         return _head(item.lines[0], skip_verb=False)
     stems = [_stem(w) for step in item.steps for w in re.findall(r"[a-z][a-z'-]+", step.lower())
@@ -297,13 +253,8 @@ def _item_head(item: Item) -> Optional[str]:
     return max(set(stems), key=stems.count) if stems else None
 
 
+# The item a block of reference material belongs to
 def _best_item(items: List[Item], heading: str, body: str) -> Optional[Item]:
-    """
-    The item a block of reference material is about. Its heading decides
-    when it names what an item makes ("Sample Pilot Note" -> the note), the
-    last such word winning; failing that, the item sharing the largest share
-    of its words with the block.
-    """
     words = [_stem(w.lower()) for w in re.findall(r"[A-Za-z][A-Za-z'-]*", re.sub(r"\(.*?\)", " ", heading))]
     heads = {_item_head(i): i for i in items}
     for word in reversed(words):
@@ -315,13 +266,8 @@ def _best_item(items: List[Item], heading: str, body: str) -> Optional[Item]:
     return items[n] if score > 0 else None
 
 
+# One item per line that names something to hand in
 def _deliverables(component: Section, constraints: List[str]) -> List[Item]:
-    """
-    Each line naming something to hand in is one item; qualifiers stay with
-    it. When the section is itself a list (its first line is a bullet or a
-    number), each list entry is an item; when it opens with a sentence,
-    bullets under a line are that line's sub-points.
-    """
     is_list = bool(component.lines) and bool(_BULLET.match(component.lines[0]) or _NUMBERED.match(component.lines[0]))
     items: List[Item] = []
     for line in component.lines:
@@ -335,14 +281,8 @@ def _deliverables(component: Section, constraints: List[str]) -> List[Item]:
     return items or [Item(lines=[_NUMBERED.sub("", component.heading)])] if component.heading else items
 
 
+# Merge numbered process steps into the deliverables they produce
 def _apply_process(items: List[Item], steps: List[str]) -> List[Item]:
-    """
-    Fold a numbered process into the items. A step whose object is what a
-    deliverable names ("Draft your protocol" -> the protocol) joins it and
-    fixes its place in the order; steps between those join into one item of
-    their own ("Recruit ... Run ... Revise ..."); a step that starts with
-    "If" belongs to the item before it.
-    """
     claimed = set()
     groups: List[Item] = []
     current: Optional[Item] = None
@@ -370,20 +310,21 @@ def _apply_process(items: List[Item], steps: List[str]) -> List[Item]:
     return rest[:first] + in_process + rest[first:]
 
 
+# Table rows of a section
 def _table_rows(lines: Sequence[str]) -> List[List[str]]:
     return [line.split(CELL_SEP) for line in lines if CELL_SEP in line]
 
 
+# Section as readable text, one table row per line
 def _render(section: Section) -> str:
-    """A section as readable reference text, one table row per line."""
     out = [section.heading]
     for line in section.lines:
         out.append(" — ".join(cell.strip() for cell in line.split(CELL_SEP)) if CELL_SEP in line else line)
     return "\n".join(out)
 
 
+# Minutes for an item, from what it produces
 def _minutes(item: Item) -> float:
-    """Minutes for the thing the item makes ("a sampling strategy"), else for its wording."""
     first = item.lines[0] if item.lines else item.text
     for text in (" ".join(_object(first, skip_verb=False)), first):
         for pattern, minutes in _EFFORT:
@@ -392,13 +333,8 @@ def _minutes(item: Item) -> float:
     return float(_DEFAULT_MINUTES)
 
 
+# Pull process steps and "includes:" lists out of a section
 def _split_out(section: Section, steps: List[str], reference: List[Section], all_numbered: bool) -> None:
-    """
-    Pull process steps and "... includes:" lists out of a section; what is
-    left is reference material. In a process section every numbered line is
-    a step (every bullet, if nothing is numbered); elsewhere only a numbered
-    list after a "Step-by-step process:" style line is.
-    """
     kept: List[str] = []
     has_numbers = any(_NUMBERED.match(line) for line in section.lines)
     n = 0
@@ -423,13 +359,8 @@ def _split_out(section: Section, steps: List[str], reference: List[Section], all
         reference.append(Section(heading=section.heading, lines=kept))
 
 
+# Turn marking criteria into "Check:" lines on the items they describe
 def _criteria(section: Section, items: List["Item"], checklist: List[str]) -> None:
-    """
-    Turn how-it-is-judged material into one-line checks on the items they
-    describe. In a table, the "strong" column is used when there is one,
-    otherwise the column with the most to say; rows and lines naming no item
-    go to the final check.
-    """
     rows = _table_rows(section.lines)
     if len(rows) >= 2 and len(rows[0]) >= 2:
         header, body = rows[0], rows[1:]
@@ -452,11 +383,8 @@ def _criteria(section: Section, items: List["Item"], checklist: List[str]) -> No
         (owner.checks if owner else checklist).append(f"Check: {text}" if owner else text)
 
 
+# Build a brief's chunks from its labelled sections
 def brief_chunks(front: Sequence[str], all_sections: Sequence[Section]) -> List[Chunk]:
-    """
-    Assemble a brief's chunks from its labelled sections (see the module
-    docstring for the order and what is attached where).
-    """
     overview: List[str] = []
     due = [line for line in front if is_metadata_line(line) and line.lower().startswith(_DUE_KEYS)]
     overview += due + [line for line in front if line not in due]
@@ -516,6 +444,7 @@ def brief_chunks(front: Sequence[str], all_sections: Sequence[Section]) -> List[
 
     chunks: List[Chunk] = []
 
+    # Append one finished chunk
     def add(title: str, content: str, done_when: str = "", minutes: float = 0.0,
             type_: str = "task", external: bool = False, example: str = "") -> None:
         chunks.append(Chunk(
@@ -542,6 +471,7 @@ def brief_chunks(front: Sequence[str], all_sections: Sequence[Section]) -> List[
     return chunks
 
 
+# Leading lines of a list that pass the test
 def _takewhile(lines: Sequence[str], keep) -> List[str]:
     taken: List[str] = []
     for line in lines:

@@ -1,0 +1,331 @@
+{
+  "worksheet": "w0099",
+  "subject": "calculus",
+  "template": "q_style",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Note the working requirement",
+      "content": "Show every step.",
+      "done_when": "you know that every step must be shown.",
+      "summary": "Show every step of your working.",
+      "word_count": 3,
+      "source_sentences": [
+        3
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note the no-working penalty",
+      "content": "An answer with no working earns no credit, even if it is correct.",
+      "done_when": "you can say what happens to an answer without working.",
+      "summary": "An answer with no working earns no credit, even if it is correct.",
+      "word_count": 13,
+      "source_sentences": [
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Find derivative: chain rule power",
+      "content": "Q1 Differentiate f(x) = (3x^2 + 1)^4, showing where the chain rule is used.",
+      "done_when": "you've written the derivative and marked where the chain rule was used.",
+      "summary": "Q1: Differentiate f(x) = (3x^2 + 1)^4, showing where the chain rule is used.",
+      "word_count": 14,
+      "source_sentences": [
+        5
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Find and evaluate product derivative",
+      "content": "Working:\nQ2: Find dy/dx for y = x^2 sin(x), then evaluate it at x = pi.\nWorking:",
+      "done_when": "you've written the derivative and its value at the given point, with working.",
+      "summary": "Write your working in the space. Q2: Find dy/dx for y = x^2 sin(x), then evaluate it at x = pi, with working.",
+      "word_count": 17,
+      "source_sentences": [
+        6,
+        7,
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Evaluate the cosine limit",
+      "content": "Question 3 Evaluate the limit of (1 - cos x) / x^2 as x tends to 0, stating the rule or standard limit you use at each step.",
+      "done_when": "you've written the limit with a rule named at each step.",
+      "summary": "Question 3: Evaluate the limit of (1 - cos x) / x^2 as x tends to 0, stating the rule or standard limit you use at each step.",
+      "word_count": 28,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Find the logarithm tangent line",
+      "content": "Working:\nQ4 Find the equation of the tangent line to y = ln(x) at the point where x = e.\nWorking:",
+      "done_when": "you've written the equation of a line with your working shown.",
+      "summary": "Write your working in the space. Q4: Find the equation of the tangent line to y = ln(x) at the point where x = e, with working.",
+      "word_count": 21,
+      "source_sentences": [
+        10,
+        11,
+        12
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Classify the cubic's stationary points",
+      "content": "Q5: Find the stationary points of g(x) = x^3 - 6x^2 + 9x + 2 and use the second derivative to classify each one.",
+      "done_when": "each stationary point is found and classified with the second derivative.",
+      "summary": "Q5: Find the stationary points of g(x) = x^3 - 6x^2 + 9x + 2 and use the second derivative to classify each one.",
+      "word_count": 24,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Solve the balloon rate problem",
+      "content": "Working:\nQuestion 6 A spherical balloon is inflated so that its volume increases at 30 cm^3 per second. Find the rate at which the radius is increasing when the radius is 5 cm, leaving pi in your answer.\nWorking:",
+      "done_when": "you've written a rate in terms of pi with your working shown.",
+      "summary": "Write your working in the space. Question 6: A spherical balloon is inflated so that its volume increases at 30 cm^3 per second. Find the rate at which the radius is increasing when the radius is 5 cm, leaving pi in your answer.",
+      "word_count": 39,
+      "source_sentences": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Read the error-spotting instructions",
+      "content": "Each line of working below was taken from a past script and contains a mistake. Say what is wrong and write the correct result.",
+      "done_when": "you can say the two things to write for each line.",
+      "summary": "Each line of working that follows was taken from a past script and contains a mistake. Say what is wrong and write the correct result.",
+      "word_count": 24,
+      "source_sentences": [
+        19,
+        20
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Correct the sine derivative",
+      "content": "Q7 d/dx [sin(x^2)] = cos(x^2)\nWhat is wrong:\nCorrect result:",
+      "done_when": "you've named the mistake and written a corrected derivative.",
+      "summary": "Q7: The working says d/dx [sin(x^2)] = cos(x^2). Say what is wrong and write the correct result.",
+      "word_count": 10,
+      "source_sentences": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Correct the quotient derivative",
+      "content": "Q8: d/dx [x / (x + 1)] = ((1)(x + 1) + (x)(1)) / (x + 1)^2 = (2x + 1) / (x + 1)^2 What is wrong:\nCorrect result:",
+      "done_when": "you've named the mistake and written a corrected derivative.",
+      "summary": "Q8: The working says d/dx [x / (x + 1)] = ((1)(x + 1) + (x)(1)) / (x + 1)^2 = (2x + 1) / (x + 1)^2. Say what is wrong and write the correct result.",
+      "word_count": 30,
+      "source_sentences": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "title": "Spot the flaw: infinity limit",
+      "content": "Question 9 The limit of (2x + 1) / (x - 3) as x tends to infinity equals infinity / infinity, which is 1.",
+      "done_when": "you can point to the faulty move in the line.",
+      "summary": "Question 9: The working says the limit of (2x + 1) / (x - 3) as x tends to infinity equals infinity / infinity, which is 1. Find the mistake in it.",
+      "word_count": 24,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Correct the L'Hopital misuse",
+      "content": "What is wrong:\nCorrect result:\nQ10 To find the limit of (x + 1) / x as x tends to 0 from the right, a student applies L'Hopital's rule and obtains 1 / 1 = 1.\nWhat is wrong:\nCorrect result:",
+      "done_when": "both lines have the mistake named and a correct result written.",
+      "summary": "Write what is wrong and the correct result for the previous line.\n\nQ10: To find the limit of (x + 1) / x as x tends to 0 from the right, a student applies L'Hopital's rule and obtains 1 / 1 = 1. Say what is wrong and write the correct result.",
+      "word_count": 41,
+      "source_sentences": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Spot the flaw: reciprocal integral",
+      "content": "Q11: The integral of 1/x from x = -1 to x = 1 is ln1 - ln-1 = 0.",
+      "done_when": "you can point to the faulty move in the line.",
+      "summary": "Q11: The working says the integral of 1/x from x = -1 to x = 1 is ln1 - ln-1 = 0. Find the mistake in it.",
+      "word_count": 19,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Explain the stationary point risk",
+      "content": "What is wrong:\nCorrect result:\nQuestion 12 A student claims that because f'(0) = 0 for f(x) = x^3, the function has a local minimum or maximum at x = 0. Explain the risk in this reasoning and state a test that avoids it.\nWhat is wrong:\nA safer test:",
+      "done_when": "you've filled in what is wrong and named a safer test.",
+      "summary": "Write what is wrong and the correct result for the previous line.\n\nQuestion 12: A student claims that because f'(0) = 0 for f(x) = x^3, the function has a local minimum or maximum at x = 0. Explain the risk in this reasoning and state a test that avoids it.",
+      "word_count": 50,
+      "source_sentences": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "List what to hand in",
+      "content": "Bring the following to the Week 8 tutorial on Tuesday 3 November and give them to your tutor at the start of the hour.\n- Full written working for Q2, Q5 and Q6, on paper, with your name and tutorial group at the top of each page\n- Your answers to all of Part B, written on this sheet\n- One question of your own about anything in Chapter 4 that you could not follow, written on the back Work handed in after the first ten minutes of the tutorial is not recorded.",
+      "done_when": "you can name the date and the three things to hand in.",
+      "summary": "Hand to your tutor at the start of the Week 8 tutorial, Tuesday 3 November; nothing is recorded after the first ten minutes.\n\n- Full working for Q2, Q5 and Q6, on paper, name and tutorial group on every page.\n- All Part B answers, on this sheet.\n- One question of your own on Chapter 4, on the back.",
+      "word_count": 93,
+      "source_sentences": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Note the worksheet's credit and coverage",
+      "content": "Tutorial worksheets together make up 5% of the MATH1011 mark, and the credit is for a genuine attempt, not for correct answers. Worksheet 6 covers Sections 4.1 to 4.5 of the course notes: the product, quotient and chain rules, related rates, stationary points and L'Hopital's rule.",
+      "done_when": "you can say how credit is earned and which topics are covered.",
+      "summary": "- Tutorial worksheets together make up 5% of the MATH1011 mark.\n- The credit is for a genuine attempt, not for correct answers.\n- Worksheet 6 covers Sections 4.1 to 4.5 of the course notes: the product, quotient and chain rules, related rates, stationary points and L'Hopital's rule.",
+      "word_count": 46,
+      "source_sentences": [
+        45,
+        46
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Note solutions and help times",
+      "content": "The mistakes in Part B are the ones that cost the most marks in last year's mid-semester test, which is why they are here. Solutions will be posted on the course page on Friday 6 November. The Maths Help Room (Library, level 2) is staffed on weekdays from 12:00 to 14:00 if you want to check your method before the tutorial.",
+      "done_when": "you can say when solutions appear and when the help room is open.",
+      "summary": "- Part B has the mistakes that cost most marks in last year's test.\n- Solutions posted on the course page Friday 6 November.\n- Maths Help Room (Library, level 2) is staffed weekdays 12:00 to 14:00 to check your method.",
+      "word_count": 61,
+      "source_sentences": [
+        47,
+        48,
+        49
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

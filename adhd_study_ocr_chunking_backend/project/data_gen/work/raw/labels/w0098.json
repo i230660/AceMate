@@ -1,0 +1,156 @@
+[
+ {
+  "title": "Note how to answer",
+  "summary": "Read the passage, then answer the questions that follow. Write your answers in the spaces provided.",
+  "done_when": "you know to read first and where your answers go.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the round-robin passage",
+  "summary": "- Round robin keeps ready processes in a first-in, first-out queue.\n- The head of the queue gets the CPU for a fixed time quantum, typically 10 to 100 milliseconds.\n- A process that finishes or blocks for input early releases the CPU at once.\n- If still running when the quantum expires, it is pre-empted by a timer interrupt and goes to the back of the queue.\n- A context switch is not free: the operating system saves the outgoing process's registers and program counter in its process control block and loads the incoming one's.",
+  "done_when": "you can explain the quantum and a context switch in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the quantum size trade-off",
+  "summary": "A very small quantum gives good response time but wastes CPU time on switching; a very large quantum makes round-robin behave like first-come, first-served.",
+  "done_when": "you can explain the trade-off in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Answer two recall questions",
+  "summary": "Answer two questions from the passage: what happens when a quantum expires, and what is saved in a context switch.",
+  "done_when": "you've written an answer to both questions.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "State the expired-quantum outcome",
+    "summary": "In one sentence, state what happens to a process that is still running when its quantum expires.",
+    "done_when": "you've written one sentence in the answer space."
+   },
+   {
+    "title": "Name two saved items",
+    "summary": "Name two items that the operating system saves during a context switch.",
+    "done_when": "you've written two items in the answer space."
+   }
+  ]
+ },
+ {
+  "title": "Draw chart and find waiting time",
+  "summary": "Draw the Gantt chart for the three processes, then work out their average waiting time.",
+  "done_when": "you've drawn the chart and written the average with working.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Draw the round-robin Gantt chart",
+    "summary": "P1, P2, P3 arrive at time 0 in that order; CPU bursts 10 ms, 4 ms, 7 ms. Draw the whole-run Gantt chart for round-robin, quantum 4 ms. Assume:\n\n- Processes finishing early release the CPU immediately.\n- Pre-empted processes rejoin the back of the ready queue.\n- No further arrivals; context switches take no time.",
+    "done_when": "your chart shows every slice of the run with its start and end time."
+   },
+   {
+    "title": "Calculate the average waiting time",
+    "summary": "Work out the average waiting time for the three processes, showing each step of your working. Fill in the working and the answer spaces.",
+    "done_when": "you've written the average with every step of working shown."
+   }
+  ]
+ },
+ {
+  "title": "Calculate switching loss: short quantum",
+  "summary": "Suppose every context switch costs 1 ms. With a quantum of 4 ms, calculate the percentage of CPU time lost to switching when every process uses its full quantum. Show your steps.",
+  "done_when": "you've written the percentage with your steps shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fill in working and answer",
+  "summary": "Write your working and your answer in the spaces.",
+  "done_when": "both the working space and the answer space are filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate switching loss: longer quantum",
+  "summary": "Repeat the previous calculation for a quantum of 20 ms and state how the percentage has changed.",
+  "done_when": "you've written the new percentage and one statement of how it changed.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record the repeat calculation",
+  "summary": "Write your working and your answer in the spaces.",
+  "done_when": "both the working space and the answer space are filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose settings for two systems",
+  "summary": "Make and justify a choice for an interactive system and for a batch system.",
+  "done_when": "you've made and justified a choice for both systems.",
+  "needs_split": true,
+  "split_points": [
+   5
+  ],
+  "parts": [
+   {
+    "title": "Choose the interactive system quantum",
+    "summary": "An interactive system has 20 users each running one process. Choose a quantum of either 5 ms or 200 ms for it and justify your choice in one sentence.",
+    "done_when": "you've named one quantum and written one sentence justifying it."
+   },
+   {
+    "title": "Choose the batch scheduling method",
+    "summary": "A batch system runs long numerical jobs overnight with nobody waiting at a screen. Choose either round-robin or first-come, first-served for it and justify your choice in one sentence.",
+    "done_when": "you've named one method and written one sentence justifying it."
+   }
+  ]
+ },
+ {
+  "title": "Explain, then prepare the table",
+  "summary": "Explain the large-quantum behaviour, then read how to complete the table.",
+  "done_when": "you've written the explanation and know how to fill in the table.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Explain the large-quantum behaviour",
+    "summary": "Explain why round-robin with a very large quantum behaves like first-come, first-served.",
+    "done_when": "you've written an explanation in the answer space."
+   },
+   {
+    "title": "Note the waiting time rule",
+    "summary": "Complete the table for the three processes in the Gantt chart question. Waiting time is completion time minus burst time, because all three arrive at time 0.",
+    "done_when": "you can state how waiting time is worked out for the table."
+   }
+  ]
+ },
+ {
+  "title": "Calculate times: process P1",
+  "summary": "Fill in the completion time (ms) and waiting time (ms) for process P1, which has a burst time of 10 ms.",
+  "done_when": "both cells in this row are filled in, with units.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate times: process P2",
+  "summary": "Fill in the completion time (ms) and waiting time (ms) for process P2, which has a burst time of 4 ms.",
+  "done_when": "both cells in this row are filled in, with units.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate times: process P3",
+  "summary": "Fill in the completion time (ms) and waiting time (ms) for process P3, which has a burst time of 7 ms.",
+  "done_when": "both cells in this row are filled in, with units.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

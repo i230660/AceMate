@@ -1,23 +1,4 @@
-"""
-Inspect the chunking pipeline stage by stage on any study text.
-
-Prints, in order:
-    1. the raw input text
-    2. the detected sentences (heading / task / paragraph flags)
-    3. the detected task-question boundaries
-    4. the final chunks
-    5. the type assigned to each chunk
-
-Usage
------
-    python scripts/inspect_chunking.py                       # water-cycle sample
-    python scripts/inspect_chunking.py path/to/worksheet.txt
-    type worksheet.txt | python scripts/inspect_chunking.py -
-
-This is a development tool, not part of the API surface: it exists so the
-chunker's decisions can be checked on any worksheet, not just the bundled
-sample.
-"""
+# Debug tool: print each stage of the chunking pipeline for a text file
 
 from __future__ import annotations
 
@@ -33,6 +14,7 @@ from app.preprocessing.text_cleaner import clean_text  # noqa: E402
 _DEFAULT_SAMPLE = Path(__file__).resolve().parent.parent / "sample_texts" / "water_cycle.txt"
 
 
+# Print a section divider
 def _rule(title: str) -> None:
     print()
     print("=" * 78)
@@ -40,6 +22,7 @@ def _rule(title: str) -> None:
     print("=" * 78)
 
 
+# Read text from a file argument or stdin
 def _read_input(argv: list[str]) -> str:
     if len(argv) > 1 and argv[1] == "-":
         return sys.stdin.read()
@@ -47,6 +30,7 @@ def _read_input(argv: list[str]) -> str:
     return path.read_text(encoding="utf-8")
 
 
+# Run every stage and print what it produced
 def main(argv: list[str]) -> int:
     raw_text = _read_input(argv)
 

@@ -1,0 +1,99 @@
+{
+  "worksheet": "w0010",
+  "subject": "statistics",
+  "template": "brief_essay_rubric",
+  "split": "val",
+  "hard_cases": [
+    "stated_times",
+    "tempting_non_split"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read essay question and requirements",
+      "content": "STAT 4800: Applied Inference\nEssay Assignment: Significance and Meaning\nEssay Question\n“A p-value below 0.05 tells us that a result is important.” Critically evaluate this claim with reference to effect sizes, sample size and replication.\nRequirements (5 min to read)\nWord count: 1,800 to 2,000 words. Number of sources: at least eight, including two from the last five years. Citation style: APA 7th edition.\nGrading Rubric (10 min to read)",
+      "done_when": "you can state the essay question, the word count and the source rules.",
+      "summary": "Essay: critically evaluate the claim “A p-value below 0.05 tells us that a result is important”, with reference to effect sizes, sample size and replication.\n\n- 1,800 to 2,000 words.\n- At least eight sources, including two from the last five years.\n- APA 7th edition citations.",
+      "word_count": 70,
+      "source_sentences": [],
+      "estimated_minutes": 2,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Check for a thesis statement",
+      "content": "Check that your essay states a thesis in the introduction.",
+      "done_when": "you have found the thesis in your introduction.",
+      "summary": "Check that your essay states a thesis in the introduction.",
+      "word_count": 10,
+      "source_sentences": [],
+      "estimated_minutes": 25.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Choose your significance wording",
+      "content": "Choose whether to describe a result as “significant” or “statistically significant” and justify the choice in one sentence.",
+      "done_when": "you've picked one wording and written one sentence justifying it.",
+      "summary": "Choose whether to describe a result as “significant” or “statistically significant” and justify the choice in one sentence.",
+      "word_count": 18,
+      "source_sentences": [],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Identify your weakest argument point",
+      "content": "Identify one place where your argument is weakest and say how you reduced the weakness in a single sentence.",
+      "done_when": "you've named the weak point and written one sentence on how you reduced it.",
+      "summary": "Identify one place where your argument is weakest and say, in a single sentence, how you reduced the weakness.",
+      "word_count": 19,
+      "source_sentences": [],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Check sources against reference list",
+      "content": "Check that every source appears in the reference list.",
+      "done_when": "every source you cite is in the reference list.",
+      "summary": "Check that every source appears in the reference list.",
+      "word_count": 9,
+      "source_sentences": [],
+      "estimated_minutes": 10.0,
+      "depends_on": [],
+      "external": false,
+      "example": "Example Thesis Statements\nRead these for reference only; no response is needed.\nStrong: “Because p-values depend on sample size, statistical significance can arise from trivially small effects, so researchers should report confidence intervals alongside p-values.” Weak: “P-values are good and bad in many ways.”"
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Review the essay rubric levels",
+      "content": "Argument Takes and defends a clear position Position present but uneven No clear position Use of evidence Combines effect sizes and replication data Uses one type of evidence Cites results without interpretation Technical accuracy No errors about p-values or power Minor slips Confuses p-value with probability the hypothesis is true",
+      "done_when": "you can describe what the best level needs for each criterion.",
+      "summary": "Rubric levels for each criterion:\n\n- Argument: takes and defends a clear position; position present but uneven; no clear position.\n- Use of evidence: combines effect sizes and replication data; uses one type of evidence; cites results without interpretation.\n- Technical accuracy: no errors about p-values or power; minor slips; confuses p-value with probability the hypothesis is true.",
+      "word_count": 50,
+      "source_sentences": [],
+      "estimated_minutes": 5,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "title": "Read the lab aims and equipment",
+  "summary": "Aims:\n- Find the particle-size distribution of two sediment samples (river-bank, beach).\n- Classify them using the Wentworth scale.\n- Interpret what they suggest about the energy of the depositional environment.\n\nEquipment:\n- Sieves: 4 mm, 2 mm, 1 mm, 500, 250, 125 and 63 micrometres\n- Mechanical sieve shaker, top-pan balance (0.01 g), drying oven\n- 100 g of each sample, brushes, weighing trays, notebook",
+  "done_when": "you can explain the aims and name the equipment in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the report's opening sections",
+  "summary": "Your report needs these sections:\n\n- Title and abstract of no more than 150 words.\n- Introduction and aims.\n- Method summary.\n- Results, including a cumulative frequency curve.",
+  "done_when": "you can list the sections and the abstract word limit.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the closing report sections",
+  "summary": "Your report also needs a conclusion and a reference list.",
+  "done_when": "you can name both closing sections.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the Discussion paragraph",
+  "summary": "- Write a paragraph of 120 to 150 words for your Discussion.\n- Explain which sample was deposited in the higher-energy environment and why.",
+  "done_when": "you've written 120 to 150 words naming a sample and giving your reason.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your report before submitting",
+  "summary": "Before you submit, check your work against the table below.",
+  "done_when": "you have checked your work against every row of the table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Review strong and weak reports",
+  "summary": "Compare your report with the strong and weak features:\n\n- Results: strong reports give masses to 0.01 g with a recovery check; weak ones give rounded values and no recovery check.\n- Graph: strong reports have labelled axes, a log scale on x and units shown; weak ones have unlabelled axes and a linear scale.\n- Discussion: strong reports link grain size to depositional energy using sources; weak ones list numbers without interpretation.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and grade bands",
+  "summary": "- Submit a PDF of no more than 2,000 words, excluding the reference list, to the course site by 12:00 on Monday 3 November.\n- Use Harvard referencing.\n- Late reports lose 10% per day.\n\nFor an excellent report:\n- Accurate data with a clear recovery check.\n- A correct cumulative frequency curve.\n- Both samples classified on the Wentworth scale.\n- Results linked convincingly to depositional processes.\n- At least four properly cited sources.",
+  "done_when": "you can name the deadline, the word limit and what to hand in.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

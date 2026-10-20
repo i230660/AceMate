@@ -1,0 +1,265 @@
+A worksheet has been cut into small steps for a student with ADHD. Each step is shown alone on a screen with a title, the task text, a "Done when:" line and a timer. Your job is to label every step below. The labels will be used as training data, so follow the format exactly.
+
+Each step's text is split into numbered units. For every step, give a JSON object with these keys:
+
+"title": at most 6 words, starting with an action verb, for example "Rewrite the survey question" or "Pick method: course sections case". Name what is specific to this step, so no two steps of the worksheet share a title. Do not copy a phrase from the step's text and do not end with "...".
+
+"summary": what the step says, shorter. A short step is restated in one sentence. A long step, such as assignment guidelines, is cut down to a few sentences or "- " bullets, one requirement per bullet, with a blank line between separate topics. Keep every requirement, deliverable, deadline, word limit, file format, grading rule, restriction and submission detail, and keep separate requirements separate. Keep it an instruction to the student ("Write ...", never "The student wrote ..."). Do not invent details, do not state any number the step does not state, and do not answer the task.
+
+"done_when": one short line that completes the sentence "Done when: ...", saying what the student will have produced, for example "you've written one sentence naming the method and why". Do not start it with "Done when". Describe the form of the finished work, never its content: the student sees this line before they start, so it must not give the answer or any part of it ("you've written the decimal value", not "you've written the decimal value 11").
+
+"needs_split": true if the step asks for two or more separate outputs, otherwise false. Choosing something and giving its reason is one output. Diagnosing a problem and saying how to reduce it is one output. Showing your working is part of the same output. A step is only worth splitting if each part can be understood on its own screen.
+
+"split_points": if needs_split is true, the numbers of the units where a new step should begin, in ascending order (never 1). If needs_split is false, []. A split can only fall between two numbered units. If the two outputs sit inside one unit, set needs_split to false.
+
+"parts": only when needs_split is true. One object per resulting part, in order, each with its own "title", "summary" and "done_when" written for that part alone. The number of parts is one more than the number of split points.
+
+Every step gets all of these, including an overview, guidelines, a reference table and a final checklist. A step that is only something to read still gets an action title ("Read the lab safety notes") and a "Done when" the student can check ("you can state the three safety rules without looking"); for guidelines, "you can name the deadline and what to hand in"; for a checklist, "you have checked every item on the list".
+
+Examples:
+
+Shared instruction: For each case, pick the best research method and give a one-sentence reason.
+Step:
+[1] Case: How common is difficulty finding available course sections across a cohort?
+ANSWER: {"title": "Pick method: course sections case", "summary": "Pick the research method that best fits this case and give one sentence of reasoning.", "done_when": "you've named one method and written one sentence saying why it fits.", "needs_split": false, "split_points": []}
+
+Shared instruction: For each scenario, name the bias risk and say how you would reduce it.
+Step:
+[1] Scenario: The team interviews only its close friends about their gift-giving habits.
+ANSWER: {"title": "Diagnose bias: friends-only interviews", "summary": "Name the bias risk in this scenario and say how you would reduce it.", "done_when": "you've named the bias and written one way to reduce it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Weak survey item: "How frustrating and time-consuming is course registration?" Rewrite it so that it is neutral and has a clear scale.
+[2] Weak mitigation: "Bias may occur." Rewrite it so that it names the bias and how to reduce it.
+ANSWER: {"title": "Rewrite survey item and mitigation", "summary": "Rewrite a weak survey item and a weak bias mitigation.", "done_when": "you've rewritten both the survey item and the mitigation.", "needs_split": true, "split_points": [2], "parts": [{"title": "Rewrite the survey question", "done_when": "you've written one neutral question with a clear scale.", "summary": "Rewrite the survey item so that it is neutral and has a clear scale."}, {"title": "Rewrite the bias mitigation", "done_when": "you've named the bias and said how you will reduce it.", "summary": "Rewrite the mitigation so that it names the bias and how to reduce it."}]}
+
+Shared instruction: For each scenario, choose the most suitable normal form and justify your choice in one sentence.
+Step:
+[1] Scenario: A table stores each customer's phone numbers as a comma-separated list in one column.
+ANSWER: {"title": "Choose normal form: phone list", "summary": "Choose the normal form that suits this table and justify it in one sentence.", "done_when": "you've named a normal form and given one sentence of justification.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Query: SELECT name FROM students WHERE enrolment_year = 2024 ORDER BY name;
+[2] Pick the best index for this query
+[3] and justify it in one sentence.
+ANSWER: {"title": "Pick index: enrolment year query", "summary": "Pick the best index for the query and justify it in one sentence.", "done_when": "you've named one index and written one sentence justifying it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Draw the state diagram for a process moving between ready, running and blocked.
+[2] Then list two events that move a process from running to blocked.
+ANSWER: {"title": "Draw and explain process states", "summary": "Draw the process state diagram, then list events that block a process.", "done_when": "you've drawn the diagram and listed two events.", "needs_split": true, "split_points": [2], "parts": [{"title": "Draw the process state diagram", "done_when": "you've drawn all three states with arrows between them.", "summary": "Draw the state diagram for a process moving between ready, running and blocked."}, {"title": "List two blocking events", "done_when": "you've written two events that block a running process.", "summary": "List two events that move a process from running to blocked."}]}
+
+Step:
+[1] Q3. Find the derivative of f(x) = 3x^2 sin(x) using the product rule.
+[2] Show each step.
+ANSWER: {"title": "Find derivative: product rule function", "summary": "Differentiate the function with the product rule, showing each step.", "done_when": "you've written the derivative with every step of working shown.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Write one paragraph of about 120 words arguing whether social media has improved political debate.
+[2] Use at least one piece of evidence.
+ANSWER: {"title": "Draft the social media paragraph", "summary": "- Write one paragraph of about 120 words.\n- Argue whether social media has improved political debate.\n- Use at least one piece of evidence.", "done_when": "you've written about 120 words that include one piece of evidence.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Read the safety notes before you start: wear goggles at all times, tie back long hair, and never heat a sealed container.
+ANSWER: {"title": "Read the lab safety notes", "summary": "Read the safety notes before starting:\n\n- Wear goggles at all times.\n- Tie back long hair.\n- Never heat a sealed container.", "done_when": "you can state the three safety rules without looking.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Scenario: The thermometer was read while still touching the bottom of the beaker.
+[2] Identify the source of error
+[3] and suggest how to avoid it.
+ANSWER: {"title": "Diagnose error: thermometer on beaker", "summary": "Identify the source of error in the thermometer reading and suggest how to avoid it.", "done_when": "you've named the error and written one way to avoid it.", "needs_split": false, "split_points": []}
+
+Step:
+[1] State the null hypothesis for this test: does the new fertiliser change mean crop yield?
+ANSWER: {"title": "State the fertiliser null hypothesis", "summary": "State the null hypothesis for the fertiliser and crop yield test.", "done_when": "you've written the null hypothesis as one sentence or equation.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Label the diagram of the plant cell with its six main organelles
+[2] and
+[3] then write two sentences comparing the roles of the chloroplast and the mitochondrion.
+ANSWER: {"title": "Label and compare cell organelles", "summary": "Label the plant cell diagram, then compare two of its organelles.", "done_when": "you've labelled the diagram and written the comparison.", "needs_split": true, "split_points": [2], "parts": [{"title": "Label the plant cell organelles", "done_when": "all six organelles on the diagram have a label.", "summary": "Label the plant cell diagram with its six main organelles."}, {"title": "Compare chloroplast and mitochondrion roles", "done_when": "you've written two sentences comparing the two organelles.", "summary": "Write two sentences comparing the roles of the chloroplast and the mitochondrion."}]}
+
+Step:
+[1] The acceleration of the trolley increased when we added mass to the hanger because…
+ANSWER: {"title": "Explain the trolley's acceleration", "summary": "Finish the sentence explaining why the trolley's acceleration increased.", "done_when": "you've finished the sentence with a reason based on force.", "needs_split": false, "split_points": []}
+
+Shared instruction: Rewrite each snippet so that it follows the style guide.
+Step:
+[1] Snippet: def f(a,b): return a+b
+ANSWER: {"title": "Rewrite snippet: two-argument function", "summary": "Rewrite the snippet so that it follows the style guide.", "done_when": "the function has a clear name, spacing and a docstring.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Your essay must be between 1,400 and 1,600 words, not counting the reference list.
+[2] Use at least six academic sources, of which no more than two may be websites, and cite them in APA 7th style.
+[3] Essays more than 10% over the word limit lose 5 marks.
+[4] Upload one PDF named with your student number to the course page by Friday 14 March at 17:00.
+[5] Late essays lose 10% per day and are not marked after five days.
+[6] Do not include your name anywhere in the file, because marking is anonymous.
+ANSWER: {"title": "Note the essay requirements", "summary": "Length and sources:\n\n- 1,400 to 1,600 words, not counting the reference list.\n- At least six academic sources, no more than two of them websites, in APA 7th style.\n- More than 10% over the word limit loses 5 marks.\n\nHanding in:\n\n- One PDF named with your student number, uploaded to the course page.\n- Due Friday 14 March at 17:00.\n- Late essays lose 10% per day and are not marked after five days.\n- Do not put your name in the file: marking is anonymous.", "done_when": "you can say the word limit, the deadline and how to hand in.", "needs_split": false, "split_points": []}
+
+Step:
+[1] Before you hand in, check that the report is a single PDF, that the filename has your group number, that the raw data table is attached as an appendix, and that every graph has labelled axes with units.
+ANSWER: {"title": "Check the report before submitting", "summary": "Before handing in, check:\n\n- The report is a single PDF.\n- The filename has your group number.\n- The raw data table is attached as an appendix.\n- Every graph has labelled axes with units.", "done_when": "you have checked every item on the list.", "needs_split": false, "split_points": []}
+
+Now label these 24 steps. Return only a JSON array with exactly 24 objects, in the same order as the steps, and nothing before or after it.
+
+STEP 1
+Step:
+[1] ANSWER KEY (teacher copy)
+
+STEP 2
+Step:
+[1] Remember three rules before you trace anything.
+
+STEP 3
+Step:
+[1] The operator // gives the whole-number part of a division and % gives the remainder, so 17 // 5 is 3 and 17 % 5 is 2.
+[2] The operators *, /, // and % share the same priority and are worked left to right. range(a, b) starts at a and stops one before b.
+
+STEP 4
+Step:
+[1] Work out the value of 14 % 4 * 3
+[2] and show each step.
+[3] 14 % 4 = 2, then 2 * 3 = 6.
+
+STEP 5
+Step:
+[1] The case above is already done for you.
+[2] It shows the layout expected in the Working column of S1.
+[3] Nothing is written or marked for S0.
+
+STEP 6
+Shared instruction: For each case, work out the final value by hand and show the steps in the Working column.
+Step:
+[1] Code: x = 17 // 5 + 17 % 5
+[2] Working: 17 // 5 = 3; 17 % 5 = 2; 3 + 2
+[3] Final value: 5
+
+STEP 7
+Shared instruction: For each case, work out the final value by hand and show the steps in the Working column.
+Step:
+[1] Code: total = 0, then for i in range(1, 6): total += i * 2
+[2] Working: i takes 1, 2, 3, 4, 5; adds 2 + 4 + 6 + 8 + 10
+[3] Final value: 30
+
+STEP 8
+Shared instruction: For each case, work out the final value by hand and show the steps in the Working column.
+Step:
+[1] Code: n = len("carbon"[1:4]) * 3
+[2] Working: slice is "arb"; length 3; 3 * 3
+[3] Final value: 9
+
+STEP 9
+Shared instruction: For each case, work out the final value by hand and show the steps in the Working column.
+Step:
+[1] Code: p = 7 - 2 * 3 % 4
+[2] Working: left to right at equal priority: 2 * 3 = 6; 6 % 4 = 2; 7 - 2
+[3] Final value: 5
+
+STEP 10
+Shared instruction: For each case, work out the final value by hand and show the steps in the Working column.
+Step:
+[1] Code: r = round(7 / 2) + int(7 / 2)
+[2] Working: 7 / 2 = 3.5; round gives 4 (rounds halves to the even number); int gives 3; 4 + 3
+[3] Final value: 7
+
+STEP 11
+Shared instruction: Each case has one fault. Say what goes wrong when it runs, then rewrite the code so it works.
+Step:
+[1] Broken code: if score = 50: print("pass")
+[2] What goes wrong: SyntaxError: = assigns, it does not compare
+[3] Corrected code: if score == 50: print("pass")
+
+STEP 12
+Shared instruction: Each case has one fault.
+Step:
+[1] Broken code: age = input("Age: ")
+[2] then print(age + 1)
+[3] What goes wrong: TypeError: input returns a string, which cannot be added to an integer
+[4] Corrected code: age = int(input("Age: "))
+[5] then print(age + 1)
+
+STEP 13
+Shared instruction: Each case has one fault.
+Step:
+[1] Broken code: for i in range(len(names)): print(names[i + 1])
+[2] What goes wrong: IndexError on the last pass, and the first name is skipped
+[3] Corrected code: for i in range(len(names)): print(names[i])
+
+STEP 14
+Shared instruction: Each case has one fault.
+Step:
+[1] Broken code: def area(w, h): w * h
+[2] What goes wrong: The function returns None because the result is never returned
+[3] Corrected code: def area(w, h): return w * h
+
+STEP 15
+Shared instruction: Each case has one fault.
+Step:
+[1] Broken code: while n > 0: print(n)
+[2] What goes wrong: Infinite loop: n never changes
+[3] Corrected code: while n > 0: print(n); n -= 1
+
+STEP 16
+Step:
+[1] Write a function ticket_price(age, day, is_member) for a cinema.
+
+STEP 17
+Step:
+[1] The standard price is 9.00.
+[2] Children under 12 pay 5.50 and anyone aged 65 or over pays 6.00.
+
+STEP 18
+Step:
+[1] On Tuesdays (day equal to "Tue") every ticket is reduced by 2.00, but the Tuesday reduction may not take a ticket below 4.00.
+[2] Members get 10% off after any Tuesday reduction has been applied, and the member discount is the only one allowed to take a price below 4.00.
+[3] Return the price rounded to 2 decimal places, and return -1 if age is negative.
+
+STEP 19
+Step:
+[1] Model answer:
+[2] def ticket_price(age, day, is_member):
+[3] if age < 0:
+[4] return -1 if age < 12:
+[5] price = 5.50 elif age >= 65:
+[6] price = 6.00 else:
+[7] price = 9.00 if day == "Tue":
+[8] price = max(price - 2.00, 4.00)
+[9] if is_member:
+[10] price = price * 0.9 return round(price, 2)
+[11] Then work out by hand what the function should return for each call, showing the steps.
+
+STEP 20
+Shared instruction: S3 Build and test
+Step:
+[1] Call: ticket_price(10, "Mon", False)
+[2] Working: child price, no reductions
+[3] Expected result: 5.5
+
+STEP 21
+Shared instruction: S3 Build and test
+Step:
+[1] Call: ticket_price(10, "Tue", False)
+[2] Working: 5.50 - 2.00 = 3.50, raised to the 4.00 floor
+[3] Expected result: 4.0
+
+STEP 22
+Shared instruction: S3 Build and test
+Step:
+[1] Call: ticket_price(70, "Tue", True)
+[2] Working: 6.00 - 2.00 = 4.00; 4.00 * 0.9
+[3] Expected result: 3.6
+
+STEP 23
+Shared instruction: S3 Build and test
+Step:
+[1] Call: ticket_price(30, "Sat", True)
+[2] Working: 9.00 * 0.9
+[3] Expected result: 8.1
+
+STEP 24
+Shared instruction: S3 Build and test
+Step:
+[1] Call: ticket_price(-3, "Mon", False)
+[2] Working: negative age is rejected first
+[3] Expected result: -1

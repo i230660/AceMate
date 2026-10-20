@@ -1,9 +1,4 @@
-"""
-Tests for assignment briefs (app/chunking/brief.py) and the cleaner changes
-they rely on. The brief below is made up for the tests, written the way a
-PDF copies: metadata one label per line, tables one cell per line, list
-markers followed by wide gaps.
-"""
+# Tests for assignment briefs and the cleaner rules they rely on
 
 from __future__ import annotations
 
@@ -183,6 +178,7 @@ def test_brief_has_no_reading_chunk_after_the_overview_and_no_flat_table():
 def _chunk(content, chunk_id=1, **fields):
     return Chunk(id=chunk_id, title=f"Write plan part {chunk_id}", content=content, word_count=len(content.split()),
                  source_sentences=[], type=fields.pop("type", "task"), done_when="you have a written plan.",
+                 summary="Write this part of the plan.",
                  **fields)
 
 
@@ -199,18 +195,21 @@ def test_validator_rejects_a_flattened_table():
     assert "flattened_table" in validate_chunks([_chunk(flat)]).chunks[0].reasons
 
 
-def test_rule_complete_chunks_are_not_sent_to_the_model_and_keep_their_title():
+def test_rule_complete_chunks_get_a_summary_and_keep_their_done_when_if_the_model_fails():
     prompts = []
 
     def generate(prompt):
         prompts.append(prompt)
-        return '{"title": "Draft the task script", "done_when": "you have a full script.", ' \
-               '"needs_split": false, "split_points": []}'
+        if "Due: Week 9" in prompt:
+            return "not json"
+        return '{"title": "Draft the task script", "summary": "Write the tasks participants will attempt.", ' \
+               '"done_when": "you have a full script.", "needs_split": false, "split_points": []}'
 
     overview = Chunk(id=1, title=OVERVIEW_TITLE, content="Due: Week 9. Read the brief.", word_count=6,
                      source_sentences=[], type="concept", done_when="you can say the deadline.")
     task = Chunk(id=2, title="A task script...", content="A task script: the tasks participants attempt.",
                  word_count=7, source_sentences=[])
     refined = refine_chunks([overview, task], generate)
-    assert len(prompts) == 1 and f"Titles already used: {OVERVIEW_TITLE}" in prompts[0]
+    assert len(prompts) == 2
     assert refined[0] == overview and refined[1].title == "Draft the task script"
+    assert refined[1].summary == "Write the tasks participants will attempt." and refined[1].content == task.content

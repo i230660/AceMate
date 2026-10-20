@@ -1,18 +1,4 @@
-"""
-OFFLINE EVALUATION - NOT PART OF THE SHIPPED SYSTEM.
-
-Scoring logic shared by the two places an evaluation runs:
-
-  - the GPU notebook, where `fill_cache` drives a real model through every
-    prompt the evaluation needs and saves its answers to a file;
-  - your own machine, where `evaluate` replays those saved answers through
-    the same code and computes the metrics.
-
-Because both sides run this one module, the model only ever has to be run
-once per system, and the numbers can be recomputed later without a GPU.
-Nothing here calls a model API: `generate` is any function from a prompt to
-text, supplied by the caller.
-"""
+# OFFLINE EVALUATION - NOT PART OF THE SHIPPED SYSTEM. Scoring shared by the Colab notebook and the local report
 
 from __future__ import annotations
 
@@ -40,21 +26,16 @@ Generate = Callable[[str], str]
 
 # --- Prompts ----------------------------------------------------------------------
 
+# Put few-shot examples between the instructions and the step
 def with_examples(prompt: str, examples: str) -> str:
-    """Insert the few-shot examples between the instructions and the step."""
     if not examples:
         return prompt
     step = prompt[len(INSTRUCTIONS):].strip()
     return f"{INSTRUCTIONS}\n\nExamples:\n\n{examples}\n\nNow the step to label:\n\n{step}"
 
 
+# Rebuild the chunk a test prompt was made from
 def chunk_from_prompt(prompt: str, chunk_id: int = 1) -> Chunk:
-    """
-    Rebuild the chunk a dataset row's prompt was made from. The step is found
-    by its own markers rather than by the length of the current instructions,
-    so a dataset built with an older wording of the instructions still reads
-    correctly.
-    """
     head, _, tail = prompt.rpartition("Step:\n")
     shared = ""
     if "Shared instruction: " in head:
@@ -67,33 +48,39 @@ def chunk_from_prompt(prompt: str, chunk_id: int = 1) -> Chunk:
 
 # --- Running a system ---------------------------------------------------------------
 
+# Counts model calls and refused answers in one run
 class Tally:
-    """Counts what happened to the model's answers during one run."""
 
+    # Start all counts at zero
     def __init__(self) -> None:
         self.calls = 0
         self.refused: Counter = Counter()
         self.roles_refused = 0
 
+    # Wrap a model so every call is counted
     def wrap(self, generate: Generate) -> Generate:
+        # Count the call, then pass it on
         def counted(prompt: str) -> str:
             self.calls += 1
             return generate(prompt)
         return counted
 
+    # Count a refused chunk answer by reason
     def on_error(self, _chunk: Chunk, error: RefinementError) -> None:
         self.refused.update(error.reasons)
 
+    # Count a refused role answer
     def on_role_error(self, _error) -> None:
         self.roles_refused += 1
 
 
+# Score one simulated step against its gold label
 def _score_simulated(row: dict, generate: Optional[Generate], tally: Tally) -> dict:
-    """One simulated test step: refine it, then compare with its gold label."""
     chunk = chunk_from_prompt(row["prompt"])
     gold = json.loads(row["completion"])
     answers: List[str] = []
 
+    # Keep the model's raw answers for split scoring
     def recording(prompt: str) -> str:
         answers.append(generate(prompt))
         return answers[-1]
@@ -122,13 +109,8 @@ def _score_simulated(row: dict, generate: Optional[Generate], tally: Tally) -> d
     }
 
 
+# Score one real document through the whole pipeline
 def _score_real(sheet: dict, generate: Optional[Generate], role_model: Optional[Generate], tally: Tally) -> dict:
-    """
-    One real document, through the whole pipeline: worksheet or brief and
-    section roles (model or rules), then chunking, then refinement, then the
-    validator. A worksheet's chunks are computed beforehand (they need the
-    embedding model); a brief's are assembled here from the roles.
-    """
     decision = decide(sheet["cleaned"], role_model, tally.on_role_error)
     if decision.doc_type == "brief":
         chunks = brief_chunks(decision.front, decision.sections)
@@ -146,6 +128,7 @@ def _score_real(sheet: dict, generate: Optional[Generate], role_model: Optional[
     }
 
 
+# Totals for one set: pass rate, refusals, split accuracy
 def _summarise(items: List[dict], tally: Tally, simulated: bool) -> dict:
     passed = [p for item in items for p in item["passed"]]
     chunks = [c for item in items for c in item["chunks"]]
@@ -153,7 +136,8 @@ def _summarise(items: List[dict], tally: Tally, simulated: bool) -> dict:
         "items": len(items),
         "chunks_out": len(chunks),
         "validator_pass_rate": _rate(sum(passed), len(passed)),
-        "has_model_title_and_done_when": _rate(sum(1 for c in chunks if c["done_when"]), len(chunks)),
+        # A refused answer leaves a generic "Done when" but never a summary.
+        "has_model_title_and_done_when": _rate(sum(1 for c in chunks if c["summary"]), len(chunks)),
         "model_calls": tally.calls,
         "answers_refused": _rate(sum(tally.refused.values()), tally.calls),
         "bad_format": _rate(tally.refused["bad_format"], tally.calls),
@@ -179,8 +163,8 @@ def _summarise(items: List[dict], tally: Tally, simulated: bool) -> dict:
     return summary
 
 
+# Score one document's type and section roles against gold
 def _score_roles(row: dict, role_model: Optional[Generate], tally: Tally) -> dict:
-    """One labelled document: compare the document type and roles with the gold label."""
     gold = json.loads(row["completion"])
     decision = decide(row["cleaned"], role_model, tally.on_role_error)
     roles = [s.role for s in decision.sections if not s.container]
@@ -194,6 +178,7 @@ def _score_roles(row: dict, role_model: Optional[Generate], tally: Tally) -> dic
     }
 
 
+# Totals for the role task
 def _summarise_roles(items: List[dict], tally: Tally) -> dict:
     return {
         "items": len(items),
@@ -204,17 +189,14 @@ def _summarise_roles(items: List[dict], tally: Tally) -> dict:
     }
 
 
+# part/whole rounded, or None if whole is 0
 def _rate(part: int, whole: int) -> Optional[float]:
     return round(part / whole, 3) if whole else None
 
 
+# Run one system (or rules only) over every test set
 def evaluate(inputs: dict, generate: Optional[Generate]) -> dict:
-    """
-    Run one system over the simulated test set and the real worksheets.
-    `generate=None` is the rule-only system: no model, nothing refined.
-    """
-    # Few-shot examples are for the chunk task only; the role task is
-    # prompted as it is served.
+    # Few-shot examples are only used for the chunk task
     model = (lambda prompt: generate(with_examples(prompt, inputs["examples"]))) if generate else None
     results = {}
 
@@ -234,6 +216,7 @@ def evaluate(inputs: dict, generate: Optional[Generate]) -> dict:
 
 # --- Saved answers ------------------------------------------------------------------
 
+# Load saved model answers
 def load_cache(path: Path) -> Dict[str, str]:
     if not Path(path).exists():
         return {}
@@ -241,14 +224,11 @@ def load_cache(path: Path) -> Dict[str, str]:
     return {row["prompt"]: row["completion"] for row in rows}
 
 
+# Colab side: run the model on every prompt and save the answers
 def fill_cache(inputs: dict, generate: Generate, path: str = "responses.jsonl") -> int:
-    """
-    Notebook side: run the model on every prompt the evaluation asks for and
-    append each answer to `path`. Safe to rerun after an interruption; prompts
-    already answered are not sent again. Returns the number of answers saved.
-    """
     cache = load_cache(Path(path))
 
+    # Answer a prompt and save it
     def remembering(prompt: str) -> str:
         if prompt not in cache:
             cache[prompt] = generate(prompt)
@@ -260,7 +240,6 @@ def fill_cache(inputs: dict, generate: Generate, path: str = "responses.jsonl") 
     return len(cache)
 
 
+# Local side: answer prompts from the saved file
 def replay(cache: Dict[str, str]) -> Generate:
-    """Local side: answer from the saved file. A prompt with no saved answer
-    gets an empty one, which the parser refuses and the report counts."""
     return lambda prompt: cache.get(prompt, "")

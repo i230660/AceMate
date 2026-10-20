@@ -1,0 +1,197 @@
+[
+ {
+  "title": "Read the pre-registration project background",
+  "summary": "Individual project, worth 30% of PSYC3055: write a pre-registration for a replication of the Stroop effect under time pressure.\n\n- A pre-registration is a dated plan fixing your hypotheses, design, sample size and analysis before collecting any data.\n- The open question: does the size of Stroop interference (slower naming of the ink colour of a word that spells a different colour) change under time pressure?\n- Due at 15:00 on Friday 19 February.\n- Three tasks build towards it; Tasks 1 and 2 contain short exercises checked in workshops.",
+  "done_when": "you can say what a pre-registration is, when it is due and what it is worth.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read sources and rewrite hypothesis",
+  "summary": "Start from the literature: read the two sources, then rewrite the given hypothesis so that it is directional and testable.",
+  "done_when": "you've done the reading and rewritten the hypothesis.",
+  "needs_split": true,
+  "split_points": [
+   3,
+   5
+  ],
+  "parts": [
+   {
+    "title": "Note what hypotheses need",
+    "summary": "- Start from the literature, because a pre-registered hypothesis has to be justified by what is already known.\n- Your predictions must be specific enough that a particular pattern of data could contradict them.",
+    "done_when": "you can say how specific your predictions must be."
+   },
+   {
+    "title": "Read Stroop and MacLeod papers",
+    "summary": "Read Stroop (1935) and MacLeod's (1991) review in Psychological Bulletin. There is nothing to write for this step.",
+    "done_when": "you can explain the main point of each reading in your own words."
+   },
+   {
+    "title": "Rewrite the time-pressure hypothesis",
+    "summary": "Rewrite this hypothesis so that it is directional and testable: \"Time pressure will affect performance on the Stroop task.\"",
+    "done_when": "you've written one hypothesis that states a direction and can be tested."
+   }
+  ]
+ },
+ {
+  "title": "Check hypothesis and draft rationale",
+  "summary": "Read the model answer for the rewritten hypothesis, then produce a 300-word rationale linking your hypothesis to published studies.",
+  "done_when": "you've read the model answer and written the rationale.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Review the model hypothesis",
+    "summary": "Model answer for the hypothesis: Stroop interference, measured as mean reaction time on incongruent trials minus mean reaction time on congruent trials, will be larger when participants must respond within 800 ms than when there is no response deadline.",
+    "done_when": "you have compared your hypothesis with the model answer."
+   },
+   {
+    "title": "Draft the literature rationale",
+    "summary": "Produce a 300-word rationale that links your hypothesis to at least three published studies.",
+    "done_when": "you've written a rationale of that length citing at least three studies."
+   }
+  ]
+ },
+ {
+  "title": "Plan the design and choose it",
+  "summary": "Decide how the study will be run and how many participants it needs, then choose a within-subjects or between-subjects design with a one-sentence justification.",
+  "done_when": "you've chosen a design and justified it in one sentence.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Note the design decision standard",
+    "summary": "- Decide how the study will be run and how many participants it needs.\n- Every decision should be one you could defend to an ethics panel and to a sceptical reviewer.",
+    "done_when": "you can say who each design decision must be defensible to."
+   },
+   {
+    "title": "Choose the study design type",
+    "summary": "Choose a within-subjects or a between-subjects design for the time-pressure manipulation, and justify your choice in one sentence.",
+    "done_when": "you've named one design and written one sentence justifying it."
+   }
+  ]
+ },
+ {
+  "title": "Check design and run power analysis",
+  "summary": "Read the model answer for the design choice, then produce an a priori power analysis for a paired-samples t-test.",
+  "done_when": "you've read the model answer and produced the power analysis.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Review the model design answer",
+    "summary": "Model answer for the design: within-subjects, because each participant acts as their own control, which removes the large individual differences in baseline reaction time and so gives more power from fewer participants.",
+    "done_when": "you have compared your design choice with the model answer."
+   },
+   {
+    "title": "Create the power analysis",
+    "summary": "Produce an a priori power analysis for a paired-samples t-test, stating the effect size, alpha, power and resulting sample size.",
+    "done_when": "your analysis states an effect size, alpha, power and a sample size."
+   }
+  ]
+ },
+ {
+  "title": "Check power answer, identify threat",
+  "summary": "Read the model answer for the power analysis, then identify the main threat in the pilot's block order and say how to reduce it.",
+  "done_when": "you've read the model answer and written the threat with a way to reduce it.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Review the model power analysis",
+    "summary": "Model answer for the power analysis: with dz = 0.50, two-tailed alpha =.05 and power =.90, the required sample is 44 participants (G*Power 3.1); recruit 48 to allow for exclusions.",
+    "done_when": "you have compared your power analysis with the model answer."
+   },
+   {
+    "title": "Identify the block-order threat",
+    "summary": "All participants in the pilot completed the untimed block first and the timed block second. Identify the main threat this poses to the conclusion and say how you would reduce it.",
+    "done_when": "you've named the threat and written one way to reduce it."
+   }
+  ]
+ },
+ {
+  "title": "Review the order-threat model answer",
+  "summary": "Model answer for the pilot threat: order is confounded with condition, so practice or fatigue could produce the difference. Counterbalance block order across participants and include order as a factor in a check analysis.",
+  "done_when": "you have compared your answer with the model answer.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Fix analysis and correct sentence",
+  "summary": "Fix the analysis before seeing data, then correct the given results sentence so that it follows APA style and does not overclaim.",
+  "done_when": "you've noted the rule and corrected the sentence.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Note the analysis-first rule",
+    "summary": "Fix the analysis before seeing data, then assemble the full pre-registration using the template on the module page.",
+    "done_when": "you can say when the analysis must be fixed and which template to use."
+   },
+   {
+    "title": "Correct the results sentence",
+    "summary": "Correct this results sentence so that it follows APA style and does not overclaim: \"The t test was significant (t = 3.2, p = 0.002) so the hypothesis is proven.\"",
+    "done_when": "you've written one corrected sentence in APA style that does not overclaim."
+   }
+  ]
+ },
+ {
+  "title": "Check sentence and list exclusions",
+  "summary": "Read the model answer for the results sentence, then produce a list of exclusion rules for trials and for participants.",
+  "done_when": "you've read the model answer and listed your exclusion rules.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Review the model results sentence",
+    "summary": "Model answer for the results sentence: \"Interference was larger under time pressure (M = 112 ms, SD = 41) than without it (M = 87 ms, SD = 38), t(43) = 3.20, p =.002, dz = 0.48, which supports the hypothesis.\"",
+    "done_when": "you have compared your sentence with the model answer."
+   },
+   {
+    "title": "List trial and participant exclusions",
+    "summary": "Produce a list of exclusion rules for trials and for participants, each with a numerical threshold.",
+    "done_when": "every rule on your list has a numerical threshold."
+   }
+  ]
+ },
+ {
+  "title": "Check exclusions and assemble document",
+  "summary": "Read the indicative model answer for the exclusion rules, then produce the completed pre-registration document.",
+  "done_when": "you've read the model answer and completed the document.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Review the model exclusion rules",
+    "summary": "Indicative model answer for the exclusion rules: exclude trials with reaction times under 200 ms or over 2500 ms and all error trials; exclude participants with accuracy below 80% or who report colour vision deficiency.",
+    "done_when": "you have compared your rules with the model answer."
+   },
+   {
+    "title": "Build the full pre-registration document",
+    "summary": "Produce the completed pre-registration document, with sections for hypotheses, design, sampling plan, variables, analysis plan and a statement of what result would count against your hypothesis.",
+    "done_when": "your document has every listed section filled in."
+   }
+  ]
+ },
+ {
+  "title": "Note submission rules and criteria",
+  "summary": "- 1,800 to 2,200 words, including the Task 1 rationale; reference list and power analysis output not counted.\n- Submit one PDF through the PSYC3055 link on Blackboard, named candidate number plus PREREG, for example 48213_PREREG.pdf.\n- Do not put your name anywhere.\n- APA 7th edition; minimum eight sources, at least six journal articles; include DOIs.\n- Final page: screenshot or exported protocol of the power analysis.\n- Up to 24 hours late loses 10 percentage points; later is a non-submission unless an extension is approved by the extenuating circumstances panel.\n- Feedback and provisional marks within 15 working days.\n\nMarked on:\n\n- Hypotheses directional, operationalised, justified by the literature (25%).\n- Design choices appropriate, reasoning explicit (20%).\n- Sample size supported by a correctly reported power analysis (15%).\n- Analysis plan names the exact test, exclusion rules and handling of assumption violations (25%).\n- Clear writing in APA 7th edition, within the word limit (15%).\n- Repeating an error corrected in the workshop exercises loses marks.",
+  "done_when": "you can name the word limit, the file name format and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

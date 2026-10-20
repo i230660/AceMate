@@ -1,0 +1,233 @@
+[
+ {
+  "title": "Read the source dossier overview",
+  "summary": "Team Deliverable 2: source dossier on the East Anglian Food Riots of 1766, worth 25% of the module mark.\n\n- Due Friday 20 November, 17:00.\n- One PDF per team (maximum 12 pages) plus one spreadsheet.\n- Teams of three or four, as allocated in week 3.\n- Graded on accuracy of provenance, quality of corroboration, correctness of the calculation and strength of the written argument.\n- Sources: Packet C, nine documents, on the module page.\n- Contact: Dr Ilse Marchetti, office hours Tuesday 14:00 to 16:00, Room 2.17.\n\n- Weigh the nine documents against each other before claiming what happened in Norwich in the last week of September 1766; show why they disagree and which you would trust for what.\n- Before finalising each component, find it in the table headed Strong and Weak Submissions, mark your draft against both descriptions and note which it is closer to.",
+  "done_when": "you can name the deadline, what to hand in and what the dossier must show.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build the provenance spreadsheet",
+  "summary": "- Make a spreadsheet with one row for every document in Packet C.\n- Each row must give author, date, place, intended audience and archive reference.",
+  "done_when": "every document has a row with all five fields filled in.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Build the corroboration grid",
+  "summary": "- Make a one-page grid showing which sources agree, disagree or are silent on four claims of your choosing.\n- Only claims that appear in at least two sources may be used.",
+  "done_when": "your grid fits one page and covers four qualifying claims.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare the wheat price calculation",
+  "summary": "Produce a worked calculation of the rise in the price of wheat between the two market reports.",
+  "done_when": "you have a calculation of the rise with its working written out.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write paragraphs and bibliography",
+  "summary": "- Write two paragraphs of 250 words each.\n- Add a bibliography in Chicago notes-and-bibliography style.\n- The bibliography does not count towards the page limit.",
+  "done_when": "you have two paragraphs of the required length and a bibliography in the required style.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note handbill rule and standards",
+  "summary": "Read the rule about the undated handbill, then the table of strong and weak submissions.",
+  "done_when": "you know the handbill rule and have read the comparison table.",
+  "needs_split": true,
+  "split_points": [
+   4
+  ],
+  "parts": [
+   {
+    "title": "Note the undated handbill rule",
+    "summary": "The handbill may not be left out because it is undated. An undated source still gets a row in the log, with your reasoned estimate of its date and the evidence for that estimate.",
+    "done_when": "you can say what the log must contain for an undated source."
+   },
+   {
+    "title": "Compare strong and weak submissions",
+    "summary": "Strong submissions, by component:\n\n- Provenance Log: every field completed, uncertain dates marked as estimates with reasoning.\n- Corroboration Matrix: distinguishes independent agreement from one source copying another.\n- Price Calculation: every step shown in pence, units stated, result rounded sensibly.\n- Interpretive Paragraphs: argue from audience and purpose, quoting no more than 25 words per source, not summarising each document in turn.",
+    "done_when": "you can explain what makes each component strong in your own words."
+   }
+  ]
+ },
+ {
+  "title": "Read the calculation contents section",
+  "summary": "Read what the Price Calculation must contain. This is a 10 min read.",
+  "done_when": "you can explain in your own words what this section covers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the calculation's required parts",
+  "summary": "The items that follow are what a complete Price Calculation includes.",
+  "done_when": "you know the next items list what the calculation must include.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give both prices as written",
+  "summary": "Include the two prices as written in the documents, with document numbers.",
+  "done_when": "both prices are copied out with their document numbers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Show each price in pence",
+  "summary": "Include each price converted to pence (12 pence to the shilling).",
+  "done_when": "each price is also written in pence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give the rise in pence",
+  "summary": "Include the absolute rise in pence per bushel.",
+  "done_when": "you've written the rise as an amount in pence per bushel.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give the rise as a percentage",
+  "summary": "Include the percentage rise to one decimal place.",
+  "done_when": "you've written the percentage to one decimal place.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the same-market sentence",
+  "summary": "Include one sentence on whether the two reports measure the same market and the same bushel.",
+  "done_when": "you've written one sentence about the market and the bushel.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plan time for the calculation",
+  "summary": "The process for the Price Calculation follows. Allow 30 min for it.",
+  "done_when": "you know how long to allow for the calculation.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find the early September price",
+  "summary": "Find the wheat price in Document 4, the market report dated 6 September 1766.",
+  "done_when": "you've noted the price exactly as the document writes it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Find the late September price",
+  "summary": "Find the wheat price in Document 7, the market report dated 27 September 1766.",
+  "done_when": "you've noted the price exactly as the document writes it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Convert the two wheat prices",
+  "summary": "Convert both prices to pence.",
+  "done_when": "both prices are written in pence.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the price difference",
+  "summary": "Subtract the earlier price from the later price.",
+  "done_when": "you've written the difference between the two prices.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the percentage change",
+  "summary": "Divide the difference by the earlier price and multiply by 100.",
+  "done_when": "you've written the result as a percentage.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Verify the bushel measure",
+  "summary": "Check that both reports quote the Winchester bushel. If one does not, say so and do not adjust the figure.",
+  "done_when": "you've checked both reports and noted any that use a different bushel.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate the wheat percentage rise",
+  "summary": "Document 4 gives wheat at 5s 4d per bushel and Document 7 gives 7s 4d per bushel. Calculate the percentage rise, showing every step.",
+  "done_when": "you've written the percentage rise with every step shown.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write out the wheat working",
+  "summary": "Write your working in the space.",
+  "done_when": "every step of your working is in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Record the final percentage",
+  "summary": "Write the percentage rise in the space.",
+  "done_when": "you've written one percentage in the space.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the barley example limit",
+  "summary": "The example uses barley, not wheat, so it cannot be reused in your dossier.",
+  "done_when": "you know the example cannot be copied into your dossier.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the weak barley example",
+  "summary": "Before: \"Barley went up a lot, from 2s 9d to 3s 8d, which is about a third.\"",
+  "done_when": "you can say in your own words what this version leaves out.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read example, then draft paragraph",
+  "summary": "Read the improved barley example, then write the first interpretive paragraph.",
+  "done_when": "you've read the example and drafted the first paragraph.",
+  "needs_split": true,
+  "split_points": [
+   4
+  ],
+  "parts": [
+   {
+    "title": "Read the strong barley example",
+    "summary": "After: Barley rose from 2s 9d (33d) to 3s 8d (44d) per bushel between Document 4 and Document 7, a rise of 11d. Dividing 11 by 33 gives 0.333, so the price rose by 33.3%. Both reports quote the Winchester bushel at Norwich market.",
+    "done_when": "you can explain in your own words what makes this version stronger."
+   },
+   {
+    "title": "Draft the magistrate's letter paragraph",
+    "summary": "Interpretive Paragraphs (allow 90 min for a first draft): write a paragraph of 250 words arguing who the magistrate's letter of 29 September was written to persuade, and of what.",
+    "done_when": "you've drafted a paragraph of the required length that names an audience and a purpose."
+   }
+  ]
+ },
+ {
+  "title": "Draft the least-trusted deposition paragraph",
+  "summary": "Write your first draft in the space. Then write a second paragraph of 250 words explaining which of the three depositions you trust least, using at least two other documents from the packet to support your choice.",
+  "done_when": "you've drafted a paragraph of the required length that names one deposition and uses two other documents.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Run the dossier self-check",
+  "summary": "Write your draft in the space, then run the self-check:\n\n- Does every claim in the paragraphs point to a numbered document?\n- Have you shown the pence conversion, not just the percentage?\n- Does the log give an audience for every source, including the account book?\n- Is the PDF within 12 pages?",
+  "done_when": "your draft is written and you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check the upload requirements",
+  "summary": "Check:\n\n- The PDF file name follows the pattern HIST1042_D2_TeamNumber.\n- The spreadsheet is uploaded as .xlsx, not as a screenshot.\n- All team members' student numbers are on page 1.\n- The contribution statement is signed by every member.\n- Both files are uploaded to the Deliverable 2 dropbox by one member only.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

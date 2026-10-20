@@ -1,7 +1,4 @@
-"""
-Tests for the offline dataset tooling in data_gen/ (not shipped), plus the
-guard on the project's hard rule: no code here calls a hosted model API.
-"""
+# Tests for the offline data tooling, plus the guard that no code calls a hosted model API
 
 from __future__ import annotations
 
@@ -53,7 +50,7 @@ def test_no_code_imports_a_model_api_or_http_client():
 
 def test_seed_examples_satisfy_the_rules_they_teach():
     seeds = pipeline.load_seeds()
-    assert 10 <= len(seeds) <= 15
+    assert 10 <= len(seeds) <= 20
     pipeline.check_seeds(seeds)
     assert any(s["answer"]["needs_split"] for s in seeds)
 
@@ -117,7 +114,8 @@ def test_pipeline_from_plan_to_dataset(tmp_path, monkeypatch):
     assert "STEP 4" in prompt and "Pick method: course sections case" in prompt
 
     def label(title, done_when):
-        return {"title": title, "done_when": done_when, "needs_split": False, "split_points": []}
+        return {"title": title, "summary": "Do the step as it is written.", "done_when": done_when,
+                "needs_split": False, "split_points": []}
 
     labels = [
         label("Pick method: course sections", "you've named a method and written one sentence of justification."),
@@ -156,7 +154,7 @@ def test_directly_written_examples_are_filtered_like_everything_else(tmp_path, m
 
     def example(body, title, done_when, split_before=(), parts=None, subject="databases"):
         row = {"subject": subject, "task_type": "rewrite", "shared_instruction": "", "body": body,
-               "answer": {"title": title, "done_when": done_when,
+               "answer": {"title": title, "summary": "Do the step as it is written.", "done_when": done_when,
                           "needs_split": bool(split_before), "split_before": list(split_before)}}
         return json.dumps({**row, **({"parts": parts} if parts else {})})
 
@@ -173,8 +171,8 @@ def test_directly_written_examples_are_filtered_like_everything_else(tmp_path, m
                 "Then explain in one sentence why you start from the first item.",
                 "Write and justify the pseudocode", "you've written the pseudocode and one sentence.",
                 split_before=["Then explain in one sentence"],
-                parts=[{"title": "Draft the largest-number pseudocode", "done_when": "you've written the pseudocode."},
-                       {"title": "Justify the starting item", "done_when": "you've written one sentence of reasoning."}]),
+                parts=[{"title": "Draft the largest-number pseudocode", "summary": "Do this part.", "done_when": "you've written the pseudocode."},
+                       {"title": "Justify the starting item", "summary": "Do this part.", "done_when": "you've written one sentence of reasoning."}]),
         example("Convert the binary number 1011 to decimal and show your working.",
                 "Decode binary into base ten", "you've written the decimal value 11."),
         example("1. Rename the variable x to a meaningful name in the area formula.\n"
@@ -183,8 +181,8 @@ def test_directly_written_examples_are_filtered_like_everything_else(tmp_path, m
         example("Work out the value Python gives for 2 + 3 * 4, then for 10 - 4 - 3.",
                 "Evaluate two arithmetic expressions", "you've written both values.",
                 split_before=["then for 10 - 4"],
-                parts=[{"title": "Evaluate the first expression", "done_when": "you've written the value."},
-                       {"title": "Evaluate the second expression", "done_when": "you've written the value."}]),
+                parts=[{"title": "Evaluate the first expression", "summary": "Do this part.", "done_when": "you've written the value."},
+                       {"title": "Evaluate the second expression", "summary": "Do this part.", "done_when": "you've written the value."}]),
         example("State the law of demand in one sentence for a normal good.",
                 "State the demand law", "you've written the law as one sentence.", subject="economics"),
         "not json",
@@ -261,7 +259,7 @@ def test_role_labels_decide_how_documents_are_cut_for_chunk_labelling(tmp_path, 
         "```json\n" + json.dumps(BRIEF_ROLES) + "\n```", encoding="utf-8")
     pipeline.main(["--stub-embeddings", "label-prompts"])
     label_prompt = (tmp_path / "work" / "prompts" / "labels" / f"{spec['id']}.txt").read_text(encoding="utf-8")
-    assert "label these 2 steps" in label_prompt  # the two deliverables; overview and final check need no label
+    assert "label these 4 steps" in label_prompt  # overview, two deliverables, final check: all need a summary
 
     pipeline.main(["--stub-embeddings", "assemble"])
     rows = [json.loads(line) for line in

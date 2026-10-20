@@ -1,0 +1,307 @@
+{
+  "worksheet": "w0057",
+  "subject": "Python programming",
+  "template": "reading_then_questions",
+  "split": "train",
+  "hard_cases": [
+    "stated_times"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read about Python collections",
+      "content": "Reading (5 min)\nPython gives a programmer several ways to keep a group of values together. A list, written with square brackets, keeps items in order and can be changed after it is made: you can append a new item, remove one, or replace the item at a given index. A tuple, written with round brackets, also keeps items in order, but it is immutable, which means that once it has been created its contents cannot be altered. Tuples suit values that belong together and should never change, such as the x and y coordinates of a point or the day, month and year of a birthday. A dictionary, written with curly brackets, stores pairs: each key is linked to a value, and you look a value up by its key rather than by its position. Keys must be unique, so storing a second value under an existing key replaces the first. Finding an item in a long list means checking items one by one, whereas a dictionary goes almost directly to the key, which is much faster when there are thousands of entries.",
+      "done_when": "you can explain how a list, a tuple and a dictionary differ in your own words.",
+      "summary": "Reading (5 min): how Python keeps a group of values together.\n\n- List, square brackets: ordered and changeable; you can append, remove or replace an item at an index.\n- Tuple, round brackets: ordered but immutable, so its contents cannot be altered once created; suits values that belong together and never change.\n- Dictionary, curly brackets: stores key-value pairs; look a value up by its key, not its position.\n- Keys must be unique: a second value under an existing key replaces the first.\n- Finding an item in a long list checks items one by one; a dictionary goes almost directly to the key, which is much faster.",
+      "word_count": 184,
+      "source_sentences": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Note the answering rule",
+      "content": "Questions (20 min)\nAnswer in full sentences unless told otherwise.",
+      "done_when": "you can say how answers should be written and how long the section gets.",
+      "summary": "The Questions section is given 20 min. Answer in full sentences unless told otherwise.",
+      "word_count": 10,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Find the word for unchangeable",
+      "content": "(a) Write down the word from the passage that means \"cannot be changed after it is created\".",
+      "done_when": "you've written one word taken from the passage.",
+      "summary": "Write down the word from the passage that means \"cannot be changed after it is created\".",
+      "word_count": 17,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Give each structure's bracket type",
+      "content": "(b) Give the type of bracket used for each of the three structures.",
+      "done_when": "you've written a bracket type for each of the three structures.",
+      "summary": "Give the type of bracket used for each of the three structures.",
+      "word_count": 13,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Explain storing under existing key",
+      "content": "(c) Explain what happens when a value is stored in a dictionary under a key that is already there.",
+      "done_when": "you've written a full sentence saying what happens.",
+      "summary": "Explain what happens when a value is stored in a dictionary under a key that is already there.",
+      "word_count": 19,
+      "source_sentences": [
+        14
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Write the code's final output",
+      "content": "(d) Look at the code below and write what is printed by the last line.",
+      "done_when": "you've written exactly what the last line prints.",
+      "summary": "Look at the code that follows and write what is printed by the last line.",
+      "word_count": 15,
+      "source_sentences": [
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Trace the basket list code",
+      "content": "Basket = [\"milk\", \"eggs\", \"tea\"]\nbasket.append(\"rice\")\nbasket[1] = \"jam\"\nprint(basket)",
+      "done_when": "you can say what the list holds when it is printed.",
+      "summary": "Read the code for (d): it makes a basket list, appends an item, replaces the item at index 1 and prints the list. Work out what the last line prints.",
+      "word_count": 10,
+      "source_sentences": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Explain why the code fails",
+      "content": "(e) Explain why the following code produces an error, using a term from the passage.",
+      "done_when": "you've written an explanation that uses one term from the passage.",
+      "summary": "Explain why the code that follows produces an error, using a term from the passage.",
+      "word_count": 15,
+      "source_sentences": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Read the home coordinates code",
+      "content": "Home = (51.5, -0.12)\nhome[0] = 52.0.",
+      "done_when": "you can say what each of the two lines tries to do.",
+      "summary": "This is the code for (e): it creates home = (51.5, -0.12) and then tries to set home[0] = 52.0.",
+      "word_count": 7,
+      "source_sentences": [
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Choose structure for RGB colour",
+      "content": "(f) Choose a list or a tuple for storing the three RGB values of a colour that a game uses for its background and never changes and justify your choice in one sentence.",
+      "done_when": "you've named one structure and written one sentence justifying it.",
+      "summary": "Choose a list or a tuple for storing the three RGB values of a colour that a game uses for its background and never changes, and justify your choice in one sentence.",
+      "word_count": 33,
+      "source_sentences": [
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Choose structure for locker lookup",
+      "content": "(g) Choose a list or a dictionary for a program that looks up a pupil's locker number from their username in a school of 1400 pupils, and justify your choice in one sentence.",
+      "done_when": "you've named one structure and written one sentence justifying it.",
+      "summary": "Choose a list or a dictionary for a program that looks up a pupil's locker number from their username in a school of 1400 pupils, and justify your choice in one sentence.",
+      "word_count": 33,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Draft the dictionary-versus-list paragraph",
+      "content": "(h) Write a paragraph of 60 to 80 words explaining to a classmate who missed the lesson when a dictionary is a better choice than a list.",
+      "done_when": "you've written a paragraph of 60 to 80 words.",
+      "summary": "Write a paragraph of 60 to 80 words explaining to a classmate who missed the lesson when a dictionary is a better choice than a list.",
+      "word_count": 27,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Add your own example",
+      "content": "Include one example of your own that is not in the passage.",
+      "done_when": "your paragraph has one example that is not from the passage.",
+      "summary": "Include one example of your own in the paragraph that is not in the passage.",
+      "word_count": 12,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "title": "Write the stock dictionary line",
+      "content": "(i) Write one line of Python that creates a dictionary called stock in which \"pens\" has the value 40 and \"rulers\" has the value 15.",
+      "done_when": "you've written one line of Python that creates the dictionary.",
+      "summary": "Write one line of Python that creates a dictionary called stock in which \"pens\" has the value 40 and \"rulers\" has the value 15.",
+      "word_count": 25,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Fill in the structures table",
+      "content": "Complete the table (5 min)",
+      "done_when": "you know the table comes next and how long it gets.",
+      "summary": "Complete the table that follows. It is given 5 min.",
+      "word_count": 5,
+      "source_sentences": [
+        28
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Pick a structure per situation",
+      "content": "For each situation, write the most suitable structure and a short reason.\nSituation\tBest structure\tReason",
+      "done_when": "every situation has a structure and a short reason.",
+      "summary": "For each situation, write the most suitable structure and a short reason. The table has columns for situation, best structure and reason.",
+      "word_count": 16,
+      "source_sentences": [
+        29,
+        30
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "title": "Classify the listed situations",
+      "content": "The scores a player gets in each round of a quiz, added one at a time The latitude and longitude of the school Each country matched with its capital city The months of the year, in order The number of each item left in a tuck shop",
+      "done_when": "you've written a structure and a short reason for every situation.",
+      "summary": "The situations for the table are:\n\n- The scores a player gets in each round of a quiz, added one at a time.\n- The latitude and longitude of the school.\n- Each country matched with its capital city.\n- The months of the year, in order.\n- The number of each item left in a tuck shop.",
+      "word_count": 47,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

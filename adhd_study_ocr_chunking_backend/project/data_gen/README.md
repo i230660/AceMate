@@ -14,7 +14,7 @@ The shipped pipeline is rules, then one narrow model call per chunk
 
 - **input**: one rule-made chunk, shown as numbered units, plus its shared
   instruction (exactly the text `refine.build_prompt` produces)
-- **output**: `{"title", "done_when", "needs_split", "split_points"}`
+- **output**: `{"title", "summary", "done_when", "needs_split", "split_points"}`
 
 The teacher never chunks a worksheet. The shipped rule chunker does that, here
 as in production, so training inputs look like production inputs.

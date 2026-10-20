@@ -1,0 +1,135 @@
+[
+ {
+  "title": "Note Section 1: choosing averages",
+  "summary": "This is the teacher copy with model answers. Section 1 is titled \"Which average?\".",
+  "done_when": "you know which section you are starting and that answers are included.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the averages notes first",
+  "summary": "Read the notes that follow before starting. There is nothing to write for the notes.",
+  "done_when": "you have read the notes and are ready to start.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Study the averages and spread notes",
+  "summary": "- Mean: uses every value, so an extreme value pulls it.\n- Median: middle value in order; unaffected by extremes.\n- Mode: most common value; the only average for categories or sizes.\n- Range: the two end values. Interquartile range: the middle half.\n\nFor each data set, give the best average and a one-sentence reason.",
+  "done_when": "you can explain the mean, median, mode and both spread measures in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose an average per data set",
+  "summary": "For each data set that follows, choose the mean, the median or the mode as the best average and justify the choice in one sentence.",
+  "done_when": "every data set has one average named and one sentence of justification.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick average: street house prices",
+  "summary": "Data set: house prices on one street, in thousands of pounds: 185, 190, 192, 198, 205, 950. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+  "done_when": "you've named one average and written one sentence saying why it fits.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick average: Saturday shoe sizes",
+  "summary": "Data set: shoe sizes sold by a shop on Saturday: 5, 6, 6, 7, 7, 7, 7, 8, 9. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+  "done_when": "you've named one average and written one sentence saying why it fits.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick average: sprint heat times",
+  "summary": "Data set: times in a 100 m heat, in seconds: 12.1, 12.4, 12.4, 12.6, 12.8, 13.0. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+  "done_when": "you've named one average and written one sentence saying why it fits.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick average: class pocket money",
+  "summary": "Data set: weekly pocket money in a class, in pounds: 0, 5, 5, 8, 10, 10, 12, 60. Choose the best average and give a one-sentence reason. The model answer is shown in the row.",
+  "done_when": "you've named one average and written one sentence saying why it fits.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Give the shoe-size mode",
+  "summary": "State the modal shoe size. A model answer follows.",
+  "done_when": "you've written one shoe size.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Work out the house-price spread",
+  "summary": "Find the range of the house prices. A model answer follows.",
+  "done_when": "you've written the range with its units.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compute the pocket money mean",
+  "summary": "Calculate the mean of the pocket money data. A model answer follows.",
+  "done_when": "you've written the mean in pounds with your working.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Work out the pocket-money IQR",
+  "summary": "Find the interquartile range of the pocket money data. A model answer follows.",
+  "done_when": "you've written both quartiles and the interquartile range.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose spread measure: pocket money",
+  "summary": "Choose the range or the interquartile range to describe the spread of the pocket money data, and justify your choice in one sentence. A model answer follows.",
+  "done_when": "you've named one measure and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Explain the misleading leaflet claim",
+  "summary": "An estate agent's leaflet says \"the average house on this street costs 320 thousand pounds\". Explain what is misleading about the claim and say how it should be reworded. A model answer follows.",
+  "done_when": "you've written what is misleading and one reworded claim.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare reasons: refers to data",
+  "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: refers to the data.\n- Strong: names the value or pattern that matters, for example \"the 950 is an outlier\".\n- Weak: could apply to any data set, for example \"it is the most accurate\".",
+  "done_when": "you've checked every reason against this feature and improved any weak ones.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare reasons: effect on mean",
+  "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: names the effect.\n- Strong: says what the outlier does to the mean, with the figure.\n- Weak: says only \"the mean is wrong\".",
+  "done_when": "you've checked every reason against this feature and improved any weak ones.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare reasons: purpose of average",
+  "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: fits the purpose.\n- Strong: links the average to what it will be used for, such as ordering stock.\n- Weak: ignores who needs the number.",
+  "done_when": "you've checked every reason against this feature and improved any weak ones.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Compare reasons: statistical vocabulary",
+  "summary": "Compare each one-sentence reason you wrote in the table with this feature, and improve any that match the weak column.\n\n- Feature: uses correct terms.\n- Strong: uses outlier, skewed, typical value.\n- Weak: uses \"average\" without saying which one.",
+  "done_when": "you've checked every reason against this feature and improved any weak ones.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Improve the pupil's weak reason",
+  "summary": "A pupil wrote \"I chose the mean for house prices because the mean is always best\". Say what is wrong with this reason and how to improve it. A model answer follows.",
+  "done_when": "you've written what is wrong and one way to improve the reason.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

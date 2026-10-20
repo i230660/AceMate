@@ -1,0 +1,396 @@
+{
+  "worksheet": "w0114",
+  "subject": "human-computer interaction",
+  "template": "instruction_then_table",
+  "split": "train",
+  "hard_cases": [
+    "stated_times",
+    "very_short_tasks"
+  ],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the ticket machine background",
+      "content": "Last term a group of Year 13 students tested the touchscreen ticket machine at Riverside tram stop with 12 passengers. Only 7 of the 12 managed to buy a single ticket without help, and the average time taken was 2 minutes 40 seconds.",
+      "done_when": "you can explain what the test found in your own words.",
+      "summary": "Last term a group of Year 13 students tested the touchscreen ticket machine at Riverside tram stop with 12 passengers. Only 7 of the 12 managed to buy a single ticket without help, and the average time taken was 2 minutes 40 seconds.",
+      "word_count": 43,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "title": "Note where the heuristics are",
+      "content": "The observations below come from their test notes. You will use Nielsen's ten usability heuristics from lesson 8; the list is on the back of this sheet.",
+      "done_when": "you have the heuristics list in front of you.",
+      "summary": "- The observations that follow come from the students' test notes.\n- You will use Nielsen's ten usability heuristics from lesson 8.\n- The list is on the back of this sheet.",
+      "word_count": 27,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "task",
+      "title": "Diagnose heuristic: crowded start screen",
+      "content": "The table lists six things the testers saw. For each one, write the name of the heuristic that is broken in the third column and one change you would make in the fourth. Keep each fix to a single sentence that a developer could act on.\nScreen element: Start screen\nWhat the testers saw: Nine buttons of equal size; \"Single ticket\" is seventh in the list\nHeuristic broken: ____\nYour fix: ____",
+      "done_when": "you've named one heuristic and written a one-sentence fix.",
+      "summary": "The table lists six things the testers saw. On the start screen there are nine buttons of equal size, and \"Single ticket\" is seventh in the list.\n\n- Write the name of the heuristic that is broken.\n- Write one change you would make.\n- Keep the fix to a single sentence that a developer could act on.",
+      "word_count": 72,
+      "source_sentences": [
+        8,
+        9,
+        10
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Diagnose heuristic: silent payment wait",
+      "content": "The table lists six things the testers saw.\nScreen element: Payment step\nWhat the testers saw: After a card is tapped, nothing changes on screen for 6 seconds\nHeuristic broken: ____\nYour fix: ____",
+      "done_when": "you've named one heuristic and written a one-sentence fix.",
+      "summary": "At the payment step, nothing changes on screen for 6 seconds after a card is tapped. Name the heuristic that is broken and write your fix.",
+      "word_count": 34,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Diagnose heuristic: unexplained zone labels",
+      "content": "The table lists six things the testers saw.\nScreen element: Zone picker\nWhat the testers saw: Zones are labelled Z1 to Z4 with no map or station names\nHeuristic broken: ____\nYour fix: ____",
+      "done_when": "you've named one heuristic and written a one-sentence fix.",
+      "summary": "In the zone picker, zones are labelled Z1 to Z4 with no map or station names. Name the heuristic that is broken and write your fix.",
+      "word_count": 34,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Diagnose heuristic: destructive back button",
+      "content": "The table lists six things the testers saw.\nScreen element: Back button\nWhat the testers saw: Pressing \"Back\" on the payment step cancels the whole purchase\nHeuristic broken: ____\nYour fix: ____",
+      "done_when": "you've named one heuristic and written a one-sentence fix.",
+      "summary": "Pressing \"Back\" on the payment step cancels the whole purchase. Name the heuristic that is broken and write your fix.",
+      "word_count": 32,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Diagnose heuristic: tiny language flag",
+      "content": "The table lists six things the testers saw.\nScreen element: Language option\nWhat the testers saw: The flag icon appears only on the start screen and is 5 mm wide\nHeuristic broken: ____\nYour fix: ____",
+      "done_when": "you've named one heuristic and written a one-sentence fix.",
+      "summary": "The flag icon for the language option appears only on the start screen and is 5 mm wide. Name the heuristic that is broken and write your fix.",
+      "word_count": 36,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "task",
+      "title": "Diagnose heuristic: swapped button colours",
+      "content": "The table lists six things the testers saw.\nScreen element: Confirm button\nWhat the testers saw: \"Confirm\" is red and \"Cancel\" is green\nHeuristic broken: ____\nYour fix: ____",
+      "done_when": "you've named one heuristic and written a one-sentence fix.",
+      "summary": "On the confirm button screen, \"Confirm\" is red and \"Cancel\" is green. Name the heuristic that is broken and write your fix.",
+      "word_count": 29,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Pick the tram-missing problem",
+      "content": "Which one of the six problems is most likely to make a passenger miss their tram?\nAnswer:",
+      "done_when": "you've named one of the six problems.",
+      "summary": "Say which one of the six problems is most likely to make a passenger miss their tram.",
+      "word_count": 17,
+      "source_sentences": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Explain the colour-swap risk",
+      "content": "Explain the risk of fixing the confirm button by swapping only the colours.\nAnswer:",
+      "done_when": "you've written one or two sentences explaining the risk.",
+      "summary": "Explain the risk of fixing the confirm button by swapping only the colours.",
+      "word_count": 14,
+      "source_sentences": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Read the message rewriting rules",
+      "content": "The machine's error messages were written by engineers. Rewrite each one so that it says what went wrong in plain words and tells the passenger what to do next. Use no more than 15 words per message and no codes.\nMessage shown on the machine\nYour rewritten message",
+      "done_when": "you can state the rules for a rewritten message without looking.",
+      "summary": "The machine's error messages were written by engineers. In the table, one column shows the message on the machine and the other is for your rewritten message.\n\n- Rewrite each one so that it says what went wrong in plain words.\n- Tell the passenger what to do next.\n- Use no more than 15 words per message.\n- Use no codes.",
+      "word_count": 48,
+      "source_sentences": [
+        16,
+        17,
+        18
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Rewrite message: void transaction",
+      "content": "The machine's error messages were written by engineers.\nError 0x3F: transaction void\n____",
+      "done_when": "you've written one plain message with no codes.",
+      "summary": "Rewrite the engineers' message \"Error 0x3F: transaction void\" in plain words for a passenger.",
+      "word_count": 13,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Rewrite message: bad input",
+      "content": "The machine's error messages were written by engineers.\nInvalid input\n____",
+      "done_when": "you've written one plain message that says what to do next.",
+      "summary": "Rewrite the engineers' message \"Invalid input\" in plain words for a passenger.",
+      "word_count": 11,
+      "source_sentences": [],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Rewrite message: declined card",
+      "content": "The machine's error messages were written by engineers.\nCard declined (code 51)\n____",
+      "done_when": "you've written one plain message with no codes.",
+      "summary": "Rewrite the engineers' message \"Card declined (code 51)\" in plain words for a passenger.",
+      "word_count": 13,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Rewrite message: failed operation",
+      "content": "The machine's error messages were written by engineers.\nOperation failed. Contact administrator.\n____",
+      "done_when": "you've written one plain message that says what to do next.",
+      "summary": "Rewrite the engineers' message \"Operation failed. Contact administrator.\" in plain words for a passenger.",
+      "word_count": 13,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Rewrite message: unprinted ticket",
+      "content": "The machine's error messages were written by engineers.\nPrinter fault 12. Ticket not issued.\n____",
+      "done_when": "you've written one plain message with no codes.",
+      "summary": "Rewrite the engineers' message \"Printer fault 12. Ticket not issued.\" in plain words for a passenger.",
+      "word_count": 15,
+      "source_sentences": [],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Define the term affordance",
+      "content": "Define affordance.\nAnswer:",
+      "done_when": "you've written a one-sentence definition.",
+      "summary": "Define affordance.",
+      "word_count": 3,
+      "source_sentences": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "List two accessibility aids",
+      "content": "Name two accessibility features.\nAnswer:",
+      "done_when": "you've written the names of two features.",
+      "summary": "Name two accessibility features.",
+      "word_count": 5,
+      "source_sentences": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "task",
+      "title": "State a benefit of icons",
+      "content": "State one advantage of icons.\nAnswer:",
+      "done_when": "you've written one advantage in a sentence.",
+      "summary": "State one advantage of icons.",
+      "word_count": 6,
+      "source_sentences": [
+        24,
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Draw the redesigned start screen",
+      "content": "Sketch the new start screen.",
+      "done_when": "you've drawn a labelled sketch of the screen.",
+      "summary": "Sketch the new start screen.",
+      "word_count": 5,
+      "source_sentences": [
+        24,
+        25,
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Diagnose fault: unreachable top buttons",
+      "content": "A passenger using a wheelchair cannot reach the top row of buttons, which is 1.6 m above the ground. Identify the design fault and describe one way to fix it without replacing the machine.\nAnswer:",
+      "done_when": "you've named the fault and written one fix that keeps the machine.",
+      "summary": "A passenger using a wheelchair cannot reach the top row of buttons, which is 1.6 m above the ground. Identify the design fault and describe one way to fix it without replacing the machine.",
+      "word_count": 35,
+      "source_sentences": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Diagnose weakness: quiet Sunday test",
+      "content": "The testers measured success with 12 passengers on a quiet Sunday morning. Say why this is a weak test and suggest one improvement.\nAnswer:",
+      "done_when": "you've written why the test is weak and one improvement.",
+      "summary": "The testers measured success with 12 passengers on a quiet Sunday morning. Say why this is a weak test and suggest one improvement.",
+      "word_count": 24,
+      "source_sentences": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 23,
+      "type": "task",
+      "title": "Rewrite the fare instruction",
+      "content": "Rewrite this instruction from the start screen so that a first-time visitor can follow it: \"Select fare product then validate media at reader.\"\nAnswer:",
+      "done_when": "you've written one instruction in plain words.",
+      "summary": "Rewrite this instruction from the start screen so that a first-time visitor can follow it: \"Select fare product then validate media at reader.\"",
+      "word_count": 24,
+      "source_sentences": [
+        33,
+        34
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

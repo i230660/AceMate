@@ -1,0 +1,128 @@
+[
+ {
+  "title": "Read the dataset description",
+  "summary": "All questions refer to a cross-section of 3,010 working men with log hourly wage (lwage), years of schooling (educ), years of experience (exper) and an indicator for growing up near a four-year college (nearc4).",
+  "done_when": "you can explain what each variable measures in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the correction instruction",
+  "summary": "Each item quotes a student's statement or code. Rewrite it so that it is correct.",
+  "done_when": "you can explain what to do with each quoted item.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the schooling coefficient interpretation",
+  "summary": "A student reports the OLS regression of lwage on educ and exper. Item 1 says: \"The coefficient on educ is 0.074, so one more year of schooling raises the hourly wage by 0.074 dollars.\" Rewrite the interpretation correctly.",
+  "done_when": "you've written one corrected sentence interpreting the coefficient.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite the instrument strength claim",
+  "summary": "Write your corrected statement for the previous item. The same student then runs the first stage, regressing educ on nearc4 and exper. Item 2 says: \"The first-stage F statistic on the instrument is 4.2, which is above the rule of thumb, so the instrument is strong.\" Rewrite this so that the rule of thumb and the conclusion are both right.",
+  "done_when": "you've written a statement with the rule of thumb and the conclusion corrected.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Rewrite procedure, fix Stata command",
+  "summary": "Rewrite the student's second-stage sentence so that it gives valid standard errors, then correct the ivregress command, post it and report the coefficient on educ.",
+  "done_when": "you've rewritten the sentence, corrected the command and written the coefficient.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Rewrite the second-stage procedure",
+    "summary": "Item 3 says: \"I ran the second stage by hand, replacing educ with its fitted values, and took the standard errors straight from that OLS output.\" Rewrite the sentence so that it describes a procedure giving valid standard errors.",
+    "done_when": "you've written one sentence describing a procedure with valid standard errors."
+   },
+   {
+    "title": "Correct and run the command",
+    "summary": "Item 4: fix the command ivregress 2sls lwage educ exper (nearc4 = educ), which has the endogenous regressor and instrument the wrong way round.\n\n- educ is instrumented with nearc4: endogenous regressor left of the equals sign, instrument right.\n- Post the corrected line in the Week 9 forum thread before Thursday's seminar at 10:00, not on paper.\n- Run it and report the coefficient on educ to three decimal places.",
+    "done_when": "you've posted the corrected line and written the coefficient to three decimal places."
+   }
+  ]
+ },
+ {
+  "title": "Rewrite the ability bias conclusion",
+  "summary": "Item 5 says: \"The IV estimate of 0.132 is larger than the OLS estimate, which proves that ability bias pushes OLS upward.\" Rewrite the conclusion so that it is consistent with the numbers.",
+  "done_when": "you've written one conclusion that agrees with the numbers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the pick-and-reason instruction",
+  "summary": "Write your corrected statement for the previous item. For each item that follows, pick one option and give your reason in one sentence.",
+  "done_when": "you've written your corrected statement and can say what each later item needs.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the candidate instruments",
+  "summary": "Three candidate instruments for schooling are on offer: quarter of birth, distance to the nearest college, and father's years of education.",
+  "done_when": "you can name the three candidates without looking.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the most excludable instrument",
+  "summary": "Item 6: choose the instrument you think is most likely to satisfy the exclusion restriction and justify it in one sentence.",
+  "done_when": "you've named one instrument and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your instrument choice",
+  "summary": "Write your choice and your reason in the spaces. Then note the next result: a Durbin-Wu-Hausman test of the exogeneity of educ gives a p-value of 0.03.",
+  "done_when": "you've filled in both spaces and can state the test's p-value.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Pick OLS or 2SLS",
+  "summary": "Item 7: choose OLS or 2SLS as your preferred estimator at the 5% level and justify it in one sentence.",
+  "done_when": "you've named one estimator and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your estimator choice",
+  "summary": "Write your choice and your reason in the spaces. Then note the next result: with two instruments for one endogenous regressor, the Sargan test of overidentifying restrictions gives a p-value of 0.41.",
+  "done_when": "you've filled in both spaces and can state the test's p-value.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose a reading: Sargan result",
+  "summary": "Item 8: choose one reading of this result (the instruments are proven valid, the instruments are not rejected as valid, or the model is underidentified) and justify it in one sentence.",
+  "done_when": "you've named one reading and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose who the instrument identifies",
+  "summary": "Write your choice and your reason for the previous item. Then suppose the return to schooling differs across individuals. Item 9: choose the group whose average return the nearc4 instrument identifies (always-takers, compliers or the whole population) and justify it in one sentence.",
+  "done_when": "you've named one group and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write your group choice",
+  "summary": "Write your choice and your reason in the spaces. Then note the next setup: the first-stage F statistic is 13.3 and the sample is clustered by county of residence at age 14.",
+  "done_when": "you've filled in both spaces and can state the F statistic and the clustering.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose the standard error type",
+  "summary": "Item 10: choose between conventional and cluster-robust standard errors and justify your choice in one sentence. Write your choice and your reason in the spaces.",
+  "done_when": "you've named one type of standard error and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

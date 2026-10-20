@@ -1,0 +1,313 @@
+{
+  "worksheet": "w0119",
+  "subject": "economics",
+  "template": "numbered_dot",
+  "split": "test",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": true,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Read the dataset description",
+      "content": "All questions refer to a cross-section of 3,010 working men with log hourly wage (lwage), years of schooling (educ), years of experience (exper) and an indicator for growing up near a four-year college (nearc4).",
+      "done_when": "you can explain what each variable measures in your own words.",
+      "summary": "All questions refer to a cross-section of 3,010 working men with log hourly wage (lwage), years of schooling (educ), years of experience (exper) and an indicator for growing up near a four-year college (nearc4).",
+      "word_count": 34,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the correction instruction",
+      "content": "Each item quotes a student's statement or code. Rewrite it so that it is correct.",
+      "done_when": "you can explain what to do with each quoted item.",
+      "summary": "Each item quotes a student's statement or code. Rewrite it so that it is correct.",
+      "word_count": 15,
+      "source_sentences": [
+        4,
+        5
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Rewrite the schooling coefficient interpretation",
+      "content": "A student reports the OLS regression of lwage on educ and exper.\n1) \"The coefficient on educ is 0.074, so one more year of schooling raises the hourly wage by 0.074 dollars.\" Rewrite the interpretation correctly.",
+      "done_when": "you've written one corrected sentence interpreting the coefficient.",
+      "summary": "A student reports the OLS regression of lwage on educ and exper. Item 1 says: \"The coefficient on educ is 0.074, so one more year of schooling raises the hourly wage by 0.074 dollars.\" Rewrite the interpretation correctly.",
+      "word_count": 36,
+      "source_sentences": [
+        6,
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Rewrite the instrument strength claim",
+      "content": "Corrected statement:\nThe same student moves on to the first stage, regressing educ on nearc4 and exper.\n2) \"The first-stage F statistic on the instrument is 4.2, which is above the rule of thumb, so the instrument is strong.\" Rewrite this so that the rule of thumb and the conclusion are both right.\nCorrected statement:",
+      "done_when": "you've written a statement with the rule of thumb and the conclusion corrected.",
+      "summary": "Write your corrected statement for the previous item. The same student then runs the first stage, regressing educ on nearc4 and exper. Item 2 says: \"The first-stage F statistic on the instrument is 4.2, which is above the rule of thumb, so the instrument is strong.\" Rewrite this so that the rule of thumb and the conclusion are both right.",
+      "word_count": 55,
+      "source_sentences": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Rewrite the second-stage procedure",
+      "content": "3) \"I ran the second stage by hand, replacing educ with its fitted values, and took the standard errors straight from that OLS output.\" Rewrite the sentence so that it describes a procedure giving valid standard errors.\nCorrected statement:",
+      "done_when": "you've written one sentence describing a procedure with valid standard errors.",
+      "summary": "Item 3 says: \"I ran the second stage by hand, replacing educ with its fitted values, and took the standard errors straight from that OLS output.\" Rewrite the sentence so that it describes a procedure giving valid standard errors.",
+      "word_count": 39,
+      "source_sentences": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Correct and run the command",
+      "content": "The Stata command below should instrument educ with nearc4; in ivregress the endogenous regressor goes on the left of the equals sign inside the brackets and the instrument on the right.\n4) The command ivregress 2sls lwage educ exper (nearc4 = educ) has the endogenous regressor and the instrument the wrong way round; correct it, and note that the corrected line for this question, unlike the rest of the sheet, is to be posted in the Week 9 forum thread before Thursday's seminar at 10:00 rather than brought on paper then run it and report the coefficient on educ to three decimal places.\nCorrected line:\nCoefficient on educ:",
+      "done_when": "you've posted the corrected line and written the coefficient to three decimal places.",
+      "summary": "Item 4: fix the command ivregress 2sls lwage educ exper (nearc4 = educ), which has the endogenous regressor and instrument the wrong way round.\n\n- educ is instrumented with nearc4: endogenous regressor left of the equals sign, instrument right.\n- Post the corrected line in the Week 9 forum thread before Thursday's seminar at 10:00, not on paper.\n- Run it and report the coefficient on educ to three decimal places.",
+      "word_count": 108,
+      "source_sentences": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "title": "Rewrite the ability bias conclusion",
+      "content": "5) \"The IV estimate of 0.132 is larger than the OLS estimate, which proves that ability bias pushes OLS upward.\" Rewrite the conclusion so that it is consistent with the numbers.",
+      "done_when": "you've written one conclusion that agrees with the numbers.",
+      "summary": "Item 5 says: \"The IV estimate of 0.132 is larger than the OLS estimate, which proves that ability bias pushes OLS upward.\" Rewrite the conclusion so that it is consistent with the numbers.",
+      "word_count": 31,
+      "source_sentences": [
+        18
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Note the pick-and-reason instruction",
+      "content": "Corrected statement:\nFor each item pick one option and give your reason in one sentence.",
+      "done_when": "you've written your corrected statement and can say what each later item needs.",
+      "summary": "Write your corrected statement for the previous item. For each item that follows, pick one option and give your reason in one sentence.",
+      "word_count": 15,
+      "source_sentences": [
+        19,
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "title": "Read the candidate instruments",
+      "content": "Three candidate instruments for schooling are on offer: quarter of birth, distance to the nearest college, and father's years of education.",
+      "done_when": "you can name the three candidates without looking.",
+      "summary": "Three candidate instruments for schooling are on offer: quarter of birth, distance to the nearest college, and father's years of education.",
+      "word_count": 21,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "task",
+      "title": "Choose the most excludable instrument",
+      "content": "6) Choose the instrument you think is most likely to satisfy the exclusion restriction, and justify it in one sentence.",
+      "done_when": "you've named one instrument and written one sentence justifying it.",
+      "summary": "Item 6: choose the instrument you think is most likely to satisfy the exclusion restriction and justify it in one sentence.",
+      "word_count": 20,
+      "source_sentences": [
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Write your instrument choice",
+      "content": "Choice:\nReason:\nA Durbin-Wu-Hausman test of the exogeneity of educ gives a p-value of 0.03.",
+      "done_when": "you've filled in both spaces and can state the test's p-value.",
+      "summary": "Write your choice and your reason in the spaces. Then note the next result: a Durbin-Wu-Hausman test of the exogeneity of educ gives a p-value of 0.03.",
+      "word_count": 15,
+      "source_sentences": [
+        24,
+        25,
+        26
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Pick OLS or 2SLS",
+      "content": "7) Choose OLS or 2SLS as your preferred estimator at the 5% level and justify it in one sentence.",
+      "done_when": "you've named one estimator and written one sentence justifying it.",
+      "summary": "Item 7: choose OLS or 2SLS as your preferred estimator at the 5% level and justify it in one sentence.",
+      "word_count": 19,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "title": "Write your estimator choice",
+      "content": "Choice:\nReason:\nWith two instruments for one endogenous regressor, the Sargan test of overidentifying restrictions gives a p-value of 0.41.",
+      "done_when": "you've filled in both spaces and can state the test's p-value.",
+      "summary": "Write your choice and your reason in the spaces. Then note the next result: with two instruments for one endogenous regressor, the Sargan test of overidentifying restrictions gives a p-value of 0.41.",
+      "word_count": 20,
+      "source_sentences": [
+        28,
+        29,
+        30
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Choose a reading: Sargan result",
+      "content": "8) Choose one reading of this result: the instruments are proven valid, the instruments are not rejected as valid, or the model is underidentified. Justify it in one sentence.",
+      "done_when": "you've named one reading and written one sentence justifying it.",
+      "summary": "Item 8: choose one reading of this result (the instruments are proven valid, the instruments are not rejected as valid, or the model is underidentified) and justify it in one sentence.",
+      "word_count": 29,
+      "source_sentences": [
+        31,
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Choose who the instrument identifies",
+      "content": "Choice:\nReason:\nSuppose the return to schooling differs across individuals.\n9) Choose the group whose average return the nearc4 instrument identifies: always-takers, compliers or the whole population. Justify it in one sentence.",
+      "done_when": "you've named one group and written one sentence justifying it.",
+      "summary": "Write your choice and your reason for the previous item. Then suppose the return to schooling differs across individuals. Item 9: choose the group whose average return the nearc4 instrument identifies (always-takers, compliers or the whole population) and justify it in one sentence.",
+      "word_count": 32,
+      "source_sentences": [
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "title": "Write your group choice",
+      "content": "Choice:\nReason:\nThe first-stage F statistic is 13.3 and the sample is clustered by county of residence at age 14.",
+      "done_when": "you've filled in both spaces and can state the F statistic and the clustering.",
+      "summary": "Write your choice and your reason in the spaces. Then note the next setup: the first-stage F statistic is 13.3 and the sample is clustered by county of residence at age 14.",
+      "word_count": 20,
+      "source_sentences": [
+        38,
+        39,
+        40
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Choose the standard error type",
+      "content": "10) Choose between conventional and cluster-robust standard errors and justify your choice in one sentence.\nChoice:\nReason:",
+      "done_when": "you've named one type of standard error and written one sentence justifying it.",
+      "summary": "Item 10: choose between conventional and cluster-robust standard errors and justify your choice in one sentence. Write your choice and your reason in the spaces.",
+      "word_count": 17,
+      "source_sentences": [
+        41,
+        42,
+        43
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

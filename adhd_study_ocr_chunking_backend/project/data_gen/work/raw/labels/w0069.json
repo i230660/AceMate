@@ -1,0 +1,128 @@
+[
+ {
+  "title": "Read the Stroop practical overview",
+  "summary": "Practical investigation: replicating the Stroop effect, worth 20% of your Year 12 internal assessment grade.\n\n- Due Monday 9 February at 8:45 am.\n- Collect data in teams of three; write and hand in your own report, sharing no sentences with teammates.",
+  "done_when": "you can name the deadline, the weighting and what is done alone.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the study design",
+  "summary": "Replicate the Stroop effect (naming ink colour takes longer when word and ink disagree) as a team.\n\n- Ten participants, repeated measures design.\n- Each reads two printed lists of 24 items: one congruent, one incongruent.\n- Time each list in seconds with a stopwatch.\n- Half do the congruent list first, half the incongruent.\n- The lists and a blank data sheet are in the practical pack.",
+  "done_when": "you can explain the design and procedure in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the consent form deadline",
+  "summary": "- Give your teacher the signed consent forms from all ten participants and your team's completed raw data sheet in the lesson on Thursday 22 January.\n- A report will not be marked unless these have been received.\n- Participants must be 16 or over.",
+  "done_when": "you can name the date and the two things to hand to your teacher.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State hypothesis and variables",
+  "summary": "State a directional hypothesis for the study, then name the independent and dependent variables.",
+  "done_when": "you've written the hypothesis and named both variables.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "State the directional hypothesis",
+    "summary": "State a directional hypothesis for the study.",
+    "done_when": "you've written one hypothesis that predicts a direction."
+   },
+   {
+    "title": "Name the two variables",
+    "summary": "Name the independent and dependent variables of the study.",
+    "done_when": "you've written which variable is independent and which is dependent."
+   }
+  ]
+ },
+ {
+  "title": "Define counterbalancing",
+  "summary": "Define the term counterbalancing in one line.",
+  "done_when": "you've written a one-line definition of the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Draft the method section",
+  "summary": "- Write a method section of 200 to 250 words.\n- Use the four subheadings Design, Participants, Materials and Procedure.\n- A reader should be able to repeat your study from it; this is where most of the method marks are won or lost.\n- Check it against the table underneath this list before you move on.",
+  "done_when": "you've written the method within the word range under all four subheadings and checked it against the table.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate statistics and sign test",
+  "summary": "Calculate the descriptive statistics for each condition with working, then carry out a sign test on the differences.",
+  "done_when": "you've written the descriptive statistics and the sign test result.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Calculate the descriptive statistics",
+    "summary": "Using your team's ten pairs of times, calculate the mean, median and range for each condition and show every step of your working.",
+    "done_when": "you've written the mean, median and range for both conditions with working shown."
+   },
+   {
+    "title": "Run the sign test",
+    "summary": "Carry out a sign test on the differences.\n\n- State S, N (after removing any participant whose two times are identical) and the one-tailed critical value at p less than or equal to 0.05; say whether the result is significant.\n- Round means to one decimal place.\n- Spreadsheet only for checking answers worked by hand.",
+    "done_when": "you've stated S, N and the critical value and said whether the result is significant."
+   }
+  ]
+ },
+ {
+  "title": "Chart and summarise the means",
+  "summary": "Draw a bar chart of the two condition means, then write a two-sentence summary of what it shows.",
+  "done_when": "you've drawn the chart and written the summary.",
+  "needs_split": true,
+  "split_points": [
+   2
+  ],
+  "parts": [
+   {
+    "title": "Draw the condition means chart",
+    "summary": "Draw a bar chart of the two condition means.",
+    "done_when": "your chart has one bar for each condition."
+   },
+   {
+    "title": "Summarise the bar chart",
+    "summary": "Write a two-sentence summary of what the bar chart shows.",
+    "done_when": "you've written two sentences about what the chart shows."
+   }
+  ]
+ },
+ {
+  "title": "Draft the discussion section",
+  "summary": "- Write a discussion of 250 to 300 words.\n- Cover one strength of the study, two limitations and how each limitation could be reduced.\n- Show a draft of the discussion to your teacher by Friday 30 January.",
+  "done_when": "you've written the discussion within the word range with a strength, two limitations and their improvements.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "List your full references",
+  "summary": "Give full references for Stroop (1935) and for any textbook you used.",
+  "done_when": "you've written a full reference for the original study and each textbook used.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Check your method against the table",
+  "summary": "A strong method section has:\n\n- Design: repeated measures named, both conditions, order effects controlled.\n- Participants: number, age range, recruitment and sampling method (opportunity).\n- Materials: both lists (24 items, four ink colours, font size) and the stopwatch.\n- Procedure: step by step, with the standardised instructions.\n- Ethics: consent, right to withdraw, debriefing.\n\nCheck: replicable; all four subheadings; ethics addressed.",
+  "done_when": "you have checked every item on the list.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note submission rules and criteria",
+  "summary": "- Save the report as a single PDF named Surname_Initial_Stroop.pdf; hand-drawn charts and handwritten working are fine if scanned clearly into it.\n- Upload to the Research Methods Practical folder in the Psychology 12 area of the school learning platform. No email or paper copies.\n- Late work loses 3 marks out of 30 per school day, up to three days; after that it scores zero and is marked for feedback only.\n- Ask Ms Brandvold for an extension before the deadline. Absence on the day does not move it.\n\nGraded on hypothesis and variables, results and working, discussion, and presentation and referencing.",
+  "done_when": "you can name the file format, where to upload and the late penalty.",
+  "needs_split": false,
+  "split_points": []
+ }
+]

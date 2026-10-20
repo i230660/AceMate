@@ -1,0 +1,309 @@
+{
+  "worksheet": "w0041",
+  "subject": "psychology",
+  "template": "instruction_inside_table",
+  "split": "val",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "concept",
+      "title": "Note the seminar sheet topic",
+      "content": "Seminar sheet 8: validity in classic memory and attention studies",
+      "done_when": "you can say what this sheet is about.",
+      "summary": "This is seminar sheet 8, on validity in classic memory and attention studies.",
+      "word_count": 10,
+      "source_sentences": [
+        1
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Read the summary beforehand",
+      "content": "Read this summary before the seminar.\nNothing is written in this part.",
+      "done_when": "you have read the summary through once.",
+      "summary": "Read this summary before the seminar. Nothing is written in this part.",
+      "word_count": 12,
+      "source_sentences": [
+        3,
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Study the kinds of validity",
+      "content": "Internal validity is the extent to which a change in the dependent variable can be attributed to the manipulation of the independent variable rather than to something else. It is threatened by confounds such as order effects, differences between groups that existed before the study, and demand characteristics, which are cues that let participants guess the hypothesis and adjust their behaviour. External validity is the extent to which a finding generalises to other people, settings and times; ecological validity is the narrower question of whether the task resembles what people do outside the laboratory. Construct validity concerns whether the measure actually captures the concept it is meant to capture. A study can be strong on one kind of validity and weak on another: tightly controlled laboratory tasks usually gain internal validity at the cost of ecological validity.",
+      "done_when": "you can explain each kind of validity in your own words.",
+      "summary": "Kinds of validity:\n\n- Internal: whether a change in the dependent variable is due to the independent variable; threatened by confounds such as order effects, pre-existing group differences and demand characteristics (cues to the hypothesis).\n- External: whether a finding generalises to other people, settings and times.\n- Ecological: whether the task resembles what people do outside the laboratory.\n- Construct: whether the measure captures the concept it is meant to.\n- Strong on one kind can mean weak on another: tight laboratory control usually gains internal validity at the cost of ecological.",
+      "word_count": 137,
+      "source_sentences": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "task",
+      "title": "Identify what Loftus and Palmer varied",
+      "content": "Loftus and Palmer (1974)\nName the independent variable.",
+      "done_when": "you've written the independent variable in one line.",
+      "summary": "For Loftus and Palmer (1974), name the independent variable.",
+      "word_count": 8,
+      "source_sentences": [
+        10,
+        11
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "title": "Check the independent variable answer",
+      "content": "The verb used in the question about speed: smashed, collided, bumped, hit or contacted.",
+      "done_when": "you have compared your answer with the one given.",
+      "summary": "The answer given: the verb used in the question about speed, which was smashed, collided, bumped, hit or contacted.",
+      "word_count": 14,
+      "source_sentences": [
+        12
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "title": "Identify the measured variable",
+      "content": "Name the dependent variable.",
+      "done_when": "you've written the dependent variable in one line.",
+      "summary": "Name the dependent variable.",
+      "word_count": 4,
+      "source_sentences": [
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Check answer, then name threat",
+      "content": "The participant's estimate of the cars' speed in miles per hour.\nGive the main threat to validity.",
+      "done_when": "you've checked your last answer and written one threat to validity.",
+      "summary": "The answer given for the dependent variable: the participant's estimate of the cars' speed in miles per hour.\n\nNext, give the main threat to validity.",
+      "word_count": 17,
+      "source_sentences": [
+        14,
+        15
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "title": "Check the validity threat answer",
+      "content": "Low ecological validity, because watching a film clip of a crash lacks the stress and personal stake of witnessing a real one.",
+      "done_when": "you have compared your threat with the one given.",
+      "summary": "The answer given: low ecological validity, because watching a film clip of a crash lacks the stress and personal stake of witnessing a real one.",
+      "word_count": 22,
+      "source_sentences": [
+        16
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "task",
+      "title": "Suggest how to reduce the threat",
+      "content": "State one way the threat could be reduced.\nCompare the estimates with those of witnesses to real, recorded collisions.",
+      "done_when": "you've written one way and compared it with the answer given.",
+      "summary": "State one way the threat could be reduced. The answer given: compare the estimates with those of witnesses to real, recorded collisions.",
+      "word_count": 19,
+      "source_sentences": [
+        17,
+        18
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Note the agreed layout",
+      "content": "This is the layout we agreed on the board in week 7, and it shows the level of detail that is enough for one line.",
+      "done_when": "you can say how much detail one line needs.",
+      "summary": "This is the layout agreed on the board in week 7. It shows the level of detail that is enough for one line.",
+      "word_count": 25,
+      "source_sentences": [
+        19
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "title": "Fill in your studies table",
+      "content": "Your studies\nStudy Independent variable Dependent variable Main threat to validity For each study below, fill in the three empty cells; one line per cell is enough.",
+      "done_when": "every study has its three cells filled in.",
+      "summary": "Your studies: the table columns are study, independent variable, dependent variable and main threat to validity. For each study below, fill in the three empty cells; one line per cell is enough.",
+      "word_count": 27,
+      "source_sentences": [
+        20,
+        21
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "title": "Review the five studies listed",
+      "content": "Stroop (1935), naming the ink colour of colour words Peterson and Peterson (1959), recall of consonant trigrams after counting backwards Baddeley (1966), recall of acoustically or semantically similar word lists Godden and Baddeley (1975), divers learning word lists on land or underwater Craik and Tulving (1975), structural, phonemic or semantic questions about words",
+      "done_when": "you can say what the task was in each study.",
+      "summary": "The studies in the table are:\n\n- Stroop (1935), naming the ink colour of colour words.\n- Peterson and Peterson (1959), recall of consonant trigrams after counting backwards.\n- Baddeley (1966), recall of acoustically or semantically similar word lists.\n- Godden and Baddeley (1975), divers learning word lists on land or underwater.\n- Craik and Tulving (1975), structural, phonemic or semantic questions about words.",
+      "word_count": 53,
+      "source_sentences": [
+        22
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Define counterbalancing briefly",
+      "content": "Define counterbalancing in one line.",
+      "done_when": "you've written a one-line definition.",
+      "summary": "Define counterbalancing in one line.",
+      "word_count": 5,
+      "source_sentences": [
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Explain the double-blind procedure's purpose",
+      "content": "State what a double-blind procedure controls for.",
+      "done_when": "you've written what the procedure controls for.",
+      "summary": "State what a double-blind procedure controls for.",
+      "word_count": 7,
+      "source_sentences": [
+        24
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Define the term confounding variable",
+      "content": "Define a confounding variable in one line.",
+      "done_when": "you've written one line defining the term.",
+      "summary": "Define a confounding variable in one line.",
+      "word_count": 7,
+      "source_sentences": [
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Pick the most everyday task",
+      "content": "Name the study in the table whose task is closest to an everyday activity.",
+      "done_when": "you've named one study from the table.",
+      "summary": "Name the study in the table whose task is closest to an everyday activity.",
+      "word_count": 14,
+      "source_sentences": [
+        26
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Compare the two experimental designs",
+      "content": "State the difference between a repeated measures design and an independent groups design.",
+      "done_when": "you've written how the two designs differ.",
+      "summary": "State the difference between a repeated measures design and an independent groups design.",
+      "word_count": 13,
+      "source_sentences": [
+        27
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "task",
+      "title": "Recall the Peterson retention interval",
+      "content": "Give the retention interval at which recall fell to about 10 per cent in Peterson and Peterson.",
+      "done_when": "you've written one retention interval with its unit.",
+      "summary": "Give the retention interval at which recall fell to about 10 per cent in Peterson and Peterson.",
+      "word_count": 17,
+      "source_sentences": [
+        28
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

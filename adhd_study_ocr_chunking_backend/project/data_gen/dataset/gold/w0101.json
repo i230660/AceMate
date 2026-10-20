@@ -1,0 +1,399 @@
+{
+  "worksheet": "w0101",
+  "subject": "operating systems",
+  "template": "free_text_prompts",
+  "split": "train",
+  "hard_cases": [],
+  "answers": "blank",
+  "noisy": false,
+  "all_passed": false,
+  "chunks": [
+    {
+      "id": 1,
+      "type": "task",
+      "title": "Fill in your details",
+      "content": "Name: ______________________ Class: __________",
+      "done_when": "both blanks at the top are filled in.",
+      "summary": "Write your name and your class in the blanks.",
+      "word_count": 4,
+      "source_sentences": [
+        2
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "title": "Note the sentence-completion rule",
+      "content": "Finish each sentence in your own words.",
+      "done_when": "you know each sentence must be finished in your own words.",
+      "summary": "Finish each sentence in your own words.",
+      "word_count": 7,
+      "source_sentences": [
+        4
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "title": "Finish sentence: need for operating system",
+      "content": "Aim for one or two lines each.\n1) An operating system is needed because, without it, every application would have to...",
+      "done_when": "you've finished the sentence in one or two lines of your own words.",
+      "summary": "Finish the sentence about what every application would have to do without an operating system, in one or two lines.",
+      "word_count": 21,
+      "source_sentences": [
+        5,
+        6
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "title": "Finish sentence: scheduler's job",
+      "content": "Aim for one or two lines each.\n2) When two programs both want the processor at the same moment, the scheduler...",
+      "done_when": "you've finished the sentence in one or two lines of your own words.",
+      "summary": "Finish the sentence about what the scheduler does when two programs both want the processor at the same moment, in one or two lines.",
+      "word_count": 21,
+      "source_sentences": [
+        7
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "title": "Finish sentence: device driver role",
+      "content": "Aim for one or two lines each.\n3) A device driver is a piece of software that...",
+      "done_when": "you've finished the sentence in one or two lines of your own words.",
+      "summary": "Finish the sentence saying what a device driver is, in one or two lines.",
+      "word_count": 17,
+      "source_sentences": [
+        8
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "title": "Finish sentence: two interface types",
+      "content": "Aim for one or two lines each.\n4) The main difference between a command-line interface and a graphical user interface is...",
+      "done_when": "you've finished the sentence in one or two lines of your own words.",
+      "summary": "Finish the sentence giving the main difference between a command-line interface and a graphical user interface, in one or two lines.",
+      "word_count": 21,
+      "source_sentences": [
+        9
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 7,
+      "type": "task",
+      "title": "Finish sentence: launching a program",
+      "content": "Aim for one or two lines each.\n5) When the user double-clicks a program icon, the operating system first...",
+      "done_when": "you've finished the sentence in one or two lines of your own words.",
+      "summary": "Finish the sentence about what the operating system does first when the user double-clicks a program icon, in one or two lines.",
+      "word_count": 19,
+      "source_sentences": [
+        10
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 8,
+      "type": "question",
+      "title": "Calculate the program's page count",
+      "content": "1) A program needs 2,500 KB of memory and the operating system uses pages of 4 KB. How many pages does the program need?",
+      "done_when": "you've written the number of pages with your working.",
+      "summary": "A program needs 2,500 KB of memory and the operating system uses pages of 4 KB. Work out how many pages the program needs.",
+      "word_count": 24,
+      "source_sentences": [
+        12,
+        13
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 9,
+      "type": "question",
+      "title": "Check whether the program fits",
+      "content": "Number of pages = memory needed divided by page size = 2,500 / 4 = 625 pages.\n2) The same computer has 512 free page frames in RAM. Will the whole program fit in RAM?",
+      "done_when": "you've followed the page calculation and written yes or no for the fit.",
+      "summary": "Worked answer: number of pages = memory needed divided by page size = 2,500 / 4 = 625 pages.\n\nNext question: the same computer has 512 free page frames in RAM. Decide whether the whole program will fit in RAM.",
+      "word_count": 35,
+      "source_sentences": [
+        14,
+        15,
+        16
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "title": "Read the virtual memory answer",
+      "content": "625 is greater than 512, so no. The remaining 625 - 512 = 113 pages have to be held in virtual memory on the disk and swapped in when they are needed.",
+      "done_when": "you can explain in your own words where the leftover pages go.",
+      "summary": "Worked answer: 625 is greater than 512, so no. The remaining 625 - 512 = 113 pages have to be held in virtual memory on the disk and swapped in when they are needed.",
+      "word_count": 32,
+      "source_sentences": [
+        17
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 11,
+      "type": "task",
+      "title": "Calculate the laptop memory overflow",
+      "content": "Show every step of your working and give units in your answers.\n1) A laptop has 8 GB of RAM. The operating system is using 2.5 GB and a web browser is using 3.2 GB. The user opens a game that needs 4 GB. Work out how much memory must be moved to virtual memory.",
+      "done_when": "you've written an amount of memory with units and every step shown.",
+      "summary": "A laptop has 8 GB of RAM. The operating system is using 2.5 GB and a web browser is using 3.2 GB. The user opens a game that needs 4 GB. Work out how much memory must be moved to virtual memory, showing every step and giving units.",
+      "word_count": 55,
+      "source_sentences": [
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 12,
+      "type": "task",
+      "title": "Calculate time slices and total",
+      "content": "Show every step of your working and give units in your answers.\n2) A round-robin scheduler gives each process a time slice of 20 ms. Three processes need 50 ms, 30 ms and 70 ms of processor time. Work out how many time slices each process needs and the total time until all three have finished, ignoring the time taken to switch between them.",
+      "done_when": "you've written a slice count for each process and a total time with units.",
+      "summary": "A round-robin scheduler gives each process a time slice of 20 ms. Three processes need 50 ms, 30 ms and 70 ms of processor time. Work out how many time slices each process needs and the total time until all three have finished, ignoring switching time. Show every step and give units.",
+      "word_count": 64,
+      "source_sentences": [
+        24,
+        25
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 13,
+      "type": "task",
+      "title": "Calculate blocks used and wasted",
+      "content": "Show every step of your working and give units in your answers.\n3) A hard disk stores files in blocks of 4 KB. A text file is 10 KB in size. Work out how many blocks the file occupies and how much space is wasted.",
+      "done_when": "you've written the number of blocks and the wasted space with units.",
+      "summary": "A hard disk stores files in blocks of 4 KB. A text file is 10 KB in size. Work out how many blocks the file occupies and how much space is wasted, showing every step and giving units.",
+      "word_count": 45,
+      "source_sentences": [
+        26,
+        27,
+        28
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 14,
+      "type": "task",
+      "title": "Choose the print queue method",
+      "content": "Show every step of your working and give units in your answers.\n4) A school has one print server shared by 30 classroom computers, and most print jobs are one or two pages long, with a few jobs of over 100 pages. Choose one scheduling method for the print queue (first come first served, shortest job first, or round robin) and justify your choice in one sentence.",
+      "done_when": "you've named one method and written one sentence justifying it.",
+      "summary": "A school has one print server shared by 30 classroom computers. Most print jobs are one or two pages long, with a few of over 100 pages. Choose one scheduling method for the print queue (first come first served, shortest job first, or round robin) and justify your choice in one sentence.",
+      "word_count": 67,
+      "source_sentences": [
+        29,
+        30
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 15,
+      "type": "task",
+      "title": "Explain the virtual memory slowdown",
+      "content": "Show every step of your working and give units in your answers.\n5) In a short paragraph of 60 to 80 words, explain why a computer becomes noticeably slower when it is using a lot of virtual memory.",
+      "done_when": "you've written a paragraph within the word range that gives a reason.",
+      "summary": "In a short paragraph of 60 to 80 words, explain why a computer becomes noticeably slower when it is using a lot of virtual memory.",
+      "word_count": 38,
+      "source_sentences": [
+        31
+      ],
+      "estimated_minutes": 5.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 16,
+      "type": "task",
+      "title": "Finish sentence: thrashing",
+      "content": "Show every step of your working and give units in your answers.\n6) Thrashing happens when...",
+      "done_when": "you've finished the sentence in your own words.",
+      "summary": "Finish the sentence saying when thrashing happens.",
+      "word_count": 16,
+      "source_sentences": [
+        32
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 17,
+      "type": "task",
+      "title": "Compare your answers with descriptions",
+      "content": "Before you hand this sheet in, compare what you have written with the descriptions below.",
+      "done_when": "you know to compare your answers with the descriptions before handing in.",
+      "summary": "Before you hand this sheet in, compare what you have written with the descriptions that follow.",
+      "word_count": 15,
+      "source_sentences": [
+        34
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "title": "Review standards: completions and calculations",
+      "content": "A strong sentence completion uses the correct technical term (for example \"interrupt\", \"process\" or \"kernel\") and says what the operating system actually does. A weak one could be true of any software, such as \"it makes the computer work\".\nA strong calculation writes the formula or method first, substitutes the numbers, and ends with a unit. A weak one gives a bare number with no working.",
+      "done_when": "you can explain what makes a completion and a calculation strong.",
+      "summary": "- Sentence completions: use the correct technical term (for example \"interrupt\", \"process\" or \"kernel\") and say what the operating system actually does; avoid statements true of any software.\n- Calculations: formula or method first, then substitute the numbers, end with a unit; no bare number.",
+      "word_count": 66,
+      "source_sentences": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "title": "Review standards: justifications and paragraphs",
+      "content": "A strong justification names a feature of the situation, such as the mix of short and long print jobs, and links it to the method chosen. A weak one only says the method is \"faster\" or \"better\".\nA strong paragraph mentions that secondary storage is far slower than RAM. A weak one says only that the computer \"has too much to do\".",
+      "done_when": "you can explain what makes a justification and a paragraph strong.",
+      "summary": "- Justification: name a feature of the situation and link it to the method; not just \"faster\" or \"better\".\n- Paragraph: say secondary storage is far slower than RAM, not that the computer \"has too much to do\".",
+      "word_count": 62,
+      "source_sentences": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "estimated_minutes": 1.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 20,
+      "type": "task",
+      "title": "Identify your weakest answer",
+      "content": "1) Look at your five answers in Section 1. The one closest to the weak description is number...",
+      "done_when": "you've written the number of one answer.",
+      "summary": "Look at your five answers in Section 1 and finish the sentence naming the one closest to the weak description.",
+      "word_count": 18,
+      "source_sentences": [
+        43,
+        44
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 21,
+      "type": "task",
+      "title": "Rewrite your weakest answer",
+      "content": "2) Rewrite that answer so that it matches the strong description.",
+      "done_when": "you've written a new version that fits the strong description.",
+      "summary": "Rewrite that answer so that it matches the strong description.",
+      "word_count": 11,
+      "source_sentences": [
+        45
+      ],
+      "estimated_minutes": 3.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 22,
+      "type": "task",
+      "title": "Name your least sure topic",
+      "content": "3) The part of memory management I am least sure about is...",
+      "done_when": "you've finished the sentence with one part of memory management.",
+      "summary": "Finish the sentence naming the part of memory management you are least sure about.",
+      "word_count": 12,
+      "source_sentences": [
+        46
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    },
+    {
+      "id": 23,
+      "type": "task",
+      "title": "Write a question for next lesson",
+      "content": "4) One question I would like answered next lesson is...",
+      "done_when": "you've written one question of your own.",
+      "summary": "Finish the sentence with one question you would like answered next lesson.",
+      "word_count": 10,
+      "source_sentences": [
+        47
+      ],
+      "estimated_minutes": 2.0,
+      "depends_on": [],
+      "external": false,
+      "example": ""
+    }
+  ]
+}

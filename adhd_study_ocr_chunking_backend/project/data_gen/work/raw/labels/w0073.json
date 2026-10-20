@@ -1,0 +1,169 @@
+[
+ {
+  "title": "Note when to finish the sheet",
+  "summary": "Complete this sheet before the field day.",
+  "done_when": "you can say when the sheet must be finished.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Prepare for the group briefing",
+  "summary": "Bring the sheet with you; your group will be asked to talk through it at the briefing.",
+  "done_when": "the sheet is packed and you can talk through your answers.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Read the Tarren Bay description",
+  "summary": "Tarren Bay fieldwork:\n\n- Survey beach profiles from cliff foot to water's edge with ranging poles, a clinometer and a 30 m tape.\n- Sample sediment at both ends.\n\nSite: about 600 m shingle beach, 12 m clay cliff on the western half, south-west waves, groynes at the eastern end since 1998.",
+  "done_when": "you can describe the site and the two things you will measure in your own words.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Write the longshore drift definition",
+  "summary": "Define longshore drift in one line and write it in the answer space.",
+  "done_when": "you've written a one-line definition of the term.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "State the clinometer's purpose",
+  "summary": "State what a clinometer measures and write it in the answer space.",
+  "done_when": "you've written what the instrument measures.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Name the sediment size scale",
+  "summary": "Name the scale that classifies sediment by particle diameter, from clay up to boulders.",
+  "done_when": "you've written the name of one scale.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose transect sampling method",
+  "summary": "Choose either systematic or random sampling for placing six transects along the 600 m beach and justify your choice in one sentence.\n\nThen note the data for the next question: one slope segment on a trial transect measured 8.0 m along the ground at an angle of 6 degrees.",
+  "done_when": "you've named one sampling method and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Calculate height and explain segments",
+  "summary": "Calculate the change in height over the slope segment, then give a reason for ending segments at each break of slope.",
+  "done_when": "you've written the height change and one reason.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Calculate the segment's height change",
+    "summary": "Calculate the change in height over this segment, to two decimal places.",
+    "done_when": "you've written the height change to two decimal places."
+   },
+   {
+    "title": "Explain break-of-slope segments",
+    "summary": "Give one reason why segments should end at each break of slope and not at fixed 5 m intervals.",
+    "done_when": "you've written one reason."
+   }
+  ]
+ },
+ {
+  "title": "Revise the recording sheet",
+  "summary": "Rewrite the recording sheet headings with units, draw the revised sheet, then read the pebble data for the next question.",
+  "done_when": "you've rewritten the headings, drawn the sheet and read the pebble data.",
+  "needs_split": true,
+  "split_points": [
+   3,
+   5
+  ],
+  "parts": [
+   {
+    "title": "Rewrite the column headings",
+    "summary": "Last year's recording sheet had the column headings \"Seg\", \"Dist\", \"Ang\" and \"Notes\". Rewrite the four headings so that each includes its unit.",
+    "done_when": "you've written four new headings, each with a unit."
+   },
+   {
+    "title": "Draw the revised sheet layout",
+    "summary": "Draw the revised layout of the recording sheet with room for ten segments.",
+    "done_when": "you've drawn the sheet with the new headings and ten rows."
+   },
+   {
+    "title": "Read the pebble measurements",
+    "summary": "The long axes of six pebbles were measured at each end of the bay.\n\n- West end (mm): 62, 55, 71, 48, 66, 58.\n- East end (mm): 34, 41, 29, 38, 45, 35.",
+    "done_when": "you can say what was measured and where."
+   }
+  ]
+ },
+ {
+  "title": "Analyse the pebble sizes",
+  "summary": "Calculate and compare the mean long axis at each end of the bay, then say what the difference suggests.",
+  "done_when": "you've written both means, a comparison and what the difference suggests.",
+  "needs_split": true,
+  "split_points": [
+   4
+  ],
+  "parts": [
+   {
+    "title": "Calculate and compare pebble means",
+    "summary": "Calculate the mean long axis for each end and write one sentence comparing the two.",
+    "done_when": "you've written two means and one sentence comparing them."
+   },
+   {
+    "title": "Interpret the sediment transport direction",
+    "summary": "Say what this difference suggests about the direction of sediment transport.",
+    "done_when": "you've written which way the sediment appears to move and why."
+   }
+  ]
+ },
+ {
+  "title": "Diagnose flaw: typical pebble picking",
+  "summary": "A draft plan from another group reads: \"We will measure five pebbles at each site, picking the ones that look typical.\" Identify what is wrong with this method and say how to fix it.",
+  "done_when": "you've named the problem and written one way to fix it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Choose tool: transect start point",
+  "summary": "Write your answer to the previous question. Then choose either a 30 m tape or a handheld GPS unit for fixing the start point of each transect at the cliff foot and justify your choice in one sentence.",
+  "done_when": "you've named one tool and written one sentence justifying it.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Note the high water time",
+  "summary": "High water on the survey day is at 15:40, and the western half of the beach is cut off for about ninety minutes either side of it.",
+  "done_when": "you can state the high water time and how long the western half is cut off.",
+  "needs_split": false,
+  "split_points": []
+ },
+ {
+  "title": "Plan for cliff and tide safety",
+  "summary": "Identify two cliff-foot hazards with ways to reduce them, then state when your group should leave the western half.",
+  "done_when": "you've written two hazards with reductions and a leaving time.",
+  "needs_split": true,
+  "split_points": [
+   3
+  ],
+  "parts": [
+   {
+    "title": "Identify two cliff-foot hazards",
+    "summary": "Identify two hazards of working at the foot of the clay cliff on a rising tide and say how you would reduce each one.",
+    "done_when": "you've written two hazards, each with a way to reduce it."
+   },
+   {
+    "title": "State the latest leaving time",
+    "summary": "State the latest time your group should leave the western half of the beach.",
+    "done_when": "you've written one clock time in the answer space."
+   }
+  ]
+ },
+ {
+  "title": "Diagnose risk: lone surveyor plan",
+  "summary": "A group member suggests splitting up so that one person surveys the western transects alone while the others sample sediment. Identify the risk in this plan and say how to reduce it.",
+  "done_when": "you've named the risk and written one way to reduce it.",
+  "needs_split": false,
+  "split_points": []
+ }
+]
