@@ -1,0 +1,16 @@
+# Python 3.12. Versions are the ones the code was run against.
+mediapipe==1.2.3
+opencv-python-headless==5.0.0.93
+numpy==2.5.4
+PyYAML==6.0.3
+pytest==9.2.0
+# training / export (CPU builds: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu)
+torch==2.15.0
+torchvision==0.29.2
+scipy==1.18.1
+lightgbm==4.7.0
+onnx==1.23.2
+onnxruntime==1.32.0
+# upload scripts only
+kaggle==2.2.5
+six
