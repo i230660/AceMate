@@ -1,0 +1,152 @@
+import cv2
+import numpy as np
+import pytest
+
+from acemate_gaze import features as F
+from acemate_gaze.data import assert_no_subject_leakage
+from acemate_gaze.nudge import NudgeMachine
+
+W, H = 640, 480
+
+
+def synth_landmarks(yaw=0.0, pitch=0.0, roll=0.0):
+    """Project the generic face model, rotated by known angles, into a 478-pt array."""
+    y, p, r = np.radians([yaw, pitch, roll])
+    # Signs chosen to match the documented conventions in features.py.
+    Ry = np.array([[np.cos(y), 0, -np.sin(y)], [0, 1, 0], [np.sin(y), 0, np.cos(y)]])
+    Rx = np.array([[1, 0, 0], [0, np.cos(p), np.sin(p)], [0, -np.sin(p), np.cos(p)]])
+    Rz = np.array([[np.cos(r), -np.sin(r), 0], [np.sin(r), np.cos(r), 0], [0, 0, 1]])
+    cam = (Ry @ Rx @ Rz @ F._MODEL.T).T + (0, 0, 500)
+    lm = np.full((478, 3), 0.5)
+    lm[F._PNP_IDX, 0] = (W * cam[:, 0] / cam[:, 2] + W / 2) / W
+    lm[F._PNP_IDX, 1] = (W * cam[:, 1] / cam[:, 2] + H / 2) / H
+    return lm
+
+
+@pytest.mark.parametrize("yaw,pitch,roll", [(0, 0, 0), (25, 0, 0), (-25, 0, 0), (0, 20, 0),
+                                            (0, -20, 0), (0, 0, 15), (20, -15, 0)])
+def test_head_pose_recovers_known_angles(yaw, pitch, roll):
+    got = F.head_pose(synth_landmarks(yaw, pitch, roll), W, H)
+    assert np.allclose(got, (yaw, pitch, roll), atol=0.5), got
+
+
+def test_head_pose_sign_conventions():
+    lm = synth_landmarks(yaw=25)
+    assert lm[F.NOSE, 0] > lm[[F.R_OUT, F.L_OUT], 0].mean()  # +yaw: nose moves image-right
+    lm, flat = synth_landmarks(pitch=-20), synth_landmarks()
+    # looking down: the chin tucks in, so it sits closer to the nose in the image
+    assert lm[F.CHIN, 1] - lm[F.NOSE, 1] < flat[F.CHIN, 1] - flat[F.NOSE, 1]
+    lm = synth_landmarks(roll=15)
+    assert lm[F.L_OUT, 1] > lm[F.R_OUT, 1]  # +roll: image-right eye drops
+
+
+def eye_landmarks(iris_dx=0.0, iris_dy=0.0, openness=0.3):
+    lm = synth_landmarks()
+    for corners, iris, ear in (((F.R_OUT, F.R_IN), F.R_IRIS, F.R_EAR), ((F.L_IN, F.L_OUT), F.L_IRIS, F.L_EAR)):
+        cx = 0.4 if iris == F.R_IRIS else 0.6
+        a, b = np.array([cx - 0.05, 0.4]), np.array([cx + 0.05, 0.4])
+        lm[corners[0], :2], lm[corners[1], :2] = a, b
+        w_px = 0.1 * W
+        lm[iris, :2] = (cx + iris_dx * w_px / W, 0.4 + iris_dy * w_px / H)
+        half = openness * w_px / 2 / H
+        lm[ear[1], :2], lm[ear[2], :2] = (cx - 0.02, 0.4 - half), (cx + 0.02, 0.4 - half)
+        lm[ear[5], :2], lm[ear[4], :2] = (cx - 0.02, 0.4 + half), (cx + 0.02, 0.4 + half)
+    return lm
+
+
+def test_iris_offset_and_ear():
+    f = dict(zip(F.FRAME_FEATURES, F.frame_features(eye_landmarks(0.2, -0.1, openness=0.3), W, H)))
+    assert f["face_present"] == 1
+    for k in ("iris_rx", "iris_lx"):
+        assert f[k] == pytest.approx(0.2, abs=1e-3)   # toward image right
+    for k in ("iris_ry", "iris_ly"):
+        assert f[k] == pytest.approx(-0.1, abs=1e-3)  # toward image up
+    assert f["ear_r"] == pytest.approx(0.3, abs=1e-3) and f["ear_l"] == pytest.approx(0.3, abs=1e-3)
+
+
+def test_no_face_and_public_api():
+    assert not F.frame_features(None, W, H).any()
+    assert F.pose_and_iris(None, W, H) is None
+    out = F.pose_and_iris(eye_landmarks(0.1, 0.0), W, H)
+    assert set(out) == {"yaw", "pitch", "roll", "iris_right", "iris_left"}
+    assert out["iris_right"][0] == pytest.approx(0.1, abs=1e-3)
+
+
+def test_window_features():
+    fps, T = 10, 50
+    opened = F.frame_features(eye_landmarks(openness=0.3), W, H)
+    shut = F.frame_features(eye_landmarks(openness=0.05), W, H)
+    frames = np.stack([opened] * T)
+    frames[10:12] = shut          # one blink
+    frames[30:32] = shut          # another
+    frames[40:] = 0               # face lost for the last second
+    w = dict(zip(F.WINDOW_FEATURES, F.window_features(frames, fps)))
+    assert len(w) == len(F.WINDOW_FEATURES)
+    assert w["face_frac"] == pytest.approx(0.8)
+    assert w["blink_rate"] == pytest.approx(2 * 60 / 5.0)   # 2 blinks in 5 s
+    assert w["eyes_closed_frac"] == pytest.approx(4 / 40)
+    assert w["yaw_vel"] == pytest.approx(0, abs=1e-3)
+    assert not F.window_features(np.zeros((T, len(F.FRAME_FEATURES))), fps).any()
+
+
+def test_split_leakage_check():
+    assert_no_subject_leakage({"train": ["a", "b", "a"], "test": ["c"]})
+    with pytest.raises(AssertionError):
+        assert_no_subject_leakage({"train": ["a", "b"], "val": ["c"], "test": ["b"]})
+
+
+def run(machine, segments, dt=1.0):
+    """segments: [(p_disengaged, seconds)] -> times at which nudges fired."""
+    t, fired = 0.0, []
+    for p, secs in segments:
+        for _ in range(int(secs / dt)):
+            t += dt
+            if machine.update(p, dt):
+                fired.append(t)
+    return fired
+
+
+def test_nudge_fires_after_30s_continuous():
+    fired = run(NudgeMachine(), [(0, 20), (1, 60)])
+    assert len(fired) == 1
+    assert 50 <= fired[0] <= 56  # 30 s after the state flips (~3 s smoothing lag)
+
+
+def test_nudge_ignores_short_lookaways():
+    assert run(NudgeMachine(), [(0, 10), (1, 5), (0, 10)] * 20) == []
+    # 25 s away, brief return, 25 s away: the timer must restart, so no nudge
+    assert run(NudgeMachine(), [(1, 25), (0, 10), (1, 25), (0, 10)]) == []
+
+
+def test_nudge_simulator():
+    from acemate_gaze.evaluate import simulate_nudges
+    clip = np.repeat(np.arange(40), 4)              # 40 clips x 4 windows
+    truth = np.repeat(np.arange(40) % 4 == 0, 4)    # every 4th clip is disengaged
+    cfg = dict(tau_s=3.0, enter=0.6, exit=0.4, nudge_after_s=30.0, cooldown_s=60.0)
+    perfect = simulate_nudges(truth.astype(int), clip, truth, cfg, hours=2)
+    assert perfect["false_nudges_per_hour"] == 0 and perfect["hit_rate"] == 1
+    assert 30 <= perfect["median_delay_s"] <= 40
+    always = simulate_nudges(np.ones(160, int), clip, truth, cfg, hours=2)
+    assert always["false_nudges_per_hour"] > 20     # nudging constantly is punished
+    never = simulate_nudges(np.zeros(160, int), clip, truth, cfg, hours=2)
+    assert never["false_nudges_per_hour"] == 0 and never["hit_rate"] == 0
+
+
+def test_nudge_hysteresis_and_cooldown():
+    # a flicker of attention inside a disengaged stretch does not reset the timer
+    assert len(run(NudgeMachine(), [(1, 15), (0, 1), (1, 25)])) == 1
+    # stays disengaged for 5 minutes: 30 s timer + 60 s cooldown => not one per 30 s
+    fired = run(NudgeMachine(), [(1, 300)])
+    assert len(fired) == 5  # at ~32, 92, 152, 212, 272 s
+    assert all(b - a >= 60 for a, b in zip(fired, fired[1:]))
+
+
+def test_recording_window_labels():
+    from acemate_gaze.recordings import label_windows
+    events = [{"kind": "instruction", "start": 20, "end": 23}, {"kind": "turn", "start": 23, "end": 68},
+              {"kind": "free", "start": 100, "end": 400}, {"kind": "probe", "start": 150, "end": 153}]
+    starts = np.array([0, 18, 22, 24, 40, 64, 66, 72, 110, 148])
+    got = label_windows(starts, 4, events).tolist()
+    # 18-22 touches the instruction; 22-26 straddles two events; 24-28 is inside the turn (after 1 s margin);
+    # 64-68 still inside; 66-70 runs past the end; 72-76 is clear; 110 is free study; 148-152 touches a probe
+    assert got == ["attentive", None, None, "turn", "turn", "turn", None, "attentive", "free", None]

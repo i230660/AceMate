@@ -1,0 +1,181 @@
+<!doctype html>
+<!--
+Scripted recording session for validating the look-away detector.
+Shows study text, speaks prompts, records the FRONT camera (video only, no audio)
+and saves two files to the phone's Downloads: <code>_c<condition>.webm + .json.
+Nothing is uploaded anywhere. See README.md in this folder for how to open it on a phone.
+Add ?speed=10 to the URL to run everything 10x faster for a dry run.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AceMate recording session</title>
+<style>
+  body { font: 18px/1.6 system-ui, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+  label { display: block; margin: 12px 0; }
+  input, select, button { font: inherit; padding: 8px; }
+  button { padding: 12px 20px; }
+  #preview { width: 160px; transform: scaleX(-1); background: #000; } /* mirrored preview only; the recording is raw */
+  #banner { position: fixed; top: 0; left: 0; right: 0; padding: 10px 16px; background: #114; color: #fff; display: none; }
+  #text { margin-top: 56px; }
+  #probe { position: fixed; inset: 0; background: rgba(255,255,255,.97); display: none; padding: 24px; text-align: center; }
+  #probe button { display: block; width: 100%; margin: 16px 0; }
+</style>
+</head>
+<body>
+<div id="setup">
+  <h1>Recording session</h1>
+  <label>Participant code <input id="code" placeholder="P01" pattern="P\d\d"></label>
+  <label>Condition
+    <select id="condition">
+      <option value="1">1: handheld, good light</option>
+      <option value="2">2: propped on desk, dim or backlit</option>
+    </select></label>
+  <label><input type="checkbox" id="glasses"> Wearing glasses</label>
+  <label>Notes <input id="notes" placeholder="optional, e.g. lamp only"></label>
+  <video id="preview" autoplay muted playsinline></video>
+  <p>Check your face is in the preview. Keep paper and a pen within reach. Volume up.</p>
+  <p>During the session, read the text and scroll as you normally would. A voice gives an
+     instruction, then <b>one beep</b> means start doing it and <b>two beeps</b> mean go back to reading.</p>
+  <button id="start">Start</button>
+</div>
+<div id="banner"></div>
+<div id="text"></div>
+<div id="probe">
+  <h2>Just before this appeared, were you focused on the text?</h2>
+  <button data-focused="1">Yes, I was focused</button>
+  <button data-focused="0">No, my mind was elsewhere</button>
+</div>
+<div id="done" style="display:none">
+  <h1>Finished, thank you</h1>
+  <p>Two files should now be in Downloads. If not, tap each link:</p>
+  <p><a id="dlVideo">video</a></p><p><a id="dlLog">log</a></p>
+</div>
+<script>
+// ---- session design (seconds). Total is about 18 minutes at speed 1.
+const LONG_S = 45, GAP_S = [15, 35], GLANCE_S = [3, 8], FREE_S = 300, PROBE_GAP_S = [40, 80];
+const EVENTS = [["glance", 5], ["turn", 3], ["eyes_only", 2], ["down", 2], ["phone_left", 1], ["eyes_closed", 1]];
+const SAY = {
+  glance: d => `Quick glance ${d}.`,
+  turn: d => `Turn your head ${d} and keep looking there.`,
+  eyes_only: d => `Keep your head still and look ${d} using only your eyes.`,
+  down: () => "Look down and write on your paper.",
+  phone_left: () => "Move so your face is out of the camera's view.",
+  eyes_closed: () => "Close your eyes and rest.",
+};
+const DIRS = { glance: ["to your left", "to your right", "up"], turn: ["to your left", "to your right", "up"],
+               eyes_only: ["to your left", "to your right"] };
+const SPEED = +new URLSearchParams(location.search).get("speed") || 1;
+const $ = id => document.getElementById(id);
+
+function rng(seedText) {  // mulberry32, seeded from the participant code + condition so a session can be regenerated
+  let a = 0; for (const c of seedText) a = (a * 31 + c.charCodeAt(0)) | 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const sleep = s => new Promise(r => setTimeout(r, 1000 * s / SPEED));
+
+let stream, audio, t0, log;
+const now = () => (performance.now() - t0) / 1000;
+const save = () => { try { localStorage.setItem("acemate_log", JSON.stringify(log)); } catch (e) {} };  // crash backup
+
+function beep(times) {
+  for (let i = 0; i < times; i++) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = 880; g.gain.value = 0.3; o.connect(g).connect(audio.destination);
+    o.start(audio.currentTime + i * 0.25); o.stop(audio.currentTime + i * 0.25 + 0.15);
+  }
+}
+function say(text) {  // resolves when speech ends (or after 8 s if the phone has no speech engine)
+  $("banner").textContent = text; $("banner").style.display = "block";
+  return new Promise(r => {
+    const done = () => r();
+    try { const u = new SpeechSynthesisUtterance(text); u.onend = done; u.onerror = done; speechSynthesis.speak(u); }
+    catch (e) {}
+    setTimeout(done, 8000);
+  });
+}
+
+if (!navigator.mediaDevices) {  // browsers hide the camera API on plain http unless the address is localhost
+  document.body.innerHTML = "<h1>Camera blocked</h1><p>This address is not trusted for camera access: <b>" + location.origin +
+    "</b></p><p>In Chrome open <b>chrome://flags/#unsafely-treat-insecure-origin-as-secure</b>, add that address, " +
+    "set it to Enabled, relaunch Chrome and reload. Or connect by USB and use adb reverse with http://localhost:8000.</p>";
+  throw new Error("insecure origin");
+}
+navigator.mediaDevices.getUserMedia({ audio: false,
+  video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } } })
+  .then(s => { stream = s; $("preview").srcObject = s; })
+  .catch(e => { $("setup").insertAdjacentHTML("afterbegin", "<p style='color:#b00'><b>Camera error: " + e.name + "</b> (" + e.message +
+    "). NotAllowedError = permission denied: tap the icon left of the address, allow Camera, and reload. " +
+    "NotReadableError = another app is using the camera.</p>"); });
+
+$("start").onclick = async () => {
+  const code = $("code").value.trim().toUpperCase();
+  if (!/^P\d\d$/.test(code)) return alert("Participant code must look like P01");
+  if (!stream) return alert("No camera yet");
+  const condition = $("condition").value, rand = rng(code + "c" + condition);
+  const between = ([a, b]) => a + rand() * (b - a), pick = xs => xs[Math.floor(rand() * xs.length)];
+  audio = new AudioContext();
+  try { await navigator.wakeLock.request("screen"); } catch (e) {}
+  const paragraphs = await fetch("material.txt").then(r => r.text()).then(t => t.split(/\n\s*\n/)).catch(() => ["material.txt is missing."]);
+  $("text").innerHTML = Array(4).fill(paragraphs.map(p => "<p>" + p.replace(/</g, "&lt;") + "</p>").join("")).join("");
+  $("setup").style.display = "none";
+
+  const mime = ["video/webm;codecs=vp8", "video/webm", "video/mp4"].find(m => MediaRecorder.isTypeSupported(m));
+  // ponytail: whole video held in memory (about 135 MB for 18 min at 1 Mbit/s); lower the bitrate or split the session if a phone runs out
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 1e6 }), chunks = [];
+  rec.ondataavailable = e => chunks.push(e.data);
+  await new Promise(r => { rec.onstart = r; rec.start(5000); });
+  t0 = performance.now();
+  log = { participant: code, condition: +condition, glasses: $("glasses").checked, notes: $("notes").value,
+          started: new Date().toISOString(), speed: SPEED, userAgent: navigator.userAgent, mime,
+          video: stream.getVideoTracks()[0].getSettings(), events: [], scroll: [] };
+  let lastScroll = 0;
+  addEventListener("scroll", () => { if (now() - lastScroll > 0.25) { lastScroll = now(); log.scroll.push([+lastScroll.toFixed(2), Math.round(scrollY)]); } });
+  const event = (kind, start, extra) => { log.events.push({ kind, start: +start.toFixed(2), end: +now().toFixed(2), ...extra }); save(); };
+
+  // ---- scripted part: gaps of normal reading, then one prompted event each
+  const order = EVENTS.flatMap(([kind, n]) => Array(n).fill(kind)).map(k => [rand(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  for (const kind of order) {
+    await sleep(between(GAP_S));
+    const dir = DIRS[kind] ? pick(DIRS[kind]) : "", dur = kind === "glance" ? between(GLANCE_S) : LONG_S;
+    let t = now();
+    await say(SAY[kind](dir));
+    event("instruction", t);
+    beep(1); t = now();
+    await sleep(dur);
+    beep(2); event(kind, t, { dir });
+    $("banner").style.display = "none";
+  }
+  // ---- free study with thought probes
+  await sleep(between(GAP_S));
+  let t = now();
+  await say("Now study freely. Sometimes a question will appear.");
+  event("instruction", t);
+  $("banner").style.display = "none";
+  const freeStart = now();
+  while (now() - freeStart < FREE_S / SPEED) {
+    await sleep(between(PROBE_GAP_S));
+    const shown = now();
+    beep(1); $("probe").style.display = "block";
+    const focused = await new Promise(r => $("probe").onclick = e => e.target.dataset.focused && r(e.target.dataset.focused === "1"));
+    $("probe").style.display = "none";
+    event("probe", shown, { focused });
+  }
+  event("free", freeStart);
+
+  // ---- save
+  await new Promise(r => { rec.onstop = r; rec.stop(); });
+  stream.getTracks().forEach(tr => tr.stop());
+  const name = `${code}_c${condition}`, ext = mime.includes("mp4") ? ".mp4" : ".webm";
+  for (const [id, blob, file] of [["dlVideo", new Blob(chunks, { type: mime }), name + ext],
+                                  ["dlLog", new Blob([JSON.stringify(log, null, 1)], { type: "application/json" }), name + ".json"]]) {
+    const a = $(id); a.href = URL.createObjectURL(blob); a.download = file; a.textContent = file; a.click();
+    await sleep(1 * SPEED);
+  }
+  $("text").style.display = "none"; $("done").style.display = "block"; scrollTo(0, 0);
+};
+</script>
+</body>
+</html>
