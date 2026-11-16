@@ -10,7 +10,8 @@ Output: /kaggle/working/student/{student_best.pt, student_last.pt, student_log.j
         student_compare.json}  and, when DISTILL, /kaggle/working/teacher/<subject>.npy
 To resume after a dead session, attach the previous run's output and set RESUME_FROM (and TEACHER_FROM).
 Local smoke test (tests/kaggle_smoke.py): ACEMATE_KAGGLE_ROOT points at a folder laid out like /kaggle, and
-ACEMATE_EPOCHS / ACEMATE_DISTILL / ACEMATE_RES override the knobs below. Unset on Kaggle.
+ACEMATE_EPOCHS / ACEMATE_DISTILL / ACEMATE_RES / ACEMATE_BATCH / ACEMATE_WORKERS override the knobs below.
+Unset on Kaggle.
 """
 import os
 import shutil
@@ -27,7 +28,7 @@ ROOT = os.environ.get("ACEMATE_KAGGLE_ROOT", "/kaggle")
 EPOCHS = int(os.environ.get("ACEMATE_EPOCHS", EPOCHS))
 RES = int(os.environ.get("ACEMATE_RES", RES))
 DISTILL = os.environ.get("ACEMATE_DISTILL", "1" if DISTILL else "0") == "1"
-WORKERS = int(os.environ.get("ACEMATE_WORKERS", os.cpu_count()))
+WORKERS = int(os.environ.get("ACEMATE_WORKERS", os.cpu_count() or 4))  # cpu_count() can be None
 BATCH = int(os.environ.get("ACEMATE_BATCH", 128))
 OUT = ROOT + "/working/student"
 TEACHER = ROOT + "/working/teacher"

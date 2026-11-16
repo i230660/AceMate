@@ -62,7 +62,10 @@ def load_student(path, res=None, device="cpu"):
     ck = torch.load(path, map_location="cpu", weights_only=False)
     model = GazeStudent()
     model.load_state_dict(ck["model"] if "model" in ck else ck)
-    return model.eval().to(device), int(res or (ck.get("res") if "model" in ck else None) or SIZE)
+    trained_res = ck.get("res") if "model" in ck else None
+    if res and trained_res and res != trained_res:  # allowed (the trunk pools globally) but never silent
+        print("WARNING: %s was trained at res %d, running it at res %d" % (path, trained_res, res), flush=True)
+    return model.eval().to(device), int(res or trained_res or SIZE)
 
 
 def distill_loss(pred, y, teacher=None, weight=0.5):

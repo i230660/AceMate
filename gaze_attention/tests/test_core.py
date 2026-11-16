@@ -421,3 +421,39 @@ def test_train_refuses_a_split_smaller_than_one_batch(tmp_path):
     _tiny_derived(tmp_path)
     with pytest.raises(AssertionError, match="train split has 22 samples, fewer than one batch of 128"):
         train(str(tmp_path), str(tmp_path / "out"), epochs=1, batch=128, workers=0)
+
+
+# ---- review round 2: res override is never silent, phone scripts live in the repo and run ----
+
+def test_load_student_warns_when_res_overrides_the_checkpoint(tmp_path, capsys):
+    import torch
+    from acemate_gaze.gaze_train import GazeStudent, load_student
+    torch.save({"model": GazeStudent().state_dict(), "res": 128}, tmp_path / "s.pt")
+    assert load_student(str(tmp_path / "s.pt"))[1] == 128 and "WARNING" not in capsys.readouterr().out
+    assert load_student(str(tmp_path / "s.pt"), res=160)[1] == 160
+    assert "trained at res 128, running it at res 160" in capsys.readouterr().out
+
+
+def test_phone_bench_script_runs_on_an_exported_student(tmp_path):
+    """phone/phone_bench.py is what Termux runs on the phone; it must at least work here."""
+    pytest.importorskip("onnxruntime")
+    import json
+    import subprocess
+    from pathlib import Path
+    from acemate_gaze.export import export_student
+    pkg = Path(__file__).parents[1]
+    assert (pkg / "phone" / "setup.sh").read_text(encoding="utf-8").startswith("#!/data/data/com.termux/")
+    onnx = export_student(None, str(tmp_path / "s.onnx"), 112)["path"]
+    out = tmp_path / "r.json"
+    r = subprocess.run([sys.executable, str(pkg / "phone" / "phone_bench.py"), "--warmup", "1", "--runs", "3",
+                        "--threads", "1", "--out", str(out), onnx], capture_output=True, text=True, timeout=300)
+    assert r.returncode == 0, r.stderr[-1500:]
+    rows = json.loads(out.read_text())["results"]
+    assert len(rows) == 1 and rows[0]["threads"] == 1 and rows[0]["runs"] == 3
+    assert 0 < rows[0]["median_ms"] <= rows[0]["p95_ms"]
+
+
+def test_kaggle_kernel_guards_cpu_count():
+    from pathlib import Path
+    text = (Path(__file__).parents[1] / "kaggle" / "train_gaze_kernel.py").read_text(encoding="utf-8")
+    assert "os.cpu_count() or 4" in text

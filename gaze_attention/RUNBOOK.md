@@ -48,6 +48,21 @@ dataset `acemate-itracker` holding the five files from `third_party/itracker/`:
 `checkpoint.pth.tar` can be unpacked by upload tools; `fetch-itracker` already renames it).
 The iTracker licence is research-only; keep the dataset private.
 
+## 1a. Kaggle setup done so far (16 Nov 2026)
+
+- Code dataset: `maimoonaimran/acemate-code`, private. It is updated from `gaze_attention/` with
+  `.\kaggle\push_code.ps1 -User maimoonaimran` (no `-Create`: the dataset exists). The script copies
+  `acemate_gaze/`, `models/`, `config.yaml` and the MediaPipe wheels; run it after every code change
+  that the kernels should see, since a Kaggle run uses the dataset's latest version, not this git tree.
+- Shards: the output of the `acemate-preprocess-gaze` notebook (attach that notebook's output to the
+  training notebook; the kernel finds `gaze_manifest.json` under it). Section A is therefore done.
+- Login: `kaggle auth login` with the venv's CLI (`..\.venv\Scripts\kaggle.exe`), once per machine.
+- Still missing: a GPU. Kaggle enables accelerators only after phone verification in the account
+  settings; after that, pick the GPU in the notebook's session options. Until then the training kernel
+  prints `NO GPU` and `device: cpu` and is far too slow to be worth starting.
+- Not created yet: the `acemate-itracker` dataset (section 1). Without it, run B still works but the
+  table has no iTracker rows, and C cannot run.
+
 ## 2. Kaggle run order
 
 Run them in this order; each step's checks decide the next.
@@ -121,8 +136,9 @@ Check:
 
 Take the better of B and C and rerun with `RES = 128`, then `160` if 128 helped. The eye crops
 are stored at 112, so gains come from the face only. Check `student_result.json` `res`.
-Phone cost on a Galaxy A05s, model only, 4 threads: 112 → 12.9 ms, 128 and 160 unmeasured on
-the phone (laptop ratios: about 1.1× and 1.4× of 112).
+Phone cost on a Galaxy A05s, model only: 112 → 12.9 ms at 4 threads, 30.4 ms at 1 thread. 128 and 160
+are unmeasured on the phone; on the laptop's ONNX Runtime they cost about 1.0 to 1.2× and 1.3 to 1.6×
+of 112.
 
 ### E. Export and measure (laptop)
 
@@ -138,9 +154,21 @@ against PyTorch on batches of 1, 3 and 8 and refuses if the max difference is 1e
 (observed about 1e-8). It prints `random=False`; `random=True` means you exported untrained
 weights (only `--random` does that, for speed tests).
 
-Phone timing: push the .onnx and `phone_bench.py` to the phone and run `setup.sh` in Termux as
-before. Compare with the 112 numbers above. The model is a third of the per-frame budget at 10 fps;
-MediaPipe landmarks are the larger, still unmeasured, part on the phone.
+Phone timing (Termux, no camera, nothing leaves the phone): the scripts are in `phone/`.
+
+```powershell
+adb push phone\phone_bench.py phone\setup.sh runs\export\student_res112.onnx /sdcard/Download/
+# then in Termux on the phone:
+#   bash /sdcard/Download/setup.sh student_res112.onnx
+# results: /sdcard/Download/phone_bench_results.txt and .json; pull them with adb pull
+```
+
+`setup.sh` takes the model file names as arguments (default: `student_res112_random.onnx itracker.onnx`),
+installs python, numpy and onnxruntime from the Termux repository, then runs `phone_bench.py` with 20
+warm-up and 200 timed runs at 1 and 4 threads. Read the median and p95, and compare the first-quarter and
+last-quarter medians: a rise means thermal throttling. On the Galaxy A05s the 112 student took 12.9 ms at
+4 threads, which is 13% of the 100 ms per-frame budget at 10 fps (30% at 1 thread). MediaPipe landmarks are
+the larger, still unmeasured, part on the phone.
 
 Live check, opens the webcam, nothing is saved:
 
@@ -165,7 +193,7 @@ that died or was interrupted is gone. To continue a committed run:
 
 | Command | Purpose |
 |---|---|
-| `pytest -q` | 37 tests incl. export parity, crop sizes, resume checks, the two kernel smoke runs |
+| `pytest -q` | all tests: export parity, crop sizes, resume checks, the two kernel smoke runs, the phone benchmark script |
 | `tests\kaggle_smoke.py --root DIR [--distill]` | run the real kernel on synthetic data (CPU, 1 epoch) |
 | `cli gaze-compare --ckpt X --derived D` | the comparison table for any checkpoint, no training |
 | `cli teacher-preds --derived D --out T` | teacher predictions on the laptop (slow; Kaggle does it in the kernel) |
