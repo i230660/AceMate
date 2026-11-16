@@ -161,11 +161,14 @@ def cmd_fetch_itracker(cfg, args):
     os.makedirs(ITRACKER_DIR, exist_ok=True)
     for f in ("ITrackerModel.py", "checkpoint.pth.tar", "mean_face_224.mat", "mean_left_224.mat",
               "mean_right_224.mat", "LICENSE.md"):
-        dst = os.path.join(ITRACKER_DIR, f)
+        local = "checkpoint.pth" if f == "checkpoint.pth.tar" else f  # a *.tar name can be unpacked by upload tools
+        dst, old = os.path.join(ITRACKER_DIR, local), os.path.join(ITRACKER_DIR, f)
+        if local != f and os.path.exists(old) and not os.path.exists(dst):
+            os.replace(old, dst)
         if not os.path.exists(dst):
             urllib.request.urlretrieve(
                 "https://raw.githubusercontent.com/CSAILVision/GazeCapture/master/pytorch/" + f, dst)
-        print(f, os.path.getsize(dst))
+        print(local, os.path.getsize(dst))
 
 
 def _copy(src, names, out_path):

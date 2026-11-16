@@ -22,7 +22,17 @@ from .features import L_IN, L_OUT, R_IN, R_OUT
 
 FACE_SCALE, FACE_UP, EYE_SCALE = 1.03, 0.035, 0.30
 GRID = 25
+# Crop sizes the shards (and therefore the student's training) use; the student's prep() resizes from these.
+STUDENT_CROPS = {"face_px": 224, "eye_px": 112}
 ITRACKER_DIR = os.path.join(os.path.dirname(__file__), "..", "third_party", "itracker")
+
+
+def default_checkpoint(root):
+    """checkpoint.pth (renamed: a *.tar name can be unpacked by upload tools), else the original checkpoint.pth.tar."""
+    for name in ("checkpoint.pth", "checkpoint.pth.tar"):
+        if os.path.exists(os.path.join(root, name)):
+            return os.path.join(root, name)
+    return os.path.join(root, "checkpoint.pth")
 
 
 def crop(img, x, y, w, h):
@@ -90,7 +100,7 @@ class ITracker:
         spec.loader.exec_module(mod)
         self.torch, self.device = torch, device
         self.net = mod.ITrackerModel()
-        state = torch.load(checkpoint or os.path.join(root, "checkpoint.pth.tar"),
+        state = torch.load(checkpoint or default_checkpoint(root),
                            map_location="cpu", weights_only=False)["state_dict"]
         self.net.load_state_dict({k.replace("module.", "", 1): v for k, v in state.items()}, strict=True)
         self.net.eval().to(device)

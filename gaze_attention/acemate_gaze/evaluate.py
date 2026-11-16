@@ -101,6 +101,7 @@ def gaze_errors(derived_dir, split="test", checkpoint=None, batch=64, device="cp
         d = np.load(path)
         if str(d["split"]) != split or not len(d["frame"]):
             continue
+        d = dict(d)  # NpzFile re-reads and decompresses an array on EVERY access: read each shard once
 
         def run(prefix, grid, rows):
             out = []
@@ -151,6 +152,7 @@ def student_errors(derived_dir, model, res, split="test", batch=64, device="cpu"
         d = np.load(path)
         if str(d["split"]) != split or not len(d["frame"]):
             continue
+        d = dict(d)  # NpzFile re-reads and decompresses an array on EVERY access: read each shard once
         n = len(d["frame"])
         out = []
         for i in range(0, n, batch):
@@ -193,8 +195,10 @@ def compare_report(derived_dir, model, res, split="test", device="cpu", itracker
                          ("mediapipe_all", "iTracker, MediaPipe crops, all frames")):
             if k in t:
                 add(label, t[k], t["device" if k == "mediapipe_all" else "device_valid"])
-    except (FileNotFoundError, OSError) as ex:
-        print("iTracker rows skipped (files not found: %s)" % ex, flush=True)
+    except Exception as ex:  # missing files, CUDA out of memory, ...: never lose a finished training run to this table
+        import traceback
+        traceback.print_exc()
+        print("iTracker rows skipped (%s: %s)" % (type(ex).__name__, ex), flush=True)
     s = student_errors(derived_dir, model, res, split, device=device)
     if "mediapipe" in s:
         add("student res %d, MediaPipe crops, same frames" % res, s["mediapipe"], s["device_valid"])
@@ -223,6 +227,7 @@ def teacher_predictions(derived_dir, out_dir, splits=("train",), checkpoint=None
         dst = os.path.join(out_dir, str(d["subject"]) + ".npy")
         if str(d["split"]) not in splits or not len(d["frame"]) or os.path.exists(dst):
             continue
+        d = dict(d)  # read each array once, not once per frame
         net = net or ITracker(checkpoint, device, itracker_dir)
         out = []
         for i in range(0, len(d["frame"]), batch):

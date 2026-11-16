@@ -209,3 +209,113 @@ def test_distill_loss_weights_teacher_and_truth():
     f = torch.nn.functional.smooth_l1_loss
     assert torch.isclose(distill_loss(p, y), f(p, y))
     assert torch.isclose(distill_loss(p, y, t), 0.5 * f(p, t) + 0.5 * f(p, y))
+
+
+# ---- review fixes: shards read once, crop sizes, comparison table, checkpoint name ----------
+
+def _write_shard(root, name, split, n=5, device="iPhone 6"):
+    from acemate_gaze.preprocess import pack
+    rng = np.random.default_rng(0)
+    enc = lambda s: cv2.imencode(".jpg", rng.integers(0, 255, (s, s, 3), np.uint8))[1].tobytes()
+    d = {"frame": np.arange(n, dtype=np.int32), "xy_cam": rng.normal(0, 4, (n, 2)).astype(np.float32),
+         "mp_grid": np.tile([8, 8, 8, 8], (n, 1)).astype(np.int16), "apple_valid": np.ones(n, bool),
+         "subject": name, "split": split, "device": device}
+    for k, s in (("mp_face", 224), ("mp_left", 112), ("mp_right", 112)):
+        d[k], d[k + "_off"] = pack([enc(s) for _ in range(n)])
+    np.savez(root / ("gaze_%s.npz" % name), **d)
+
+
+@pytest.fixture
+def counted_loads(monkeypatch):
+    """Counts how many times each key of each .npz is read through np.load."""
+    counts, real = {}, np.load
+
+    class Counting:
+        def __init__(self, z):
+            self.z = z
+
+        def __getitem__(self, k):
+            counts[k] = counts.get(k, 0) + 1
+            return self.z[k]
+
+        def __contains__(self, k):
+            return k in self.z
+
+        def keys(self):
+            return self.z.keys()
+
+    monkeypatch.setattr(np, "load", lambda p, *a, **k: Counting(real(p, *a, **k)) if str(p).endswith(".npz") else real(p, *a, **k))
+    return counts
+
+
+def test_student_errors_reads_each_shard_array_once(tmp_path, counted_loads):
+    pytest.importorskip("torch")
+    from acemate_gaze.evaluate import student_errors
+    from acemate_gaze.gaze_train import GazeStudent
+    _write_shard(tmp_path, "a", "test"); _write_shard(tmp_path, "b", "test", n=3); _write_shard(tmp_path, "c", "train")
+    out = student_errors(str(tmp_path), GazeStudent().eval(), 112, "test", batch=2)
+    assert out["mediapipe_all"].shape == (8,)
+    assert counted_loads["mp_face"] == 2 and counted_loads["mp_face_off"] == 2   # once per matching shard, not per frame
+
+
+def test_teacher_predictions_reads_once_and_passes_checkpoint(tmp_path, counted_loads, monkeypatch):
+    import acemate_gaze.gaze as gaze
+    from acemate_gaze.evaluate import teacher_predictions
+    seen = {}
+
+    class FakeITracker:
+        def __init__(self, checkpoint=None, device="cpu", itracker_dir=None):
+            seen.update(checkpoint=checkpoint, device=device, itracker_dir=itracker_dir)
+
+        def __call__(self, faces, lefts, rights, grids):
+            return np.zeros((len(faces), 2), np.float32)
+
+    monkeypatch.setattr(gaze, "ITracker", FakeITracker)
+    _write_shard(tmp_path, "a", "train", n=6); _write_shard(tmp_path, "b", "val")
+    teacher_predictions(str(tmp_path), str(tmp_path / "t"), ("train",), checkpoint="w.pth", device="cpu",
+                        itracker_dir="dir", batch=4)
+    assert np.load(str(tmp_path / "t" / "a.npy")).shape == (6, 2) and not (tmp_path / "t" / "b.npy").exists()
+    assert counted_loads["mp_face"] == 1                       # not once per frame
+    assert seen == {"checkpoint": "w.pth", "device": "cpu", "itracker_dir": "dir"}
+
+
+def test_compare_report_survives_an_itracker_failure(tmp_path, monkeypatch, capsys):
+    pytest.importorskip("torch")
+    import acemate_gaze.evaluate as ev
+    from acemate_gaze.gaze_train import GazeStudent
+    _write_shard(tmp_path, "a", "test")
+    def boom(*a, **k):
+        raise RuntimeError("CUDA out of memory")
+    monkeypatch.setattr(ev, "gaze_errors", boom)
+    rows = ev.compare_report(str(tmp_path), GazeStudent().eval(), 112, split="test")
+    assert rows and all(r["model"].startswith("student") for r in rows)
+    assert "RuntimeError: CUDA out of memory" in capsys.readouterr().out
+
+
+def test_student_crops_are_the_stored_sizes_and_prep_resizes_them():
+    import acemate_gaze
+    from pathlib import Path
+    from acemate_gaze.gaze import STUDENT_CROPS, StudentTracker, gaze_inputs
+    frame = np.random.default_rng(0).integers(0, 255, (H, W, 3), np.uint8)
+    face, left, right, grid = gaze_inputs(frame, synth_landmarks(), **STUDENT_CROPS)
+    assert face.shape[:2] == (224, 224) and left.shape[:2] == right.shape[:2] == (112, 112)
+    for res in (112, 160):                                      # prep() resizes face down and eyes up/as-is
+        assert StudentTracker(None, res)(face[None], left[None], right[None], np.array([grid])).shape == (1, 2)
+    pkg = Path(acemate_gaze.__file__).parent
+    assert all("STUDENT_CROPS" in (pkg / f).read_text(encoding="utf-8") for f in ("demo.py", "stage_timing.py"))
+
+
+def test_default_checkpoint_prefers_the_renamed_file(tmp_path):
+    from acemate_gaze.gaze import default_checkpoint
+    assert default_checkpoint(str(tmp_path)).endswith("checkpoint.pth")
+    (tmp_path / "checkpoint.pth.tar").write_bytes(b"x")
+    assert default_checkpoint(str(tmp_path)).endswith("checkpoint.pth.tar")   # old downloads still work
+    (tmp_path / "checkpoint.pth").write_bytes(b"x")
+    assert default_checkpoint(str(tmp_path)).endswith("checkpoint.pth")
+
+
+def test_kaggle_kernel_device_and_checkpoint_wiring():
+    from pathlib import Path
+    text = (Path(__file__).parents[1] / "kaggle" / "train_gaze_kernel.py").read_text(encoding="utf-8")
+    assert 'device="cuda"' not in text and "torch.cuda.is_available()" in text
+    assert "checkpoint=itracker_ckpt" in text and "itracker_checkpoint=itracker_ckpt" in text

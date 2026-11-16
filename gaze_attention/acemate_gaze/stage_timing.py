@@ -5,7 +5,7 @@ import time
 import cv2
 import numpy as np
 
-from .gaze import gaze_inputs
+from .gaze import STUDENT_CROPS, gaze_inputs
 from .landmarks import FaceMesh
 
 
@@ -27,10 +27,10 @@ def profile_gaze(camera=0, frames=200, model="itracker", checkpoint=None, res=11
     if model == "student":
         from .gaze import StudentTracker
         tracker = StudentTracker(checkpoint, res, threads=threads)
-        px = tracker.res
+        crops = STUDENT_CROPS  # the tracker resizes to its own res
     else:
         from .gaze import ITracker
-        tracker, px = ITracker(checkpoint), 224
+        tracker, crops = ITracker(checkpoint), {"face_px": 224, "eye_px": 224}
     mesh = FaceMesh(video=True)
     cap = cv2.VideoCapture(camera)
     if not cap.isOpened():
@@ -47,7 +47,7 @@ def profile_gaze(camera=0, frames=200, model="itracker", checkpoint=None, res=11
         b = time.perf_counter()
         if i < warmup:   # first frames: camera auto-exposure and library warm-up
             if lm is not None:
-                inp = gaze_inputs(frame, lm, face_px=px, eye_px=px if model == "student" else 224)
+                inp = gaze_inputs(frame, lm, **crops)
                 tracker(inp[0][None], inp[1][None], inp[2][None], np.array([inp[3]]))
             continue
         t["mediapipe_all"].append(b - a)
@@ -58,7 +58,7 @@ def profile_gaze(camera=0, frames=200, model="itracker", checkpoint=None, res=11
             faces += 1
             t["mediapipe"].append(b - a)
         c = time.perf_counter()
-        face, left, right, grid = gaze_inputs(frame, lm, face_px=px, eye_px=px if model == "student" else 224)
+        face, left, right, grid = gaze_inputs(frame, lm, **crops)
         d = time.perf_counter()
         tracker(face[None], left[None], right[None], np.array([grid]))
         e = time.perf_counter()

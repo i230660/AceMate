@@ -125,7 +125,7 @@ def errors(model, loader, dev):
 
 
 def train(derived_dir, out_dir, backbone_weights=None, epochs=15, batch=128, lr=1e-3, workers=4, seed=0,
-          res=SIZE, distill_from=None, distill_weight=0.5, itracker_dir=None):
+          res=SIZE, distill_from=None, distill_weight=0.5, itracker_dir=None, itracker_checkpoint=None):
     torch.manual_seed(seed)
     np.random.seed(seed)
     os.makedirs(out_dir, exist_ok=True)
@@ -191,7 +191,7 @@ def train(derived_dir, out_dir, backbone_weights=None, epochs=15, batch=128, lr=
     # same split and frames as `cli evaluate`; iTracker rows are added when its files are available
     from .evaluate import compare_report
     compare_report(derived_dir, model, res, split="test", device=dev, itracker_dir=itracker_dir,
-                   out_path=os.path.join(out_dir, "student_compare.json"))
+                   checkpoint=itracker_checkpoint, out_path=os.path.join(out_dir, "student_compare.json"))
     return result
 
 
@@ -204,12 +204,14 @@ def main():
     p.add_argument("--distill-from", help="folder of <subject>.npy iTracker predictions (cli teacher-preds)")
     p.add_argument("--distill-weight", type=float, default=0.5, help="weight of the teacher term")
     p.add_argument("--itracker-dir", help="folder with the iTracker files, for the comparison table")
+    p.add_argument("--itracker-checkpoint", help="iTracker weights file (default: checkpoint.pth in --itracker-dir)")
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--workers", type=int, default=os.cpu_count())
     a = p.parse_args()
     train(a.derived, a.out, a.backbone, a.epochs, a.batch, workers=a.workers, res=a.res,
-          distill_from=a.distill_from, distill_weight=a.distill_weight, itracker_dir=a.itracker_dir)
+          distill_from=a.distill_from, distill_weight=a.distill_weight, itracker_dir=a.itracker_dir,
+          itracker_checkpoint=a.itracker_checkpoint)
 
 
 if __name__ == "__main__":

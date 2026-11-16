@@ -22,10 +22,10 @@ def run(cfg, camera=0, gbm_path=None, gbm_threshold=0.5, with_gaze=False, gaze_m
         gbm = lgb.Booster(model_file=gbm_path)
     tracker = None
     if with_gaze:
-        from .gaze import ITracker, StudentTracker, gaze_inputs
+        from .gaze import STUDENT_CROPS, ITracker, StudentTracker, gaze_inputs
         if gaze_model == "student":  # 112 crops, ImageNet normalisation (gaze_train.prep)
             tracker = StudentTracker(gaze_checkpoint)
-            crop_px = {"face_px": tracker.res, "eye_px": tracker.res}
+            crop_px = STUDENT_CROPS  # same crops as the shards; the tracker resizes them
             if tracker.random_weights:
                 print("WARNING: no --gaze-checkpoint given, the student has RANDOM weights: gaze values are meaningless")
         else:
