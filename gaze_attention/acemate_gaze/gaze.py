@@ -139,7 +139,11 @@ class StudentTracker:
             opt = ort.SessionOptions()
             if threads:
                 opt.intra_op_num_threads = threads
-            self.onnx, self.res = ort.InferenceSession(model, opt, providers=["CPUExecutionProvider"]), res or SIZE
+            self.onnx = ort.InferenceSession(model, opt, providers=["CPUExecutionProvider"])
+            shape = {i.name: i.shape for i in self.onnx.get_inputs()}["face"]  # [n, 3, res, res]
+            self.res = int(shape[2])
+            if res and res != self.res:
+                raise ValueError("%s takes %dx%d crops, but res=%d was requested" % (model, self.res, self.res, res))
         elif model:
             self.net, self.res = load_student(model, res, device)
         else:

@@ -141,13 +141,19 @@ def train(derived_dir, out_dir, backbone_weights=None, epochs=15, batch=128, lr=
     loaders = {s: load(s) for s in sets}
     model = GazeStudent(backbone_weights).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
-    steps = max(len(loaders["train"]), 1)
+    steps = len(loaders["train"])  # drop_last: a train split smaller than one batch would silently train for 0 steps
+    assert steps > 0, "train split has %d samples, fewer than one batch of %d" % (len(sets["train"]), batch)
     scaler = torch.amp.GradScaler(enabled=dev == "cuda")
     last, best = os.path.join(out_dir, "student_last.pt"), os.path.join(out_dir, "student_best.pt")
     start, best_val = 0, float("inf")
     if os.path.exists(last):
         ck = torch.load(last, map_location=dev, weights_only=False)
         assert ck.get("res", SIZE) == res, "resuming a checkpoint trained at res %s with --res %s" % (ck.get("res", SIZE), res)
+        assert ck.get("distilled", False) == bool(distill_from), (
+            "resuming a %s run with distillation %s" % ("distilled" if ck.get("distilled") else "plain",
+                                                        "on" if distill_from else "off"))
+        if distill_from and ck.get("distill_weight") != distill_weight:
+            print("WARNING: checkpoint used distill_weight %s, continuing with %s" % (ck.get("distill_weight"), distill_weight))
         model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"])
         start, best_val = ck["epoch"] + 1, ck["best_val"]
         print("resumed after epoch", ck["epoch"], flush=True)
@@ -169,7 +175,8 @@ def train(derived_dir, out_dir, backbone_weights=None, epochs=15, batch=128, lr=
             total, n = total + loss.item() * len(y), n + len(y)
         val = float(errors(model, loaders["val"], dev).mean())
         ck = {"model": model.state_dict(), "opt": opt.state_dict(), "epoch": epoch,
-              "best_val": min(best_val, val), "res": res}
+              "best_val": min(best_val, val), "res": res,
+              "distilled": bool(distill_from), "distill_weight": distill_weight if distill_from else None}
         if val < best_val:
             best_val = val
             torch.save(ck, best)

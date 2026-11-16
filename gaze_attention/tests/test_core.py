@@ -1,3 +1,6 @@
+import os
+import sys
+
 import cv2
 import numpy as np
 import pytest
@@ -319,3 +322,102 @@ def test_kaggle_kernel_device_and_checkpoint_wiring():
     text = (Path(__file__).parents[1] / "kaggle" / "train_gaze_kernel.py").read_text(encoding="utf-8")
     assert 'device="cuda"' not in text and "torch.cuda.is_available()" in text
     assert "checkpoint=itracker_ckpt" in text and "itracker_checkpoint=itracker_ckpt" in text
+
+
+# ---- leftovers: resume records distillation, res from the ONNX, student table errors, no MediaPipe in training ----
+
+def _tiny_derived(root):
+    import kaggle_smoke
+    for subject, split, n, device, apple in kaggle_smoke.SUBJECTS:
+        kaggle_smoke.write_shard(str(root / ("gaze_%s.npz" % subject)), subject, split, n, device, apple)
+
+
+def test_resume_records_and_checks_distillation(tmp_path, capsys):
+    import torch
+    from acemate_gaze.gaze_train import train
+    _tiny_derived(tmp_path)
+    teacher = tmp_path / "teacher"; teacher.mkdir()
+    np.save(teacher / "s00.npy", np.zeros((12, 2), np.float32)); np.save(teacher / "s01.npy", np.zeros((10, 2), np.float32))
+    out = tmp_path / "out"
+    train(str(tmp_path), str(out), epochs=1, batch=4, workers=0)
+    ck = torch.load(out / "student_last.pt", map_location="cpu", weights_only=False)
+    assert ck["distilled"] is False and ck["distill_weight"] is None and ck["epoch"] == 0
+    with pytest.raises(AssertionError, match="resuming a plain run with distillation on"):
+        train(str(tmp_path), str(out), epochs=2, batch=4, workers=0, distill_from=str(teacher))
+    train(str(tmp_path), str(out), epochs=1, batch=4, workers=0)  # same settings: resumes (nothing left to do) and finishes
+    assert "resumed after epoch 0" in capsys.readouterr().out
+    out2 = tmp_path / "out2"
+    train(str(tmp_path), str(out2), epochs=1, batch=4, workers=0, distill_from=str(teacher), distill_weight=0.3)
+    ck = torch.load(out2 / "student_last.pt", map_location="cpu", weights_only=False)
+    assert ck["distilled"] is True and ck["distill_weight"] == 0.3
+    with pytest.raises(AssertionError, match="resuming a distilled run with distillation off"):
+        train(str(tmp_path), str(out2), epochs=2, batch=4, workers=0)
+
+
+def test_student_tracker_reads_res_from_onnx(tmp_path):
+    pytest.importorskip("onnxruntime")
+    from acemate_gaze.export import export_student
+    from acemate_gaze.gaze import STUDENT_CROPS, StudentTracker, gaze_inputs
+    path = export_student(None, str(tmp_path / "s128.onnx"), 128)["path"]
+    t = StudentTracker(path)                       # no res given: read from the file
+    assert t.res == 128
+    assert StudentTracker(path, res=128).res == 128
+    with pytest.raises(ValueError, match="128x128 crops, but res=112"):
+        StudentTracker(path, res=112)
+    frame = np.random.default_rng(0).integers(0, 255, (H, W, 3), np.uint8)
+    face, left, right, grid = gaze_inputs(frame, synth_landmarks(), **STUDENT_CROPS)  # 224 / 112 crops, resized inside
+    assert t(face[None], left[None], right[None], np.array([grid])).shape == (1, 2)
+
+
+def test_compare_report_survives_a_student_failure(tmp_path, monkeypatch, capsys):
+    import acemate_gaze.evaluate as ev
+    from acemate_gaze.gaze_train import GazeStudent
+    _tiny_derived(tmp_path)
+    monkeypatch.setattr(ev, "gaze_errors", lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError("no itracker")))
+    monkeypatch.setattr(ev, "student_errors", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("CUDA error")))
+    rows = ev.compare_report(str(tmp_path), GazeStudent().eval(), 112, out_path=str(tmp_path / "c.json"))
+    out = capsys.readouterr().out
+    assert rows == [] and (tmp_path / "c.json").read_text() == "[]"
+    assert "iTracker rows skipped" in out and "student rows skipped (RuntimeError: CUDA error)" in out
+
+
+def test_training_and_evaluation_import_without_mediapipe():
+    """The Kaggle training session has no MediaPipe: only the preprocess session installs it."""
+    import subprocess
+    from pathlib import Path
+    code = ("import sys; sys.modules['mediapipe'] = None\n"
+            "import acemate_gaze.gaze_train, acemate_gaze.evaluate, acemate_gaze.export, acemate_gaze.gaze\n"
+            "from acemate_gaze.preprocess import pack, unpack\nprint('ok')")
+    r = subprocess.run([sys.executable, "-c", code], cwd=str(Path(__file__).parents[1]), capture_output=True, text=True)
+    assert r.returncode == 0 and r.stdout.strip() == "ok", r.stderr[-800:]
+
+
+# ---- the Kaggle kernel itself, end to end on synthetic shards (CPU, 1 epoch) ----
+
+def test_kaggle_kernel_smoke_plain(tmp_path):
+    import kaggle_smoke
+    root = kaggle_smoke.build(str(tmp_path / "kaggle"), distill=False)
+    r = kaggle_smoke.run(root, distill=False)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-3000:]
+    s = kaggle_smoke.check(root, distill=False)
+    assert "iTracker rows skipped" in r.stdout and s["itracker_rows"] == 0
+    assert "EPOCHS=1 RES=112 DISTILL=False" in r.stdout
+
+
+def test_kaggle_kernel_smoke_distill(tmp_path):
+    import kaggle_smoke
+    src = os.path.join(kaggle_smoke.PKG, "third_party", "itracker")
+    if not all(os.path.exists(os.path.join(src, f)) for f in kaggle_smoke.ITRACKER_FILES):
+        pytest.skip("pretrained iTracker not fetched (cli fetch-itracker)")
+    root = kaggle_smoke.build(str(tmp_path / "kaggle"), distill=True)
+    r = kaggle_smoke.run(root, distill=True)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-3000:]
+    s = kaggle_smoke.check(root, distill=True)
+    assert s["itracker_rows"] == 3 and "teacher 2/5 s01" in r.stdout and "| distill " in r.stdout
+
+
+def test_train_refuses_a_split_smaller_than_one_batch(tmp_path):
+    from acemate_gaze.gaze_train import train
+    _tiny_derived(tmp_path)
+    with pytest.raises(AssertionError, match="train split has 22 samples, fewer than one batch of 128"):
+        train(str(tmp_path), str(tmp_path / "out"), epochs=1, batch=128, workers=0)

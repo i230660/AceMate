@@ -14,7 +14,9 @@ import numpy as np
 
 from .data import Source, daisee_index
 from .features import FRAME_FEATURES, frame_features
-from .landmarks import FaceMesh
+
+# MediaPipe is imported where it is used, not here: evaluate.py and gaze_train.py import this module for
+# pack/unpack, and the Kaggle *training* session has no MediaPipe (only the preprocess session installs it).
 
 
 _mesh = None  # one landmarker per worker process
@@ -50,6 +52,7 @@ def clip_features(data, suffix, target_fps, focal_scale, max_frames):
     # One landmarker per worker process, image mode (no tracking state carried
     # between clips). Creating and closing one per clip cost ~33 s per clip on
     # Kaggle, almost all of it in close().
+    from .landmarks import FaceMesh
     global _mesh
     _mesh = _mesh or FaceMesh(video=False)
     frames, fps = video_frames(data, suffix, target_fps)
@@ -116,6 +119,7 @@ def _gaze_shard(job):
               reference for evaluating the pretrained network as published
     """
     from .gaze import crop, gaze_inputs
+    from .landmarks import FaceMesh
     global _mesh
     src, subject, meta, path, present = job
     if os.path.exists(path):

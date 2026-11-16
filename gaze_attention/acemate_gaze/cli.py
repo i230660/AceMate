@@ -205,7 +205,7 @@ def main():
     s = sub.add_parser("profile-gaze", help=cmd_profile_gaze.__doc__)
     s.add_argument("--model", choices=["itracker", "student"], default="itracker")
     s.add_argument("--checkpoint")
-    s.add_argument("--res", type=int, default=112)
+    s.add_argument("--res", type=int, help="student crop size (default: read from the .onnx/.pt, else 112)")
     s.add_argument("--frames", type=int, default=200)
     s.add_argument("--threads", type=int, help="torch/OpenCV threads (4 approximates a phone CPU)")
     s.add_argument("--camera", type=int, default=0)

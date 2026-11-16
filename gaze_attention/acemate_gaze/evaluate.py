@@ -199,10 +199,15 @@ def compare_report(derived_dir, model, res, split="test", device="cpu", itracker
         import traceback
         traceback.print_exc()
         print("iTracker rows skipped (%s: %s)" % (type(ex).__name__, ex), flush=True)
-    s = student_errors(derived_dir, model, res, split, device=device)
-    if "mediapipe" in s:
-        add("student res %d, MediaPipe crops, same frames" % res, s["mediapipe"], s["device_valid"])
-    add("student res %d, MediaPipe crops, all frames" % res, s["mediapipe_all"], s["device"])
+    try:
+        s = student_errors(derived_dir, model, res, split, device=device)
+        if "mediapipe" in s:
+            add("student res %d, MediaPipe crops, same frames" % res, s["mediapipe"], s["device_valid"])
+        add("student res %d, MediaPipe crops, all frames" % res, s["mediapipe_all"], s["device"])
+    except Exception as ex:
+        import traceback
+        traceback.print_exc()
+        print("student rows skipped (%s: %s)" % (type(ex).__name__, ex), flush=True)
     f = lambda v: "   -  " if v is None else "%6.2f" % v
     print("\n%-46s %8s %8s %8s %8s %8s" % ("model (%s split)" % split, "n", "mean cm", "median", "iPhone", "iPad"))
     for r in rows:
