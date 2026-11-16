@@ -80,20 +80,21 @@ class ITracker:
     """The official pretrained network (research-only licence, not redistributed:
     third_party/itracker/ is fetched by `cli fetch-itracker`)."""
 
-    def __init__(self, checkpoint=None, device="cpu"):
+    def __init__(self, checkpoint=None, device="cpu", itracker_dir=None):
         import importlib.util
         import scipy.io
         import torch
-        spec = importlib.util.spec_from_file_location("ITrackerModel", os.path.join(ITRACKER_DIR, "ITrackerModel.py"))
+        root = itracker_dir or ITRACKER_DIR  # Kaggle keeps the files elsewhere
+        spec = importlib.util.spec_from_file_location("ITrackerModel", os.path.join(root, "ITrackerModel.py"))
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         self.torch, self.device = torch, device
         self.net = mod.ITrackerModel()
-        state = torch.load(checkpoint or os.path.join(ITRACKER_DIR, "checkpoint.pth.tar"),
+        state = torch.load(checkpoint or os.path.join(root, "checkpoint.pth.tar"),
                            map_location="cpu", weights_only=False)["state_dict"]
         self.net.load_state_dict({k.replace("module.", "", 1): v for k, v in state.items()}, strict=True)
         self.net.eval().to(device)
-        self.means = [self._mean(scipy.io.loadmat(os.path.join(ITRACKER_DIR, "mean_%s_224.mat" % n))["image_mean"])
+        self.means = [self._mean(scipy.io.loadmat(os.path.join(root, "mean_%s_224.mat" % n))["image_mean"])
                       for n in ("face", "left", "right")]
 
     def _mean(self, m):  # HxWx3 RGB 0..255 -> 1x3xHxW 0..1
@@ -113,3 +114,35 @@ class ITracker:
             out = self.net(self._img(faces, self.means[0]), self._img(lefts, self.means[1]),
                            self._img(rights, self.means[2]), g)
         return out.cpu().numpy()
+
+
+class StudentTracker:
+    """The MobileNetV3 gaze student (gaze_train.GazeStudent), same call signature as
+    ITracker. `model` is a .pt checkpoint (PyTorch) or a .onnx file (onnxruntime);
+    with None the weights are RANDOM, which is only good for speed tests."""
+
+    def __init__(self, model=None, res=None, device="cpu", threads=None):
+        from .gaze_train import GazeStudent, SIZE, load_student
+        self.onnx, self.random_weights = None, not model
+        if model and str(model).endswith(".onnx"):
+            import onnxruntime as ort
+            opt = ort.SessionOptions()
+            if threads:
+                opt.intra_op_num_threads = threads
+            self.onnx, self.res = ort.InferenceSession(model, opt, providers=["CPUExecutionProvider"]), res or SIZE
+        elif model:
+            self.net, self.res = load_student(model, res, device)
+        else:
+            self.net, self.res = GazeStudent().eval().to(device), res or SIZE
+        self.device = device
+
+    def __call__(self, faces, lefts, rights, grids):
+        """uint8 BGR batches [N,H,W,3] (any size) + grid params [N,4] -> float32 [N,2] gaze in cm."""
+        from .gaze_train import prep
+        x = [np.stack([prep(im, self.res) for im in b]) for b in (faces, lefts, rights)]
+        g = np.stack([grid_mask(p) for p in grids])
+        if self.onnx is not None:
+            return self.onnx.run(None, dict(zip(("face", "left", "right", "grid"), x + [g])))[0]
+        import torch
+        with torch.no_grad():
+            return self.net(*[torch.from_numpy(a).to(self.device) for a in x + [g]]).cpu().numpy()

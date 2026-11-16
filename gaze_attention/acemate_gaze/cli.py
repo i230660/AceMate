@@ -80,6 +80,45 @@ def cmd_export(cfg, args):
     print(export_itracker(os.path.join(args.out, "itracker.onnx")))
 
 
+def cmd_export_student(cfg, args):
+    """Export the gaze student to ONNX (checked against PyTorch, max diff < 1e-4)."""
+    from .export import export_student
+    if not args.ckpt and not args.random:
+        raise SystemExit("no --ckpt given: pass --random to export an UNTRAINED student (speed tests only)")
+    if args.ckpt and not os.path.exists(args.ckpt):
+        raise SystemExit("checkpoint not found: %s (pass --random for an untrained student)" % args.ckpt)
+    os.makedirs(args.out, exist_ok=True)
+    if not args.ckpt:
+        print("WARNING: exporting RANDOM weights; the file is good for latency tests, not for gaze")
+    tmp = os.path.join(args.out, "student.tmp.onnx")
+    r = export_student(args.ckpt, tmp, args.res)
+    r["path"] = os.path.join(args.out, "student_res%d%s.onnx" % (r["res"], "_random" if r["random_weights"] else ""))
+    os.replace(tmp, r["path"])
+    print("%(path)s  res %(res)d  %(size_mb).1f MB  max |onnx - torch| = %(max_abs_diff).2e  random=%(random_weights)s" % r)
+
+
+def cmd_profile_gaze(cfg, args):
+    """Time MediaPipe / crop building / gaze model per frame over N webcam frames."""
+    from .stage_timing import print_profile, profile_gaze
+    r = profile_gaze(args.camera, args.frames, args.model, args.checkpoint, args.res, args.threads)
+    print_profile(r, "%s, torch threads %s" % (args.model, args.threads or "default"))
+
+
+def cmd_gaze_compare(cfg, args):
+    """Student vs iTracker error (cm) on the same test split as `evaluate`."""
+    from .evaluate import compare_report
+    from .gaze_train import load_student
+    model, res = load_student(args.ckpt, args.res)
+    compare_report(args.derived, model, res, args.split, itracker_dir=args.itracker_dir)
+
+
+def cmd_teacher_preds(cfg, args):
+    """iTracker predictions on every training frame -> folder for gaze_train --distill-from."""
+    from .evaluate import teacher_predictions
+    print(teacher_predictions(args.derived, args.out, tuple(args.splits), itracker_dir=args.itracker_dir,
+                              device=args.device))
+
+
 def cmd_benchmark(cfg, args):
     """CPU latency (1-4 threads) and size of every .onnx in a folder."""
     from .export import benchmark
@@ -93,7 +132,7 @@ def cmd_benchmark(cfg, args):
 def cmd_demo(cfg, args):
     """Live webcam demo (needs a display; writes nothing to disk)."""
     from .demo import run
-    run(cfg, args.camera, args.gbm, args.threshold, args.gaze)
+    run(cfg, args.camera, args.gbm, args.threshold, args.gaze, args.gaze_model, args.gaze_checkpoint)
 
 
 def cmd_evaluate(cfg, args):
@@ -154,6 +193,34 @@ def main():
     s = sub.add_parser("export", help=cmd_export.__doc__)
     s.add_argument("--out", default="runs/export")
     s.set_defaults(fn=cmd_export)
+    s = sub.add_parser("export-student", help=cmd_export_student.__doc__)
+    s.add_argument("--ckpt", help="student_best.pt from training")
+    s.add_argument("--random", action="store_true", help="allow exporting untrained weights when there is no checkpoint")
+    s.add_argument("--res", type=int, help="crop size (default: the checkpoint's, else 112)")
+    s.add_argument("--out", default="runs/export")
+    s.set_defaults(fn=cmd_export_student)
+    s = sub.add_parser("profile-gaze", help=cmd_profile_gaze.__doc__)
+    s.add_argument("--model", choices=["itracker", "student"], default="itracker")
+    s.add_argument("--checkpoint")
+    s.add_argument("--res", type=int, default=112)
+    s.add_argument("--frames", type=int, default=200)
+    s.add_argument("--threads", type=int, help="torch/OpenCV threads (4 approximates a phone CPU)")
+    s.add_argument("--camera", type=int, default=0)
+    s.set_defaults(fn=cmd_profile_gaze)
+    s = sub.add_parser("gaze-compare", help=cmd_gaze_compare.__doc__)
+    s.add_argument("--ckpt", required=True)
+    s.add_argument("--res", type=int)
+    s.add_argument("--derived", default="runs/derived")
+    s.add_argument("--split", default="test")
+    s.add_argument("--itracker-dir")
+    s.set_defaults(fn=cmd_gaze_compare)
+    s = sub.add_parser("teacher-preds", help=cmd_teacher_preds.__doc__)
+    s.add_argument("--derived", default="runs/derived")
+    s.add_argument("--out", default="runs/teacher")
+    s.add_argument("--splits", nargs="+", default=["train"])
+    s.add_argument("--itracker-dir")
+    s.add_argument("--device", default="cpu")
+    s.set_defaults(fn=cmd_teacher_preds)
     s = sub.add_parser("benchmark", help=cmd_benchmark.__doc__)
     s.add_argument("--models", default="runs/export")
     s.set_defaults(fn=cmd_benchmark)
@@ -161,7 +228,9 @@ def main():
     s.add_argument("--camera", type=int, default=0)
     s.add_argument("--gbm", help="path to a trained gbm.txt (default: rule baseline)")
     s.add_argument("--threshold", type=float, default=0.5, help="decision threshold for --gbm")
-    s.add_argument("--gaze", action="store_true", help="also run iTracker and show the gaze point")
+    s.add_argument("--gaze", action="store_true", help="also run a gaze model and show the gaze point")
+    s.add_argument("--gaze-model", choices=["itracker", "student"], default="itracker")
+    s.add_argument("--gaze-checkpoint", help="student .pt/.onnx (random weights if omitted: speed only); iTracker .pth.tar")
     s.set_defaults(fn=cmd_demo)
     s = sub.add_parser("evaluate", help=cmd_evaluate.__doc__)
     s.add_argument("--derived", default="runs/derived")

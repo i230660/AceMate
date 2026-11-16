@@ -86,7 +86,7 @@ def nudge_report(cfg, train_dir):
     return out
 
 
-def gaze_errors(derived_dir, split="test", checkpoint=None, batch=64):
+def gaze_errors(derived_dir, split="test", checkpoint=None, batch=64, device="cpu", itracker_dir=None):
     """Pretrained iTracker on one split -> {input variant: per-frame error in cm, ...}.
 
     Variants: "apple" = the dataset's own crops (the published setting, test split
@@ -94,9 +94,9 @@ def gaze_errors(derived_dir, split="test", checkpoint=None, batch=64):
     "mediapipe_all" = every frame where MediaPipe found a face.
     """
     from .gaze import ITracker
-    net = ITracker(checkpoint)
+    net = ITracker(checkpoint, device, itracker_dir)
     err = {"apple": [], "mediapipe": [], "mediapipe_all": []}
-    devices = []
+    devices, devices_valid = [], []
     for path in sorted(glob.glob(os.path.join(derived_dir, "gaze_*.npz"))):
         d = np.load(path)
         if str(d["split"]) != split or not len(d["frame"]):
@@ -119,14 +119,16 @@ def gaze_errors(derived_dir, split="test", checkpoint=None, batch=64):
         if "apple_face" in d and len(valid):
             err["apple"].append(run("apple", "apple_grid", valid))
             err["mediapipe"].append(e_all[valid])
+            devices_valid += [str(d["device"])] * len(valid)
     out = {k: np.concatenate(v) for k, v in err.items() if v}
-    out["device"] = np.array(devices)
+    out["device"], out["device_valid"] = np.array(devices), np.array(devices_valid)
     return out
 
 
 def gaze_report(derived_dir, split="test"):
     e = gaze_errors(derived_dir, split)
     dev = e.pop("device")
+    e.pop("device_valid")
     for k, v in e.items():
         print("%-14s n=%6d  mean %.2f cm  median %.2f cm" % (k, len(v), v.mean(), np.median(v)))
     for kind in ("iPhone", "iPad"):
@@ -134,3 +136,100 @@ def gaze_report(derived_dir, split="test"):
         if m.any():
             print("  mediapipe_all on %-6s n=%6d  mean %.2f cm" % (kind, m.sum(), e["mediapipe_all"][m].mean()))
     return e
+
+
+def student_errors(derived_dir, model, res, split="test", batch=64, device="cpu"):
+    """Same frames and keys as gaze_errors, for the student on the MediaPipe crops:
+    {"mediapipe_all", "mediapipe" (the frames iTracker's published setting covers), "device", "device_valid"}."""
+    import torch
+    from .gaze_train import prep
+    from .gaze import grid_mask
+    model.eval()
+    err = {"mediapipe": [], "mediapipe_all": []}
+    devices, devices_valid = [], []
+    for path in sorted(glob.glob(os.path.join(derived_dir, "gaze_*.npz"))):
+        d = np.load(path)
+        if str(d["split"]) != split or not len(d["frame"]):
+            continue
+        n = len(d["frame"])
+        out = []
+        for i in range(0, n, batch):
+            r = range(i, min(i + batch, n))
+            x = [torch.from_numpy(np.stack([prep(unpack(d[k], d[k + "_off"], j), res) for j in r])).to(device)
+                 for k in ("mp_face", "mp_left", "mp_right")]
+            g = torch.from_numpy(np.stack([grid_mask(d["mp_grid"][j]) for j in r])).to(device)
+            with torch.no_grad():
+                out.append(model(*x, g).float().cpu().numpy())
+        e_all = np.linalg.norm(np.concatenate(out) - d["xy_cam"], axis=1)
+        err["mediapipe_all"].append(e_all)
+        devices += [str(d["device"])] * n
+        valid = np.flatnonzero(d["apple_valid"])
+        if "apple_face" in d and len(valid):
+            err["mediapipe"].append(e_all[valid])
+            devices_valid += [str(d["device"])] * len(valid)
+    out = {k: np.concatenate(v) for k, v in err.items() if v}
+    out["device"], out["device_valid"] = np.array(devices), np.array(devices_valid)
+    return out
+
+
+def compare_report(derived_dir, model, res, split="test", device="cpu", itracker_dir=None, out_path=None,
+                   checkpoint=None):
+    """Student vs pretrained iTracker on the same test split as `cli evaluate`; prints a table.
+    iTracker rows are skipped (and say so) when its files are not available."""
+    import json
+    rows = []
+
+    def add(name, e, dev):
+        row = {"model": name, "n": int(len(e)), "mean_cm": float(e.mean()), "median_cm": float(np.median(e))}
+        for kind in ("iPhone", "iPad"):
+            m = np.char.startswith(dev, kind)
+            row[kind + "_cm"] = float(e[m].mean()) if m.any() else None
+        rows.append(row)
+
+    try:
+        t = gaze_errors(derived_dir, split, checkpoint, device=device, itracker_dir=itracker_dir)
+        for k, label in (("apple", "iTracker, dataset crops (published)"),
+                         ("mediapipe", "iTracker, MediaPipe crops, same frames"),
+                         ("mediapipe_all", "iTracker, MediaPipe crops, all frames")):
+            if k in t:
+                add(label, t[k], t["device" if k == "mediapipe_all" else "device_valid"])
+    except (FileNotFoundError, OSError) as ex:
+        print("iTracker rows skipped (files not found: %s)" % ex, flush=True)
+    s = student_errors(derived_dir, model, res, split, device=device)
+    if "mediapipe" in s:
+        add("student res %d, MediaPipe crops, same frames" % res, s["mediapipe"], s["device_valid"])
+    add("student res %d, MediaPipe crops, all frames" % res, s["mediapipe_all"], s["device"])
+    f = lambda v: "   -  " if v is None else "%6.2f" % v
+    print("\n%-46s %8s %8s %8s %8s %8s" % ("model (%s split)" % split, "n", "mean cm", "median", "iPhone", "iPad"))
+    for r in rows:
+        print("%-46s %8d %8.2f %8.2f %8s %8s" % (r["model"], r["n"], r["mean_cm"], r["median_cm"],
+                                                  f(r["iPhone_cm"]), f(r["iPad_cm"])), flush=True)
+    if out_path:
+        with open(out_path, "w") as fh:
+            json.dump(rows, fh, indent=1)
+    return rows
+
+
+def teacher_predictions(derived_dir, out_dir, splits=("train",), checkpoint=None, batch=128, device="cpu",
+                        itracker_dir=None):
+    """Pretrained iTracker on the MediaPipe crops of every frame -> out_dir/<subject>.npy [n,2] cm,
+    one file per shard (resumable: existing files are kept). Input for gaze_train --distill-from."""
+    from .gaze import ITracker
+    os.makedirs(out_dir, exist_ok=True)
+    paths = [p for p in sorted(glob.glob(os.path.join(derived_dir, "gaze_*.npz")))]
+    net = None
+    for k, path in enumerate(paths):
+        d = np.load(path)
+        dst = os.path.join(out_dir, str(d["subject"]) + ".npy")
+        if str(d["split"]) not in splits or not len(d["frame"]) or os.path.exists(dst):
+            continue
+        net = net or ITracker(checkpoint, device, itracker_dir)
+        out = []
+        for i in range(0, len(d["frame"]), batch):
+            r = range(i, min(i + batch, len(d["frame"])))
+            imgs = [np.stack([unpack(d["mp" + s], d["mp" + s + "_off"], j) for j in r]) for s in ("_face", "_left", "_right")]
+            out.append(net(*imgs, d["mp_grid"][list(r)]))
+        np.save(dst + ".tmp.npy", np.concatenate(out).astype(np.float32))
+        os.replace(dst + ".tmp.npy", dst)
+        print("teacher %d/%d %s" % (k + 1, len(paths), d["subject"]), flush=True)
+    return out_dir

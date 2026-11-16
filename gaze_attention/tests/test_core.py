@@ -150,3 +150,62 @@ def test_recording_window_labels():
     # 18-22 touches the instruction; 22-26 straddles two events; 24-28 is inside the turn (after 1 s margin);
     # 64-68 still inside; 66-70 runs past the end; 72-76 is clear; 110 is free study; 148-152 touches a probe
     assert got == ["attentive", None, None, "turn", "turn", "turn", None, "attentive", "free", None]
+
+
+# ---- gaze student -------------------------------------------------------------------------
+
+def _student_inputs(n, res):
+    import torch
+    g = torch.Generator().manual_seed(0)
+    return [torch.randn(n, 3, res, res, generator=g) for _ in range(3)] + [(torch.rand(n, 625, generator=g) > 0.7).float()]
+
+
+@pytest.mark.parametrize("n,res", [(1, 112), (4, 112), (3, 128), (2, 160)])
+def test_student_output_shape(n, res):
+    import torch
+    from acemate_gaze.gaze_train import GazeStudent
+    torch.manual_seed(0)
+    with torch.no_grad():
+        out = GazeStudent().eval()(*_student_inputs(n, res))
+    assert out.shape == (n, 2) and torch.isfinite(out).all()
+
+
+def test_student_onnx_export_matches_pytorch(tmp_path):
+    pytest.importorskip("onnxruntime")
+    pytest.importorskip("onnx")
+    import torch
+    from acemate_gaze.export import export_student
+    from acemate_gaze.gaze_train import GazeStudent
+    import onnxruntime as ort
+    # trained-looking weights: a randomly initialised head outputs ~0, which would make the comparison trivial
+    torch.manual_seed(1)
+    net = GazeStudent().eval()
+    with torch.no_grad():
+        net.head[-1].weight.mul_(40); net.head[-1].bias.fill_(7.0)
+    ckpt = str(tmp_path / "student.pt")
+    torch.save({"model": net.state_dict(), "res": 128}, ckpt)
+    r = export_student(ckpt, str(tmp_path / "student.onnx"))          # res comes from the checkpoint
+    assert r["res"] == 128 and not r["random_weights"] and r["max_abs_diff"] < 1e-4
+    sess = ort.InferenceSession(r["path"], providers=["CPUExecutionProvider"])
+    for n in (1, 5):                                                  # dynamic batch axis
+        x = _student_inputs(n, 128)
+        with torch.no_grad():
+            want = net(*x).numpy()
+        got = sess.run(None, dict(zip(("face", "left", "right", "grid"), [t.numpy() for t in x])))[0]
+        assert got.shape == (n, 2) and np.abs(got - want).max() < 1e-4 and np.abs(want).max() > 1
+
+
+def test_export_student_without_checkpoint_is_flagged_random(tmp_path):
+    pytest.importorskip("onnxruntime")
+    from acemate_gaze.export import export_student
+    r = export_student(None, str(tmp_path / "r.onnx"), 112)
+    assert r["random_weights"] and r["res"] == 112
+
+
+def test_distill_loss_weights_teacher_and_truth():
+    import torch
+    from acemate_gaze.gaze_train import distill_loss
+    p, y, t = torch.zeros(4, 2), torch.full((4, 2), 2.0), torch.full((4, 2), 4.0)
+    f = torch.nn.functional.smooth_l1_loss
+    assert torch.isclose(distill_loss(p, y), f(p, y))
+    assert torch.isclose(distill_loss(p, y, t), 0.5 * f(p, t) + 0.5 * f(p, y))
