@@ -13,7 +13,7 @@ from .landmarks import FaceMesh
 from .nudge import NudgeMachine
 
 
-def run(cfg, camera=0, gbm_path=None, gbm_threshold=0.5, with_gaze=False):
+def run(cfg, camera=0, gbm_path=None, gbm_threshold=0.5, with_gaze=False, gaze_model="itracker", gaze_checkpoint=None):
     mesh = FaceMesh(video=True)
     machine = NudgeMachine(**cfg["nudge"])
     gbm = None
@@ -22,8 +22,14 @@ def run(cfg, camera=0, gbm_path=None, gbm_threshold=0.5, with_gaze=False):
         gbm = lgb.Booster(model_file=gbm_path)
     tracker = None
     if with_gaze:
-        from .gaze import ITracker, gaze_inputs
-        tracker = ITracker()
+        from .gaze import STUDENT_CROPS, ITracker, StudentTracker, gaze_inputs
+        if gaze_model == "student":  # 112 crops, ImageNet normalisation (gaze_train.prep)
+            tracker = StudentTracker(gaze_checkpoint)
+            crop_px = STUDENT_CROPS  # same crops as the shards; the tracker resizes them
+            if tracker.random_weights:
+                print("WARNING: no --gaze-checkpoint given, the student has RANDOM weights: gaze values are meaningless")
+        else:
+            tracker, crop_px = ITracker(gaze_checkpoint), {}
 
     cap = cv2.VideoCapture(camera)
     window = collections.deque()  # (time, features) for the last window["seconds"]
@@ -53,7 +59,7 @@ def run(cfg, camera=0, gbm_path=None, gbm_threshold=0.5, with_gaze=False):
             nudge_until = now + 3  # the app would beep and ask a recall question here
 
         if tracker and lm is not None:
-            face, left, right, grid = gaze_inputs(frame, lm)
+            face, left, right, grid = gaze_inputs(frame, lm, **crop_px)
             gaze = tracker(face[None], left[None], right[None], np.array([grid]))[0]
 
         if lm is not None:

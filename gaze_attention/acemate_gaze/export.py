@@ -69,3 +69,46 @@ def benchmark(onnx_path, threads=(1, 2, 3, 4), runs=60, warmup=10):
                 ts.append(time.perf_counter() - t)
         out["ms"][th] = 1000 * float(np.median(ts))
     return out
+
+
+def export_student(ckpt, out_path, res=None, max_diff=1e-4):
+    """Gaze student -> ONNX (opset 17, dynamic batch), checked against PyTorch with onnxruntime.
+
+    ckpt     : .pt written by gaze_train.train, or None for RANDOM weights (speed tests only).
+    res      : crop size; default = the checkpoint's res, else 112.
+    Inputs (float32): face, left, right = [N,3,res,res] RGB, ImageNet-normalised exactly as
+    gaze_train.prep does (the mean/std are NOT baked in); grid = [N,625] face-grid mask.
+    Output: gaze_cm [N,2], cm from the camera.
+    -> {"path", "res", "random_weights", "max_abs_diff", "size_mb"}; raises if the diff is >= max_diff.
+    """
+    import torch
+    from .gaze_train import SIZE, GazeStudent, load_student
+    if ckpt:
+        model, ck_res = load_student(ckpt)
+        if res and res != ck_res:
+            print("WARNING: checkpoint was trained at res %d, exporting at res %d" % (ck_res, res))
+        res = res or ck_res
+    else:
+        torch.manual_seed(0)
+        model, res = GazeStudent().eval(), res or SIZE
+    names = ["face", "left", "right", "grid"]
+
+    def sample(n):
+        return [torch.randn(n, 3, res, res) for _ in range(3)] + [(torch.rand(n, 625) > 0.7).float()]
+
+    torch.onnx.export(model, tuple(sample(2)), out_path, input_names=names, output_names=["gaze_cm"],
+                      dynamic_axes={n: {0: "n"} for n in names + ["gaze_cm"]}, opset_version=17, dynamo=False)
+    import onnxruntime as ort
+    sess = ort.InferenceSession(out_path, providers=["CPUExecutionProvider"])
+    worst = 0.0
+    for n in (1, 3, 8):  # the batch axis really is dynamic
+        x = sample(n)
+        with torch.no_grad():
+            want = model(*x).numpy()
+        got = sess.run(None, {k: v.numpy() for k, v in zip(names, x)})[0]
+        assert got.shape == want.shape == (n, 2)
+        worst = max(worst, float(np.abs(got - want).max()))
+    if not worst < max_diff:
+        raise AssertionError("ONNX differs from PyTorch: max abs diff %.2e (limit %.0e)" % (worst, max_diff))
+    return {"path": out_path, "res": res, "random_weights": not ckpt, "max_abs_diff": worst,
+            "size_mb": os.path.getsize(out_path) / 1e6}
