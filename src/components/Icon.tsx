@@ -9,7 +9,8 @@ export type IconName =
   | 'check' | 'x' | 'lock' | 'heart' | 'play' | 'pause' | 'skip-back' | 'skip-forward'
   | 'volume' | 'search' | 'plus' | 'minus' | 'camera' | 'file' | 'type' | 'clock'
   | 'flame' | 'grip' | 'star' | 'droplet' | 'zap' | 'wave' | 'coffee' | 'book' | 'map-pin'
-  | 'doc-lines' | 'bulb' | 'equalizer' | 'video' | 'smartphone';
+  | 'doc-lines' | 'bulb' | 'equalizer' | 'video' | 'smartphone'
+  | 'wind' | 'tree' | 'bird' | 'waves';
 
 // SVG shapes for each icon, drawn on a 24×24 grid
 const P: Record<IconName, React.ReactNode> = {
@@ -54,6 +55,10 @@ const P: Record<IconName, React.ReactNode> = {
   bulb: <><Path d="M12 3a6 6 0 0 0-3.6 10.8c.6.4 1 1.1 1 1.8v.4h5.2v-.4c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z" /><Line x1="9.6" y1="19" x2="14.4" y2="19" /><Line x1="10.6" y1="21.5" x2="13.4" y2="21.5" /></>,
   video: <><Rect x="2.5" y="6" width="13.5" height="12" rx="2.5" /><Circle cx="9.25" cy="12" r="2.4" /><Path d="M16 10.5 21.5 7.5v9L16 13.5" /></>,
   smartphone: <><Rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><Line x1="11" y1="18" x2="13" y2="18" /></>,
+  wind: <><Path d="M3 8h10a3 3 0 1 0-3-3" /><Path d="M3 12h15a3 3 0 1 1-3 3" /><Line x1="3" y1="16" x2="9" y2="16" /></>,
+  tree: <><Path d="M12 3 6.5 10.5h3L5 17h14l-4.5-6.5h3z" /><Line x1="12" y1="17" x2="12" y2="21" /></>,
+  bird: <><Path d="M4 13c2.5 0 4.5 1 5.5 3 .5-5 4-8.5 9-8.5l2.5 1.2-2.5 1C18.5 15 15 19 9.5 19 7 19 5 17.5 4 16c2.2 0 3.8-.8 4.5-2.2C7 14 5.2 13.8 4 13z" /><Circle cx="17" cy="9.2" r="0.6" /></>,
+  waves: <><Path d="M2 9c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 4.5-2.5 5-1.5" /><Path d="M2 15c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 4.5-2.5 5-1.5" /></>,
   equalizer: <><Line x1="4" y1="10" x2="4" y2="14" /><Line x1="8" y1="7" x2="8" y2="17" /><Line x1="12" y1="4.5" x2="12" y2="19.5" /><Line x1="16" y1="7" x2="16" y2="17" /><Line x1="20" y1="10" x2="20" y2="14" /></>,
 };
 

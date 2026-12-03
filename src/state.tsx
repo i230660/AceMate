@@ -1,25 +1,18 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { setAudioModeAsync, useAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { colors } from './theme';
+import { SOUNDS, type Sound } from './sounds';
 
-// A white-noise sound option
-export type Sound = { id: string; name: string; sub: string; icon: any; tint: string };
-// An uploaded photo (uri) or pasted note (text)
+// The sound list lives in sounds.ts; re-exported so screens can keep importing it from here
+export { SOUNDS, type Sound };
+// An uploaded file or pasted note
+// (a photo keeps its file uri, pasted notes keep their full text)
 export type Upload = { name: string; kind: 'Photo' | 'PDF' | 'Paste Text'; due?: string; uri?: string; text?: string };
 // One journey step: content is the full text, summary the short version, external means no timer
 export type Level = {
   n: number; title: string; minutes: number; content?: string; doneWhen?: string;
   summary?: string; external?: boolean; example?: string;
 };
-
-// All white-noise sounds
-export const SOUNDS: Sound[] = [
-  { id: 'rain',    name: 'Rain',          sub: 'Steady downpour',  icon: 'droplet', tint: colors.primary },
-  { id: 'storm',   name: 'Thunderstorm',  sub: 'Rolling thunder',  icon: 'zap',     tint: colors.primary },
-  { id: 'ocean',   name: 'Ocean Waves',   sub: 'Shoreline rhythm', icon: 'wave',    tint: colors.primary },
-  { id: 'water',   name: 'Water Trickling', sub: 'Gentle stream',  icon: 'droplet', tint: colors.primary },
-  { id: 'cafe',    name: 'Cafe Aura',     sub: 'Soft chatter & mugs', icon: 'coffee', tint: colors.accent },
-  { id: 'fall',    name: 'Waterfall',     sub: 'Cascading rush',   icon: 'wave',    tint: colors.primary },
-];
 
 // Sample levels shown until real homework has been broken down
 export const LEVELS: Level[] = [
@@ -34,10 +27,14 @@ export const LEVELS: Level[] = [
 type App = {
   name: string; setName: (v: string) => void;
   interests: string[]; toggleInterest: (v: string) => void;
-  // white-noise player
+  // white-noise player: lives here (above every screen) so the sound keeps going when you leave the page
   sound: Sound | null; playing: boolean;
   favourites: string[];
   play: (s: Sound) => void; toggle: () => void; stop: () => void; favourite: (id: string) => void;
+  // in-app volume, 0 to 1 (only changes this player, never the phone's media volume)
+  volume: number; setVolume: (v: number) => void;
+  // the audio player itself, for the time bar and seeking
+  player: AudioPlayer;
   // focus journey: its levels (one per chunk from the backend) and how many are finished
   levels: Level[];
   startJourney: (levels: Level[]) => void;
@@ -60,22 +57,49 @@ export const useApp = () => useContext(Ctx);
 export function AppState({ children }: { children: React.ReactNode }) {
   const [name, setName] = useState('Anaya');
   const [interests, setInterests] = useState<string[]>([]);
-  const [sound, setSound] = useState<Sound | null>(SOUNDS[0]);
+  // start on the first sound that has a file, so the big play button works straight away
+  const [sound, setSound] = useState<Sound | null>(SOUNDS.find((x) => x.file) ?? SOUNDS[0]);
   const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.6);
+  const player = useAudioPlayer(null);
+  // which sound is currently loaded into the player
+  const loaded = useRef<string | null>(null);
+
+  // keep playing even when the phone is on silent
+  useEffect(() => { setAudioModeAsync({ playsInSilentMode: true }).catch(() => {}); }, []);
+  // the in-app volume slider sets the player's own volume
+  useEffect(() => { player.volume = volume; }, [player, volume]);
   const [favourites, setFavourites] = useState<string[]>([]);
   const [completed, setCompleted] = useState(0);
   const [saved, setSaved] = useState<Record<number, number>>({});
   const [levels, setLevels] = useState(LEVELS);
   const [items, setItems] = useState<App['items']>([]);
 
+  // loads a sound (only if it isn't loaded already), loops it and plays it
+  const startSound = (s: Sound) => {
+    if (!s.file) return; // file not added yet
+    if (loaded.current !== s.id) {
+      player.replace(s.file);
+      loaded.current = s.id;
+    }
+    player.loop = true;
+    player.volume = volume;
+    player.play();
+    setSound(s);
+    setPlaying(true);
+  };
+
   const value = useMemo<App>(() => ({
     name, setName,
     interests,
     toggleInterest: (v) => setInterests((xs) => (xs.includes(v) ? xs.filter((x) => x !== v) : [...xs, v])),
-    sound, playing, favourites,
-    play: (s) => { setSound(s); setPlaying(true); },
-    toggle: () => setPlaying((p) => !p),
-    stop: () => setPlaying(false),
+    sound, playing, favourites, volume, setVolume, player,
+    play: (s) => startSound(s),
+    toggle: () => {
+      if (playing) { player.pause(); setPlaying(false); }
+      else if (sound) startSound(sound);
+    },
+    stop: () => { player.pause(); setPlaying(false); },
     favourite: (id) => setFavourites((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id])),
     levels,
     // new homework: replace the levels, restart progress and clear the upload list
@@ -93,8 +117,7 @@ export function AppState({ children }: { children: React.ReactNode }) {
     items,
     addItem: (i) => setItems((xs) => [...xs, i]),
     setDue: (index, due) => setItems((xs) => xs.map((x, i) => (i === index ? { ...x, due } : x))),
-  }), [name, interests, sound, playing, favourites, completed, saved, items, levels]);
-
+  }), [name, interests, sound, playing, favourites, volume, player, completed, saved, items, levels]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
