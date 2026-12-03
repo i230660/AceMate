@@ -1,11 +1,4 @@
-"""
-OFFLINE DATASET GENERATION - NOT PART OF THE SHIPPED SYSTEM.
-
-Noise module: turns a clean generated worksheet into the kind of text a
-phone photo or a careless paste produces, so the dataset is not made only of
-tidy input. Pure text in, text out; every function takes a `random.Random`
-so a given seed always produces the same noisy worksheet.
-"""
+# OFFLINE DATASET GENERATION - NOT PART OF THE SHIPPED SYSTEM. Adds photo/paste-style noise to generated documents
 
 from __future__ import annotations
 
@@ -21,12 +14,13 @@ _HEADING = re.compile(r"^(?:S\d+|Section \d+|Part \w+)\b.*$|^[A-Z][A-Z \-]{4,}$"
 _OCR_SWAPS = [("rn", "m"), ("m", "rn"), ("l", "1"), ("O", "0"), ("0", "O"), ("e", "c"), ("cl", "d"), ("I", "l"), ("S", "5")]
 
 
+# True for a tab-separated table row
 def _is_table_row(line: str) -> bool:
     return len([c for c in _CELL_GAP.split(line.strip()) if c]) >= 2
 
 
+# Swap look-alike characters and drop the odd full stop
 def ocr_errors(text: str, rng: random.Random, rate: float = 0.03) -> str:
-    """Swap look-alike characters in a few words and drop the odd full stop."""
     words = re.split(r"(\s+)", text)
     for i, word in enumerate(words):
         if not word.strip() or rng.random() > rate:
@@ -39,8 +33,8 @@ def ocr_errors(text: str, rng: random.Random, rate: float = 0.03) -> str:
     return "".join(words)
 
 
+# Insert page numbers and course codes between lines
 def stray_page_numbers(text: str, rng: random.Random) -> str:
-    """Drop page furniture ("Page 2", "- 3 -", a course code) between lines."""
     lines = text.split("\n")
     furniture = ["Page {n}", "- {n} -", "{n}", "{n} | Worksheet", "CS-301 Tutorial {n}"]
     for n in range(1, rng.randint(1, 3) + 1):
@@ -48,8 +42,8 @@ def stray_page_numbers(text: str, rng: random.Random) -> str:
     return "\n".join(lines)
 
 
+# Merge two cells in some table rows
 def merged_cells(text: str, rng: random.Random, rate: float = 0.4) -> str:
-    """Lose one column boundary in some table rows, as a bad paste does."""
     lines = text.split("\n")
     for i, line in enumerate(lines):
         gaps = list(_CELL_GAP.finditer(line))
@@ -59,8 +53,8 @@ def merged_cells(text: str, rng: random.Random, rate: float = 0.4) -> str:
     return "\n".join(lines)
 
 
+# Restyle some list markers
 def inconsistent_bullets(text: str, rng: random.Random, rate: float = 0.5) -> str:
-    """Restyle some list markers: "1." becomes "1)", "(1)", or a bare bullet."""
     styles = ["{m})", "({m})", "{m}.", "-", "•"]
     lines = text.split("\n")
     for i, line in enumerate(lines):
@@ -71,8 +65,8 @@ def inconsistent_bullets(text: str, rng: random.Random, rate: float = 0.5) -> st
     return "\n".join(lines)
 
 
+# Hard-wrap long lines
 def wrapped_lines(text: str, rng: random.Random) -> str:
-    """Hard-wrap long prose lines at a page-like width."""
     width = rng.randint(55, 80)
     out: List[str] = []
     for line in text.split("\n"):
@@ -90,8 +84,8 @@ def wrapped_lines(text: str, rng: random.Random) -> str:
     return "\n".join(out)
 
 
+# Remove a table header or section heading
 def missing_headers(text: str, rng: random.Random) -> str:
-    """Remove a table header row or a section heading."""
     lines = text.split("\n")
     table_headers = [
         i for i in range(len(lines) - 1)
@@ -114,11 +108,8 @@ NOISE_KINDS: Dict[str, Callable[[str, random.Random], str]] = {
 }
 
 
+# Apply the named noise kinds, or one to three at random
 def apply_noise(text: str, rng: random.Random, kinds: Sequence[str] = ()) -> tuple[str, List[str]]:
-    """
-    Apply the named noise kinds, or one to three picked at random. Returns
-    the noisy text and the kinds used, in the order they were applied.
-    """
     chosen = list(kinds) or rng.sample(sorted(NOISE_KINDS), k=rng.randint(1, 3))
     for kind in chosen:
         text = NOISE_KINDS[kind](text, rng)

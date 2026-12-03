@@ -1,15 +1,4 @@
-"""
-Chunking tests use a fake embedding function instead of the real MiniLM
-model so the test suite runs fast and fully offline. The fake embedder maps
-each sentence to a one-hot-ish vector based on which "topic" it belongs to
-(sentences are written so the topic is obvious from a keyword), which lets
-us deterministically control similarity between sentences without needing
-network access to download model weights.
-
-The real embedding path (app.chunking.embeddings.embed_sentences with the
-actual all-MiniLM-L6-v2 model) is exercised by test_embeddings_smoke.py,
-which is skipped automatically if the model cannot be downloaded/loaded.
-"""
+# Chunking tests with fake keyword-based embeddings, so they run fast and offline
 
 from __future__ import annotations
 
@@ -37,16 +26,8 @@ _VECTOR_SIZE = 2 + len(_KEYWORD_DIM)
 _JITTER = 0.5  # within-cluster sentences are similar but not identical
 
 
+# Fake embeddings: sentences with keywords from the same topic get the same vector
 def _fake_embed(sentences):
-    """
-    Deterministic stand-in for real sentence embeddings: sentences whose
-    keyword belongs to the same cluster (e.g. "photosynthesis" and
-    "chlorophyll" are both biology terms) get vectors that are close but not
-    identical (high cosine similarity); sentences from different clusters
-    get near-orthogonal vectors (low cosine similarity). This mimics how a
-    real embedding model relates topically-similar-but-differently-worded
-    sentences, which a pure keyword one-hot cannot.
-    """
     vectors = np.zeros((len(sentences), _VECTOR_SIZE), dtype=np.float32)
     for i, sentence in enumerate(sentences):
         lowered = sentence.lower()
@@ -116,8 +97,7 @@ def test_unrelated_topics_can_be_separated():
 
 
 def test_no_chunk_becomes_excessively_large():
-    # All sentences share the same fake topic vector (no semantic boundary),
-    # so size limits alone must keep chunks bounded.
+    # Same vector for every sentence, so only the size limits split chunks
     sentence = "Plants take in carbon dioxide from the atmosphere and water through their roots system today"
     sentences = [sentence] * 10
     embeddings = _fake_embed(sentences)

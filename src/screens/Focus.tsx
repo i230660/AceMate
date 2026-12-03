@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Svg, { Path } from 'react-native-svg';
 import Animated, {
@@ -147,7 +147,7 @@ export function FocusJourney() {
   );
 }
 
-// One milestone: locked, current (pulsing number) or done (tick)
+// One milestone: locked, current (pulsing number) or done (tick); only the current one opens
 function Milestone({
   index, x, y, completed, onPress,
 }: { index: number; x: number; y: number; completed: number; onPress: () => void }) {
@@ -180,7 +180,7 @@ function Milestone({
   return (
     <Animated.View entering={ZoomIn.delay(index * 90).duration(320)} style={[styles.node, { left: x, top: y }]}>
       <Animated.View style={beat}>
-        <Tappable disabled={!current && !done} onPress={onPress} style={styles.nodeInner}>
+        <Tappable disabled={!current} onPress={onPress} style={styles.nodeInner}>
           <Icon name="lock" size={16} color="rgba(255,255,255,0.9)" />
           <Animated.View style={[styles.nodeLayer, styles.nodeCurrent, currentLayer]}>
             <Text style={styles.nodeNum}>{index + 1}</Text>
@@ -194,17 +194,53 @@ function Milestone({
   );
 }
 
-// Countdown for one level; "I'm Done" marks it complete
+// How long the "well done" screen shows before the journey map
+const FINISH_MS = 1800;
+
+// Countdown for one level, with done confirmation and save-on-leave
 export function LevelTimer({ route }: any) {
   const nav = useNavigation<any>();
-  const { completeLevel, levels } = useApp();
+  const { completeLevel, levels, saved, saveProgress } = useApp();
   const index = route?.params?.index ?? 0;
   const level = levels[Math.min(index, levels.length - 1)];
   const total = level.minutes * 60;
-  const [left, setLeft] = useState(total);
+  const [left, setLeft] = useState(saved[index] ?? total);
   const [running, setRunning] = useState(true);
   const [showExample, setShowExample] = useState(false);
   const [showFull, setShowFull] = useState(false);
+  const [finishing, setFinishing] = useState(false);
+  // read inside the leave listener, which would otherwise see stale values
+  const state = useRef({ left, finishing });
+  state.current = { left, finishing };
+
+  // back button, Android back and swipe-back all pass through here
+  useEffect(() => nav.addListener('beforeRemove', (e: any) => {
+    const { left: now, finishing: done } = state.current;
+    const started = !level.external && now < total; // an off-screen step has no timer to save
+    if (done || !started) return;
+    e.preventDefault();
+    const leave = (keep: boolean) => { saveProgress(index, keep ? now : null); nav.dispatch(e.data.action); };
+    Alert.alert('Leave this level?', 'Do you want to save your progress?', [
+      { text: 'Keep going', style: 'cancel' },
+      { text: 'Don’t save', style: 'destructive', onPress: () => leave(false) },
+      { text: 'Save', onPress: () => leave(true) },
+    ]);
+  }), [nav, index, total]);
+
+  const finish = () => Alert.alert(
+    'Are you sure you’re done?',
+    level.doneWhen ? `Check you've met this first:\n\nDone when: ${level.doneWhen}` : 'Check you have finished this step.',
+    [
+      { text: 'Not yet', style: 'cancel' },
+      {
+        text: 'Yes, I’m done', onPress: () => {
+          completeLevel(index);
+          setFinishing(true);
+          setTimeout(() => nav.navigate('FocusJourney'), FINISH_MS);
+        },
+      },
+    ],
+  );
 
   useEffect(() => {
     // an off-screen step (running a pilot session) has no countdown
@@ -214,6 +250,18 @@ export function LevelTimer({ route }: any) {
   }, [running, left]);
 
   const mmss = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+
+  if (finishing) {
+    return (
+      <Screen>
+        <View style={styles.center}>
+          <Image source={art.foxCheer} style={styles.fox} resizeMode="contain" />
+          <Text style={styles.readyTitle}>{`Level ${level.n} done!`}</Text>
+          <Text style={[type.sub, styles.readySub]}>Unlocking your next step…</Text>
+        </View>
+      </Screen>
+    );
+  }
 
   return (
     <Screen padded={false}>
@@ -272,7 +320,7 @@ export function LevelTimer({ route }: any) {
         </Text>
       </ScrollView>
       <View style={{ paddingHorizontal: space.xl, paddingBottom: 26 }}>
-        <PrimaryButton label="I’m Done" onPress={() => { completeLevel(); nav.navigate('FocusJourney'); }} />
+        <PrimaryButton label="I’m Done" onPress={finish} />
       </View>
     </Screen>
   );

@@ -1,0 +1,17 @@
+Replace this file with real study material for your participants (plain text, blank line between paragraphs). The page repeats it four times so there is always something left to read.
+
+How memory works. Remembering something involves three steps: taking the information in, storing it, and getting it back out later. Most study problems come from the first and third steps. Information that was never properly attended to cannot be stored, and information that was stored but never practised is hard to find again when it is needed.
+
+Working memory is the small mental workspace used to hold and combine ideas for a few seconds. It is limited. Most people can keep only a handful of separate items in mind at once, and the limit shrinks when part of that workspace is busy with something else, such as a notification or a worry. This is why a difficult paragraph feels impossible when you are distracted and manageable when you are not.
+
+Long-term memory has no practical limit, but it is organised by meaning. New facts stick when they are connected to things you already know. Asking yourself why something is true, or how it relates to an earlier topic, builds those connections. Reading the same sentence several times builds very few.
+
+Testing yourself is one of the most reliable ways to strengthen a memory. Each time you pull an answer out of memory, the route to that answer becomes easier to follow next time. This works even when the attempt fails, as long as you check the correct answer afterwards. Re-reading feels smoother, which makes it seem more effective than it is.
+
+Spacing matters as much as effort. Three twenty-minute sessions spread over a week usually beat a single hour, because each return forces the brain to rebuild a memory that had started to fade. The slight difficulty of that rebuilding is what makes the memory durable. Cramming removes the difficulty and, with it, most of the benefit.
+
+Sleep is part of studying, not a break from it. During sleep the brain replays recent experiences and moves them into more stable storage. Material studied before a full night of sleep is remembered better than the same material followed by a short night, even when the total study time is identical.
+
+Attention is the gate to all of this. It naturally drifts every few minutes, and noticing the drift is a skill that improves with practice. Short sessions with a clear goal, a tidy workspace, and a planned break make it easier to notice when the mind has wandered and to bring it back without frustration.
+
+Finally, breaks work best when they are real breaks. Standing up, stretching, or looking out of a window lets attention recover. Switching to another screen usually does not, because it keeps the same mental systems busy with new material.

@@ -1,9 +1,4 @@
-"""
-Tests for the educational-structure heuristics (app/chunking/structure.py).
-
-These need no embedding model at all: task/question detection and chunk
-typing are rule-based, so they run instantly and offline.
-"""
+# Tests for the task, question and chunk-type rules (no embeddings needed)
 
 from __future__ import annotations
 
@@ -78,8 +73,7 @@ def test_qualifying_sentence_joins_the_instruction_before_it():
 
 
 def test_continuation_does_not_leak_across_a_paragraph_break():
-    # An explanation that merely opens with "Then" must not be swallowed
-    # into a task that ended in the previous paragraph.
+    # An explanation starting with "Then" must not join the previous task
     sentences = [
         "Explain why clouds form.",
         "Then the droplets grow heavier until they fall as rain.",
@@ -151,8 +145,7 @@ def test_worked_example_is_typed_example():
 
 
 def test_multi_sentence_explanation_is_typed_concept_not_definition():
-    # Naming the term in the *last* line does not make the passage a
-    # definition - it is still an explanation.
+    # Naming the term only in the last line doesn't make it a definition
     assert classify_chunk_type(
         [
             "Water vapor rises into the atmosphere where temperatures are lower.",

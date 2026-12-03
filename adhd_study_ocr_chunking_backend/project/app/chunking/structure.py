@@ -1,31 +1,4 @@
-"""
-Educational-structure detection for worksheet-style study material.
-
-Semantic similarity alone cannot tell the difference between
-
-    "This process is called evaporation."          <- end of an explanation
-    "Read the description above and write down..." <- the task about it
-
-Both talk about evaporation, so an embedding model happily rates them as
-similar, and a pure cosine-similarity chunker will either glue them together
-or split an explanation apart at arbitrary full stops.
-
-This module supplies the *structural* signals the chunker needs on top of
-embeddings:
-
-  - `detect_task_flags`   which sentences are instructions/questions,
-                          resolved in sequence so that a multi-sentence
-                          instruction is recognised as one instruction.
-  - `classify_chunk_type` what kind of unit a finished chunk is
-                          (concept / task / question / definition /
-                          example / other).
-  - linguistic-cue helpers (`continues_previous_topic`, `shares_subject`,
-                            `starts_enumerated_item`, `naming_phrase`)
-                          used by the chunker's boundary logic.
-
-Everything here is deliberately rule-based: no LLM API is used anywhere in
-this pipeline, and these heuristics stay fast and fully offline.
-"""
+# Rules for spotting tasks, questions and explanations in worksheet sentences
 
 from __future__ import annotations
 
@@ -57,12 +30,10 @@ _INSTRUCTION_VERBS = {
     "integrate", "multiply", "rearrange", "round", "substitute", "subtract",
 }
 
-# How far into a sentence an opening phrase may run before its comma
-# ("For each case, pick ...", "Using the table above, decide ...").
+# How far an opening phrase may run before its comma ("For each case, pick ...")
 _OPENING_PHRASE_MAX_WORDS = 6
 
-# Multi-word cues that mark a sentence as an instruction even when it does
-# not *start* with an imperative ("In your own words, explain ...").
+# Phrases that mark an instruction even mid-sentence ("In your own words, explain")
 _TASK_PHRASES = (
     "in your own words",
     "give an example",
@@ -84,15 +55,13 @@ _TASK_PHRASES = (
     "true or false",
 )
 
-# Adverbs that chain a further instruction onto the previous one
-# ("Then give one example ...").
+# Words that chain a further instruction ("Then give ...")
 _CONTINUATION_STARTERS = {
     "then", "next", "also", "finally", "afterwards", "now", "lastly",
     "first", "firstly", "second", "secondly", "third", "thirdly",
 }
 
-# Openers of a sentence that qualifies an instruction already given
-# ("Your answer should mention ...").
+# Openers that add detail to the previous instruction ("Your answer should ...")
 _CONTINUATION_PHRASES = (
     "your answer",
     "your response",
@@ -106,8 +75,7 @@ _CONTINUATION_PHRASES = (
 
 _QUESTION_WORDS = {"what", "why", "how", "which", "who", "whose", "whom"}
 
-# Pronouns/determiners that point back at the previous sentence, so the two
-# sentences belong to the same explanation ("This process is known as ...").
+# Words that point back at the previous sentence ("This process ...")
 _ANAPHORIC_STARTERS = {
     "this", "these", "those", "that", "it", "they", "them", "their",
     "its", "such", "he", "she", "his", "her",
@@ -125,8 +93,7 @@ _STOPWORDS = {
 # Fill-in-the-blank runs ("it is called __________.").
 _BLANK_RE = re.compile(r"_{2,}")
 
-# A sentence starter left for the student to finish ("Our primary method
-# will be...").
+# A sentence starter left for the student to finish ("Our method will be...")
 _STEM_END_RE = re.compile(r"(?:\u2026|\.{3})\s*$")
 _STEM_MAX_WORDS = 12
 
@@ -157,28 +124,25 @@ _EXAMPLE_LEAD_CUES = (
 )
 
 
+# Lowercase words of a sentence, without punctuation
 def _words(sentence: str) -> List[str]:
-    """Lowercased, punctuation-stripped words of a sentence."""
     return [w.strip(string.punctuation).lower() for w in sentence.split() if w.strip(string.punctuation)]
 
 
 # --- Task / question detection ----------------------------------------------
 
+# True for item markers like "1.", "(a)", "Q3:"
 def starts_enumerated_item(sentence: str) -> bool:
-    """True for "1.", "(a)", "Q3:" style worksheet item markers."""
     return bool(_ENUMERATION_RE.match(sentence))
 
 
+# Sentence without its item marker
 def _strip_enumeration(sentence: str) -> str:
     return _ENUMERATION_RE.sub("", sentence, count=1)
 
 
+# True when the sentence starts with a command verb
 def starts_with_instruction_verb(sentence: str) -> bool:
-    """
-    True when the sentence opens in the imperative ("Explain why ...",
-    "Then give one example ..."), skipping any leading item number and
-    chaining adverb.
-    """
     stripped = _strip_enumeration(sentence)
     words = _words(stripped)
     if not words:
@@ -189,8 +153,7 @@ def starts_with_instruction_verb(sentence: str) -> bool:
     if index < len(words) and words[index] in _INSTRUCTION_VERBS:
         return True
 
-    # The imperative may sit behind a short opening phrase:
-    # "For each case, pick the best method."
+    # The command may follow a short opening phrase
     opening, comma, rest = stripped.partition(",")
     if comma and len(opening.split()) <= _OPENING_PHRASE_MAX_WORDS:
         after = _words(rest)
@@ -198,13 +161,8 @@ def starts_with_instruction_verb(sentence: str) -> bool:
     return False
 
 
+# True for a direct question
 def is_question(sentence: str) -> bool:
-    """
-    True for a direct question. A trailing "?" is decisive; a leading
-    question word only counts for a short sentence, so that declaratives
-    which merely begin with such a word ("What happens next depends on
-    the temperature of the surrounding air ...") are not misread.
-    """
     text = sentence.strip()
     if text.endswith("?"):
         return True
@@ -212,16 +170,13 @@ def is_question(sentence: str) -> bool:
     return bool(words) and words[0] in _QUESTION_WORDS and len(words) <= 15
 
 
+# True for an unfinished sentence starter the student must complete
 def is_sentence_stem(sentence: str) -> bool:
-    """
-    True for a short sentence starter that trails off ("We need evidence
-    about..."). Like a blank, it is a prompt to complete, so it is a task.
-    """
     return bool(_STEM_END_RE.search(sentence)) and len(sentence.split()) <= _STEM_MAX_WORDS
 
 
+# True when a sentence on its own is an instruction or question
 def is_task_sentence(sentence: str) -> bool:
-    """True when a sentence, read on its own, is an instruction or question."""
     if is_question(sentence):
         return True
     if is_sentence_stem(sentence):
@@ -236,13 +191,8 @@ def is_task_sentence(sentence: str) -> bool:
     return False
 
 
+# True when a sentence continues an instruction already started
 def is_task_continuation(sentence: str) -> bool:
-    """
-    True when a sentence extends an instruction that has already begun -
-    "Then give one example ...", "Your answer should mention ...". Such a
-    sentence is only a task *in context*, which is why it is resolved by
-    `detect_task_flags` rather than by `is_task_sentence`.
-    """
     words = _words(sentence)
     if words and words[0] in _CONTINUATION_STARTERS:
         return True
@@ -250,26 +200,11 @@ def is_task_continuation(sentence: str) -> bool:
     return any(lowered.startswith(phrase) for phrase in _CONTINUATION_PHRASES)
 
 
+# Mark which sentences are tasks, using the sentences around them
 def detect_task_flags(
     sentences: Sequence[str],
     paragraphs: Optional[Sequence[int]] = None,
 ) -> List[bool]:
-    """
-    Decide, for a sequence of sentences, which ones are instruction/question
-    sentences.
-
-    Sentences are *not* classified independently: a sentence that only
-    qualifies or chains onto the previous instruction is pulled into the
-    task as well, provided it sits in the same paragraph. That is what keeps
-
-        "Read the description above and write down the name of the process..."
-        "Then give one example of where this process happens in nature."
-
-    recognised as a single instruction rather than two unrelated fragments.
-
-    Whatever follows a sentence starter in its own paragraph is its
-    completion (a worked answer), so it stays with the starter too.
-    """
     flags: List[bool] = []
     completing_stem = False
     for i, sentence in enumerate(sentences):
@@ -297,28 +232,19 @@ def detect_task_flags(
 
 # --- Topic-continuity cues ---------------------------------------------------
 
+# True when a sentence opens by pointing back ("This process ...")
 def continues_previous_topic(sentence: str) -> bool:
-    """
-    True when a sentence opens with a back-reference ("This process...",
-    "These droplets...") and therefore cannot be separated from the sentence
-    before it without losing its subject.
-    """
     words = _words(sentence)
     return bool(words) and words[0] in _ANAPHORIC_STARTERS
 
 
+# Meaningful words of a sentence (no stopwords)
 def content_words(sentence: str) -> set:
-    """Meaningful (non-stopword) words of a sentence, for topic comparison."""
     return {w for w in _words(sentence) if w not in _STOPWORDS and len(w) > 2}
 
 
+# True when two sentences share enough meaningful words
 def shares_subject(first: str, second: str) -> bool:
-    """
-    True when two sentences visibly talk about the same thing, measured by
-    overlapping content words. Complements the embedding similarity: it
-    catches literal topic continuity ("water vapor" -> "water vapor") that
-    a low cosine score might otherwise split.
-    """
     a = content_words(first)
     b = content_words(second)
     if not a or not b:
@@ -329,19 +255,15 @@ def shares_subject(first: str, second: str) -> bool:
     return bool(overlap) and len(overlap) / min(len(a), len(b)) >= 0.25
 
 
+# The term a passage names ("... is called evaporation" -> "Evaporation")
 def naming_phrase(text: str) -> Optional[str]:
-    """
-    Extract the term a passage names ("This process is called evaporation."
-    -> "Evaporation"), used to title concept chunks.
-    """
     match = _NAMING_RE.search(text)
     if not match:
         return None
     term = match.group(1).strip().strip(string.punctuation).strip()
     if not term:
         return None
-    # Keep it to a couple of words: "called evaporation" not
-    # "called evaporation and it happens all over the world".
+    # Keep the term to a couple of words
     words = term.split()
     if len(words) > 3:
         return None
@@ -350,16 +272,8 @@ def naming_phrase(text: str) -> Optional[str]:
 
 # --- Chunk typing -------------------------------------------------------------
 
+# Label a chunk: task, question, definition, example or concept
 def classify_chunk_type(sentences: Sequence[str], is_task: bool) -> str:
-    """
-    Label a finished chunk as one of:
-      "task"       an instruction to carry out
-      "question"   a direct question
-      "definition" a passage that leads with a definition of a term
-      "example"    a passage that leads with a worked example
-      "concept"    an explanation
-      "other"      anything with no usable text
-    """
     texts = [s for s in sentences if s and s.strip()]
     if not texts:
         return "other"
@@ -386,8 +300,7 @@ def classify_chunk_type(sentences: Sequence[str], is_task: bool) -> str:
     if any(lowered_first.startswith(cue) for cue in _EXAMPLE_LEAD_CUES):
         return "example"
 
-    # A definition is a chunk that *is* the definition, not a multi-sentence
-    # explanation that happens to name its term in the last line.
+    # A definition chunk is the definition itself, not a longer explanation
     if len(texts) <= 2 and _DEFINITION_LEAD_RE.match(first):
         return "definition"
 

@@ -1,9 +1,4 @@
-"""
-Tests for assignment briefs (app/chunking/brief.py) and the cleaner changes
-they rely on. The brief below is made up for the tests, written the way a
-PDF copies: metadata one label per line, tables one cell per line, list
-markers followed by wide gaps.
-"""
+# Tests for assignment briefs and the cleaner rules they rely on
 
 from __future__ import annotations
 

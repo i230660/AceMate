@@ -1,22 +1,4 @@
-"""
-Worksheet-structure rules applied around the sentence chunker.
-
-The sentence chunker (app/chunking/chunker.py) reads prose. A worksheet also
-has structure that prose rules cannot see, so this module handles, with no
-model involved:
-
-  - tables: a header row is never a chunk, a row-number column is stripped,
-    and each row becomes one self-contained chunk             (`table_drafts`)
-  - a shared instruction is carried onto every case it applies to, in one
-    short line, instead of living in a chunk of its own      (`attach_lead_ins`)
-  - intro-only chunks are folded into the first actionable chunk of their
-    section                                                    (`merge_intros`)
-  - time is estimated from the kind of task, and a section's total follows
-    any time the worksheet states for it                      (`assign_minutes`)
-
-Everything works on `Draft` objects, an intermediate form the chunker turns
-into final `Chunk`s once these passes have run.
-"""
+# Worksheet layout rules around the sentence chunker: tables, shared instructions, fragments, timing
 
 from __future__ import annotations
 
@@ -28,9 +10,9 @@ from app.chunking.validator import is_too_short
 from app.preprocessing.text_cleaner import CELL_SEP
 
 
+# A chunk being built, before it gets a title
 @dataclass
 class Draft:
-    """A chunk in progress: prose group or table row, before titling."""
 
     content: str
     type: str = "concept"
@@ -46,12 +28,13 @@ class Draft:
     first_paragraph: Optional[Tuple[int, int]] = None
     last_paragraph: Optional[Tuple[int, int]] = None
 
+    # Chunk text: shared instruction, then content
     @property
     def text(self) -> str:
-        """Final chunk body: the shared instruction, then the content."""
         return f"{self.shared}\n{self.content}" if self.shared else self.content
 
 
+# Word count of text
 def _word_count(text: str) -> int:
     return len(text.split())
 
@@ -64,8 +47,8 @@ _SECTION_LABEL_RE = re.compile(
 _STATED_TIME_RE = re.compile(r"\(?\s*~?\s*(\d{1,3})\s*(?:min|mins|minutes)\b\.?\s*\)?", re.IGNORECASE)
 
 
+# Section heading without its label and time ("S1: Pick X (10 min)" -> "Pick X")
 def section_title(section: Optional[str]) -> str:
-    """ "S1: Pick the Evidence Source (10 min)" -> "Pick the Evidence Source"."""
     if not section:
         return ""
     title = _SECTION_LABEL_RE.sub("", section)
@@ -73,8 +56,8 @@ def section_title(section: Optional[str]) -> str:
     return " ".join(title.split()).strip(" -–—:")
 
 
+# Minutes stated in a section heading, if any
 def stated_minutes(section: Optional[str]) -> Optional[int]:
-    """Time the worksheet itself gives a section in its heading, if any."""
     match = _STATED_TIME_RE.search(section or "")
     return int(match.group(1)) if match else None
 
@@ -85,14 +68,12 @@ _ROW_NUMBER_RE = re.compile(r"^\(?(?:\d{1,3}|[a-z])[.)]?$", re.IGNORECASE)
 _NUMBER_HEADERS = {"#", "no", "no.", "s.no", "s.no.", "sr", "sr.", "sr.no", "item"}
 
 
+# Split text into prose and table blocks
 def split_blocks(text: str) -> List[Tuple[str, List[str]]]:
-    """
-    Split text into ("prose", lines) and ("table", lines) blocks, in order.
-    A table is two or more consecutive lines that carry cell separators.
-    """
     blocks: List[Tuple[str, List[str]]] = []
     run: List[str] = []
 
+    # Close the current run of lines as a block
     def flush_run() -> None:
         kind = "table" if len(run) >= 2 else "prose"
         if run:
@@ -109,6 +90,7 @@ def split_blocks(text: str) -> List[Tuple[str, List[str]]]:
     return blocks
 
 
+# Add a block, merging with the previous one of the same kind
 def _append(blocks: List[Tuple[str, List[str]]], kind: str, lines: List[str]) -> None:
     if blocks and blocks[-1][0] == kind == "prose":
         blocks[-1][1].extend(lines)
@@ -116,8 +98,8 @@ def _append(blocks: List[Tuple[str, List[str]]], kind: str, lines: List[str]) ->
         blocks.append((kind, lines))
 
 
+# True for a table header row: short cells, no sentences
 def _is_header_row(cells: List[str], data_rows: List[List[str]]) -> bool:
-    """A header names columns: short cells, no sentences, not itself numbered."""
     filled = [c for c in cells if c]
     if not filled or not data_rows:
         return False
@@ -126,15 +108,8 @@ def _is_header_row(cells: List[str], data_rows: List[List[str]]) -> bool:
     return all(_word_count(c) <= 4 and not c.endswith((".", "?", "!")) for c in filled)
 
 
+# One chunk per table row, each cell labelled with its column name
 def table_drafts(lines: List[str], section: Optional[str]) -> List[Draft]:
-    """
-    One self-contained draft per table row.
-
-    The header row only supplies column names: each cell is written on its
-    own line as "Column: cell". A row-number column is dropped from the text
-    (it survives in the title, "... case 3"). Cells the worksheet leaves
-    empty are the ones to fill in, and are named in the shared instruction.
-    """
     rows = [[cell.strip() for cell in line.strip().split(CELL_SEP)] for line in lines]
     rows = [row for row in rows if any(row)]
     if not rows:
@@ -165,8 +140,7 @@ def table_drafts(lines: List[str], section: Optional[str]) -> List[Draft]:
         if not body:
             continue
 
-        # Worded as one instruction, not two sentences: the section title
-        # already says what to do, the brackets only say where.
+        # One instruction naming where to write, e.g. "(fill in: A, B)"
         shared = base
         if to_fill:
             columns = ", ".join(to_fill)
@@ -194,16 +168,14 @@ _FIRST_SENTENCE_RE = re.compile(r"(?<=[.!?:])\s+")
 _LEAD_IN_MAX_WORDS = 60
 
 
+# First sentence of text
 def _first_sentence(text: str) -> str:
     first_line = text.strip().split("\n")[0]
     return _FIRST_SENTENCE_RE.split(first_line)[0].strip()
 
 
+# Take the instruction that introduces a table off the text before it
 def _take_lead_in(before: List[Draft], run: List[Draft]) -> Optional[Draft]:
-    """
-    Remove and return the instruction that introduces `run` from the end of
-    `before`, or None when nothing there introduces it.
-    """
     if not before or before[-1].is_item or before[-1].section != run[0].section:
         return None
 
@@ -214,9 +186,7 @@ def _take_lead_in(before: List[Draft], run: List[Draft]) -> Optional[Draft]:
             return before.pop()
         return None
 
-    # Everything between a section heading and its table introduces the
-    # table. Without a heading to mark where the section starts, only the
-    # text right above the table is taken.
+    # Text between a heading and its table belongs to the table
     start = len(before) - 1
     while (
         run[0].section is not None
@@ -236,14 +206,8 @@ def _take_lead_in(before: List[Draft], run: List[Draft]) -> Optional[Draft]:
     return lead
 
 
+# Give every case its introducing instruction so it reads alone
 def attach_lead_ins(drafts: List[Draft]) -> List[Draft]:
-    """
-    Fold an instruction that introduces a list of cases into the cases.
-
-    Every case gets the instruction's first sentence as its shared line, so
-    it can be read on its own screen. The first case carries the whole
-    instruction, so nothing the worksheet said is dropped.
-    """
     result: List[Draft] = []
     i = 0
     while i < len(drafts):
@@ -280,12 +244,8 @@ _INTRO_MAX_WORDS = 12
 _OPTION_LINE_MAX_WORDS = 10
 
 
+# True for a chunk with nothing to do that only sets up the next one
 def _is_intro(draft: Draft) -> bool:
-    """
-    True for a chunk with nothing to do in it that only sets up what follows:
-    a label or a short list of options. A real explanation is study content
-    in its own right and is left alone.
-    """
     if draft.is_task or draft.is_item or draft.type in {"definition", "example"}:
         return False
     content = draft.content.strip()
@@ -295,8 +255,8 @@ def _is_intro(draft: Draft) -> bool:
     return len(lines) >= 2 and all(_word_count(line) <= _OPTION_LINE_MAX_WORDS for line in lines)
 
 
+# Add text to the end of a chunk
 def _absorb(target: Draft, extra: Draft) -> None:
-    """Append `extra` to the end of `target`."""
     target.content = f"{target.content}\n{extra.text}"
     target.source_sentences = target.source_sentences + extra.source_sentences
     target.last_paragraph = extra.last_paragraph
@@ -304,26 +264,20 @@ def _absorb(target: Draft, extra: Draft) -> None:
         target.is_task, target.type = True, extra.type
 
 
+# Add text to the start of a chunk
 def _prepend(target: Draft, extra: Draft) -> None:
-    """Put `extra` in front of `target`'s own text."""
     target.content = f"{extra.text}\n{target.content}"
     target.source_sentences = extra.source_sentences + target.source_sentences
     target.first_paragraph = extra.first_paragraph
     target.heading = extra.heading or target.heading
 
 
-# A fragment this short is a label for what follows ("Validation."), not the
-# tail of what came before.
+# Fragments this short are labels for what follows
 _LABEL_MAX_WORDS = 3
 
 
+# Merge fragments too thin to be a step into a neighbour
 def merge_fragments(drafts: List[Draft]) -> List[Draft]:
-    """
-    No chunk is made of a fragment too thin to stand on its own (a stray
-    label, a caption, half of a formula broken across lines). A short label
-    joins the chunk after it; any other fragment joins the chunk before it.
-    Table rows are left alone, and are never merged into.
-    """
     result: List[Draft] = []
     carried: List[Draft] = []
     for draft in drafts:
@@ -352,12 +306,8 @@ def merge_fragments(drafts: List[Draft]) -> List[Draft]:
     return result
 
 
+# Keep a line ending in ":" with the list it introduces
 def join_colon_lists(drafts: List[Draft]) -> List[Draft]:
-    """
-    Keep a line ending in a colon with what it introduces, along with the
-    rest of that paragraph: "Rewrite it as two items:" followed by the two
-    items is one chunk, not three.
-    """
     result: List[Draft] = []
     i = 0
     while i < len(drafts):
@@ -382,8 +332,8 @@ def join_colon_lists(drafts: List[Draft]) -> List[Draft]:
     return result
 
 
+# Merge each setup-only chunk into the chunk after it
 def merge_intros(drafts: List[Draft]) -> List[Draft]:
-    """Fold each intro-only draft into the actionable draft right after it."""
     result: List[Draft] = []
     i = 0
     while i < len(drafts):
@@ -437,16 +387,8 @@ _CHOOSE_RE = re.compile(
 )
 
 
+# Minutes for a chunk from the kind of work it asks for
 def base_minutes(draft: Draft) -> int:
-    """
-    Whole minutes for one chunk, from the kind of work it asks for:
-
-      reading only                         1 (longer for a long passage)
-      choose / answer + a one-line reason  2
-      rewrite, or diagnose a problem       3
-      diagnose and mitigate                4
-      write a paragraph                    5 (more for an essay or word target)
-    """
     text = draft.text
     if not draft.is_task:
         return max(1, round(_word_count(text) / _READING_WORDS_PER_MINUTE))
@@ -468,8 +410,8 @@ def base_minutes(draft: Draft) -> int:
     return 2 + round(_word_count(text) / _READING_WORDS_PER_MINUTE)
 
 
+# Whole minutes in proportion to weights, at least 1 each, adding up to total
 def _fit_to_total(weights: List[int], total: int) -> List[int]:
-    """Whole minutes proportional to `weights`, each at least 1, summing to `total`."""
     if total <= len(weights):
         return [1] * len(weights)
     spare = total - len(weights)
@@ -482,11 +424,8 @@ def _fit_to_total(weights: List[int], total: int) -> List[int]:
     return minutes
 
 
+# Minutes for every chunk, matching a section's stated time when given
 def assign_minutes(drafts: List[Draft]) -> List[float]:
-    """
-    Minutes per draft. Where a section heading states a time ("S0: Warm-Up
-    (5 min)"), that section's chunks are rescaled to add up to it.
-    """
     minutes = [base_minutes(d) for d in drafts]
 
     start = 0
