@@ -9,8 +9,8 @@ Get ethics/instructor approval and signed consent before recording anyone.
 ## Before the first session
 
 1. Replace `material.txt` with real study text.
-2. Decide the split now and write it in `../config.yaml` under `recordings.tune`
-   (5 participant codes for tuning; everyone else is validation only).
+2. Leave `recordings.tune: []` in `../config.yaml` for leave-one-participant-out
+   (fit on everyone but one person, test on that person, once per person).
 
 ## Opening the page on a phone
 
@@ -63,7 +63,27 @@ Copy both files of every session into `gaze_attention/recordings/` (git-ignored)
 
 The first run turns each video into `P01_c1.feat.npz` (numbers only, no images).
 After that the video can be deleted. Results are printed and saved to
-`recordings/recordings_report.json`.
+`recordings/recordings_report.json`, one line per method:
+
+| Method | What it is |
+|---|---|
+| `rules_fixed` | config thresholds, nothing fitted |
+| `rules` | yaw / pitch thresholds fitted on the training people |
+| `rules_cal` | same, after subtracting each session's first 14 s (per-user calibration) |
+| `gbm` | small LightGBM trained on the training people (calibrated features) |
+| `gbm_daisee` | the DAiSEE-trained GBM, fine-tuned on the training people |
 
 A `WARNING` line means the video and log lengths disagree by more than 2 s or the
 face was found in under half the frames; check that session before trusting it.
+
+## Putting the model in the app
+
+```powershell
+.\.venv\Scripts\python.exe -m acemate_gaze.cli recordings    # held-out results per method
+.\.venv\Scripts\python.exe -m acemate_gaze.cli export-app    # trains gbm_daisee on everyone -> src/attention/lookawayModel.json
+.\.venv\Scripts\python.exe -m pytest -q tests                # includes the TypeScript-vs-Python parity check (needs node)
+```
+
+The app runs it in the Focus Journey (each level's reading screen) through
+`src/attention/lookaway.ts`, a line-by-line port of the features, calibration,
+GBM and nudge timer. Re-run `export-app` whenever new recordings are added.

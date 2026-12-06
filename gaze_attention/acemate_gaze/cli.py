@@ -154,6 +154,15 @@ def cmd_recordings(cfg, args):
     report(cfg, os.path.join(cfg["recordings"]["dir"], "recordings_report.json"))
 
 
+def cmd_export_app(cfg, args):
+    """Train the final look-away model on every recording and write it into the app."""
+    from .app_export import export
+    base = os.path.dirname(os.path.abspath(args.config))
+    cfg["recordings"]["dir"] = os.path.join(base, cfg["recordings"]["dir"])
+    os.makedirs(os.path.join(base, "runs"), exist_ok=True)
+    export(cfg, args.out, os.path.join(base, "runs", "app_parity.json"))
+
+
 def cmd_fetch_itracker(cfg, args):
     """Download the official pretrained iTracker (research-only licence) into third_party/."""
     import urllib.request
@@ -243,6 +252,9 @@ def main():
     s = sub.add_parser("recordings", help=cmd_recordings.__doc__)
     s.add_argument("--dir", help="folder with <code>_c<n>.webm/.json pairs (default: recordings.dir in the config)")
     s.set_defaults(fn=cmd_recordings)
+    s = sub.add_parser("export-app", help=cmd_export_app.__doc__)
+    s.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "..", "src", "attention", "lookawayModel.json"))
+    s.set_defaults(fn=cmd_export_app)
     s = sub.add_parser("preprocess", help=cmd_preprocess.__doc__)
     s.add_argument("--out", default="runs/derived")
     s.add_argument("--workers", type=int, default=os.cpu_count())

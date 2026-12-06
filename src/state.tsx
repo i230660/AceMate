@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setAudioModeAsync, useAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { colors } from './theme';
 import { SOUNDS, type Sound } from './sounds';
@@ -43,6 +44,8 @@ type App = {
   completed: number; completeLevel: (index: number) => void; resetJourney: () => void;
   // seconds left on a level the student left with "save progress" (by level index)
   saved: Record<number, number>; saveProgress: (index: number, secondsLeft: number | null) => void;
+  // settings: buzz the phone when a nudge happens (saved on the phone)
+  vibrate: boolean; setVibrate: (v: boolean) => void;
   // Break It Down uploads
   items: Upload[];
   addItem: (i: Upload) => void;
@@ -74,6 +77,9 @@ export function AppState({ children }: { children: React.ReactNode }) {
   const [saved, setSaved] = useState<Record<number, number>>({});
   const [levels, setLevels] = useState(LEVELS);
   const [items, setItems] = useState<App['items']>([]);
+  const [vibrate, setVibrateState] = useState(true);
+  useEffect(() => { AsyncStorage.getItem('vibrate').then((v) => v === 'off' && setVibrateState(false), () => {}); }, []);
+  const setVibrate = (v: boolean) => { setVibrateState(v); AsyncStorage.setItem('vibrate', v ? 'on' : 'off').catch(() => {}); };
 
   // loads a sound (only if it isn't loaded already), loops it and plays it
   const startSound = (s: Sound) => {
@@ -114,10 +120,11 @@ export function AppState({ children }: { children: React.ReactNode }) {
     saved,
     saveProgress: (index, secondsLeft) => setSaved(({ [index]: _, ...rest }) => (
       secondsLeft === null ? rest : { ...rest, [index]: secondsLeft })),
+    vibrate, setVibrate,
     items,
     addItem: (i) => setItems((xs) => [...xs, i]),
     setDue: (index, due) => setItems((xs) => xs.map((x, i) => (i === index ? { ...x, due } : x))),
-  }), [name, interests, sound, playing, favourites, volume, player, completed, saved, items, levels]);
+  }), [name, interests, sound, playing, favourites, volume, player, completed, saved, items, levels, vibrate]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -6,7 +6,8 @@ import { Icon, IconName } from './Icon';
 import { Blobs } from './Blobs';
 import { PrimaryButton } from './Buttons';
 import { art } from './art';
-import { cardBlobs, colors, glass, hairline, radii, space, type } from '../theme';
+import { cardBlobs, colors, glass, hairline, radii, space, type, designType } from '../theme';
+import { scaled } from '../scale';
 
 // Home screen tile: glass card with an icon, title and short description
 export function FeatureCard({
@@ -82,15 +83,15 @@ export function Celebration({
 // Width of a Home feature card
 const CARD_W = 151;
 
-const styles = StyleSheet.create({
+const styles = scaled({
   card: { width: CARD_W, padding: 17, overflow: 'hidden' },
   badge: {
     width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center',
   },
   // flexGrow keeps the text's real height so the card grows instead of text overlapping the icon
   copy: { flexGrow: 1, justifyContent: 'flex-end', paddingTop: 10 },
-  title: { ...type.body, fontWeight: '600' },
-  body: { ...type.sub, paddingTop: 4 },
+  title: { ...designType.body, fontWeight: '600' },
+  body: { ...designType.sub, paddingTop: 4 },
   chip: {
     paddingHorizontal: 16, height: 36, borderRadius: radii.pill, justifyContent: 'center',
     backgroundColor: 'rgba(239,233,222,0.85)', borderWidth: hairline.thin, borderColor: 'rgba(255,255,255,0.6)',

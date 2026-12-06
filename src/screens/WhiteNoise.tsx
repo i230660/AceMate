@@ -11,7 +11,8 @@ import { MiniPlayer } from '../components/MiniPlayer';
 import { Tappable } from '../components/Tappable';
 import { Icon, IconName } from '../components/Icon';
 import { SOUNDS, useApp, useTint } from '../state';
-import { colors, radii, space, type } from '../theme';
+import { colors, radii, space, type, designType } from '../theme';
+import { scaled } from '../scale';
 
 // Sound player: current sound and controls, search, volume and the sound list
 export function WhiteNoise() {
@@ -173,7 +174,7 @@ function VolumeSlider({ value, onChange, tint }: { value: number; onChange: (v: 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   topRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.xl, paddingTop: 14 },
   playerRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
   transport: { padding: 6 },
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
     flex: 1, height: 40, borderRadius: radii.pill, borderWidth: 1, borderColor: 'rgba(43,38,34,0.10)',
     backgroundColor: 'rgba(239,233,222,0.6)', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14,
   },
-  searchInput: { flex: 1, ...type.body, fontSize: 13, paddingVertical: 0 },
+  searchInput: { flex: 1, ...designType.body, fontSize: 13, paddingVertical: 0 },
   volumeBtn: {
     width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(239,233,222,0.8)',
     alignItems: 'center', justifyContent: 'center',

@@ -23,10 +23,10 @@ rules:
 recordings:        # our own scripted phone sessions (recorder/index.html)
   dir: recordings
   fps: 10
-  tune: []         # participant codes used to fit the rule thresholds, e.g. [P01, P02, P03, P04, P05]; the rest are validation only
+  tune: []         # empty = leave-one-participant-out; or a fixed list of codes to fit on (everyone else is test only)
 nudge:
   tau_s: 3.0              # smoothing time constant
   enter: 0.6              # smoothed p(disengaged) >= enter -> disengaged
   exit: 0.4               # smoothed p(disengaged) <= exit  -> attentive
-  nudge_after_s: 30.0
+  nudge_after_s: 10.0      # live demo; 30.0 is the evaluated setting (recordings_report.json)
   cooldown_s: 60.0

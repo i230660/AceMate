@@ -10,12 +10,16 @@ import { ProgressRing } from '../components/ProgressRing';
 import { Tappable } from '../components/Tappable';
 import { Icon } from '../components/Icon';
 import { useBlink } from '../motion/hooks';
-import { useTint } from '../state';
+import { SOUNDS, useApp, useTint } from '../state';
 import { useAudioPlayer } from 'expo-audio';
 import { AttentionCamera, type CameraState } from '../attention/AttentionCamera';
 import { AttentionEngine, type Frame, type Reading, type Reason } from '../attention/engine';
-import { onWasFocused, reportWasFocused } from '../attention/feedback';
+import { SessionTally, onWasFocused, reportCheckIn, reportRecall, type Cause } from '../attention/feedback';
+import type { Recall } from '../attention/recall';
+import { logSession } from '../supabase';
+import type { LookReason } from '../attention/lookaway';
 import { colors, hairline, radii, space, type } from '../theme';
+import { scaled } from '../scale';
 
 // Session settings passed from setup to the timer
 export type SessionPlan = { minutes: number; breaks: boolean; every: number };
@@ -107,7 +111,7 @@ function Options({
 }
 
 // "Camera active" badge; the dot blinks when live. Long-press it to show the debug panel.
-function CameraPill({ live, label = 'Camera active', onLongPress }: { live?: boolean; label?: string; onLongPress?: () => void }) {
+export function CameraPill({ live, label = 'Camera active', onLongPress }: { live?: boolean; label?: string; onLongPress?: () => void }) {
   const blink = useBlink(1);
   const dot = useAnimatedStyle(() => ({ opacity: live ? 0.3 + 0.7 * blink.value : 0.3 }));
   return (
@@ -215,10 +219,21 @@ export function FocusSession({ route }: any) {
   const [debug, setDebug] = useState(false);
   const [falseAlarms, setFalseAlarms] = useState(0);
   const [nudges, setNudges] = useState(0);
+  const { vibrate } = useApp();
   const lastUi = useRef(0);
   const lastFrame = useRef<(Frame & { fps?: number }) | null>(null);
   const chime = useAudioPlayer(require('../../assets/sounds/nudge-chime.wav'));
   const watching = camera && focused && appActive && running && onBreak === null && cam === 'on';
+
+  // study summary for parents and teachers, saved once when the session screen closes
+  const tally = useRef<SessionTally | null>(null);
+  if (!tally.current) tally.current = new SessionTally();
+  const elapsedRef = useRef(elapsed);
+  elapsedRef.current = elapsed;
+  useEffect(() => () => {
+    logSession({ kind: 'focus', minutes: elapsedRef.current / 60, planned_minutes: minutes,
+      completed: elapsedRef.current >= total, ...tally.current!.summary() });
+  }, []);
 
   // "I was focused" on the check-in: that nudge was a false alarm, so re-learn the position
   useEffect(() => onWasFocused(() => {
@@ -258,11 +273,13 @@ export function FocusSession({ route }: any) {
     const t = Date.now();
     lastFrameAt.current = t;
     const r = engine.current!.feed(f, t);
+    if (r.phase === 'watching') tally.current!.tick(t, r.status === 'away' || r.status === 'drifting');
     if (r.nudge) {
+      tally.current!.nudges++;
       chime.volume = 0.7;
       chime.seekTo(0);
       chime.play();
-      Vibration.vibrate(60);
+      if (vibrate) Vibration.vibrate(60);
       setNudges((n) => n + 1);
       nav.navigate('StillWithUs', { reason: r.nudge });
     }
@@ -418,33 +435,98 @@ function DebugPanel({ reading: r, frame: f, cam, watching, delegate, age, nudges
   );
 }
 
+// Why the check-in opened: the Focus Session engine's reasons, the on-screen look-away model's, or leaving the app
+type CheckReason = Reason | LookReason | 'left-app';
+
 // What the check-in says, depending on why it opened
-const CHECK_IN: Record<Reason | 'left-app' | 'default', string> = {
+const CHECK_IN: Record<CheckReason | 'default', string> = {
   framing: 'We lost sight of you. Check that your phone can see your whole face, then let’s continue.',
   'left-app': 'Welcome back! Your timer paused while you were in another app. Ready to continue?',
   away: 'Looks like you stepped away. Your timer is paused. Ready when you are.',
   'looking-away': 'Your focus drifted a little. That happens! Let’s pick up where you left off.',
+  'looking-down': 'You’ve been looking down for a while. Taking notes, or did something pull you away?',
+  'mind-wandering': 'You’ve been on this part for a while without moving on. Did your mind wander off?',
   drowsy: 'Feeling a bit tired? Take a deep breath or a sip of water, then let’s keep going.',
   restless: 'Feeling restless? Stretch for a moment, then let’s get back to it.',
   default: "Let's get back to it.",
 };
 const CHEERS = ['You’ve got this.', 'Every minute counts.', 'Small steps, big progress.', 'You’re doing great so far.'];
 
+// "What pulled you away?": the student's own reason, and a tip that fits it
+const CAUSES: { id: Cause; label: string; tip: string }[] = [
+  { id: 'phone', label: 'A notification', tip: 'Turn on Do Not Disturb until this step is done. Messages will still be there after.' },
+  { id: 'noise', label: 'Noise or people', tip: 'Steady background sound can mask distractions. Try some white noise.' },
+  { id: 'tired', label: 'I’m tired', tip: 'Stand up, stretch and drink some water for a minute. A short reset helps more than pushing on.' },
+  { id: 'mind', label: 'My mind wandered', tip: 'Say the main idea of what you just read in one sentence. Recalling it pulls your attention back.' },
+  { id: 'hard', label: 'This part is hard', tip: 'Hard parts are where focus slips most. We’ve opened the full text and example to help.' },
+  { id: 'notes', label: 'Taking notes', tip: 'Got it. Looking down won’t count for the rest of this step.' },
+];
+// reasons where asking "why?" makes sense (not a camera-position problem)
+const ASK_WHY: CheckReason[] = ['away', 'looking-away', 'looking-down', 'mind-wandering', 'drowsy', 'restless', 'left-app'];
+
 // "Still with us?" check-in overlay; "I'm back" closes it (the timer waits underneath)
 export function StillWithUs({ route }: any) {
   const nav = useNavigation<any>();
-  const reason: Reason | 'left-app' | undefined = route?.params?.reason;
+  const { play, sound } = useApp();
+  const reason: CheckReason | undefined = route?.params?.reason;
   const [cheer] = useState(() => CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+  const [cause, setCause] = useState<Cause | null>(null);
+  const tip = CAUSES.find((c) => c.id === cause)?.tip;
+  const back = () => { if (reason && cause) reportCheckIn(reason, cause); nav.goBack(); };
+  // optional memory check from the level's text, shown before the usual check-in
+  const recall: Recall | null = route?.params?.recall ?? null;
+  const [picked, setPicked] = useState<string | null>(null);
+  const [recallDone, setRecallDone] = useState(!recall);
+  const pick = (o: string) => { if (picked) return; setPicked(o); reportRecall(o === recall!.answer); };
+  if (recall && !recallDone) return (
+    <View style={styles.overlay}>
+      <GlassCard style={styles.checkCard}>
+        <View style={styles.bellTile}><Icon name="bulb" size={18} color={colors.accent} /></View>
+        <Text style={styles.serifTitle}>Still with us?</Text>
+        <Text style={[type.sub, styles.checkText]}>Let’s quickly revisit what you were reading.</Text>
+        <Text style={[type.cap, styles.whyLabel]}>Quick memory check · optional</Text>
+        <Text style={[type.body, styles.checkText]}>{recall.prompt}</Text>
+        <View style={styles.causes}>
+          {recall.options.map((o) => (
+            <Chip key={o} label={o} on={picked === o || (!!picked && o === recall.answer)} style={styles.cause} onPress={() => pick(o)} />
+          ))}
+        </View>
+        {picked && (
+          <Text style={[type.sub, styles.checkText, { color: colors.primary }]}>
+            {picked === recall.answer ? 'That’s it! Nice recall.' : `Not quite, it’s “${recall.answer}”. No worries, it’ll stick on the next read.`}
+          </Text>
+        )}
+        <PrimaryButton label={picked ? 'Continue' : 'Skip'} style={styles.imBack} onPress={() => setRecallDone(true)} />
+      </GlassCard>
+    </View>
+  );
   return (
     <View style={styles.overlay}>
       <GlassCard style={styles.checkCard}>
         <View style={styles.bellTile}><Icon name="bell" size={18} color={colors.accent} /></View>
         <Text style={styles.serifTitle}>Still with us?</Text>
         <Text style={[type.sub, styles.checkText]}>{CHECK_IN[reason ?? 'default']}</Text>
-        {reason && <Text style={[type.cap, { color: colors.primary }]}>{cheer}</Text>}
-        <PrimaryButton label="I'm back" style={styles.imBack} onPress={() => nav.goBack()} />
-        {(reason === 'looking-away' || reason === 'drowsy' || reason === 'restless') && (
-          <Tappable onPress={() => { reportWasFocused(); nav.goBack(); }} scaleTo={0.94}>
+        {reason && ASK_WHY.includes(reason) && (
+          <>
+            <Text style={[type.cap, styles.whyLabel]}>What pulled you away?</Text>
+            <View style={styles.causes}>
+              {CAUSES.filter((c) => c.id !== 'notes' || reason === 'looking-down').map((c) => (
+                <Chip key={c.id} label={c.label} on={cause === c.id} style={styles.cause}
+                  onPress={() => setCause(c.id)} />
+              ))}
+            </View>
+            {tip && <Text style={[type.sub, styles.checkText, { color: colors.primary }]}>{tip}</Text>}
+            {cause === 'noise' && (
+              <Tappable onPress={() => play(sound?.file ? sound : SOUNDS.find((x) => x.file) ?? SOUNDS[0])} scaleTo={0.94}>
+                <Text style={styles.underline}>Play white noise</Text>
+              </Tappable>
+            )}
+          </>
+        )}
+        {reason && !cause && <Text style={[type.cap, { color: colors.primary }]}>{cheer}</Text>}
+        <PrimaryButton label="I'm back" style={styles.imBack} onPress={back} />
+        {(reason === 'looking-away' || reason === 'looking-down' || reason === 'drowsy' || reason === 'restless' || reason === 'mind-wandering') && (
+          <Tappable onPress={() => { reportCheckIn(reason, 'focused'); nav.goBack(); }} scaleTo={0.94}>
             <Text style={styles.underline}>I was focused. Re-learn my position</Text>
           </Tappable>
         )}
@@ -453,7 +535,7 @@ export function StillWithUs({ route }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   top: { paddingHorizontal: space.xl, paddingTop: 14 },
   body: { paddingHorizontal: 28, paddingTop: 20, paddingBottom: 16 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
@@ -535,6 +617,9 @@ const styles = StyleSheet.create({
   },
   imBack: { width: 240, height: 48, borderRadius: radii.pill, marginTop: 8 },
   checkText: { fontSize: 13, lineHeight: 19, textAlign: 'center', paddingHorizontal: 18 },
+  whyLabel: { marginTop: 4, fontWeight: '600', color: colors.text },
+  causes: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, paddingHorizontal: 12 },
+  cause: { height: 34, paddingHorizontal: 12 },
 
   // camera
   calibBanner: {

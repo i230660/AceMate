@@ -8,7 +8,9 @@ import { PrimaryButton } from '../components/Buttons';
 import { Chip } from '../components/Cards';
 import { rEasing } from '../motion/hooks';
 import { useApp } from '../state';
+import { setMyName } from '../supabase';
 import { colors, space, type } from '../theme';
+import { scaled } from '../scale';
 
 // Interest options shown as chips
 const INTERESTS = ['Exercising', 'Cooking', 'Gaming', 'Reading', 'Baking', 'Poetry', 'Art', 'Literature'];
@@ -50,13 +52,19 @@ function Step({
 }
 
 // Step 1: enter your name
-export function OnboardingName() {
+export function OnboardingName({ route }: any) {
   const nav = useNavigation<any>();
+  const adult = route?.params?.role === 'parent' || route?.params?.role === 'teacher';
   const { name, setName } = useApp();
   const [value, setValue] = useState(name === 'Anaya' ? '' : name);
   return (
     <Step step={1} title={'What should\nwe call you?'} hint="This helps your space feel like yours."
-      ready={!!value} onNext={() => { setName(value); nav.navigate('OnboardingInterests'); }}>
+      ready={!!value} onNext={() => {
+        setName(value);
+        setMyName(value).catch(() => {}); // saved to the account; the app still works offline
+        if (adult) nav.reset({ index: 0, routes: [{ name: 'Dashboard' }] });
+        else nav.navigate('OnboardingInterests');
+      }}>
       <TextField placeholder="Your name..." value={value} onChangeText={setValue} />
     </Step>
   );
@@ -78,7 +86,7 @@ export function OnboardingInterests() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   track: { height: 3, borderRadius: 2, backgroundColor: 'rgba(43,38,34,0.10)', flexDirection: 'row', marginTop: space.md },
   fill: { backgroundColor: colors.primary, borderRadius: 2 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

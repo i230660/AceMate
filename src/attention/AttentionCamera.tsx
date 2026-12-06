@@ -4,6 +4,7 @@ import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import * as ImagePicker from 'expo-image-picker';
 import { detectorPage } from './detectorPage';
 import type { Frame } from './engine';
+import { scaled } from '../scale';
 
 // asking: waiting for camera permission · denied: permission refused
 // starting: opening the camera · loading: camera on, face model still loading
@@ -21,9 +22,11 @@ const LIMITS: Partial<Record<CameraState, number>> = {
 // Calls onFrame about 5 times a second. The video stays on the phone.
 // If the camera gets stuck at any stage, it restarts itself.
 export function AttentionCamera({
-  onFrame, onState, style, active = true, delayMs = 0,
+  onFrame, onLandmarks, onState, style, active = true, delayMs = 0,
 }: {
   onFrame?: (f: Frame) => void;
+  // 10 fps samples for the look-away model: [epoch ms, LM_IDX points as flat x,y (null = no face)]
+  onLandmarks?: (samples: [number, number[] | null][], width: number, height: number) => void;
   onState?: (s: CameraState, message?: string) => void;
   style?: StyleProp<ViewStyle>;
   // false while the screen is hidden (e.g. a popup is on top), so it isn't restarted needlessly
@@ -91,6 +94,7 @@ export function AttentionCamera({
     if (m.type === 'frame') {
       lastFrame.current = Date.now();
       onFrame?.(m as Frame);
+      if (m.lm?.length && m.w) onLandmarks?.(m.lm, m.w, m.h);
     } else if (m.type === 'status') report('loading');
     else if (m.type === 'ready') { lastFrame.current = Date.now(); report('on', m.delegate); }
     else if (m.type === 'error') report('error', m.message);
@@ -120,7 +124,7 @@ export function AttentionCamera({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   box: { overflow: 'hidden', backgroundColor: '#1d2a27' },
   web: { flex: 1, backgroundColor: '#1d2a27' },
 });

@@ -14,6 +14,7 @@ from pydantic import BaseModel
 from app.chunking.chunker import generate_chunks
 from app.models.schemas import Chunk, ChunkingResult
 from app.ocr.ocr_service import run_ocr
+from app.ocr.pdf_service import run_pdf
 from app.preprocessing.text_cleaner import clean_text
 
 router = APIRouter()
@@ -36,7 +37,7 @@ def _chunk(cleaned: str) -> ChunkingResult:
         logger.exception("Refinement failed; returning the rule-based chunks")
         return result
 
-_ALLOWED_SUFFIXES = {".png", ".jpg", ".jpeg", ".bmp", ".tiff", ".webp"}
+_ALLOWED_SUFFIXES = {".png", ".jpg", ".jpeg", ".bmp", ".tiff", ".webp", ".pdf"}
 
 
 # Response body of /health
@@ -72,7 +73,7 @@ async def process_text(payload: TextPayload):
     }
 
 
-# OCR an uploaded image, then chunk its text
+# OCR an uploaded image or read a PDF, then chunk its text
 @router.post("/process")
 async def process_image(file: UploadFile = File(...)):
     suffix = Path(file.filename or "").suffix.lower()
@@ -87,11 +88,11 @@ async def process_image(file: UploadFile = File(...)):
         tmp_path = tmp.name
 
     try:
-        ocr_result = run_ocr(tmp_path)
+        ocr_result = run_pdf(tmp_path) if suffix == ".pdf" else run_ocr(tmp_path)
         if not ocr_result.raw_text.strip():
             raise HTTPException(
                 status_code=422,
-                detail="No text could be detected in the uploaded image.",
+                detail=f"No text could be detected in the uploaded {'PDF' if suffix == '.pdf' else 'image'}.",
             )
 
         cleaned = clean_text(ocr_result.raw_text)

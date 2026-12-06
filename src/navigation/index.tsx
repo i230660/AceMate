@@ -37,6 +37,8 @@ const SCREENS: Record<RouteName, React.ComponentType<any>> = {
   OnboardingName: S.OnboardingName,
   OnboardingInterests: S.OnboardingInterests,
   Home: S.Home,
+  Dashboard: S.Dashboard,
+  Sharing: S.Sharing,
   BreakItDown: S.BreakItDown,
   DatePicker: S.DatePicker,
   BreakingDown: S.BreakingDown,

@@ -4,8 +4,9 @@ Each session is <code>_c<condition>.webm (or .mp4) + .json in one folder. Featur
 are extracted once into <code>_c<condition>.feat.npz (numbers only, no images),
 after which the video is no longer needed and can be deleted.
 Labels come from the prompt timestamps in the log, never from anyone's judgement.
-Participants listed under recordings.tune in the config are used to fit the rule
-thresholds; everyone else is validation only.
+If recordings.tune lists participants, methods are fitted on them and tested on
+everyone else; if it is empty, leave-one-participant-out: fit on all but one
+person, test on that person, once per person.
 """
 import glob
 import json
@@ -14,12 +15,28 @@ import os
 import cv2
 import numpy as np
 
-from .attention import _W, fit_rules, metrics, rule_score
+from .attention import _W, best_threshold, fit_rules, metrics, rule_score
 from .data import assert_no_subject_leakage
 from .features import WINDOW_FEATURES, frame_features, window_features
 from .nudge import NudgeMachine
 
 LONG = ("turn", "eyes_only", "down", "phone_left", "eyes_closed")  # should end in a nudge
+SCORED = ("attentive",) + LONG
+CAL_S = 14  # the recorder's first prompt comes >= 15 s in, so this opening stretch is plain reading
+_MEANS = [i for i, n in enumerate(WINDOW_FEATURES) if n.endswith("_mean")]
+GBM_PARAMS = {"objective": "binary", "learning_rate": 0.05, "num_leaves": 7, "min_data_in_leaf": 20,
+              "feature_fraction": 0.8, "bagging_fraction": 0.8, "bagging_freq": 1, "verbose": -1}
+GBM_ROUNDS = 100  # ponytail: fixed, no early stopping (too few people for a separate validation set)
+
+
+def calibrate(stat, starts, seconds):
+    """Per-user baseline: subtract the median of each *_mean feature over the windows
+    of the first CAL_S seconds (the in-app equivalent: look at the screen for 15 s)."""
+    m = (starts + seconds <= CAL_S) & (stat[:, _W["face_frac"]] > 0.5)
+    out = stat.copy()
+    if m.any():
+        out[:, _MEANS] -= np.median(stat[m][:, _MEANS], axis=0)
+    return out
 
 
 def extract(stem, fps, focal_scale):
@@ -85,11 +102,12 @@ def load(cfg):
     """-> list of sessions: log fields + starts, stat, label."""
     r, w = cfg["recordings"], cfg["window"]
     out = []
-    for path in sorted(glob.glob(os.path.join(r["dir"], "*.json"))):
+    for path in sorted(glob.glob(os.path.join(r["dir"], "*_c[0-9].json"))):
         with open(path) as f:
             s = json.load(f)
         t, feats = extract(path[:-5], r["fps"], cfg["camera"]["focal_scale"])
         s["starts"], s["stat"] = windows(t, feats, w["seconds"], w["stride_s"], w["ear_closed"])
+        s["cal"] = calibrate(s["stat"], s["starts"], w["seconds"])
         s["label"] = label_windows(s["starts"], w["seconds"], s["events"])
         s["face_frac"], s["video_s"] = float(feats[:, 0].mean()), float(t[-1])
         log_s = max(e["end"] for e in s["events"])
@@ -100,15 +118,59 @@ def load(cfg):
     return out
 
 
-def score(sessions, rules, cfg):
-    """Window metrics (attentive vs the long look-away kinds) and nudge behaviour."""
+def _xy(sessions, key):
+    m = [np.isin(s["label"], SCORED) for s in sessions]
+    return (np.concatenate([s[key][k] for s, k in zip(sessions, m)]),
+            np.concatenate([s["label"][k] != "attentive" for s, k in zip(sessions, m)]))
+
+
+def _gbm(train, init=None, rounds=GBM_ROUNDS):
+    import lightgbm as lgb
+    X, y = _xy(train, "cal")
+    return lgb.train(GBM_PARAMS, lgb.Dataset(X, y, feature_name=WINDOW_FEATURES, free_raw_data=False),
+                     rounds, init_model=init)
+
+
+def fit_method(name, train, daisee_gbm=None):
+    """-> decide(session) -> bool per window, fitted on `train` sessions only."""
+    if name in ("rules", "rules_cal"):
+        key = "stat" if name == "rules" else "cal"
+        r = fit_rules(*_xy(train, key))
+        return lambda s: rule_score(s[key], **r) >= 1
+    model, thr = train_gbm(name, train, daisee_gbm)
+    return lambda s: model.predict(s["cal"]) >= thr
+
+
+def train_gbm(name, train, daisee_gbm=None):
+    """gbm / gbm_daisee -> (booster, threshold). The threshold comes from out-of-fold
+    predictions inside `train`, so it never sees the person being tested."""
+    people = sorted({s["participant"] for s in train})
+    init = (lambda: lgb_load(daisee_gbm)) if name == "gbm_daisee" else (lambda: None)
+    oof_p, oof_y = [], []
+    for q in people:
+        inner = [s for s in train if s["participant"] != q]
+        if inner:
+            model = _gbm(inner, init())
+            X, y = _xy([s for s in train if s["participant"] == q], "cal")
+            oof_p.append(model.predict(X)); oof_y.append(y)
+    model = _gbm(train, init())
+    return model, best_threshold(np.concatenate(oof_y), np.concatenate(oof_p)) if oof_p else 0.5
+
+
+def lgb_load(path):
+    import lightgbm as lgb
+    return lgb.Booster(model_file=path)
+
+
+def score(sessions, decisions, cfg):
+    """Window metrics (attentive vs the long look-away kinds) and nudge behaviour.
+    decisions[i] = bool per window of sessions[i] (True = looking away)."""
     w = cfg["window"]
     y, pred, kind, part, cond, glasses = [], [], [], [], [], []
     false = hits = n_long = free_nudges = 0
     att_s, delays, hit_by_kind = 0.0, [], {k: [0, 0] for k in LONG}
-    for s in sessions:
-        d = rule_score(s["stat"], **rules) >= 1
-        m = np.isin(s["label"], ("attentive",) + LONG)
+    for s, d in zip(sessions, decisions):
+        m = np.isin(s["label"], SCORED)
         y += list(s["label"][m] != "attentive"); pred += list(d[m]); kind += list(s["label"][m])
         part += [s["participant"]] * m.sum(); cond += [s["condition"]] * m.sum(); glasses += [s["glasses"]] * m.sum()
         long_ev = [e for e in s["events"] if e["kind"] in LONG]
@@ -157,31 +219,45 @@ def probes(sessions, lookback_s=20.0):
     return rows
 
 
-def report(cfg, out_path=None):
+def folds(sessions, tune_ids):
+    """-> [(train sessions, test sessions)]: one fixed split, or leave-one-participant-out."""
+    people = sorted({s["participant"] for s in sessions})
+    groups = [set(tune_ids)] if tune_ids else [set(people) - {p} for p in people]
+    out = []
+    for g in groups:
+        tr, te = [s for s in sessions if s["participant"] in g], [s for s in sessions if s["participant"] not in g]
+        assert_no_subject_leakage({"train": [s["participant"] for s in tr], "test": [s["participant"] for s in te]})
+        out.append((tr, te))
+    return out
+
+
+DAISEE_GBM = os.path.join(os.path.dirname(__file__), "..", "runs", "train", "attentive_ge3", "gbm.txt")
+
+
+def report(cfg, out_path=None, daisee_gbm=DAISEE_GBM):
     sessions = load(cfg)
     if not sessions:
         print("no sessions found in", cfg["recordings"]["dir"])
         return None
-    tune_ids = set(cfg["recordings"]["tune"] or [])
-    tune = [s for s in sessions if s["participant"] in tune_ids]
-    val = [s for s in sessions if s["participant"] not in tune_ids]
-    assert_no_subject_leakage({"tune": [s["participant"] for s in tune], "validation": [s["participant"] for s in val]})
-    rules = dict(cfg["rules"])
-    if tune:  # fit the two pose thresholds on the tuning participants only
-        m = [np.isin(s["label"], ("attentive",) + LONG) for s in tune]
-        rules = fit_rules(np.concatenate([s["stat"][k] for s, k in zip(tune, m)]),
-                          np.concatenate([s["label"][k] != "attentive" for s, k in zip(tune, m)]))
-    out = {"rules": rules, "tune_participants": sorted(tune_ids),
-           "validation_participants": sorted({s["participant"] for s in val})}
-    for name, group in (("tune", tune), ("validation", val)):
-        if group:
-            out[name] = score(group, rules, cfg)
-            r = out[name]
-            print("%-10s sessions %d | window P %.3f R %.3f F1 %.3f | false nudges/h %s | nudge hit rate %s | delay %s s" % (
-                name, len(group), *(r["windows"]["disengaged"][k] for k in ("precision", "recall", "f1")),
-                *("%.2f" % v if v is not None else "-" for v in
-                  (r["false_nudges_per_hour"], r["nudge_hit_rate"], r["median_nudge_delay_s"]))))
-            print("           recall by kind:", {k: round(v, 2) for k, v in r["recall_by_kind"].items()})
+    tune_ids = cfg["recordings"]["tune"] or []
+    fs = folds(sessions, tune_ids)
+    out = {"split": "fixed tune list %s" % tune_ids if tune_ids else "leave-one-participant-out",
+           "participants": sorted({s["participant"] for s in sessions}), "sessions": len(sessions), "methods": {}}
+    print("%s, %d participants, %d sessions" % (out["split"], len(out["participants"]), len(sessions)))
+    fixed = lambda s: rule_score(s["stat"], **cfg["rules"]) >= 1
+    methods = ["rules_fixed", "rules", "rules_cal", "gbm"] + (["gbm_daisee"] if os.path.exists(daisee_gbm) else [])
+    for name in methods:
+        test, dec = [], []
+        for tr, te in fs:
+            decide = fixed if name == "rules_fixed" else fit_method(name, tr, daisee_gbm)
+            test += te; dec += [decide(s) for s in te]
+        r = out["methods"][name] = score(test, dec, cfg)
+        print("%-11s window P %.3f R %.3f F1 %.3f | false nudges/h %s | nudge hit rate %s | delay %s s" % (
+            name, *(r["windows"]["disengaged"][k] for k in ("precision", "recall", "f1")),
+            *("%.2f" % v if v is not None else "-" for v in
+              (r["false_nudges_per_hour"], r["nudge_hit_rate"], r["median_nudge_delay_s"]))))
+        print("            recall by kind:", {k: round(v, 2) for k, v in r["recall_by_kind"].items()},
+              "| F1 by condition:", r["f1_by_condition"])
     rows = probes(sessions)
     out["probes"] = rows
     if rows:

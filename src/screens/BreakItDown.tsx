@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Image, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import * as DocumentPicker from 'expo-document-picker';
+import { File, Paths } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import Animated, {
@@ -17,15 +19,17 @@ import { BREAKDOWN_PROGRESS } from '../motion/flow';
 import { rEasing, useTypewriter } from '../motion/hooks';
 import { breakDown } from '../api';
 import { useApp, useTint, type Upload } from '../state';
-import { colors, radii, space, type } from '../theme';
+import { colors, radii, space, type, designType } from '../theme';
+import { scaled } from '../scale';
 
-// Upload type tabs (PDF is hidden until the backend can read PDFs)
-const TABS = ['Photo', 'Paste Text'] as const;
+// Upload type tabs
+const TABS = ['Photo', 'PDF', 'Paste Text'] as const;
 type Tab = typeof TABS[number];
 
 // Icon and hint text for each tab's upload area
 const DROPZONE: Record<Tab, { icon: IconName; hint: string }> = {
   Photo: { icon: 'camera', hint: 'Supports JPG, PNG, WEBP' },
+  PDF: { icon: 'file', hint: 'Up to 100 pages' },
   'Paste Text': { icon: 'type', hint: '' },
 };
 
@@ -55,6 +59,25 @@ function choosePhoto(onAdd: (u: Upload) => void) {
     { text: 'Choose from Library', onPress: () => pick(false) },
     { text: 'Cancel', style: 'cancel' },
   ]);
+}
+
+// Opens the file picker for a PDF and adds it. On phones the PDF is copied into the app's cache,
+// because expo-file-system can only read files the app owns (a picked file elsewhere fails with
+// "missing read permission" when it is uploaded).
+async function choosePdf(onAdd: (u: Upload) => void) {
+  const withSuffix = (n: string) => (/\.pdf$/i.test(n) ? n : `${n}.pdf`); // the backend picks the PDF reader by suffix
+  if (Platform.OS === 'web') {
+    const result = await DocumentPicker.getDocumentAsync({ type: 'application/pdf' });
+    if (result.canceled || !result.assets?.length) return;
+    onAdd({ name: withSuffix(result.assets[0].name), kind: 'PDF', uri: result.assets[0].uri });
+    return;
+  }
+  const picked = await File.pickFileAsync({ mimeTypes: 'application/pdf' });
+  if (picked.canceled) return;
+  const name = withSuffix(picked.result.name);
+  const copy = new File(Paths.cache, `${Date.now()}-${name}`);
+  await picked.result.copy(copy);
+  onAdd({ name, kind: 'PDF', uri: copy.uri });
 }
 
 // Shortens pasted text to its first 42 characters for the list
@@ -127,9 +150,11 @@ export function UploadScreen({
           </Animated.View>
         ) : (
           <Animated.View entering={FadeIn.duration(300)}>
-            <Tappable style={styles.drop} onPress={() => choosePhoto(onAdd)}>
+            <Tappable style={styles.drop} onPress={() => (tab === 'PDF' ? choosePdf(onAdd) : choosePhoto(onAdd))}>
               <View style={styles.dropIcon}><Icon name={zone.icon} size={22} color={colors.white} /></View>
-              <Text style={[type.body, { marginTop: 12, fontWeight: '600' }]}>Tap to take or choose a photo</Text>
+              <Text style={[type.body, { marginTop: 12, fontWeight: '600' }]}>
+                {tab === 'PDF' ? 'Tap to choose a PDF' : 'Tap to take or choose a photo'}
+              </Text>
               <Text style={[type.cap, { marginTop: 4 }]}>{zone.hint}</Text>
             </Tappable>
           </Animated.View>
@@ -318,7 +343,7 @@ export function BreakingDown() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   top: { paddingHorizontal: space.xl, paddingTop: 14 },
   body: { paddingHorizontal: space.xl, paddingTop: 18, paddingBottom: 12 },
   drop: {
@@ -331,7 +356,7 @@ const styles = StyleSheet.create({
     marginTop: 18, borderRadius: radii.lg, backgroundColor: 'rgba(239,233,222,0.7)',
     padding: 14, minHeight: 130,
   },
-  pasteInput: { ...type.body, minHeight: 90, textAlignVertical: 'top' },
+  pasteInput: { ...designType.body, minHeight: 90, textAlignVertical: 'top' },
   addBtn: { height: 36, paddingHorizontal: 18, borderRadius: radii.pill, marginTop: 10 },
   addedCap: { marginTop: 20, marginBottom: 8, letterSpacing: 0.8 },
   item: { borderRadius: radii.md, backgroundColor: 'rgba(239,233,222,0.7)', padding: 10, marginBottom: 10 },

@@ -31,6 +31,10 @@ const routes = {
   // Home
   Home: { enter: SMART() },
 
+  // Parent/teacher dashboard, and the student's sharing settings
+  Dashboard: { enter: SMART() },
+  Sharing:   { enter: SMART() },
+
   // Break It Down: upload, date picker overlay, loading screen
   BreakItDown: { enter: SMART() },
   DatePicker:  { overlay: true, enter: T({ type: 'MOVE_IN', direction: 'TOP', duration: 0.3, easing: 'EASE_IN_AND_OUT' }) },

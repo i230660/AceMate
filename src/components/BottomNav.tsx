@@ -6,6 +6,7 @@ import { Tappable } from './Tappable';
 import { Icon, IconName } from './Icon';
 import { rEasing } from '../motion/hooks';
 import { colors, glass, radii } from '../theme';
+import { scaled } from '../scale';
 
 // Nav tabs: the icon shown and the screen each one opens
 const TABS: { icon: IconName; route: string }[] = [
@@ -49,7 +50,7 @@ function NavItem({ icon, on, onPress }: { icon: IconName; on: boolean; onPress: 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   bar: {
     alignSelf: 'center', marginVertical: 8,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around',

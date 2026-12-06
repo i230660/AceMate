@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Screen } from '../components/Screen';
@@ -11,24 +11,31 @@ import { ProgressRing } from '../components/ProgressRing';
 import { Tappable } from '../components/Tappable';
 import { Icon } from '../components/Icon';
 import { useApp, useTint } from '../state';
-import { colors, hairline, radii, space, type } from '../theme';
+import { myLinks, myProfile } from '../supabase';
+import { colors, hairline, radii, space, type, designType } from '../theme';
+import { scaled } from '../scale';
 
 // Dashboard: greeting, streak, feature cards, study stats, now-playing bar and nav
 export function Home() {
   const nav = useNavigation<any>();
   const { name } = useApp();
   const tint = useTint();
+  // the avatar and bell open Settings; its dot means a parent or teacher is waiting for an answer
+  const [requests, setRequests] = useState(0);
+  useFocusEffect(useCallback(() => {
+    myProfile().then((p) => (p ? myLinks(p) : [])).then((ls) => setRequests(ls.filter((l) => l.status === 'pending').length), () => {});
+  }, []));
 
   return (
     <Screen tint={tint} padded={false}>
       <View style={styles.header}>
-        <View style={styles.avatar}><Text style={styles.avatarLetter}>{name[0]}</Text></View>
+        <Tappable style={styles.avatar} onPress={() => nav.navigate('Sharing')}><Text style={styles.avatarLetter}>{name[0]}</Text></Tappable>
         <Animated.Text entering={FadeInDown.duration(320)} numberOfLines={1} adjustsFontSizeToFit style={styles.welcome}>
           {`Welcome, ${name}!`}
         </Animated.Text>
-        <Tappable style={styles.bell}>
+        <Tappable style={styles.bell} onPress={() => nav.navigate('Sharing')}>
           <Icon name="bell" size={19} color={colors.text} />
-          <View style={styles.dot} />
+          {requests > 0 && <View style={styles.dot} />}
         </Tappable>
       </View>
 
@@ -101,12 +108,12 @@ export function Home() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   header: {
     flexDirection: 'row', alignItems: 'center', gap: 12,
     paddingHorizontal: space.xl, paddingTop: 14,
   },
-  welcome: { ...type.h1, fontSize: 22, lineHeight: 30, flex: 1 },
+  welcome: { ...designType.h1, fontSize: 22, lineHeight: 30, flex: 1 },
   avatar: {
     width: 46, height: 46, borderRadius: 23,
     backgroundColor: 'rgba(239,233,222,0.702)',
@@ -138,7 +145,7 @@ const styles = StyleSheet.create({
     borderWidth: hairline.thin, borderColor: 'rgba(201,123,74,0.20)',
     boxShadow: '0px 2px 24px rgba(43,38,34,0.059)',
   },
-  streakText: { ...type.bodyStrong, flex: 1 },
+  streakText: { ...designType.bodyStrong, flex: 1 },
   flame: {
     width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center',
     backgroundColor: 'rgba(201,123,74,0.180)',

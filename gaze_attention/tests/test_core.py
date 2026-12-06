@@ -457,3 +457,33 @@ def test_kaggle_kernel_guards_cpu_count():
     from pathlib import Path
     text = (Path(__file__).parents[1] / "kaggle" / "train_gaze_kernel.py").read_text(encoding="utf-8")
     assert "os.cpu_count() or 4" in text
+
+
+def test_recording_calibration_and_folds():
+    from acemate_gaze.features import WINDOW_FEATURES
+    from acemate_gaze.recordings import calibrate, folds
+    i = {n: k for k, n in enumerate(WINDOW_FEATURES)}
+    starts = np.arange(0, 40, 2.0)
+    stat = np.zeros((len(starts), len(WINDOW_FEATURES)), np.float32)
+    stat[:, i["face_frac"]] = 1
+    stat[:, i["yaw_mean"]] = 12.0          # this user sits turned 12 degrees
+    stat[starts >= 20, i["yaw_mean"]] = 40.0
+    cal = calibrate(stat, starts, 4)
+    assert np.allclose(cal[starts < 20, i["yaw_mean"]], 0) and np.allclose(cal[starts >= 20, i["yaw_mean"]], 28)
+    assert np.all(cal[:, i["face_frac"]] == 1)   # only *_mean columns move
+    s = [{"participant": p} for p in ("P01", "P01", "P02", "P03")]
+    fs = folds(s, [])
+    assert len(fs) == 3 and all(len({x["participant"] for x in te}) == 1 for _, te in fs)
+    assert [len(te) for _, te in fs] == [2, 1, 1]
+
+
+def test_app_lookaway_matches_python():
+    """src/attention/lookaway.ts vs Python on the fixture written by `cli export-app`."""
+    import shutil
+    import subprocess
+    from pathlib import Path
+    here = Path(__file__).parent
+    if not shutil.which("node") or not (here.parent / "runs" / "app_parity.json").exists():
+        pytest.skip("needs node and runs/app_parity.json (run `python -m acemate_gaze.cli export-app`)")
+    r = subprocess.run(["node", str(here / "check_app_parity.mjs")], capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]

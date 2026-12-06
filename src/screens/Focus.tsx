@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { Alert, AppState, Image, ScrollView, StyleSheet, Text, Vibration, View } from 'react-native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useAudioPlayer } from 'expo-audio';
 import Svg, { Path } from 'react-native-svg';
 import Animated, {
   FadeInDown, ZoomIn, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming,
@@ -17,6 +18,16 @@ import { STAR_STEP, UNLOCK_STEP } from '../motion/flow';
 import { rEasing, useAutoAdvance, useVariantStepper } from '../motion/hooks';
 import { useApp, useTint } from '../state';
 import { colors, radii, space, type } from '../theme';
+import { AttentionCamera, type CameraState } from '../attention/AttentionCamera';
+import { LookAwayMonitor, frameFeatures, unpack, type LookAwayModel, type LookReading } from '../attention/lookaway';
+import { SessionTally, onCause, onWasFocused } from '../attention/feedback';
+import { makeRecall } from '../attention/recall';
+import { logSession } from '../supabase';
+import lookawayModel from '../attention/lookawayModel.json';
+import { CameraPill } from './Session';
+import { scaled } from '../scale';
+
+const MODEL = lookawayModel as unknown as LookAwayModel;
 
 // Task list with an Off-screen/On-Screen toggle and minute steppers
 export function YourTasks() {
@@ -196,11 +207,15 @@ function Milestone({
 
 // How long the "well done" screen shows before the journey map
 const FINISH_MS = 1800;
+// Recall check after a nudge: only for real drifting (not camera framing), after a minute of
+// study, and at most once every 3 minutes, so it never feels like constant testing
+const RECALL_AFTER = ['looking-away', 'away', 'mind-wandering'];
+const RECALL_GAP_MS = 3 * 60_000;
 
 // Countdown for one level, with done confirmation and save-on-leave
 export function LevelTimer({ route }: any) {
   const nav = useNavigation<any>();
-  const { completeLevel, levels, saved, saveProgress } = useApp();
+  const { completeLevel, levels, saved, saveProgress, vibrate } = useApp();
   const index = route?.params?.index ?? 0;
   const level = levels[Math.min(index, levels.length - 1)];
   const total = level.minutes * 60;
@@ -212,6 +227,78 @@ export function LevelTimer({ route }: any) {
   // read inside the leave listener, which would otherwise see stale values
   const state = useRef({ left, finishing });
   state.current = { left, finishing };
+
+  // study summary for parents and teachers, saved once when this screen closes (left or finished)
+  const tally = useRef<SessionTally | null>(null);
+  if (!tally.current) tally.current = new SessionTally();
+  const startLeft = useRef(left).current;
+  useEffect(() => () => {
+    const t = tally.current!;
+    const spent = level.external ? (Date.now() - t.start) / 1000 : startLeft - state.current.left;
+    logSession({ kind: 'level', topic: level.title, minutes: spent / 60, planned_minutes: level.minutes,
+      completed: state.current.finishing, ...t.summary() });
+  }, []);
+
+  // On-screen focus check: the look-away model watches while the student reads this chunk.
+  // Only numbers come out of the camera page; no picture is stored or sent.
+  const focused = useIsFocused();
+  const camera = !level.external;
+  const monitor = useRef<LookAwayMonitor | null>(null);
+  if (!monitor.current) monitor.current = new LookAwayMonitor(MODEL);
+  const [cam, setCam] = useState<CameraState>('asking');
+  const [appActive, setAppActive] = useState(AppState.currentState === 'active');
+  const [look, setLook] = useState<LookReading | null>(null);
+  const [debug, setDebug] = useState(false);
+  const lastUi = useRef(0);
+  const lastRecall = useRef(0);
+  const chime = useAudioPlayer(require('../../assets/sounds/nudge-chime.wav'));
+  const watching = camera && focused && appActive && running && !finishing && cam === 'on';
+  const watchingRef = useRef(watching);
+  watchingRef.current = watching;
+
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => setAppActive(s === 'active'));
+    return () => sub.remove();
+  }, []);
+  // the window clock restarts whenever watching starts again (after a pause or a check-in)
+  useEffect(() => { if (watching) monitor.current!.resume(Date.now()); }, [watching]);
+  // answers from the check-in: a false alarm re-learns, "taking notes" stops counting looking down,
+  // "this part is hard" opens the full text and the example
+  useEffect(() => onWasFocused(() => monitor.current!.recalibrate(Date.now())), []);
+  useEffect(() => onCause((c) => {
+    if (c === 'notes') monitor.current!.allowLookingDown = true;
+    if (c === 'hard') { setShowFull(true); setShowExample(true); }
+  }), []);
+
+  const onLandmarks = (samples: [number, number[] | null][], w: number, h: number) => {
+    if (!watchingRef.current) return;
+    for (const [t, flat] of samples) {
+      const r = monitor.current!.feed(t, frameFeatures(flat ? unpack(flat) : null, w, h));
+      if (r.phase === 'watching') tally.current!.tick(t, r.away);
+      if (r.nudge) {
+        tally.current!.nudges++;
+        chime.volume = 0.7;
+        chime.seekTo(0);
+        chime.play();
+        if (vibrate) Vibration.vibrate(60);
+        watchingRef.current = false;
+        const now = Date.now();
+        const ask = RECALL_AFTER.includes(r.nudge) && now - tally.current!.start > 60_000 && now - lastRecall.current > RECALL_GAP_MS;
+        const recall = ask ? makeRecall(level.content ?? level.summary) : null;
+        if (recall) lastRecall.current = now;
+        nav.navigate('StillWithUs', { reason: r.nudge, recall });
+      }
+      if (r.nudge || t - lastUi.current > 500 || r.phase !== look?.phase) { lastUi.current = t; setLook(r); }
+      if (r.nudge) return;
+    }
+  };
+  // scrolling or tapping = still reading; mind-wandering is only judged while there is text left below
+  const interact = () => monitor.current!.interacted(Date.now());
+  const scrollBox = useRef({ y: 0, view: 0, content: 0 });
+  const measure = (b: Partial<typeof scrollBox.current>) => {
+    const { y, view, content } = Object.assign(scrollBox.current, b);
+    monitor.current!.scrollable = content - (y + view) > 40;
+  };
 
   // back button, Android back and swipe-back all pass through here
   useEffect(() => nav.addListener('beforeRemove', (e: any) => {
@@ -265,8 +352,33 @@ export function LevelTimer({ route }: any) {
 
   return (
     <Screen padded={false}>
-      <View style={styles.topRow}><BackButton onPress={() => nav.goBack()} /></View>
-      <ScrollView contentContainerStyle={styles.timerBody} showsVerticalScrollIndicator={false}>
+      <View style={styles.topRow}>
+        <BackButton onPress={() => nav.goBack()} />
+        <View style={{ flex: 1 }} />
+        {camera && (
+          <View style={styles.camRow}>
+            <CameraPill live={cam === 'on'} onLongPress={() => setDebug((d) => !d)}
+              label={cam === 'denied' || cam === 'error' ? 'Focus check off'
+                : cam !== 'on' ? 'Starting camera'
+                : look?.phase !== 'watching' ? `Learning how you read ${Math.round((look?.calibration ?? 0) * 100)}%`
+                : 'Focus check on'} />
+            <AttentionCamera style={styles.camThumb} onLandmarks={onLandmarks} active={focused && appActive}
+              onState={(s) => setCam(s)} />
+          </View>
+        )}
+      </View>
+      {debug && look && (
+        <Text style={styles.debug}>
+          {`p(away) ${look.p === null ? '–' : look.p.toFixed(2)} · smoothed ${look.smoothed.toFixed(2)} · idle ${Math.round(look.idle)} s
+`
+            + `model: ${MODEL.participants.length} people, ${MODEL.sessions} sessions, held-out F1 ${MODEL.leave_one_participant_out.f1?.toFixed(2) ?? '–'}`}
+        </Text>
+      )}
+      <ScrollView contentContainerStyle={styles.timerBody} showsVerticalScrollIndicator={false}
+        onTouchStart={interact} scrollEventThrottle={250}
+        onScroll={(e) => { interact(); measure({ y: e.nativeEvent.contentOffset.y }); }}
+        onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
+        onContentSizeChange={(_, h) => measure({ content: h })}>
         <Text style={[type.h2, { fontWeight: '400' }]}>{`Level ${level.n}`}</Text>
         <Text style={[type.h3, { marginTop: 4, textAlign: 'center' }]}>{level.title}</Text>
 
@@ -366,7 +478,7 @@ function Star({ dy, r, on }: { dy: number; r: number; on: boolean }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   topRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.xl, paddingTop: 14 },
   body: { paddingHorizontal: space.xl, paddingTop: 16, paddingBottom: 10 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
@@ -403,6 +515,12 @@ const styles = StyleSheet.create({
   doneWhen: { marginTop: 10, color: colors.primary, fontWeight: '600' },
   exampleToggle: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', marginTop: 14, padding: 4 },
   clock: { fontSize: 30, fontWeight: '600', color: colors.text },
+  camRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
+  camThumb: { width: 36, height: 48, borderRadius: 10 },
+  debug: {
+    marginHorizontal: space.xl, marginTop: 8, padding: 8, borderRadius: radii.md, fontSize: 11, lineHeight: 16,
+    color: colors.white, backgroundColor: 'rgba(29,42,39,0.88)',
+  },
   pause: {
     position: 'absolute', bottom: -4, alignSelf: 'center',
     width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(239,233,222,0.95)',

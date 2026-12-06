@@ -1,7 +1,9 @@
 // The small web page that runs inside the app's hidden browser (WebView).
 // It opens the front camera, runs Google's MediaPipe Face Landmarker on every frame,
 // and sends the measurements back to the app about 5 times a second.
+// It also samples 18 raw landmarks at 10 fps for the on-screen look-away model (lookaway.ts).
 // Video never leaves the phone: only the numbers are passed to the app.
+import { LM_IDX } from './lookaway';
 
 const MP_VERSION = '0.10.14';
 const MP_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}`;
@@ -83,7 +85,10 @@ export const detectorPage = `<!DOCTYPE html>
 
   let landmarker, lastVideoTime = -1;
   // values gathered between two messages
-  let acc = { frames: 0, faces: 0, eye: 0, jaw: 0, blinks: 0, last: null };
+  let acc = { frames: 0, faces: 0, eye: 0, jaw: 0, blinks: 0, last: null, lm: [] };
+  // landmarks for the look-away model, sampled like the Python extractor: at most one frame per 100 ms
+  const LM_IDX = ${JSON.stringify(LM_IDX)};
+  let lmDue = 0;
   let eyeWasClosed = false, closedSince = 0, frames = 0, fpsStart = performance.now(), fps = 0;
 
   let reported = false;
@@ -100,6 +105,13 @@ export const detectorPage = `<!DOCTYPE html>
       const res = landmarker.detectForVideo(video, now);
       frames++;
       acc.frames++;
+      const t = Date.now();
+      if (t >= lmDue) {
+        lmDue = t + 100;
+        const p = res.faceLandmarks && res.faceLandmarks[0];
+        // raw camera coordinates (the mirroring is only CSS), rounded to keep messages small
+        acc.lm.push([t, p ? LM_IDX.flatMap((k) => [+p[k].x.toFixed(5), +p[k].y.toFixed(5)]) : null]);
+      }
       if (res.faceLandmarks && res.faceLandmarks.length) {
         const pts = res.faceLandmarks[0];
         let minX = 1, maxX = 0, minY = 1, maxY = 0;
@@ -131,8 +143,9 @@ export const detectorPage = `<!DOCTYPE html>
       type: 'frame', face, fps,
       yaw: l.yaw, pitch: l.pitch, roll: l.roll, cx: l.cx, cy: l.cy, size: l.size,
       eye: acc.faces ? acc.eye / acc.faces : 0, jaw: acc.jaw, blinks: acc.blinks,
+      lm: acc.lm, w: video.videoWidth, h: video.videoHeight,
     });
-    acc = { frames: 0, faces: 0, eye: 0, jaw: 0, blinks: 0, last: null };
+    acc = { frames: 0, faces: 0, eye: 0, jaw: 0, blinks: 0, last: null, lm: [] };
   }, 200);
 
   (async () => {
