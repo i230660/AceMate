@@ -106,13 +106,17 @@ export type CheckInRow = { seen: string; said?: string };
 export type StudySession = {
   kind: 'level' | 'focus'; topic?: string; started_at: string; minutes: number; planned_minutes?: number;
   completed: boolean; watched_s: number; away_s: number; nudges: number; checkins: CheckInRow[];
+  behaviour?: Behaviour;
 };
+export type Behaviour = { pauses: number; paused_s: number; reopened: number; resumed: boolean };
 
 // Best effort: a failed upload (offline, signed out) must never interrupt studying
 export async function logSession(s: StudySession) {
   const { data } = await supabase.auth.getSession();
   if (!data.session || s.minutes < 0.25) return;
-  const { error } = await supabase.from('study_sessions').insert(s);
+  let { error } = await supabase.from('study_sessions').insert(s);
+  // the behaviour column was added later; until its SQL has been run, save the rest
+  if (error?.message.includes('behaviour')) ({ error } = await supabase.from('study_sessions').insert({ ...s, behaviour: undefined }));
   if (error) console.warn('session not saved:', error.message);
 }
 

@@ -209,7 +209,7 @@ function Milestone({
 const FINISH_MS = 1800;
 // Recall check after a nudge: only for real drifting (not camera framing), after a minute of
 // study, and at most once every 3 minutes, so it never feels like constant testing
-const RECALL_AFTER = ['looking-away', 'away', 'mind-wandering'];
+const RECALL_AFTER = ['looking-away', 'away', 'mind-wandering', 'staring'];
 const RECALL_GAP_MS = 3 * 60_000;
 
 // Countdown for one level, with done confirmation and save-on-leave
@@ -230,8 +230,9 @@ export function LevelTimer({ route }: any) {
 
   // study summary for parents and teachers, saved once when this screen closes (left or finished)
   const tally = useRef<SessionTally | null>(null);
-  if (!tally.current) tally.current = new SessionTally();
+  if (!tally.current) { tally.current = new SessionTally(); tally.current.behaviour.resumed = saved[index] !== undefined; }
   const startLeft = useRef(left).current;
+  useEffect(() => { tally.current!.setPaused(!running); }, [running]);
   useEffect(() => () => {
     const t = tally.current!;
     const spent = level.external ? (Date.now() - t.start) / 1000 : startLeft - state.current.left;
@@ -369,7 +370,7 @@ export function LevelTimer({ route }: any) {
       </View>
       {debug && look && (
         <Text style={styles.debug}>
-          {`p(away) ${look.p === null ? '–' : look.p.toFixed(2)} · smoothed ${look.smoothed.toFixed(2)} · idle ${Math.round(look.idle)} s
+          {`p(away) ${look.p === null ? '–' : look.p.toFixed(2)} · smoothed ${look.smoothed.toFixed(2)} · idle ${Math.round(look.idle)} s · still eyes ${Math.round(look.stare)} s
 `
             + `model: ${MODEL.participants.length} people, ${MODEL.sessions} sessions, held-out F1 ${MODEL.leave_one_participant_out.f1?.toFixed(2) ?? '–'}`}
         </Text>
@@ -402,7 +403,7 @@ export function LevelTimer({ route }: any) {
         )}
         {!!level.summary && !!level.content && (
           <>
-            <Tappable onPress={() => setShowFull((s) => !s)} style={styles.exampleToggle}>
+            <Tappable onPress={() => { if (!showFull) tally.current!.behaviour.reopened++; setShowFull((s) => !s); }} style={styles.exampleToggle}>
               <Text style={[type.cap, { color: colors.primary, fontWeight: '600' }]}>
                 {showFull ? 'Hide full text' : 'See full text'}
               </Text>
@@ -418,7 +419,7 @@ export function LevelTimer({ route }: any) {
         )}
         {!!level.example && (
           <>
-            <Tappable onPress={() => setShowExample((s) => !s)} style={styles.exampleToggle}>
+            <Tappable onPress={() => { if (!showExample) tally.current!.behaviour.reopened++; setShowExample((s) => !s); }} style={styles.exampleToggle}>
               <Text style={[type.cap, { color: colors.primary, fontWeight: '600' }]}>
                 {showExample ? 'Hide example' : 'See example'}
               </Text>

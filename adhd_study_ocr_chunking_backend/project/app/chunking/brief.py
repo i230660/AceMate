@@ -453,7 +453,10 @@ def brief_chunks(front: Sequence[str], all_sections: Sequence[Section]) -> List[
             external=external, example=example,
         ))
 
-    add(OVERVIEW_TITLE, "\n".join(overview), OVERVIEW_DONE_WHEN, OVERVIEW_MINUTES, type_="concept")
+    # No overview text (a pasted single deliverable): no overview step. An empty step would be
+    # sent to the model, which then invents a title and summary for it.
+    if any(line.strip() for line in overview):
+        add(OVERVIEW_TITLE, "\n".join(overview), OVERVIEW_DONE_WHEN, OVERVIEW_MINUTES, type_="concept")
     for item in items:
         external = item.is_process and bool(_EXTERNAL.search(item.text))
         content = "\n".join(item.lines + item.steps + item.includes + item.checks)

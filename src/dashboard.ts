@@ -17,6 +17,7 @@ export const SAID: Record<string, string> = {
 export const SEEN: Record<string, string> = {
   away: 'Stepped away', 'looking-away': 'Looked away', 'looking-down': 'Looked down for a while',
   drowsy: 'Seemed tired', restless: 'Restless', 'mind-wandering': 'Stopped moving through the text',
+  staring: 'Stared at the page without reading on',
   'left-app': 'Left the app', framing: 'Camera lost sight of them',
 };
 
@@ -52,6 +53,19 @@ export function summarise(sessions: StudySession[], days: number, now = new Date
       focus: focusOf(on), hard: on.some((s) => s.checkins?.some((c) => c.said === 'hard')),
     };
   });
+  // how they worked with the material (signals, not verdicts: a long level can be hard, not distracted)
+  const planned = (s: StudySession) => (s.planned_minutes ?? 0) >= 1;
+  const patterns = {
+    // finished, but took over 1.5x the planned time
+    overtime: [...new Set(levels.filter((s) => s.completed && planned(s) && s.minutes > 1.5 * s.planned_minutes!).map((s) => s.topic ?? 'Untitled'))],
+    // left after less than a third of the planned time, without finishing
+    leftEarly: levels.filter((s) => !s.completed && planned(s) && s.minutes < s.planned_minutes! / 3).length,
+    // came back to the same step 3 or more times
+    revisited: topics.filter((t) => t.sessions >= 3).map((t) => t.topic),
+    pauses: levels.reduce((a, s) => a + (s.behaviour?.pauses ?? 0), 0),
+    pausedMinutes: levels.reduce((a, s) => a + (s.behaviour?.paused_s ?? 0), 0) / 60,
+    reopened: levels.reduce((a, s) => a + (s.behaviour?.reopened ?? 0), 0),
+  };
   const ranked = topics.filter((t) => t.focus !== null).sort((a, b) => b.focus! - a.focus!);
 
   // focus by time of day (local time)
@@ -67,7 +81,7 @@ export function summarise(sessions: StudySession[], days: number, now = new Date
     levelsLeft: levels.filter((s) => !s.completed).length,
     focus: focusOf(sessions),
     nudges: sessions.reduce((a, s) => a + s.nudges, 0),
-    perDay, topics, timeOfDay,
+    perDay, topics, timeOfDay, patterns,
     strongest: ranked.length >= 2 ? ranked[0] : null,
     weakest: ranked.length >= 2 ? ranked[ranked.length - 1] : null,
     said: count(checkins.map((c) => c.said).filter((x): x is string => !!x)),
@@ -100,6 +114,13 @@ export function suggestions(s: Summary, who: Viewer): string[] {
     'On-screen focus is below 60%. Break content into smaller chunks and introduce short breaks between levels.');
   if (s.levelsLeft > s.levelsDone) add('Many steps were left unfinished. Celebrate each finished step to build momentum.',
     'More levels are left than finished. Consider fewer, smaller steps per assignment.');
+  const p = s.patterns;
+  if (p.overtime.length) add(`Some steps took much longer than planned (${p.overtime.slice(0, 3).join(', ')}). Ask how they went; they may need a hand with them.`,
+    `Took over 1.5x the planned time: ${p.overtime.slice(0, 3).join(', ')}. Possible difficulty or fatigue; check understanding or split these steps.`);
+  if (p.leftEarly >= 2) add('They left a few steps early. Starting is often the hardest part, so sitting with them for the first few minutes can help.',
+    `${p.leftEarly} steps were left early without finishing. This can be avoidance; smaller first steps or a clear "done when" may help.`);
+  if (p.revisited.length) add(`They kept coming back to ${p.revisited.slice(0, 2).join(', ')}. Talking it through together may help it click.`,
+    `Returned to the same step repeatedly: ${p.revisited.slice(0, 3).join(', ')}. Possible comprehension difficulty; consider a worked example.`);
   const best = [...s.timeOfDay].sort((a, b) => b.focus! - a.focus!)[0];
   if (s.timeOfDay.length >= 2 && best) add(`They focus best in the ${best.part.toLowerCase()}. Plan homework then when you can.`,
     `Focus is highest in the ${best.part.toLowerCase()}. Schedule harder material then where possible.`);

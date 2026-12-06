@@ -213,3 +213,13 @@ def test_rule_complete_chunks_get_a_summary_and_keep_their_done_when_if_the_mode
     assert len(prompts) == 2
     assert refined[0] == overview and refined[1].title == "Draft the task script"
     assert refined[1].summary == "Write the tasks participants will attempt." and refined[1].content == task.content
+
+
+def test_a_single_pasted_deliverable_gets_no_empty_overview_step():
+    from app.chunking.chunker import generate_chunks
+    text = ("3. Technical Report (PDF): Maximum 5-6 pages (excluding references/appendices), covering the problem, "
+            "selected paper, methodology, baseline, parallel implementation, correctness validation, "
+            "experimental results, and conclusion.")
+    result = generate_chunks(text, role_model=lambda prompt: '{"doc_type": "brief", "roles": ["deliverable"]}')
+    assert result.doc_type == "brief"
+    assert result.chunks and all(c.content.strip() for c in result.chunks)

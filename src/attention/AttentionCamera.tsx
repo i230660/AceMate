@@ -47,11 +47,14 @@ export function AttentionCamera({
     onState?.(s, message);
   };
 
-  // ask for camera permission once
+  // ask for camera permission once. Check first: in an installed app, asking again when it is
+  // already granted briefly pauses and resumes the app, which screens read as "left the app"
+  // (the Focus Session then restarted the camera, which asked again: an endless loop)
   useEffect(() => {
     let live = true;
     report('asking');
-    ImagePicker.requestCameraPermissionsAsync()
+    ImagePicker.getCameraPermissionsAsync()
+      .then((r) => (r.granted ? r : ImagePicker.requestCameraPermissionsAsync()))
       .then((r) => {
         if (!live) return;
         setAllowed(r.granted);

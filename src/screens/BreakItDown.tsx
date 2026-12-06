@@ -86,21 +86,22 @@ const excerpt = (s: string) => (s.length > 42 ? `${s.slice(0, 42).trimEnd()}…`
 // Break It Down: upload homework (saved in shared state) with optional deadlines
 export function BreakItDown() {
   const nav = useNavigation<any>();
-  const { items, addItem, setDue } = useApp();
+  const { items, addItem, removeItem, setDue } = useApp();
   return (
     <UploadScreen
       title="Break It Down" subtitle="Add your homework and we’ll turn it into easy steps." cta="Break It Down"
-      items={items} onAdd={addItem} onDue={setDue} onSubmit={() => nav.navigate('BreakingDown')}
+      items={items} onAdd={addItem} onRemove={removeItem} onDue={setDue} onSubmit={() => nav.navigate('BreakingDown')}
     />
   );
 }
 
 // Upload screen shared by Break It Down and Take a Quiz
 export function UploadScreen({
-  title, subtitle, cta, items, onAdd, onSubmit, onDue,
+  title, subtitle, cta, items, onAdd, onSubmit, onDue, onRemove,
 }: {
   title: string; subtitle: string; cta: string; items: Upload[];
   onAdd: (u: Upload) => void; onSubmit: () => void;
+  onRemove: (index: number) => void;
   // when given, each item gets an "Add details" deadline row
   onDue?: (index: number, due: string) => void;
 }) {
@@ -189,6 +190,10 @@ export function UploadScreen({
                   <Icon name={expanded === i ? 'chevron-up' : 'chevron-down'} size={13} color={colors.primary} />
                 </Tappable>
               )}
+              <Tappable onPress={() => { setExpanded(null); onRemove(i); }} style={styles.removeBtn}
+                accessibilityLabel={`Remove ${it.name}`}>
+                <Icon name="x" size={15} color={colors.textMuted} />
+              </Tappable>
             </View>
 
             {expanded === i && (
@@ -344,6 +349,7 @@ export function BreakingDown() {
 }
 
 const styles = scaled({
+  removeBtn: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center', marginLeft: 2 },
   top: { paddingHorizontal: space.xl, paddingTop: 14 },
   body: { paddingHorizontal: space.xl, paddingTop: 18, paddingBottom: 12 },
   drop: {

@@ -122,3 +122,9 @@ grant select, delete on public.links to authenticated;
 grant update (status) on public.links to authenticated;
 grant select, insert on public.study_sessions to authenticated;
 grant execute on function public.request_link(text), public.set_role_once(text), public.follows(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------------------------
+-- Study behaviour per level: pauses, paused seconds, times the full text/example was reopened,
+-- and whether it was resumed from saved progress. Run this once; until then the app saves
+-- sessions without it.
+alter table public.study_sessions add column if not exists behaviour jsonb;

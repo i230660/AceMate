@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -10,7 +10,7 @@ import { MiniPlayer } from '../components/MiniPlayer';
 import { ProgressRing } from '../components/ProgressRing';
 import { Tappable } from '../components/Tappable';
 import { Icon } from '../components/Icon';
-import { useApp, useTint } from '../state';
+import { DEMO_LEVELS, useApp, useTint } from '../state';
 import { myLinks, myProfile } from '../supabase';
 import { colors, hairline, radii, space, type, designType } from '../theme';
 import { scaled } from '../scale';
@@ -18,7 +18,12 @@ import { scaled } from '../scale';
 // Dashboard: greeting, streak, feature cards, study stats, now-playing bar and nav
 export function Home() {
   const nav = useNavigation<any>();
-  const { name } = useApp();
+  const { name, startJourney } = useApp();
+  // debug mode: long-press Guided Study for a demo journey that never calls the chunking backend
+  const demo = () => Alert.alert('Debug mode', 'Start a demo journey with built-in study text? It skips chunking, so no Modal credits are used.', [
+    { text: 'Cancel', style: 'cancel' },
+    { text: 'Start demo', onPress: () => { startJourney(DEMO_LEVELS); nav.navigate('YourTasks'); } },
+  ]);
   const tint = useTint();
   // the avatar and bell open Settings; its dot means a parent or teacher is waiting for an answer
   const [requests, setRequests] = useState(0);
@@ -54,7 +59,7 @@ export function Home() {
           <View style={styles.col}>
             <FeatureCard index={0} tone="teal" icon="doc-lines" height={196}
               title="Guided Study" body="Turn your notes into a guided study session."
-              onPress={() => nav.navigate('BreakItDown')} />
+              onPress={() => nav.navigate('BreakItDown')} onLongPress={demo} />
             <FeatureCard index={2} tone="cream" icon="equalizer" height={130}
               title="White Noise" body="Sounds to help you settle in."
               onPress={() => nav.navigate('WhiteNoise')} />
@@ -154,8 +159,9 @@ const styles = scaled({
   },
   flameGlyph: { fontSize: 15, lineHeight: 18 },
 
-  grid: { flexDirection: 'row', gap: space.md, paddingTop: 20 },
-  col: { gap: space.md },
+  // fills the height between the streak and the stats card on tall phones, up to 1.5x the design (about 340)
+  grid: { flexGrow: 1, flexShrink: 0, maxHeight: 510, flexDirection: 'row', gap: space.md, paddingTop: 20 },
+  col: { flex: 1, gap: space.md },
 
   stat: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',

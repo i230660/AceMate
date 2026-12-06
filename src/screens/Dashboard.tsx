@@ -191,6 +191,17 @@ function StudentReport({ name, s, teacher, sessions, range, onRange }: {
             </Card>
           )}
 
+          {teacher && (s.patterns.pauses > 0 || s.patterns.reopened > 0 || s.patterns.leftEarly > 0 || s.patterns.overtime.length > 0 || s.patterns.revisited.length > 0) && (
+            <Card title="How they worked with the material">
+              {s.patterns.overtime.length > 0 && <Text style={styles.line}>{`Took much longer than planned: ${s.patterns.overtime.join(', ')}`}</Text>}
+              {s.patterns.revisited.length > 0 && <Text style={styles.line}>{`Came back to repeatedly: ${s.patterns.revisited.join(', ')}`}</Text>}
+              {s.patterns.leftEarly > 0 && <Text style={styles.line}>{`Steps left early: ${s.patterns.leftEarly}`}</Text>}
+              {s.patterns.pauses > 0 && <Text style={styles.line}>{`Paused ${s.patterns.pauses} time${s.patterns.pauses > 1 ? 's' : ''} (${fmtMinutes(s.patterns.pausedMinutes)} in total)`}</Text>}
+              {s.patterns.reopened > 0 && <Text style={styles.line}>{`Opened the full text or example ${s.patterns.reopened} time${s.patterns.reopened > 1 ? 's' : ''}`}</Text>}
+              <Text style={[type.cap, { marginTop: 6 }]}>Signals, not verdicts: a long or revisited step may simply be hard.</Text>
+            </Card>
+          )}
+
           {s.recall.asked > 0 && (
             <Card title="Memory checks after a nudge">
               <Text style={styles.line}>{`${s.recall.right} of ${s.recall.asked} answered right`}</Text>
@@ -342,6 +353,7 @@ export function Sharing() {
             'Your focus percentage and how many nudges you got',
             'Your answers to “What pulled you away?”',
             'Whether you got the quick memory checks right',
+            'How often you paused, left a step early or came back to it',
           ].map((t) => <Text key={t} style={styles.line}>{`•  ${t}`}</Text>)}
           <Text style={[type.cap, { marginTop: 6 }]}>
             Never: camera video, photos, or your study notes. The camera check runs only on your phone.

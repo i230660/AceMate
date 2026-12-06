@@ -32,7 +32,7 @@ def _chunk(cleaned: str) -> ChunkingResult:
     if REFINER is None or not result.chunks:
         return result
     try:
-        return ChunkingResult(source_text=result.source_text, chunks=REFINER(result.chunks))
+        return ChunkingResult(source_text=result.source_text, chunks=REFINER(result.chunks), doc_type=result.doc_type)
     except Exception:  # the model is an extra; the rule chunks always stand
         logger.exception("Refinement failed; returning the rule-based chunks")
         return result
@@ -57,8 +57,9 @@ def health() -> HealthResponse:
 
 
 # Chunk pasted text
+# plain def (not async): FastAPI runs these in a thread, so a long request doesn't freeze the server
 @router.post("/process-text")
-async def process_text(payload: TextPayload):
+def process_text(payload: TextPayload):
     if not payload.text or not payload.text.strip():
         raise HTTPException(status_code=422, detail="No text was provided.")
 
@@ -75,7 +76,7 @@ async def process_text(payload: TextPayload):
 
 # OCR an uploaded image or read a PDF, then chunk its text
 @router.post("/process")
-async def process_image(file: UploadFile = File(...)):
+def process_image(file: UploadFile = File(...)):
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in _ALLOWED_SUFFIXES:
         raise HTTPException(

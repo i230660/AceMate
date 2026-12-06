@@ -262,9 +262,21 @@ def _ask(
     body: str,
     chunk: Chunk,
     used_titles: List[str],
+    first_answer: Optional[str] = None,
 ) -> Refinement:
+    # A batched answer (asked without the used titles) is tried first; if it breaks a rule
+    # and the titles list would change the prompt, the chunk is asked again on its own.
+    if first_answer is not None:
+        try:
+            return _check(parse_refinement(first_answer, len(units)), body, chunk, used_titles)
+        except RefinementError:
+            if not used_titles:
+                raise
     prompt = build_prompt(units, chunk.shared_instruction, used_titles)
-    refinement = parse_refinement(generate(prompt), len(units))
+    return _check(parse_refinement(generate(prompt), len(units)), body, chunk, used_titles)
+
+
+def _check(refinement: Refinement, body: str, chunk: Chunk, used_titles: List[str]) -> Refinement:
     if refinement.needs_split:
         # The title of a chunk about to be split is never used.
         return refinement
@@ -297,11 +309,12 @@ def _split_parts(units: Sequence[Unit], split_points: Sequence[int]) -> List[Lis
 
 # Apply the model's answer to one chunk: retitle it or split it
 def _refine_one(
-    chunk: Chunk, generate: Generate, used_titles: List[str], on_error: Optional[OnError]
+    chunk: Chunk, generate: Generate, used_titles: List[str], on_error: Optional[OnError],
+    first_answer: Optional[str] = None,
 ) -> List[Chunk]:
     body = chunk_body(chunk)
     units = split_units(body)
-    refinement = _ask(generate, units, body, chunk, used_titles)
+    refinement = _ask(generate, units, body, chunk, used_titles, first_answer)
 
     if not refinement.needs_split:
         used_titles.append(refinement.title)
@@ -341,14 +354,24 @@ def _refine_one(
 
 
 # Refine every chunk; a refused answer keeps the rule-made chunk
+# generate_many (optional) answers many prompts in one GPU batch: every chunk is asked at once,
+# then the answers are checked in order exactly as before.
 def refine_chunks(
-    chunks: Sequence[Chunk], generate: Generate, on_error: Optional[OnError] = None
+    chunks: Sequence[Chunk], generate: Generate, on_error: Optional[OnError] = None,
+    generate_many: Optional[Callable[[List[str]], List[str]]] = None,
 ) -> List[Chunk]:
     used_titles: List[str] = []
     groups: List[List[Chunk]] = []
-    for chunk in chunks:
+    first: List[Optional[str]] = [None] * len(chunks)
+    if generate_many and chunks:
+        prompts = [build_prompt(split_units(chunk_body(c)), c.shared_instruction) for c in chunks]
+        first = list(generate_many(prompts))
+    for chunk, answer in zip(chunks, first):
+        if not chunk_body(chunk).strip():
+            groups.append([chunk])  # nothing to rewrite; the model would only invent text
+            continue
         try:
-            groups.append(_refine_one(chunk, generate, used_titles, on_error))
+            groups.append(_refine_one(chunk, generate, used_titles, on_error, answer))
         except RefinementError as exc:
             if on_error:
                 on_error(chunk, exc)
@@ -394,3 +417,31 @@ def make_generate(model, tokenizer, max_new_tokens: int = 700) -> Generate:
         return first_json_object(ANSWER_PREFILL + continuation)
 
     return generate
+
+
+# Batched version for the server: answers several prompts per GPU pass (left padding, greedy)
+def make_generate_many(model, tokenizer, max_new_tokens: int = 700, batch_size: int = 16):
+    import torch
+
+    tokenizer.padding_side = "left"
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+
+    def generate_many(prompts: List[str]) -> List[str]:
+        answers: List[str] = []
+        for start in range(0, len(prompts), batch_size):
+            texts = [
+                tokenizer.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, tokenize=False)
+                + ANSWER_PREFILL
+                for p in prompts[start : start + batch_size]
+            ]
+            inputs = tokenizer(texts, return_tensors="pt", padding=True).to(model.device)
+            with torch.no_grad():
+                out = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
+                                     pad_token_id=tokenizer.pad_token_id)
+            for row in out:
+                continuation = tokenizer.decode(row[inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+                answers.append(first_json_object(ANSWER_PREFILL + continuation))
+        return answers
+
+    return generate_many

@@ -45,6 +45,10 @@ export class SessionTally {
   watched = 0; // seconds the focus check was running
   away = 0;    // of those, seconds judged as looking away
   nudges = 0;
+  // how the student worked with the material (levels only): pauses, reopening the full text or
+  // example, and whether this level was picked up again from saved progress
+  behaviour = { pauses: 0, paused_s: 0, reopened: 0, resumed: false };
+  private pausedAt: number | null = null;
   private prev: number | null = null;
 
   // call on every camera reading while watching; gaps over 1 s (paused, in the background) don't count
@@ -54,10 +58,17 @@ export class SessionTally {
     if (dt > 0 && dt <= 1) { this.watched += dt; if (isAway) this.away += dt; }
   }
 
+  setPaused(paused: boolean) {
+    if (paused && this.pausedAt === null) { this.pausedAt = Date.now(); this.behaviour.pauses++; }
+    if (!paused && this.pausedAt !== null) { this.behaviour.paused_s += (Date.now() - this.pausedAt) / 1000; this.pausedAt = null; }
+  }
+
   summary() {
+    this.setPaused(false);
     return {
       started_at: new Date(this.start).toISOString(),
       watched_s: Math.round(this.watched), away_s: Math.round(this.away), nudges: this.nudges,
+      behaviour: { ...this.behaviour, paused_s: Math.round(this.behaviour.paused_s) },
       checkins: checkIns.filter((c) => c.at >= this.start).map(({ seen, said }) => ({ seen, said })),
     };
   }

@@ -49,4 +49,23 @@ assert.ok(parent.some((t) => /morning/.test(t)), 'best time of day');
 assert.notDeepEqual(teacher, parent);
 assert.equal(D.pct(null), '–');
 assert.equal(D.fmtMinutes(135), '2h 15m');
+// study-behaviour patterns: overtime, left early, revisited, pauses; recall kept out of distraction counts
+{
+  const now = new Date('2026-03-10T12:00:00Z');
+  const lv = (topic, minutes, planned, completed, extra = {}) => ({ kind: 'level', topic, started_at: now.toISOString(), minutes,
+    planned_minutes: planned, completed, watched_s: 0, away_s: 0, nudges: 0, checkins: [], ...extra });
+  const s = D.summarise([
+    lv('Algebra', 20, 10, true, { behaviour: { pauses: 2, paused_s: 120, reopened: 3, resumed: false } }),
+    lv('Essay', 1, 10, false), lv('Essay', 2, 10, false), lv('Essay', 1, 10, false),
+    lv('Map', 5, 10, true, { checkins: [{ seen: 'recall', said: 'right' }, { seen: 'recall', said: 'wrong' }, { seen: 'staring', said: 'mind' }] }),
+  ], 7, now);
+  assert.deepEqual(s.patterns.overtime, ['Algebra']);
+  assert.equal(s.patterns.leftEarly, 3);
+  assert.deepEqual(s.patterns.revisited, ['Essay']);
+  assert.equal(s.patterns.pauses, 2); assert.equal(s.patterns.pausedMinutes, 2); assert.equal(s.patterns.reopened, 3);
+  assert.deepEqual(s.recall, { asked: 2, right: 1 });
+  assert.deepEqual(s.seen, [['staring', 1]]);
+  const t = D.suggestions(s, 'teacher');
+  assert.ok(t.some((x) => /1.5x/.test(x)) && t.some((x) => /left early/.test(x)) && t.some((x) => /repeatedly/.test(x)), t.join(' | '));
+}
 console.log('dashboard ok:', teacher.length, 'teacher suggestions,', parent.length, 'parent suggestions');

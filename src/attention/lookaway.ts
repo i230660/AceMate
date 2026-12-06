@@ -210,10 +210,20 @@ export class NudgeMachine {
 // ---- live monitor ----------------------------------------------------------------------------
 
 // What a look-away most likely was, from what the camera can see (not a guess about feelings)
-export type LookReason = 'away' | 'looking-away' | 'looking-down' | 'drowsy' | 'mind-wandering';
+export type LookReason = 'away' | 'looking-away' | 'looking-down' | 'drowsy' | 'mind-wandering' | 'staring';
+
+// "Looking at the screen but not reading": while reading, the eyes keep jumping along the lines.
+// A blank stare is eyes much stiller than the student's own reading baseline (learned during
+// calibration), with the face on screen and no scroll or tap, for STARE_S seconds.
+// (ponytail: a hand-set heuristic, not trained or evaluated on labelled mind-wandering data;
+// phone-camera iris motion is noisy, so it errs towards not firing)
+const IRIS_VEL = [28, 29, 30, 31];   // window columns: iris_rx/ry/lx/ly speed (25 + MOTION index)
+export const STARE_RATIO = 0.4;      // eye movement below 40% of the reading baseline
+export const STARE_S = 25;
+const irisSpeed = (stat: number[]) => IRIS_VEL.reduce((a, c) => a + stat[c], 0);
 
 // Calibrated window -> its visible cause (only asked about windows the model already called "away")
-export function cause(cal: number[]): Exclude<LookReason, 'mind-wandering'> {
+export function cause(cal: number[]): Exclude<LookReason, 'mind-wandering' | 'staring'> {
   if (cal[W.face_frac] < 0.5) return 'away';
   if (cal[W.eyes_closed_frac] > 0.5) return 'drowsy';
   if (cal[W.pitch_mean] < -15) return 'looking-down';
@@ -228,6 +238,7 @@ export type LookReading = {
   smoothed: number;             // nudge machine's smoothed signal, 0..1
   nudge: LookReason | null;     // set once, on the window where a check-in should open
   idle: number;                 // seconds since the last scroll or tap
+  stare: number;                // seconds the eyes have been unusually still (0 when reading)
 };
 
 // Feed it frame features as they arrive; every stride_s it scores the last window_s.
@@ -243,7 +254,9 @@ export class LookAwayMonitor {
   private nm: NudgeMachine;
   private lastInteract = 0;
   private wanderFired = false;
-  private last: LookReading = { phase: 'calibrating', calibration: 0, p: null, away: false, smoothed: 0, nudge: null, idle: 0 };
+  private readingSpeed: number | null = null; // median eye movement while reading during calibration
+  private stare = 0;
+  private last: LookReading = { phase: 'calibrating', calibration: 0, p: null, away: false, smoothed: 0, nudge: null, idle: 0, stare: 0 };
   allowLookingDown = false;   // "I was taking notes": looking down stops counting for this level
   scrollable = false;         // idle time only means something when there is text left to scroll
 
@@ -251,13 +264,13 @@ export class LookAwayMonitor {
 
   start(nowMs: number) {
     this.t0 = nowMs; this.frames = []; this.nextStart = 0; this.recent = []; this.nm.reset();
-    this.lastInteract = nowMs; this.wanderFired = false;
+    this.lastInteract = nowMs; this.wanderFired = false; this.stare = 0;
     if (!this.baseline) this.pending = [];
   }
   // after a pause the clock restarts; the learned baseline is kept
   resume(nowMs: number) { this.start(nowMs); }
-  recalibrate(nowMs: number) { this.baseline = null; this.start(nowMs); }
-  interacted(nowMs: number) { this.lastInteract = nowMs; this.wanderFired = false; }
+  recalibrate(nowMs: number) { this.baseline = null; this.readingSpeed = null; this.start(nowMs); }
+  interacted(nowMs: number) { this.lastInteract = nowMs; this.wanderFired = false; this.stare = 0; }
 
   feed(nowMs: number, f: number[]): LookReading {
     const t = (nowMs - this.t0) / 1000, { window_s: ws, stride_s: st } = this.m;
@@ -287,6 +300,7 @@ export class LookAwayMonitor {
       const calib = this.pending.filter((w) => w.a + this.m.window_s <= this.m.calibration_s && w.stat[W.face_frac] > 0.5);
       this.baseline = new Array(N_WINDOW).fill(0);
       for (const c of MEAN_COLS) if (calib.length) this.baseline[c] = median(calib.map((w) => w.stat[c]));
+      if (calib.length) this.readingSpeed = median(calib.map((w) => irisSpeed(w.stat)));
       const ws = this.pending;
       this.pending = [];
       let out: LookReason | null = null;
@@ -305,8 +319,17 @@ export class LookAwayMonitor {
     const fire = this.nm.update(away ? 1 : 0, this.m.stride_s);
     this.last = { ...this.last, p, away, smoothed: this.nm.smoothed };
     if (fire) return this.dominantCause();
-    // looking at the screen but not reading on: no scroll or tap for a long time while there is more to read
     const idle = (nowMs - this.lastInteract) / 1000;
+    // blank stare: face on screen, not looking away, eyes far stiller than when reading
+    const still = !away && stat[W.face_frac] > 0.8 && !!this.readingSpeed && irisSpeed(stat) < STARE_RATIO * this.readingSpeed;
+    this.stare = still ? this.stare + this.m.stride_s : 0;
+    this.last.stare = this.stare;
+    if (this.stare >= STARE_S && idle >= STARE_S && this.nm.cooldownLeft === 0) {
+      this.stare = 0;
+      this.nm.cooldownLeft = this.m.nudge.cooldown_s;
+      return 'staring';
+    }
+    // looking at the screen but not reading on: no scroll or tap for a long time while there is more to read
     if (!away && this.scrollable && !this.wanderFired && idle >= this.m.mind_wander_idle_s && this.nm.cooldownLeft === 0) {
       this.wanderFired = true;
       this.nm.cooldownLeft = this.m.nudge.cooldown_s;

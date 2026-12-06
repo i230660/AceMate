@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Image, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Tappable } from './Tappable';
@@ -11,18 +11,22 @@ import { scaled } from '../scale';
 
 // Home screen tile: glass card with an icon, title and short description
 export function FeatureCard({
-  title, body, icon, tone = 'cream', height, onPress, index = 0,
+  title, body, icon, tone = 'cream', height, onPress, onLongPress, index = 0,
 }: {
   title: string; body?: string; icon: IconName; tone?: 'teal' | 'cream';
-  height?: number; onPress?: () => void; index?: number;
+  height?: number; onPress?: () => void; onLongPress?: () => void; index?: number;
 }) {
   const badge = tone === 'teal' ? 'rgba(18,99,86,0.80)' : 'rgba(201,123,74,0.82)';
   const h = height ?? 130;
+  // the card fills its column and shares spare height in proportion to its design height
+  // (flexGrow: h); the glow positions follow its real size
+  const [size, setSize] = useState({ w: CARD_W, h });
   return (
-    <Animated.View entering={FadeInDown.delay(index * 60).duration(320)}>
-      {/* minHeight lets the card grow if the text wraps */}
-      <Tappable onPress={onPress} style={[glass[tone], styles.card, { minHeight: h }]}>
-        <Blobs items={cardBlobs(tone, CARD_W, h)} />
+    <Animated.View entering={FadeInDown.delay(index * 60).duration(320)} style={{ flexGrow: h }}
+      onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+      {/* minHeight keeps the design size on short screens and lets the card grow if the text wraps */}
+      <Tappable onPress={onPress} onLongPress={onLongPress} style={[glass[tone], styles.card, { flex: 1, minHeight: h }]}>
+        <Blobs items={cardBlobs(tone, size.w, size.h)} />
         <View style={[styles.badge, {
           backgroundColor: badge,
           boxShadow: `0px 3px 12px ${tone === 'teal' ? 'rgba(18,99,86,0.28)' : 'rgba(201,123,74,0.28)'}`,
@@ -80,11 +84,11 @@ export function Celebration({
   );
 }
 
-// Width of a Home feature card
+// Home feature card width on the 360-wide design (cards now stretch to fill their column)
 const CARD_W = 151;
 
 const styles = scaled({
-  card: { width: CARD_W, padding: 17, overflow: 'hidden' },
+  card: { padding: 17, overflow: 'hidden' },
   badge: {
     width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center',
   },

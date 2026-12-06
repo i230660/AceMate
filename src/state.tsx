@@ -24,6 +24,52 @@ export const LEVELS: Level[] = [
   { n: 5, title: 'Quick recall', minutes: 7 },
 ];
 
+// Debug mode (long-press Guided Study on Home): a ready-made journey with real study text, so the
+// focus check, recall questions and zoning-out check can be tried without calling the backend.
+// Level 1 is long enough to scroll, so the mind-wandering check can fire too.
+export const DEMO_LEVELS: Level[] = [
+  {
+    n: 1, title: 'Read how photosynthesis works', minutes: 4,
+    doneWhen: 'you can say what goes into photosynthesis and what comes out',
+    content: [
+      'Photosynthesis is the process plants use to turn light energy into chemical energy stored in sugar.',
+      'It happens mainly in the leaves, inside small structures called chloroplasts.',
+      'Chloroplasts contain a green pigment called chlorophyll, which absorbs red and blue light and reflects green light.',
+      'The plant takes in carbon dioxide from the air through tiny pores on its leaves called stomata.',
+      'Water travels up from the roots through tubes called xylem until it reaches the leaves.',
+      'In the light reactions, energy from sunlight splits water molecules and releases oxygen as a waste product.',
+      'These reactions also make two energy carriers, ATP and NADPH, which power the next stage.',
+      'In the Calvin cycle, the plant uses ATP and NADPH to fix carbon dioxide into glucose.',
+      'Glucose can be used straight away for respiration or stored as starch for later.',
+      'The overall equation is carbon dioxide plus water, with light energy, gives glucose plus oxygen.',
+      'Without photosynthesis there would be almost no oxygen in the atmosphere for animals to breathe.',
+      'Farmers can increase crop growth by raising light, warmth or carbon dioxide in greenhouses.',
+    ].join(' '),
+  },
+  {
+    n: 2, title: 'Learn the stages of the water cycle', minutes: 3,
+    doneWhen: 'you can name the four stages in order',
+    content: [
+      'The water cycle describes how water moves between the land, the oceans and the atmosphere.',
+      'During evaporation, heat from the Sun turns liquid water from oceans and lakes into water vapour.',
+      'Plants also release water vapour through their leaves in a process called transpiration.',
+      'As the vapour rises it cools, and condensation turns it into tiny droplets that form clouds.',
+      'When the droplets grow heavy enough, precipitation brings the water back down as rain, snow or hail.',
+      'Some of that water flows over the ground as runoff into rivers, and some soaks into groundwater.',
+    ].join(' '),
+  },
+  {
+    n: 3, title: 'Review the key terms', minutes: 2,
+    doneWhen: 'you can explain each term in one sentence without looking',
+    content: [
+      'Chlorophyll is the pigment that captures light energy inside the chloroplasts of a leaf.',
+      'Stomata are the small openings on a leaf that let carbon dioxide in and oxygen out.',
+      'Condensation is the change from water vapour back into liquid water as air cools down.',
+      'Transpiration is the loss of water vapour from the leaves of a plant into the air.',
+    ].join(' '),
+  },
+];
+
 // Everything the shared app state provides
 type App = {
   name: string; setName: (v: string) => void;
@@ -49,6 +95,7 @@ type App = {
   // Break It Down uploads
   items: Upload[];
   addItem: (i: Upload) => void;
+  removeItem: (index: number) => void;
   setDue: (index: number, due: string) => void;
 };
 
@@ -123,6 +170,7 @@ export function AppState({ children }: { children: React.ReactNode }) {
     vibrate, setVibrate,
     items,
     addItem: (i) => setItems((xs) => [...xs, i]),
+    removeItem: (index) => setItems((xs) => xs.filter((_, i) => i !== index)),
     setDue: (index, due) => setItems((xs) => xs.map((x, i) => (i === index ? { ...x, due } : x))),
   }), [name, interests, sound, playing, favourites, volume, player, completed, saved, items, levels, vibrate]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -24,6 +24,7 @@ export function QuizUpload() {
       title="Take a Quiz" subtitle="Add your course content and we’ll convert it into a quiz."
       cta={items.length > 1 ? 'Formulate Quiz' : 'Quiz Me'}
       items={items} onAdd={(u) => setItems((xs) => [...xs, u])}
+      onRemove={(index) => setItems((xs) => xs.filter((_, i) => i !== index))}
       onSubmit={() => nav.navigate('Quiz')}
     />
   );

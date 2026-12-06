@@ -32,8 +32,9 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
 
 # --- Refinement model (GPU, scale to zero) ------------------------------------------
 
-# Max wait for the model before returning rule-only chunks
-REFINE_TIMEOUT_S = 300
+# Max wait for the model before returning rule-only chunks. Long on purpose: the app should get
+# the model's chunks; the rules are only a last resort if the GPU worker fails or hangs.
+REFINE_TIMEOUT_S = 1200
 # Max wait for the document-type call before the rules decide
 ROLE_TIMEOUT_S = 45
 
@@ -55,7 +56,7 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
     )
 
     # GPU worker for the fine-tuned model (ponytail: chunks run one by one; batch them if too slow)
-    @app.cls(image=gpu_image, gpu="T4", max_containers=1, scaledown_window=120, timeout=600)
+    @app.cls(image=gpu_image, gpu="T4", max_containers=1, scaledown_window=120, timeout=1500)
     class Refiner:
         # Load the base model with the adapter once per container
         @modal.enter()
@@ -64,13 +65,16 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
             from peft import AutoPeftModelForCausalLM
             from transformers import AutoTokenizer
 
-            from app.chunking.refine import make_generate
+            from app.chunking.refine import make_generate, make_generate_many
 
             model = AutoPeftModelForCausalLM.from_pretrained(
                 "/root/models/refine_adapter", torch_dtype=torch.float16, device_map="cuda"
             )
             tokenizer = AutoTokenizer.from_pretrained("/root/models/refine_adapter")
-            self.generate_fn = make_generate(model.merge_and_unload().eval(), tokenizer)
+            model = model.merge_and_unload().eval()
+            self.generate_fn = make_generate(model, tokenizer)
+            # every chunk answered together in GPU batches; only failed answers are re-asked one by one
+            self.generate_many_fn = make_generate_many(model, tokenizer)
 
         # One raw model answer (used for the document-type call)
         @modal.method()
@@ -85,7 +89,8 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
             from app.chunking.refine import refine_chunks
             from app.models.schemas import Chunk
 
-            return [asdict(c) for c in refine_chunks([Chunk(**c) for c in chunks], self.generate_fn)]
+            return [asdict(c) for c in refine_chunks(
+                [Chunk(**c) for c in chunks], self.generate_fn, generate_many=self.generate_many_fn)]
 
 
 # --- Web API --------------------------------------------------------------------------
@@ -97,7 +102,7 @@ if (ADAPTER_DIR / "adapter_config.json").exists():
     memory=4096,
     max_containers=1,
     scaledown_window=300,  # stay warm 5 min after the last request
-    timeout=600,
+    timeout=1800,
 )
 @modal.asgi_app()
 def fastapi_app():

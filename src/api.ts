@@ -17,9 +17,9 @@ export type Chunk = {
 // Sends a request and returns its chunks, or throws the backend's error message
 async function post(path: string, init: RequestInit): Promise<Chunk[]> {
   if (!API_URL) throw new Error('EXPO_PUBLIC_API_URL is not set.');
-  // the backend gives up on the model after ~6 min (modal_app.py), so never spin longer than that
+  // the backend waits up to 20 min for the model (modal_app.py REFINE_TIMEOUT_S), so wait a bit longer
   const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), 420_000);
+  const timer = setTimeout(() => abort.abort(), 25 * 60_000);
   const res = await fetch(`${API_URL}${path}`, { method: 'POST', signal: abort.signal, ...init })
     .catch((e) => { throw new Error(abort.signal.aborted ? 'The server took too long. Try a shorter document.' : 'Could not reach the server.'); })
     .finally(() => clearTimeout(timer));

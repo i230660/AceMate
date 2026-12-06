@@ -251,7 +251,8 @@ export function FocusSession({ route }: any) {
         setAppActive(true);
         const away = leftAt.current ? Date.now() - leftAt.current : 0;
         leftAt.current = null;
-        if (camera) restartCamera();
+        // a blip (a permission check, the notification shade) keeps the camera; a real absence restarts it
+        if (camera && away > 1500) restartCamera();
         if (away > 5000 && onBreakRef.current === null) nav.navigate('StillWithUs', { reason: 'left-app' });
       } else if (leftAt.current === null) {
         setAppActive(false);
@@ -446,6 +447,7 @@ const CHECK_IN: Record<CheckReason | 'default', string> = {
   'looking-away': 'Your focus drifted a little. That happens! Let’s pick up where you left off.',
   'looking-down': 'You’ve been looking down for a while. Taking notes, or did something pull you away?',
   'mind-wandering': 'You’ve been on this part for a while without moving on. Did your mind wander off?',
+  staring: 'Your eyes have been resting on the same spot for a while. Still taking it in, or did your mind drift off?',
   drowsy: 'Feeling a bit tired? Take a deep breath or a sip of water, then let’s keep going.',
   restless: 'Feeling restless? Stretch for a moment, then let’s get back to it.',
   default: "Let's get back to it.",
@@ -462,7 +464,7 @@ const CAUSES: { id: Cause; label: string; tip: string }[] = [
   { id: 'notes', label: 'Taking notes', tip: 'Got it. Looking down won’t count for the rest of this step.' },
 ];
 // reasons where asking "why?" makes sense (not a camera-position problem)
-const ASK_WHY: CheckReason[] = ['away', 'looking-away', 'looking-down', 'mind-wandering', 'drowsy', 'restless', 'left-app'];
+const ASK_WHY: CheckReason[] = ['away', 'looking-away', 'looking-down', 'mind-wandering', 'staring', 'drowsy', 'restless', 'left-app'];
 
 // "Still with us?" check-in overlay; "I'm back" closes it (the timer waits underneath)
 export function StillWithUs({ route }: any) {
@@ -525,7 +527,7 @@ export function StillWithUs({ route }: any) {
         )}
         {reason && !cause && <Text style={[type.cap, { color: colors.primary }]}>{cheer}</Text>}
         <PrimaryButton label="I'm back" style={styles.imBack} onPress={back} />
-        {(reason === 'looking-away' || reason === 'looking-down' || reason === 'drowsy' || reason === 'restless' || reason === 'mind-wandering') && (
+        {(reason === 'looking-away' || reason === 'looking-down' || reason === 'drowsy' || reason === 'restless' || reason === 'mind-wandering' || reason === 'staring') && (
           <Tappable onPress={() => { reportCheckIn(reason, 'focused'); nav.goBack(); }} scaleTo={0.94}>
             <Text style={styles.underline}>I was focused. Re-learn my position</Text>
           </Tappable>
