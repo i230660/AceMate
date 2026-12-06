@@ -4,7 +4,8 @@ import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTimin
 import { Tappable } from './Tappable';
 import { Icon } from './Icon';
 import { rEasing } from '../motion/hooks';
-import { colors, radii, type } from '../theme';
+import { colors, radii, type, designType } from '../theme';
+import { scaled } from '../scale';
 
 // Text input with a teal ring on focus and an optional show/hide password button
 export function TextField({
@@ -41,11 +42,11 @@ export function TextField({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   wrap: {
     height: 52, borderRadius: radii.md, borderWidth: 1,
     flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16,
   },
-  input: { flex: 1, ...type.body, fontSize: 14, paddingVertical: 0 },
+  input: { flex: 1, ...designType.body, fontSize: 14, paddingVertical: 0 },
   eye: { padding: 6 },
 });

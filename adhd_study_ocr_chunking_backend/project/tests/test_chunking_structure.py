@@ -1,13 +1,4 @@
-"""
-Chunk-grouping tests for educational structure.
-
-These deliberately stub the embedding model with *identical* vectors, so
-every adjacent similarity is 1.0 and no semantic boundary can ever fire.
-Any split that still happens is therefore attributable to the structural
-layer alone (task detection, headings, paragraphs, item numbers), which is
-exactly what these tests are checking. Similarity-driven behaviour is
-covered separately in test_chunking.py.
-"""
+# Grouping tests where every sentence has the same embedding, so only structure rules split
 
 from __future__ import annotations
 
@@ -18,8 +9,8 @@ from app.chunking import chunker
 from app.chunking.chunker import generate_chunks
 
 
+# Every sentence gets the same unit vector
 def _identical_embeddings(sentences):
-    """Every sentence maps to the same unit vector -> similarity 1.0."""
     vectors = np.zeros((len(sentences), 4), dtype=np.float32)
     vectors[:, 0] = 1.0
     return vectors
@@ -81,8 +72,7 @@ def test_explanation_is_not_split_at_every_full_stop():
 
 
 def test_coherent_explanation_may_exceed_the_old_word_guideline():
-    # Six related sentences, >100 words: the old 100-word/4-sentence cap
-    # would have cut this apart. Coherence now takes priority.
+    # Six related sentences over 100 words must stay one chunk
     text = (
         "The circulatory system moves blood around the body so that every "
         "cell receives what it needs to survive and function properly. "

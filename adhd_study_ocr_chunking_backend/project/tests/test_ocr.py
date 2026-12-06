@@ -1,13 +1,4 @@
-"""
-The real PaddleOCR engine downloads multi-hundred-MB model weights on first
-use, which isn't appropriate for a fast unit test suite (and won't work at
-all in network-restricted CI). These tests instead mock `_get_engine()` so
-`run_ocr()`'s own logic (region parsing, reading-order sorting, error
-handling) is verified in isolation.
-
-`test_ocr_smoke.py` (if present) can be used to run one real end-to-end
-check against `sample_images/` when PaddleOCR is actually installed.
-"""
+# OCR tests with PaddleOCR mocked out, so no model weights are downloaded
 
 from __future__ import annotations
 
@@ -47,8 +38,7 @@ def test_run_ocr_multiple_text_blocks_preserves_reading_order(tmp_path, monkeypa
     fake_image = tmp_path / "sample.png"
     fake_image.write_bytes(b"fake-image-bytes")
 
-    # Deliberately out of order boxes: second line's box comes first in the
-    # raw list, to verify _order_regions re-sorts top-to-bottom.
+    # Boxes deliberately out of order, to check they are re-sorted
     texts = ["Second line", "First line", "Third line"]
     scores = [0.95, 0.97, 0.9]
     boxes = [

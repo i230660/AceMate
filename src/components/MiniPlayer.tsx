@@ -5,6 +5,7 @@ import { Tappable } from './Tappable';
 import { Icon, IconName } from './Icon';
 import { useApp } from '../state';
 import { colors, radii, type } from '../theme';
+import { scaled } from '../scale';
 
 // "Now playing" bar with pause and close; hidden when nothing is playing
 export function MiniPlayer() {
@@ -29,7 +30,7 @@ export function MiniPlayer() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   bar: {
     marginHorizontal: 23,
     flexDirection: 'row', alignItems: 'center', gap: 10,

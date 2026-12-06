@@ -43,3 +43,10 @@ yarn-error.*
 .claude/
 graphify-out/
 CLAUDE.md
+# local Kaggle credentials and raw datasets: never commit
+.kaggle/
+Datasets/
+
+
+# local app settings (Modal URL, Supabase keys)
+.env

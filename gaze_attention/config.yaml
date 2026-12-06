@@ -1,0 +1,32 @@
+seed: 0
+
+# Dataset roots: a .zip, an extracted folder, or a folder holding one .zip.
+# Local paths here; the Kaggle notebooks override them with /kaggle/input/...
+daisee: ../Datasets/daisee/DAISEE.zip
+gazecapture: ../Datasets/gazecapture/GazeCapture.zip
+
+camera:
+  focal_scale: 1.0        # focal length = focal_scale * image width (calibration knob)
+
+daisee_fps: 8             # frames sampled per second of clip (source is 30 fps)
+
+window:
+  seconds: 4
+  stride_s: 2
+  ear_closed: 0.18        # eye aspect ratio below this = eyes closed
+
+# Rule baseline (placeholders until fitted on DAiSEE train; see runs/train/metrics.json)
+rules:
+  yaw_deg: 25             # |mean yaw| beyond this = looking away
+  pitch_down_deg: 20      # mean pitch below -this = looking down (counts as away, on-screen mode)
+
+recordings:        # our own scripted phone sessions (recorder/index.html)
+  dir: recordings
+  fps: 10
+  tune: []         # empty = leave-one-participant-out; or a fixed list of codes to fit on (everyone else is test only)
+nudge:
+  tau_s: 3.0              # smoothing time constant
+  enter: 0.6              # smoothed p(disengaged) >= enter -> disengaged
+  exit: 0.4               # smoothed p(disengaged) <= exit  -> attentive
+  nudge_after_s: 10.0      # live demo; 30.0 is the evaluated setting (recordings_report.json)
+  cooldown_s: 60.0

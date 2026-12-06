@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Tappable } from './Tappable';
 import { Icon, IconName } from './Icon';
 import { colors, radii, type } from '../theme';
+import { scaled } from '../scale';
 
 // Main teal gradient button; turns grey when disabled
 export function PrimaryButton({
@@ -49,7 +50,7 @@ export function BackButton({ onPress }: { onPress?: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   primary: { height: 52, borderRadius: radii.md, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   primaryLabel: { color: colors.white, fontSize: 15, fontWeight: '600' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },

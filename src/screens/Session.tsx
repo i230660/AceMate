@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, Platform, ScrollView, StyleSheet, Text, Vibration, View } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle } from 'react-native-reanimated';
 import { Screen } from '../components/Screen';
@@ -10,8 +10,16 @@ import { ProgressRing } from '../components/ProgressRing';
 import { Tappable } from '../components/Tappable';
 import { Icon } from '../components/Icon';
 import { useBlink } from '../motion/hooks';
-import { useTint } from '../state';
+import { SOUNDS, useApp, useTint } from '../state';
+import { useAudioPlayer } from 'expo-audio';
+import { AttentionCamera, type CameraState } from '../attention/AttentionCamera';
+import { AttentionEngine, type Frame, type Reading, type Reason } from '../attention/engine';
+import { SessionTally, onWasFocused, reportCheckIn, reportRecall, type Cause } from '../attention/feedback';
+import type { Recall } from '../attention/recall';
+import { logSession } from '../supabase';
+import type { LookReason } from '../attention/lookaway';
 import { colors, hairline, radii, space, type } from '../theme';
+import { scaled } from '../scale';
 
 // Session settings passed from setup to the timer
 export type SessionPlan = { minutes: number; breaks: boolean; every: number };
@@ -102,59 +110,190 @@ function Options({
   );
 }
 
-// "Camera active" badge; the dot blinks when live
-function CameraPill({ live }: { live?: boolean }) {
+// "Camera active" badge; the dot blinks when live. Long-press it to show the debug panel.
+export function CameraPill({ live, label = 'Camera active', onLongPress }: { live?: boolean; label?: string; onLongPress?: () => void }) {
   const blink = useBlink(1);
   const dot = useAnimatedStyle(() => ({ opacity: live ? 0.3 + 0.7 * blink.value : 0.3 }));
   return (
-    <View style={[styles.pill, live && styles.pillLive]}>
+    <Tappable onLongPress={onLongPress} delayLongPress={600} scaleTo={onLongPress ? 0.96 : 1}
+      style={[styles.pill, live && styles.pillLive]}>
       <Animated.View style={[styles.pillDot, live && { width: 6, height: 6 }, dot]} />
-      <Text style={[styles.pillText, live && styles.pillTextLive]}>Camera active</Text>
-    </View>
+      <Text style={[styles.pillText, live && styles.pillTextLive]}>{label}</Text>
+    </Tappable>
   );
 }
 
-// Asks you to prop up your phone before starting (no real camera is used)
+// Framing advice for the camera check, from the latest camera reading
+function framingTip(cam: CameraState, f: Frame | null, error: string | null): { text: string; ok: boolean } {
+  if (cam === 'denied') return { text: 'AceMate needs the camera to check in on you. You can allow it in your phone settings, or start without it.', ok: false };
+  if (cam === 'error') return { text: `The camera couldn't start${error ? ` (${error})` : ''}. You can still start without it.`, ok: false };
+  if (cam !== 'on' || !f) return { text: cam === 'loading' ? 'Getting ready… the first time can take a few seconds.' : 'Starting your camera…', ok: false };
+  if (!f.face) return { text: "We can't see you yet. Prop your phone so your head and shoulders are in view.", ok: false };
+  if (f.size > 0.45) return { text: "You're a little close. Move the phone back a bit so your shoulders show too.", ok: false };
+  if (f.size < 0.12) return { text: 'Move the phone a little closer.', ok: false };
+  if (f.cx < 0.2 || f.cx > 0.8) return { text: 'Shift a little so you are in the middle of the picture.', ok: false };
+  return { text: 'Perfect, we can see you. Tip: place the phone beside your book or laptop, about an arm’s length away. Nothing is recorded or saved.', ok: true };
+}
+
+// Live camera preview: helps the student prop up the phone, then starts the session
 export function CameraCheck({ route }: any) {
   const nav = useNavigation<any>();
   const tint = useTint();
+  const [cam, setCam] = useState<CameraState>('asking');
+  const [error, setError] = useState<string | null>(null);
+  const [frame, setFrame] = useState<Frame | null>(null);
+  const [goodSince, setGoodSince] = useState<number | null>(null);
+  const [now, setNow] = useState(Date.now());
+
+  const tip = framingTip(cam, frame, error);
+  // the framing must stay good for 1.5 s before Begin unlocks
+  const steady = tip.ok && goodSince !== null && now - goodSince >= 1500;
+  const noCamera = cam === 'denied' || cam === 'error';
+
+  const onFrame = (f: Frame) => {
+    const t = Date.now();
+    setFrame(f);
+    setNow(t);
+    const ok = framingTip('on', f, null).ok;
+    setGoodSince((g) => (ok ? g ?? t : null));
+  };
+
+  // replace (not push) so this screen's camera is closed before the session's camera opens
+  const begin = () => nav.replace('FocusSession', { ...route?.params, camera: !noCamera });
+
   return (
     <Screen tint={tint} padded={false}>
       <View style={styles.top}><BackButton onPress={() => nav.goBack()} /></View>
       <View style={styles.center}>
         <GlassCard style={styles.promptCard}>
-          <View style={styles.videoTile}><Icon name="video" size={30} color={colors.white} /></View>
+          <View style={[styles.previewFrame, { borderColor: steady ? colors.primaryBright : 'rgba(18,99,86,0.18)' }]}>
+            {noCamera ? (
+              <View style={[styles.preview, styles.previewOff]}><Icon name="video" size={30} color={colors.white} /></View>
+            ) : (
+              <AttentionCamera style={styles.preview} onFrame={onFrame}
+                onState={(s, m) => { setCam(s); if (m) setError(m); }} />
+            )}
+          </View>
           <View>
             <Text style={styles.serifTitle}>Prop up your phone</Text>
-            <Text style={styles.promptBody}>
-              We'll gently check in if you drift off. Nothing is recorded or saved — everything stays on your device.
-            </Text>
+            <Text style={styles.promptBody}>{tip.text}</Text>
           </View>
-          <CameraPill />
+          <CameraPill live={cam === 'on'} label={cam === 'on' ? 'Camera active' : noCamera ? 'Camera off' : 'Starting camera'} />
         </GlassCard>
-        <PrimaryButton label="Begin" style={styles.begin} onPress={() => nav.navigate('FocusSession', route?.params)} />
+        <PrimaryButton label={noCamera ? 'Start without camera' : 'Begin'} disabled={!noCamera && !steady}
+          style={styles.begin} onPress={begin} />
       </View>
       <BottomNav />
     </Screen>
   );
 }
 
-// Focus timer that switches to break time; pauses while another screen is on top
+// Focus timer that switches to break time; pauses while another screen is on top.
+// With the camera on, it learns the student's normal position for 15 s, then nudges
+// ("Still with us?" + a soft chime) when attention drifts.
 export function FocusSession({ route }: any) {
   const nav = useNavigation<any>();
   const tint = useTint();
   const focused = useIsFocused();
-  const { minutes, breaks, every }: SessionPlan = route?.params ?? { minutes: 25, breaks: true, every: 20 };
+  const { minutes, breaks, every, camera = true }: SessionPlan & { camera?: boolean } =
+    route?.params ?? { minutes: 25, breaks: true, every: 20 };
   const total = minutes * 60;
   const block = breaks ? every * 60 : total;
   const [elapsed, setElapsed] = useState(0);
   const [onBreak, setOnBreak] = useState<number | null>(null); // seconds of break left
+  const onBreakRef = useRef(onBreak);
+  onBreakRef.current = onBreak;
   const [running, setRunning] = useState(true);
   const untilBreak = Math.min(block - (elapsed % block), total - elapsed);
 
+  // attention checking
+  const engine = useRef<AttentionEngine | null>(null);
+  if (!engine.current) engine.current = new AttentionEngine();
+  const [cam, setCam] = useState<CameraState>('asking');
+  const [delegate, setDelegate] = useState<string | null>(null);
+  const [camKey, setCamKey] = useState(0); // changing this restarts the camera
+  const [appActive, setAppActive] = useState(AppState.currentState === 'active');
+  const lastFrameAt = useRef(0);
+  const leftAt = useRef<number | null>(null);
+  const [reading, setReading] = useState<Reading | null>(null);
+  const [debug, setDebug] = useState(false);
+  const [falseAlarms, setFalseAlarms] = useState(0);
+  const [nudges, setNudges] = useState(0);
+  const { vibrate } = useApp();
+  const lastUi = useRef(0);
+  const lastFrame = useRef<(Frame & { fps?: number }) | null>(null);
+  const chime = useAudioPlayer(require('../../assets/sounds/nudge-chime.wav'));
+  const watching = camera && focused && appActive && running && onBreak === null && cam === 'on';
+
+  // study summary for parents and teachers, saved once when the session screen closes
+  const tally = useRef<SessionTally | null>(null);
+  if (!tally.current) tally.current = new SessionTally();
+  const elapsedRef = useRef(elapsed);
+  elapsedRef.current = elapsed;
+  useEffect(() => () => {
+    logSession({ kind: 'focus', minutes: elapsedRef.current / 60, planned_minutes: minutes,
+      completed: elapsedRef.current >= total, ...tally.current!.summary() });
+  }, []);
+
+  // "I was focused" on the check-in: that nudge was a false alarm, so re-learn the position
+  useEffect(() => onWasFocused(() => {
+    engine.current!.recalibrate();
+    setFalseAlarms((n) => n + 1);
+  }), []);
+
+  const restartCamera = () => { setCam('starting'); setCamKey((k) => k + 1); };
+
+  // leaving the app (e.g. to WhatsApp): pause the focus timer; on return, restart the
+  // camera (Android takes it away in the background) and show a "welcome back" check-in
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'active') {
+        setAppActive(true);
+        const away = leftAt.current ? Date.now() - leftAt.current : 0;
+        leftAt.current = null;
+        // a blip (a permission check, the notification shade) keeps the camera; a real absence restarts it
+        if (camera && away > 1500) restartCamera();
+        if (away > 5000 && onBreakRef.current === null) nav.navigate('StillWithUs', { reason: 'left-app' });
+      } else if (leftAt.current === null) {
+        setAppActive(false);
+        leftAt.current = Date.now();
+      }
+    });
+    return () => sub.remove();
+  }, []);
+
+
+  // only count attention while the timer is actually running and the camera is on
+  useEffect(() => {
+    if (watching) engine.current!.resume(Date.now());
+    else engine.current!.pause();
+  }, [watching]);
+
+  const onFrame = (f: Frame) => {
+    lastFrame.current = f;
+    const t = Date.now();
+    lastFrameAt.current = t;
+    const r = engine.current!.feed(f, t);
+    if (r.phase === 'watching') tally.current!.tick(t, r.status === 'away' || r.status === 'drifting');
+    if (r.nudge) {
+      tally.current!.nudges++;
+      chime.volume = 0.7;
+      chime.seekTo(0);
+      chime.play();
+      if (vibrate) Vibration.vibrate(60);
+      setNudges((n) => n + 1);
+      nav.navigate('StillWithUs', { reason: r.nudge });
+    }
+    // update the screen a few times a second, not on every frame
+    if (r.nudge || t - lastUi.current > 400 || r.phase !== reading?.phase) {
+      lastUi.current = t;
+      setReading(r);
+    }
+  };
+
   // every second: count the break down, or count focus time up and start breaks when due
   useEffect(() => {
-    if (!focused || (onBreak === null && !running)) return;
+    if (!focused || (onBreak === null && (!running || !appActive))) return;
     const id = setTimeout(() => {
       if (onBreak !== null) return setOnBreak(onBreak > 1 ? onBreak - 1 : null);
       const e = elapsed + 1;
@@ -163,9 +302,9 @@ export function FocusSession({ route }: any) {
       else if (breaks && e % block === 0) setOnBreak(BREAK_MINUTES * 60);
     }, 1000);
     return () => clearTimeout(id);
-  }, [focused, running, elapsed, onBreak]);
+  }, [focused, running, appActive, elapsed, onBreak]);
 
-  // break screen
+  // break screen (the camera is switched off during breaks)
   if (onBreak !== null) {
     return (
       <Screen tint={colors.accent} padded={false}>
@@ -193,13 +332,30 @@ export function FocusSession({ route }: any) {
     );
   }
 
+  const pillLabel = !camera ? 'Camera off'
+    : cam === 'denied' || cam === 'error' ? 'Camera off'
+    : cam !== 'on' ? 'Starting camera'
+    : reading?.status === 'framing' ? (reading.framing === 'too-close' ? 'Move your phone back a little' : 'Center yourself in the camera')
+    : reading?.phase === 'calibrating' ? `Getting to know your setup ${Math.round((reading.calibration ?? 0) * 100)}%`
+    : 'Camera active';
+
   // focus screen
   return (
     <Screen tint={tint} padded={false}>
       <Animated.View entering={FadeIn.duration(500)} style={{ flex: 1 }}>
         <View style={styles.sessionHead}>
           <Text style={styles.sessionTitle}>Focus Session</Text>
-          <CameraPill live />
+          <View style={styles.headRight}>
+            <CameraPill live={camera && cam === 'on'} label={pillLabel} onLongPress={() => setDebug((d) => !d)} />
+            {camera && (
+              <AttentionCamera key={camKey} style={styles.thumb} onFrame={onFrame}
+                active={focused && appActive} delayMs={1000}
+                onState={(s, m) => {
+                  setCam(s);
+                  if (s === 'on') { lastFrameAt.current = Date.now(); setDelegate(m ?? null); }
+                }} />
+            )}
+          </View>
         </View>
         <View style={styles.progress}>
           <View style={styles.track}>
@@ -211,6 +367,19 @@ export function FocusSession({ route }: any) {
           </View>
         </View>
 
+        {camera && cam === 'on' && reading?.phase === 'calibrating' && reading.status !== 'framing' && (
+          <Animated.View entering={FadeInDown.duration(300)} style={styles.calibBanner}>
+            <Text style={styles.calibTitle}>Look at your work, not at the phone</Text>
+            <Text style={styles.calibText}>
+              Get into your normal study position (book or laptop). We're learning it… {Math.round((reading.calibration ?? 0) * 100)}%
+            </Text>
+          </Animated.View>
+        )}
+
+        {debug && <DebugPanel reading={reading} frame={lastFrame.current} cam={cam} watching={watching}
+          nudges={nudges} falseAlarms={falseAlarms}
+          delegate={delegate} age={lastFrameAt.current ? (Date.now() - lastFrameAt.current) / 1000 : null} />}
+
         <View style={styles.center}>
           {/* tapping the timer opens the "Still with us?" check-in */}
           <Tappable onPress={() => nav.navigate('StillWithUs')} scaleTo={0.98}>
@@ -220,7 +389,8 @@ export function FocusSession({ route }: any) {
               <Text style={styles.clockSub}>{breaks ? 'until your next break' : 'left in session'}</Text>
             </ProgressRing>
           </Tappable>
-          <Tappable onPress={() => setRunning((r) => !r)} style={styles.pauseBtn}>
+          {/* resuming after a pause re-learns the position, since the phone is often moved while paused */}
+          <Tappable onPress={() => { if (!running) engine.current!.recalibrate(); setRunning((r) => !r); }} style={styles.pauseBtn}>
             <Icon name={running ? 'pause' : 'play'} size={20} color={colors.primary} />
           </Tappable>
         </View>
@@ -236,22 +406,138 @@ export function FocusSession({ route }: any) {
   );
 }
 
-// "Still with us?" check-in overlay; "I'm back" closes it
-export function StillWithUs() {
+// Live numbers for tuning the rules (long-press the camera pill to show/hide)
+function DebugPanel({ reading: r, frame: f, cam, watching, delegate, age, nudges, falseAlarms }: {
+  reading: Reading | null; frame: (Frame & { fps?: number }) | null; cam: CameraState; watching: boolean;
+  delegate: string | null; age: number | null; nudges: number; falseAlarms: number;
+}) {
+  const n = (v: number | undefined) => (v === undefined ? '–' : v.toFixed(1));
+  const rows: [string, string][] = [
+    ['camera', `${cam}${f?.fps !== undefined ? ` · ${f.fps} fps` : ''}${delegate ? ` · ${delegate}` : ''}`],
+    ['last reading', age === null ? '–' : `${age.toFixed(1)} s ago`],
+    ['phase', `${r?.phase ?? '–'}${watching ? '' : ' (not counting)'}`],
+    ['status', `${r?.status ?? '–'}${r?.reason ? ` · ${r.reason}` : ''}`],
+    ['drift', r ? `${Math.round(r.drift * 100)}% of nudge` : '–'],
+    ['face', f ? (f.face ? `yes · size ${n(f.size * 100)}%` : 'no') : '–'],
+    ['head Δ', r?.baseline ? `yaw ${n(r.dYaw)}° · pitch ${n(r.dPitch)}°` : `yaw ${n(f?.yaw)}° · pitch ${n(f?.pitch)}°`],
+    ['eyes closed', `${n((f?.eye ?? 0) * 100)}%${r?.baseline ? ` (normal ${n(r.baseline.eye * 100)}%)` : ''}`],
+    ['nudges', `${nudges} (${falseAlarms} marked "I was focused")`],
+    ['blinks/min', r?.blinkRate === null || r?.blinkRate === undefined ? 'eyes not visible' : String(r.blinkRate)],
+  ];
+  return (
+    <View style={styles.debug}>
+      {rows.map(([k, v]) => (
+        <View key={k} style={styles.debugRow}>
+          <Text style={styles.debugKey}>{k}</Text>
+          <Text style={styles.debugVal}>{v}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// Why the check-in opened: the Focus Session engine's reasons, the on-screen look-away model's, or leaving the app
+type CheckReason = Reason | LookReason | 'left-app';
+
+// What the check-in says, depending on why it opened
+const CHECK_IN: Record<CheckReason | 'default', string> = {
+  framing: 'We lost sight of you. Check that your phone can see your whole face, then let’s continue.',
+  'left-app': 'Welcome back! Your timer paused while you were in another app. Ready to continue?',
+  away: 'Looks like you stepped away. Your timer is paused. Ready when you are.',
+  'looking-away': 'Your focus drifted a little. That happens! Let’s pick up where you left off.',
+  'looking-down': 'You’ve been looking down for a while. Taking notes, or did something pull you away?',
+  'mind-wandering': 'You’ve been on this part for a while without moving on. Did your mind wander off?',
+  staring: 'Your eyes have been resting on the same spot for a while. Still taking it in, or did your mind drift off?',
+  drowsy: 'Feeling a bit tired? Take a deep breath or a sip of water, then let’s keep going.',
+  restless: 'Feeling restless? Stretch for a moment, then let’s get back to it.',
+  default: "Let's get back to it.",
+};
+const CHEERS = ['You’ve got this.', 'Every minute counts.', 'Small steps, big progress.', 'You’re doing great so far.'];
+
+// "What pulled you away?": the student's own reason, and a tip that fits it
+const CAUSES: { id: Cause; label: string; tip: string }[] = [
+  { id: 'phone', label: 'A notification', tip: 'Turn on Do Not Disturb until this step is done. Messages will still be there after.' },
+  { id: 'noise', label: 'Noise or people', tip: 'Steady background sound can mask distractions. Try some white noise.' },
+  { id: 'tired', label: 'I’m tired', tip: 'Stand up, stretch and drink some water for a minute. A short reset helps more than pushing on.' },
+  { id: 'mind', label: 'My mind wandered', tip: 'Say the main idea of what you just read in one sentence. Recalling it pulls your attention back.' },
+  { id: 'hard', label: 'This part is hard', tip: 'Hard parts are where focus slips most. We’ve opened the full text and example to help.' },
+  { id: 'notes', label: 'Taking notes', tip: 'Got it. Looking down won’t count for the rest of this step.' },
+];
+// reasons where asking "why?" makes sense (not a camera-position problem)
+const ASK_WHY: CheckReason[] = ['away', 'looking-away', 'looking-down', 'mind-wandering', 'staring', 'drowsy', 'restless', 'left-app'];
+
+// "Still with us?" check-in overlay; "I'm back" closes it (the timer waits underneath)
+export function StillWithUs({ route }: any) {
   const nav = useNavigation<any>();
+  const { play, sound } = useApp();
+  const reason: CheckReason | undefined = route?.params?.reason;
+  const [cheer] = useState(() => CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+  const [cause, setCause] = useState<Cause | null>(null);
+  const tip = CAUSES.find((c) => c.id === cause)?.tip;
+  const back = () => { if (reason && cause) reportCheckIn(reason, cause); nav.goBack(); };
+  // optional memory check from the level's text, shown before the usual check-in
+  const recall: Recall | null = route?.params?.recall ?? null;
+  const [picked, setPicked] = useState<string | null>(null);
+  const [recallDone, setRecallDone] = useState(!recall);
+  const pick = (o: string) => { if (picked) return; setPicked(o); reportRecall(o === recall!.answer); };
+  if (recall && !recallDone) return (
+    <View style={styles.overlay}>
+      <GlassCard style={styles.checkCard}>
+        <View style={styles.bellTile}><Icon name="bulb" size={18} color={colors.accent} /></View>
+        <Text style={styles.serifTitle}>Still with us?</Text>
+        <Text style={[type.sub, styles.checkText]}>Let’s quickly revisit what you were reading.</Text>
+        <Text style={[type.cap, styles.whyLabel]}>Quick memory check · optional</Text>
+        <Text style={[type.body, styles.checkText]}>{recall.prompt}</Text>
+        <View style={styles.causes}>
+          {recall.options.map((o) => (
+            <Chip key={o} label={o} on={picked === o || (!!picked && o === recall.answer)} style={styles.cause} onPress={() => pick(o)} />
+          ))}
+        </View>
+        {picked && (
+          <Text style={[type.sub, styles.checkText, { color: colors.primary }]}>
+            {picked === recall.answer ? 'That’s it! Nice recall.' : `Not quite, it’s “${recall.answer}”. No worries, it’ll stick on the next read.`}
+          </Text>
+        )}
+        <PrimaryButton label={picked ? 'Continue' : 'Skip'} style={styles.imBack} onPress={() => setRecallDone(true)} />
+      </GlassCard>
+    </View>
+  );
   return (
     <View style={styles.overlay}>
       <GlassCard style={styles.checkCard}>
         <View style={styles.bellTile}><Icon name="bell" size={18} color={colors.accent} /></View>
         <Text style={styles.serifTitle}>Still with us?</Text>
-        <Text style={[type.sub, { fontSize: 13 }]}>Let's get back to it.</Text>
-        <PrimaryButton label="I'm back" style={styles.imBack} onPress={() => nav.goBack()} />
+        <Text style={[type.sub, styles.checkText]}>{CHECK_IN[reason ?? 'default']}</Text>
+        {reason && ASK_WHY.includes(reason) && (
+          <>
+            <Text style={[type.cap, styles.whyLabel]}>What pulled you away?</Text>
+            <View style={styles.causes}>
+              {CAUSES.filter((c) => c.id !== 'notes' || reason === 'looking-down').map((c) => (
+                <Chip key={c.id} label={c.label} on={cause === c.id} style={styles.cause}
+                  onPress={() => setCause(c.id)} />
+              ))}
+            </View>
+            {tip && <Text style={[type.sub, styles.checkText, { color: colors.primary }]}>{tip}</Text>}
+            {cause === 'noise' && (
+              <Tappable onPress={() => play(sound?.file ? sound : SOUNDS.find((x) => x.file) ?? SOUNDS[0])} scaleTo={0.94}>
+                <Text style={styles.underline}>Play white noise</Text>
+              </Tappable>
+            )}
+          </>
+        )}
+        {reason && !cause && <Text style={[type.cap, { color: colors.primary }]}>{cheer}</Text>}
+        <PrimaryButton label="I'm back" style={styles.imBack} onPress={back} />
+        {(reason === 'looking-away' || reason === 'looking-down' || reason === 'drowsy' || reason === 'restless' || reason === 'mind-wandering' || reason === 'staring') && (
+          <Tappable onPress={() => { reportCheckIn(reason, 'focused'); nav.goBack(); }} scaleTo={0.94}>
+            <Text style={styles.underline}>I was focused. Re-learn my position</Text>
+          </Tappable>
+        )}
       </GlassCard>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   top: { paddingHorizontal: space.xl, paddingTop: 14 },
   body: { paddingHorizontal: 28, paddingTop: 20, paddingBottom: 16 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
@@ -332,4 +618,28 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(201,123,74,0.18)',
   },
   imBack: { width: 240, height: 48, borderRadius: radii.pill, marginTop: 8 },
+  checkText: { fontSize: 13, lineHeight: 19, textAlign: 'center', paddingHorizontal: 18 },
+  whyLabel: { marginTop: 4, fontWeight: '600', color: colors.text },
+  causes: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, paddingHorizontal: 12 },
+  cause: { height: 34, paddingHorizontal: 12 },
+
+  // camera
+  calibBanner: {
+    marginHorizontal: 31, marginTop: 12, paddingVertical: 10, paddingHorizontal: 14, borderRadius: radii.md,
+    backgroundColor: 'rgba(18,99,86,0.09)', borderWidth: hairline.thin, borderColor: 'rgba(18,99,86,0.16)',
+  },
+  calibTitle: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: colors.primary },
+  calibText: { fontSize: 12, lineHeight: 17, color: colors.textMuted, marginTop: 2 },
+  previewFrame: { borderRadius: 24, borderWidth: 2, padding: 3 },
+  preview: { width: 200, height: 260, borderRadius: 20 },
+  previewOff: { backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  headRight: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
+  thumb: { width: 42, height: 56, borderRadius: 12 },
+  debug: {
+    marginHorizontal: 31, marginTop: 12, padding: 10, borderRadius: radii.md,
+    backgroundColor: 'rgba(29,42,39,0.88)',
+  },
+  debugRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 1.5 },
+  debugKey: { fontSize: 11, color: 'rgba(255,255,255,0.6)' },
+  debugVal: { fontSize: 11, color: colors.white, fontWeight: '600' },
 });

@@ -3,6 +3,7 @@ import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AmbientBackdrop } from './Blobs';
 import { colors, space } from '../theme';
+import { scaled } from '../scale';
 
 // Page wrapper: cream background, glow, safe-area padding and a dark status bar strip
 export function Screen({
@@ -18,7 +19,7 @@ export function Screen({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   root: { flex: 1, backgroundColor: colors.bg },
   body: { flex: 1 },
   statusBand: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: colors.statusBar },

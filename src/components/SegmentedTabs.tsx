@@ -4,6 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 import { Tappable } from './Tappable';
 import { rEasing } from '../motion/hooks';
 import { colors, radii } from '../theme';
+import { scaled } from '../scale';
 
 // Tab switcher with a highlight pill that slides to the selected tab
 export function SegmentedTabs<T extends string>({
@@ -37,7 +38,7 @@ export function SegmentedTabs<T extends string>({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   track: {
     height: 40, borderRadius: radii.pill, backgroundColor: 'rgba(239,233,222,0.8)',
     flexDirection: 'row', alignItems: 'center', padding: 4,

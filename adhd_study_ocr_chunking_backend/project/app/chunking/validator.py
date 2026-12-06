@@ -1,35 +1,4 @@
-"""
-Chunk validator: checks a finished list of chunks against the chunk rules
-and reports, per chunk, whether it passes and why not.
-
-The report doubles as an evaluation metric: the pass rate and the count of
-each failure reason can be compared between the rule-only chunker, the
-model-assisted one, and gold data. Nothing here calls a model; every check
-is a deterministic rule, so the same chunks always get the same report.
-
-Checks (reason codes):
-    empty                 no text at all
-    too_short             fewer than 5 meaningful words, unless it is a
-                          recognisable task ("Expand the acronym CRUD.")
-    duplicate             same (or nearly the same) text as an earlier chunk
-    duplicate_title       same title as an earlier chunk
-    title_too_long        more than 6 words
-    title_not_verb_first  does not start with an action verb
-    title_truncated       trails off in "..." (cut-off body text)
-    title_in_body         the title's words appear verbatim in the body
-    missing_done_when     no "Done when" line
-    done_when_new_number  "Done when" states a number the task never gives,
-                          which is usually the answer (heuristic)
-    missing_summary       no summary
-    summary_new_number    the summary states a number the text never gives:
-                          an invented detail or the answer (heuristic)
-    two_deliverables      asks for more than one output (heuristic)
-    flattened_table       table cells run together as a list of fragments
-    extra_reading_chunk   (briefs) a chunk with nothing to do, after the overview
-
-Run on a JSON file of chunks (a list, or an object with a "chunks" list):
-    python -m app.chunking.validator chunks.json
-"""
+# Checks finished chunks against the chunk rules; the pass rate is the main evaluation metric (python -m app.chunking.validator chunks.json)
 
 from __future__ import annotations
 
@@ -50,8 +19,7 @@ MAX_TITLE_WORDS = 6
 MIN_DONE_WHEN_WORDS = 3
 NEAR_DUPLICATE_OVERLAP = 0.9
 
-# Verbs a title may open with: the worksheet instruction verbs plus the
-# verbs that name a study step with no written output.
+# Verbs a title may start with
 TITLE_VERBS = _INSTRUCTION_VERBS | {
     "add", "apply", "brainstorm", "build", "change", "check", "code",
     "collect", "combine", "contrast", "count", "critique", "debug",
@@ -74,10 +42,7 @@ TITLE_VERBS = _INSTRUCTION_VERBS | {
     "skim", "sort", "spot", "study", "test", "trace", "verify",
 }
 
-# Verbs that name a product the student hands in. Deliberately narrower than
-# the instruction verbs: "Make the item neutral and give it a scale" has two
-# imperatives but one output, so verbs that only shape an output ("make",
-# "add", "set", "check", "show your working") are left out.
+# Verbs that name something the student hands in
 _DELIVERABLE_VERBS = {
     "analyse", "analyze", "answer", "arrange", "calculate", "choose",
     "circle", "classify", "compare", "complete", "compute", "convert",
@@ -91,8 +56,7 @@ _DELIVERABLE_VERBS = {
     "write",
 }
 
-# An instruction that only supports the one before it is the same
-# deliverable: choosing and giving the reason, diagnosing and mitigating.
+# Instructions that only support the one before (choose and justify) count as one output
 _CHOOSE_VERBS = {
     "answer", "choose", "circle", "classify", "decide", "identify", "match",
     "name", "pick", "select", "state", "tick",
@@ -101,8 +65,7 @@ _JUSTIFY_VERBS = {"explain", "give", "justify"}
 _DIAGNOSE_VERBS = {"diagnose", "find", "identify"}
 _MITIGATE_VERBS = {"mitigate", "propose", "recommend", "suggest"}
 
-# A deliverable verb in imperative position: at the start of a sentence,
-# line or clause, or chained on with "and" / "then" / "also".
+# A deliverable verb used as a command
 _ACTION_RE = re.compile(
     r"(?:^|[.!?:;,\n]\s*|\b(?:and|then|also)\s+)"
     r"(?:(?:then|also|next|finally)\s+)?"
@@ -116,44 +79,46 @@ _NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
 ChunkLike = Union[Chunk, Mapping[str, object]]
 
 
+# Reasons a summary is unusable: missing, or states a number the text never gives
 def summary_reasons(summary: str, body: str) -> List[str]:
-    """Why a chunk's summary is unusable, as reason codes (none if it is fine)."""
     if not summary.strip():
         return ["missing_summary"]
-    # ponytail: only invented numbers are caught. A summary that drops a
-    # deadline passes, which is why the original text is always kept beside
-    # it; check that body numbers survive if dropped details show up in review.
+    # ponytail: only invented numbers are caught, dropped details are not
     if set(_NUMBER_RE.findall(summary)) - set(_NUMBER_RE.findall(body)):
         return ["summary_new_number"]
     return []
 
 
+# Verdict on one chunk; no reasons means it passed
 @dataclass
 class ChunkReport:
-    """Verdict on one chunk. `reasons` is empty when it passes."""
 
     id: object
     title: str
     reasons: List[str] = field(default_factory=list)
 
+    # True when the chunk broke no rule
     @property
     def passed(self) -> bool:
         return not self.reasons
 
+    # Verdict as a dict
     def to_dict(self) -> dict:
         return {"id": self.id, "title": self.title, "passed": self.passed, "reasons": self.reasons}
 
 
+# Verdicts for every chunk plus totals
 @dataclass
 class ValidationReport:
-    """Per-chunk verdicts plus the totals used as an evaluation metric."""
 
     chunks: List[ChunkReport]
 
+    # True when every chunk passed
     @property
     def passed(self) -> bool:
         return all(c.passed for c in self.chunks)
 
+    # Pass rate and failure counts by reason
     @property
     def summary(self) -> dict:
         total = len(self.chunks)
@@ -167,9 +132,11 @@ class ValidationReport:
             "failures_by_reason": dict(sorted(reasons.items())),
         }
 
+    # Report as a dict
     def to_dict(self) -> dict:
         return {"summary": self.summary, "chunks": [c.to_dict() for c in self.chunks]}
 
+    # Report as readable text
     def to_text(self) -> str:
         lines = [
             f"{'PASS' if c.passed else 'FAIL'}  {c.id}  {c.title}"
@@ -182,17 +149,13 @@ class ValidationReport:
         return "\n".join(lines)
 
 
+# Lowercase words only, for comparing text
 def _normalise(text: str) -> str:
-    """Lowercase words only, so layout and punctuation never hide a match."""
     return " ".join(w.strip(string.punctuation).lower() for w in text.split() if w.strip(string.punctuation))
 
 
+# True for text too thin to be a step (unless it is a short task)
 def is_too_short(text: str) -> bool:
-    """
-    True for text too thin to be a step: a stray header or fragment. A short
-    line is still a step when it is recognisably a task, since real
-    worksheets ask one-line questions ("What does WCAG stand for?").
-    """
     meaningful = len(content_words(text))
     if meaningful >= MIN_MEANINGFUL_WORDS:
         return False
@@ -200,15 +163,9 @@ def is_too_short(text: str) -> bool:
     return not (is_task and meaningful >= MIN_TASK_WORDS)
 
 
+# Count separate outputs a chunk asks for, from its command verbs (heuristic)
 def count_deliverables(text: str) -> int:
-    """
-    How many separate outputs a chunk asks for, judged from its instruction
-    verbs. A heuristic: it reads imperatives, not meaning, so it can miss a
-    second deliverable phrased without a verb and can over-count a worked
-    answer that happens to contain instructions.
-    """
-    # An all-capitals match is a keyword in quoted code ("SELECT name FROM
-    # ..."), not an instruction to the student.
+    # Capitalised matches are code keywords like SELECT, not instructions
     actions = [m.group(1).lower() for m in _ACTION_RE.finditer(text) if not m.group(1).isupper()]
 
     count = 0
@@ -223,6 +180,7 @@ def count_deliverables(text: str) -> int:
     return count
 
 
+# Reasons a title breaks the rules
 def title_reasons(title: str, body: str) -> List[str]:
     reasons: List[str] = []
     words = title.split()
@@ -234,8 +192,7 @@ def title_reasons(title: str, body: str) -> List[str]:
     if _ELLIPSIS_END_RE.search(title):
         reasons.append("title_truncated")
     normalised = _normalise(title)
-    # A one-word title is bound to occur in its own body; only a phrase
-    # lifted from the body counts as repeating it.
+    # Only a copied phrase counts, not a single shared word
     if len(normalised.split()) >= 2 and normalised in _normalise(body):
         reasons.append("title_in_body")
     return reasons
@@ -247,12 +204,12 @@ _FLAT_CELL_MAX_WORDS = 4
 _READING_TYPES = {"concept", "definition", "example", "other"}
 
 
+# True when table cells have run together as a list of short lines
 def _has_flattened_table(body: str) -> bool:
     run = 0
     for line in body.split("\n"):
         stripped = line.strip()
-        # A table cell reads like a label: capitalised words, no sentence
-        # end. Commands ("docker ps") and bare markers ("a)") are not cells.
+        # A table cell looks like a short capitalised label without punctuation
         is_fragment = (
             0 < len(stripped.split()) <= _FLAT_CELL_MAX_WORDS
             and stripped[0].isupper()
@@ -265,12 +222,8 @@ def _has_flattened_table(body: str) -> bool:
     return False
 
 
+# Check every chunk and return the report
 def validate_chunks(chunks: Sequence[ChunkLike], doc_type: str = "worksheet") -> ValidationReport:
-    """
-    Check every chunk and return the report. Accepts `Chunk` objects or
-    plain dicts with the same fields (so saved JSON can be validated as is).
-    For a brief, only the first chunk (the overview) may be reading-only.
-    """
     reports: List[ChunkReport] = []
     seen_bodies: List[tuple] = []  # (normalised text, meaningful words)
     seen_titles = set()
@@ -308,8 +261,7 @@ def validate_chunks(chunks: Sequence[ChunkLike], doc_type: str = "worksheet") ->
 
         if len(done_when.split()) < MIN_DONE_WHEN_WORDS:
             report.reasons.append("missing_done_when")
-        # "you've written the value 11" hands the student the answer. A
-        # number the task itself states ("120 words") is fine to repeat.
+        # A number in "Done when" the task doesn't give is probably the answer
         if set(_NUMBER_RE.findall(done_when)) - set(_NUMBER_RE.findall(body)):
             report.reasons.append("done_when_new_number")
 
@@ -327,9 +279,10 @@ def validate_chunks(chunks: Sequence[ChunkLike], doc_type: str = "worksheet") ->
     return ValidationReport(chunks=reports)
 
 
+# Command line: validate a JSON file of chunks
 def main(argv: Sequence[str]) -> int:
     if len(argv) != 2:
-        print(__doc__)
+        print("usage: python -m app.chunking.validator chunks.json")
         return 2
     with open(argv[1], encoding="utf-8") as handle:
         data = json.load(handle)

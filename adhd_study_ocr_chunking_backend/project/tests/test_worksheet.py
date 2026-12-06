@@ -1,11 +1,4 @@
-"""
-Worksheet-structure tests: tables, shared instructions, intro merging, time
-estimates and line breaks.
-
-As in test_chunking_structure.py, the embedding model is stubbed with
-identical vectors, so every split seen here comes from the structural rules
-alone.
-"""
+# Worksheet tests: tables, shared instructions, intros, timing and line breaks
 
 from __future__ import annotations
 

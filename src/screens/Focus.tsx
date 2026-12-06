@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Alert, AppState, Image, ScrollView, StyleSheet, Text, Vibration, View } from 'react-native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useAudioPlayer } from 'expo-audio';
 import Svg, { Path } from 'react-native-svg';
 import Animated, {
   FadeInDown, ZoomIn, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming,
@@ -17,6 +18,16 @@ import { STAR_STEP, UNLOCK_STEP } from '../motion/flow';
 import { rEasing, useAutoAdvance, useVariantStepper } from '../motion/hooks';
 import { useApp, useTint } from '../state';
 import { colors, radii, space, type } from '../theme';
+import { AttentionCamera, type CameraState } from '../attention/AttentionCamera';
+import { LookAwayMonitor, frameFeatures, unpack, type LookAwayModel, type LookReading } from '../attention/lookaway';
+import { SessionTally, onCause, onWasFocused } from '../attention/feedback';
+import { makeRecall } from '../attention/recall';
+import { logSession } from '../supabase';
+import lookawayModel from '../attention/lookawayModel.json';
+import { CameraPill } from './Session';
+import { scaled } from '../scale';
+
+const MODEL = lookawayModel as unknown as LookAwayModel;
 
 // Task list with an Off-screen/On-Screen toggle and minute steppers
 export function YourTasks() {
@@ -147,7 +158,7 @@ export function FocusJourney() {
   );
 }
 
-// One milestone: locked, current (pulsing number) or done (tick)
+// One milestone: locked, current (pulsing number) or done (tick); only the current one opens
 function Milestone({
   index, x, y, completed, onPress,
 }: { index: number; x: number; y: number; completed: number; onPress: () => void }) {
@@ -180,7 +191,7 @@ function Milestone({
   return (
     <Animated.View entering={ZoomIn.delay(index * 90).duration(320)} style={[styles.node, { left: x, top: y }]}>
       <Animated.View style={beat}>
-        <Tappable disabled={!current && !done} onPress={onPress} style={styles.nodeInner}>
+        <Tappable disabled={!current} onPress={onPress} style={styles.nodeInner}>
           <Icon name="lock" size={16} color="rgba(255,255,255,0.9)" />
           <Animated.View style={[styles.nodeLayer, styles.nodeCurrent, currentLayer]}>
             <Text style={styles.nodeNum}>{index + 1}</Text>
@@ -194,17 +205,130 @@ function Milestone({
   );
 }
 
-// Countdown for one level; "I'm Done" marks it complete
+// How long the "well done" screen shows before the journey map
+const FINISH_MS = 1800;
+// Recall check after a nudge: only for real drifting (not camera framing), after a minute of
+// study, and at most once every 3 minutes, so it never feels like constant testing
+const RECALL_AFTER = ['looking-away', 'away', 'mind-wandering', 'staring'];
+const RECALL_GAP_MS = 3 * 60_000;
+
+// Countdown for one level, with done confirmation and save-on-leave
 export function LevelTimer({ route }: any) {
   const nav = useNavigation<any>();
-  const { completeLevel, levels } = useApp();
+  const { completeLevel, levels, saved, saveProgress, vibrate } = useApp();
   const index = route?.params?.index ?? 0;
   const level = levels[Math.min(index, levels.length - 1)];
   const total = level.minutes * 60;
-  const [left, setLeft] = useState(total);
+  const [left, setLeft] = useState(saved[index] ?? total);
   const [running, setRunning] = useState(true);
   const [showExample, setShowExample] = useState(false);
   const [showFull, setShowFull] = useState(false);
+  const [finishing, setFinishing] = useState(false);
+  // read inside the leave listener, which would otherwise see stale values
+  const state = useRef({ left, finishing });
+  state.current = { left, finishing };
+
+  // study summary for parents and teachers, saved once when this screen closes (left or finished)
+  const tally = useRef<SessionTally | null>(null);
+  if (!tally.current) { tally.current = new SessionTally(); tally.current.behaviour.resumed = saved[index] !== undefined; }
+  const startLeft = useRef(left).current;
+  useEffect(() => { tally.current!.setPaused(!running); }, [running]);
+  useEffect(() => () => {
+    const t = tally.current!;
+    const spent = level.external ? (Date.now() - t.start) / 1000 : startLeft - state.current.left;
+    logSession({ kind: 'level', topic: level.title, minutes: spent / 60, planned_minutes: level.minutes,
+      completed: state.current.finishing, ...t.summary() });
+  }, []);
+
+  // On-screen focus check: the look-away model watches while the student reads this chunk.
+  // Only numbers come out of the camera page; no picture is stored or sent.
+  const focused = useIsFocused();
+  const camera = !level.external;
+  const monitor = useRef<LookAwayMonitor | null>(null);
+  if (!monitor.current) monitor.current = new LookAwayMonitor(MODEL);
+  const [cam, setCam] = useState<CameraState>('asking');
+  const [appActive, setAppActive] = useState(AppState.currentState === 'active');
+  const [look, setLook] = useState<LookReading | null>(null);
+  const [debug, setDebug] = useState(false);
+  const lastUi = useRef(0);
+  const lastRecall = useRef(0);
+  const chime = useAudioPlayer(require('../../assets/sounds/nudge-chime.wav'));
+  const watching = camera && focused && appActive && running && !finishing && cam === 'on';
+  const watchingRef = useRef(watching);
+  watchingRef.current = watching;
+
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => setAppActive(s === 'active'));
+    return () => sub.remove();
+  }, []);
+  // the window clock restarts whenever watching starts again (after a pause or a check-in)
+  useEffect(() => { if (watching) monitor.current!.resume(Date.now()); }, [watching]);
+  // answers from the check-in: a false alarm re-learns, "taking notes" stops counting looking down,
+  // "this part is hard" opens the full text and the example
+  useEffect(() => onWasFocused(() => monitor.current!.recalibrate(Date.now())), []);
+  useEffect(() => onCause((c) => {
+    if (c === 'notes') monitor.current!.allowLookingDown = true;
+    if (c === 'hard') { setShowFull(true); setShowExample(true); }
+  }), []);
+
+  const onLandmarks = (samples: [number, number[] | null][], w: number, h: number) => {
+    if (!watchingRef.current) return;
+    for (const [t, flat] of samples) {
+      const r = monitor.current!.feed(t, frameFeatures(flat ? unpack(flat) : null, w, h));
+      if (r.phase === 'watching') tally.current!.tick(t, r.away);
+      if (r.nudge) {
+        tally.current!.nudges++;
+        chime.volume = 0.7;
+        chime.seekTo(0);
+        chime.play();
+        if (vibrate) Vibration.vibrate(60);
+        watchingRef.current = false;
+        const now = Date.now();
+        const ask = RECALL_AFTER.includes(r.nudge) && now - tally.current!.start > 60_000 && now - lastRecall.current > RECALL_GAP_MS;
+        const recall = ask ? makeRecall(level.content ?? level.summary) : null;
+        if (recall) lastRecall.current = now;
+        nav.navigate('StillWithUs', { reason: r.nudge, recall });
+      }
+      if (r.nudge || t - lastUi.current > 500 || r.phase !== look?.phase) { lastUi.current = t; setLook(r); }
+      if (r.nudge) return;
+    }
+  };
+  // scrolling or tapping = still reading; mind-wandering is only judged while there is text left below
+  const interact = () => monitor.current!.interacted(Date.now());
+  const scrollBox = useRef({ y: 0, view: 0, content: 0 });
+  const measure = (b: Partial<typeof scrollBox.current>) => {
+    const { y, view, content } = Object.assign(scrollBox.current, b);
+    monitor.current!.scrollable = content - (y + view) > 40;
+  };
+
+  // back button, Android back and swipe-back all pass through here
+  useEffect(() => nav.addListener('beforeRemove', (e: any) => {
+    const { left: now, finishing: done } = state.current;
+    const started = !level.external && now < total; // an off-screen step has no timer to save
+    if (done || !started) return;
+    e.preventDefault();
+    const leave = (keep: boolean) => { saveProgress(index, keep ? now : null); nav.dispatch(e.data.action); };
+    Alert.alert('Leave this level?', 'Do you want to save your progress?', [
+      { text: 'Keep going', style: 'cancel' },
+      { text: 'Don’t save', style: 'destructive', onPress: () => leave(false) },
+      { text: 'Save', onPress: () => leave(true) },
+    ]);
+  }), [nav, index, total]);
+
+  const finish = () => Alert.alert(
+    'Are you sure you’re done?',
+    level.doneWhen ? `Check you've met this first:\n\nDone when: ${level.doneWhen}` : 'Check you have finished this step.',
+    [
+      { text: 'Not yet', style: 'cancel' },
+      {
+        text: 'Yes, I’m done', onPress: () => {
+          completeLevel(index);
+          setFinishing(true);
+          setTimeout(() => nav.navigate('FocusJourney'), FINISH_MS);
+        },
+      },
+    ],
+  );
 
   useEffect(() => {
     // an off-screen step (running a pilot session) has no countdown
@@ -215,10 +339,47 @@ export function LevelTimer({ route }: any) {
 
   const mmss = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
 
+  if (finishing) {
+    return (
+      <Screen>
+        <View style={styles.center}>
+          <Image source={art.foxCheer} style={styles.fox} resizeMode="contain" />
+          <Text style={styles.readyTitle}>{`Level ${level.n} done!`}</Text>
+          <Text style={[type.sub, styles.readySub]}>Unlocking your next step…</Text>
+        </View>
+      </Screen>
+    );
+  }
+
   return (
     <Screen padded={false}>
-      <View style={styles.topRow}><BackButton onPress={() => nav.goBack()} /></View>
-      <ScrollView contentContainerStyle={styles.timerBody} showsVerticalScrollIndicator={false}>
+      <View style={styles.topRow}>
+        <BackButton onPress={() => nav.goBack()} />
+        <View style={{ flex: 1 }} />
+        {camera && (
+          <View style={styles.camRow}>
+            <CameraPill live={cam === 'on'} onLongPress={() => setDebug((d) => !d)}
+              label={cam === 'denied' || cam === 'error' ? 'Focus check off'
+                : cam !== 'on' ? 'Starting camera'
+                : look?.phase !== 'watching' ? `Learning how you read ${Math.round((look?.calibration ?? 0) * 100)}%`
+                : 'Focus check on'} />
+            <AttentionCamera style={styles.camThumb} onLandmarks={onLandmarks} active={focused && appActive}
+              onState={(s) => setCam(s)} />
+          </View>
+        )}
+      </View>
+      {debug && look && (
+        <Text style={styles.debug}>
+          {`p(away) ${look.p === null ? '–' : look.p.toFixed(2)} · smoothed ${look.smoothed.toFixed(2)} · idle ${Math.round(look.idle)} s · still eyes ${Math.round(look.stare)} s
+`
+            + `model: ${MODEL.participants.length} people, ${MODEL.sessions} sessions, held-out F1 ${MODEL.leave_one_participant_out.f1?.toFixed(2) ?? '–'}`}
+        </Text>
+      )}
+      <ScrollView contentContainerStyle={styles.timerBody} showsVerticalScrollIndicator={false}
+        onTouchStart={interact} scrollEventThrottle={250}
+        onScroll={(e) => { interact(); measure({ y: e.nativeEvent.contentOffset.y }); }}
+        onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
+        onContentSizeChange={(_, h) => measure({ content: h })}>
         <Text style={[type.h2, { fontWeight: '400' }]}>{`Level ${level.n}`}</Text>
         <Text style={[type.h3, { marginTop: 4, textAlign: 'center' }]}>{level.title}</Text>
 
@@ -242,7 +403,7 @@ export function LevelTimer({ route }: any) {
         )}
         {!!level.summary && !!level.content && (
           <>
-            <Tappable onPress={() => setShowFull((s) => !s)} style={styles.exampleToggle}>
+            <Tappable onPress={() => { if (!showFull) tally.current!.behaviour.reopened++; setShowFull((s) => !s); }} style={styles.exampleToggle}>
               <Text style={[type.cap, { color: colors.primary, fontWeight: '600' }]}>
                 {showFull ? 'Hide full text' : 'See full text'}
               </Text>
@@ -258,7 +419,7 @@ export function LevelTimer({ route }: any) {
         )}
         {!!level.example && (
           <>
-            <Tappable onPress={() => setShowExample((s) => !s)} style={styles.exampleToggle}>
+            <Tappable onPress={() => { if (!showExample) tally.current!.behaviour.reopened++; setShowExample((s) => !s); }} style={styles.exampleToggle}>
               <Text style={[type.cap, { color: colors.primary, fontWeight: '600' }]}>
                 {showExample ? 'Hide example' : 'See example'}
               </Text>
@@ -272,7 +433,7 @@ export function LevelTimer({ route }: any) {
         </Text>
       </ScrollView>
       <View style={{ paddingHorizontal: space.xl, paddingBottom: 26 }}>
-        <PrimaryButton label="I’m Done" onPress={() => { completeLevel(); nav.navigate('FocusJourney'); }} />
+        <PrimaryButton label="I’m Done" onPress={finish} />
       </View>
     </Screen>
   );
@@ -318,7 +479,7 @@ function Star({ dy, r, on }: { dy: number; r: number; on: boolean }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   topRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.xl, paddingTop: 14 },
   body: { paddingHorizontal: space.xl, paddingTop: 16, paddingBottom: 10 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
@@ -355,6 +516,12 @@ const styles = StyleSheet.create({
   doneWhen: { marginTop: 10, color: colors.primary, fontWeight: '600' },
   exampleToggle: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', marginTop: 14, padding: 4 },
   clock: { fontSize: 30, fontWeight: '600', color: colors.text },
+  camRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
+  camThumb: { width: 36, height: 48, borderRadius: 10 },
+  debug: {
+    marginHorizontal: space.xl, marginTop: 8, padding: 8, borderRadius: radii.md, fontSize: 11, lineHeight: 16,
+    color: colors.white, backgroundColor: 'rgba(29,42,39,0.88)',
+  },
   pause: {
     position: 'absolute', bottom: -4, alignSelf: 'center',
     width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(239,233,222,0.95)',

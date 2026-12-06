@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# small sample zips cut from the licensed datasets, weights, run outputs
+samples/
+runs/
+# iTracker code + weights: research-only licence, no redistribution (see README for the download)
+third_party/
+recordings/

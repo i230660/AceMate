@@ -1,3 +1,5 @@
+import { scaleStyle } from './scale';
+
 // Colour palette used across the app
 export const colors = {
   bg: '#fbf7f0',
@@ -32,7 +34,8 @@ export const radii = { sm: 12, md: 16, lg: 24, xl: 28, pill: 100 } as const;
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 22, xxl: 32 } as const;
 
 // Text styles: headings, body text, subtitles and captions
-export const type = {
+// design sizes; `type` below is the same scaled to the screen (sheets made with scaled() spread designType)
+export const designType = {
   h1: { fontSize: 26, lineHeight: 40.12, color: colors.text, fontWeight: '400' as const },
   h2: { fontSize: 22, lineHeight: 30, color: colors.text, fontWeight: '600' as const },
   h3: { fontSize: 18, lineHeight: 24, color: colors.text, fontWeight: '600' as const },
@@ -42,6 +45,7 @@ export const type = {
   // bold 13px text, e.g. the streak banner
   bodyStrong: { fontSize: 13, lineHeight: 17.55, color: colors.text, fontWeight: '600' as const },
 };
+export const type = Object.fromEntries(Object.entries(designType).map(([k, v]) => [k, scaleStyle(v)])) as typeof designType;
 
 // Thin border widths
 export const hairline = { thin: 0.775, thick: 1.55 } as const;

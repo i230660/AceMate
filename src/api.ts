@@ -2,11 +2,10 @@ import { Platform } from 'react-native';
 import { File } from 'expo-file-system';
 import type { Upload } from './state';
 
-// Backend address, e.g. https://<user>-<space>.hf.space (set in .env or on the command line)
+// Backend URL (EXPO_PUBLIC_API_URL in .env)
 const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '');
 
-// One study chunk returned by the backend
-// (done_when is empty when the backend served rule-based chunks only)
+// One study chunk from the backend (done_when is empty when no model ran)
 export type Chunk = {
   id: number; type: string; title: string; content: string; estimated_minutes: number; done_when?: string;
   // summary: the model's shorter version of content (content stays the original text)
@@ -18,7 +17,12 @@ export type Chunk = {
 // Sends a request and returns its chunks, or throws the backend's error message
 async function post(path: string, init: RequestInit): Promise<Chunk[]> {
   if (!API_URL) throw new Error('EXPO_PUBLIC_API_URL is not set.');
-  const res = await fetch(`${API_URL}${path}`, { method: 'POST', ...init });
+  // the backend waits up to 20 min for the model (modal_app.py REFINE_TIMEOUT_S), so wait a bit longer
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 25 * 60_000);
+  const res = await fetch(`${API_URL}${path}`, { method: 'POST', signal: abort.signal, ...init })
+    .catch((e) => { throw new Error(abort.signal.aborted ? 'The server took too long. Try a shorter document.' : 'Could not reach the server.'); })
+    .finally(() => clearTimeout(timer));
   const body = await res.json().catch(() => null);
   if (!res.ok) throw new Error(body?.detail ?? `Request failed (${res.status})`);
   return body.chunks;

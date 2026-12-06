@@ -1,11 +1,4 @@
-"""
-Tests for the document-type and section-role task (app/chunking/roles.py).
-No model runs: `role_model` is a plain function returning canned answers.
-
-The brief here is deliberately unlike the one the keyword rules were built
-on: no metadata block (the deadline is in a sentence), and headings the
-rules do not know ("Your Tasks", "Marking Scheme", "How to Hand In").
-"""
+# Tests for the document-type and section-role task, using canned model answers
 
 from __future__ import annotations
 

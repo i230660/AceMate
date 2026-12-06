@@ -5,6 +5,7 @@ import Animated, { useAnimatedProps, useSharedValue, withTiming } from 'react-na
 import { rEasing } from '../motion/hooks';
 import type { FigmaEasing } from '../motion/figma';
 import { colors } from '../theme';
+import { scaled } from '../scale';
 
 // An SVG circle that can be animated
 const ACircle = Animated.createAnimatedComponent(Circle);
@@ -47,4 +48,4 @@ export function ProgressRing({
   );
 }
 
-const styles = StyleSheet.create({ center: { alignItems: 'center', justifyContent: 'center' } });
+const styles = scaled({ center: { alignItems: 'center', justifyContent: 'center' } });

@@ -15,8 +15,7 @@ client = TestClient(app)
 
 
 def _fake_embed(sentences):
-    # Simple deterministic stand-in so /process doesn't need to download
-    # the real MiniLM model during tests.
+    # Fake embeddings so tests don't download MiniLM
     vectors = np.zeros((len(sentences), 8), dtype=np.float32)
     for i in range(len(sentences)):
         vectors[i, i % 8] = 1.0
@@ -100,3 +99,24 @@ def test_rule_chunks_are_served_when_the_refiner_fails(monkeypatch):
     response = client.post("/process-text", json={"text": "Rewrite the weak survey item so that it is neutral."})
     assert response.status_code == 200
     assert response.json()["chunks"][0]["done_when"] == ""
+
+
+def test_process_endpoint_accepts_pdf(monkeypatch):
+    import pymupdf
+
+    doc = pymupdf.open()
+    doc.new_page().insert_text((72, 72), "Photosynthesis is the process of making food.", fontsize=11)
+    monkeypatch.setattr(routes, "run_ocr", lambda path: pytest.fail("images only"))
+
+    response = client.post(
+        "/process", files={"file": ("notes.pdf", doc.tobytes(), "application/pdf")}
+    )
+
+    assert response.status_code == 200
+    assert "Photosynthesis" in response.json()["cleaned_text"]
+    assert response.json()["chunks"]
+
+
+def test_process_endpoint_rejects_corrupt_pdf():
+    response = client.post("/process", files={"file": ("bad.pdf", b"nope", "application/pdf")})
+    assert response.status_code == 422

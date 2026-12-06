@@ -13,6 +13,7 @@ import { QUIZ_STEP } from '../motion/flow';
 import { useTint, type Upload } from '../state';
 import { colors, hairline, radii, space, type } from '../theme';
 import { UploadScreen } from './BreakItDown';
+import { scaled } from '../scale';
 
 // Add course content for a quiz (items are kept on this screen only)
 export function QuizUpload() {
@@ -23,6 +24,7 @@ export function QuizUpload() {
       title="Take a Quiz" subtitle="Add your course content and we’ll convert it into a quiz."
       cta={items.length > 1 ? 'Formulate Quiz' : 'Quiz Me'}
       items={items} onAdd={(u) => setItems((xs) => [...xs, u])}
+      onRemove={(index) => setItems((xs) => xs.filter((_, i) => i !== index))}
       onSubmit={() => nav.navigate('Quiz')}
     />
   );
@@ -290,7 +292,7 @@ export function QuizComplete() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = scaled({
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: space.xl, paddingTop: 14 },
   count: { fontSize: 12, lineHeight: 18, fontWeight: '500', color: colors.textMuted },
   body: { flex: 1, paddingHorizontal: space.xl, paddingTop: 30 },

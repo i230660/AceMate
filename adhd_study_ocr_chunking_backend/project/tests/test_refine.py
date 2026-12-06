@@ -1,7 +1,4 @@
-"""
-Tests for the narrow model task. No model runs here: `generate` is a plain
-function returning canned text, which is all `refine_chunks` needs.
-"""
+# Tests for chunk refinement, using canned model answers
 
 from __future__ import annotations
 
@@ -216,3 +213,37 @@ def test_later_chunks_are_told_which_titles_are_taken():
     refine_chunks([first, second], generate)
     assert "Titles already used" not in prompts[0]
     assert "Titles already used: Rewrite survey item 1\n" in prompts[1]
+
+
+def test_batched_answers_are_used_and_only_a_repeated_title_is_asked_again():
+    batches, single = [], []
+
+    def generate_many(prompts):
+        batches.append(prompts)
+        return [_answer() for _ in prompts]  # both chunks get the same title in the batch
+
+    def generate(prompt):
+        single.append(prompt)
+        return _answer(title="Rewrite survey item two")
+
+    first = _chunk(ONE_TASK, id=1)
+    second = _chunk("Make this other survey item neutral: Don't you agree the form is too long?", id=2)
+    refined = refine_chunks([first, second], generate, generate_many=generate_many)
+    assert len(batches) == 1 and len(batches[0]) == 2
+    assert [c.title for c in refined] == ["Rewrite the survey question", "Rewrite survey item two"]
+    # only the repeat was re-asked, and it was told which title is taken
+    assert len(single) == 1 and "Titles already used: Rewrite the survey question\n" in single[0]
+
+
+def test_batched_unusable_answer_without_used_titles_falls_back_without_a_second_call():
+    calls = []
+    original = _chunk(ONE_TASK)
+    refined = refine_chunks([original], lambda p: calls.append(p) or _answer(), generate_many=lambda ps: ["no answer"])
+    assert calls == [] and refined[0].title == original.title and refined[0].done_when
+
+
+def test_an_empty_chunk_is_never_sent_to_the_model():
+    calls = []
+    empty = _chunk("", id=1)
+    refined = refine_chunks([empty], lambda p: calls.append(p) or _answer())
+    assert calls == [] and refined[0].title == empty.title and refined[0].summary == ""
